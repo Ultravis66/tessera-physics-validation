@@ -335,7 +335,7 @@ def run_programs(gui, case, spec, res):
             time.sleep(0.2 if time.time() - t0 < 10 else 2)
         last = st['last'] or {}
         shutil.copy2(case / 'log.program', logs / ('log.' + name))
-        out = {'cores': 1, 'steps': steps(), 'seconds': last.get('seconds'), 'smallestTimeStep': None, 'converged': False,
+        out = {'cores': 1, 'steps': steps() or 1, 'seconds': last.get('seconds'), 'smallestTimeStep': None, 'converged': False,
                'end': why or ('FAILED: ' + str(last['error']) if last.get('error') else 'FINISHED')}
         res['solve'] = out
         if last.get('error') and not why:
@@ -512,6 +512,22 @@ def dat(case, func, file=None):
 _CELLS = {}
 
 
+def centroids(m):
+    """The centres of the cells as OpenFOAM works them out, from pyramids over the faces. (cCentre of the mesh reader is only
+    the mean of the face centres: in a cut cell that lies up to a fifth of the cell beside it.)"""
+    fc, fa, own, nei = np.asarray(m.fCentre, float), np.asarray(m.fArea, float), np.asarray(m.own), np.asarray(m.nei)
+    n, ni = m.nCells, len(nei)
+    count = np.bincount(own, minlength=n) + np.bincount(nei, minlength=n)
+    mid = np.stack([(np.bincount(own, fc[:, k], n) + np.bincount(nei, fc[:ni, k], n)) / count for k in range(3)], 1)
+    vol, out = np.zeros(n), np.zeros((n, 3))
+    for c, f, s in ((own, slice(None), 1.0), (nei, slice(0, ni), -1.0)):
+        p = s * (fa[f] * (fc[f] - mid[c])).sum(1)                    # three times the volume of the pyramid
+        vol += np.bincount(c, p, n)
+        q = p[:, None] * (0.75 * fc[f] + 0.25 * mid[c])
+        out += np.stack([np.bincount(c, q[:, k], n) for k in range(3)], 1)
+    return out / np.where(vol > 0, vol, 1.0)[:, None]
+
+
 def cells(case):
     """(centres, volumes) of the cells of the mesh as it was made."""
     key = str(case)
@@ -519,7 +535,7 @@ def cells(case):
         from layer_report import Mesh
         m = Mesh(key)
         v = np.asarray(m.cVol if hasattr(m, 'cVol') else m.cVolume, float)
-        _CELLS[key] = np.asarray(m.cCentre, float), v
+        _CELLS[key] = centroids(m), v
     return _CELLS[key]
 
 
@@ -559,7 +575,7 @@ def wall_gradient(case, t, name, patch, value):
     f = np.arange(q['start'], q['start'] + q['n'])
     own, area = np.asarray(m.own)[f], np.asarray(m.fMag, float)[f]
     n = np.asarray(m.fArea, float)[f] / area[:, None]
-    d = ((np.asarray(m.fCentre, float)[f] - np.asarray(m.cCentre, float)[own]) * n).sum(1)
+    d = ((np.asarray(m.fCentre, float)[f] - cells(case)[0][own]) * n).sum(1)
     return np.asarray(m.fCentre, float)[f], area, (value - field(case, t, name)[own]) / d
 
 

@@ -1,7 +1,8 @@
 """Pictures of one run: the cells near the body (mesh) and the flow on a plane (flow), from the GUI's own field reader.
 
 spec['view'] = {field, label, normal, u, origin, whole: [u0, u1, v0, v1], detail: [u0, u1, v0, v1], range: [lo, hi],
-                time, log: False, ticks: how many numbers under the picture at most}; whatever is missing is taken from the mesh."""
+                time, log: False, ticks: how many numbers under the picture at most, dots: function(ctx) -> points to
+                mark on the flow (particles)}; whatever is missing is taken from the mesh."""
 from pathlib import Path
 
 import numpy as np
@@ -91,6 +92,9 @@ def make(ctx, folder, spec):
         if isinstance(level, str):                                           # the name of a phase: its surface is where it takes half of the cell
             level, line = 0.5, np.asarray(sub.values(cd, level), float)
         a.tricontour(Triangulation(P @ u, P @ v, T), line, levels=[level], colors='white', linewidths=1)
+    if view.get('dots'):
+        d = np.asarray(view['dots'](ctx), float)
+        a.plot(d @ u, d @ v, 'o', color='white', ms=4, mec='k', mew=0.5)
     a.set_xlim(whole[0], whole[1]), a.set_ylim(whole[2], whole[3]), a.set_aspect('equal' if not view.get('stretch') else 'auto')
     a.set_xlabel(ax_names[0]), a.set_ylabel(ax_names[1])
     if view.get('ticks'):
