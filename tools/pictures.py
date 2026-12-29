@@ -56,6 +56,13 @@ def shape(box, width=7.0, lo=2.2, hi=6.0):
     return width, min(max(width * 0.88 * h / w, lo), hi) + 0.7
 
 
+def few_ticks(fig, axes):
+    """No more numbers on the x axis than fit side by side: one for each 0.8 inch."""
+    fig.canvas.draw()
+    for a in axes:
+        a.locator_params(axis='x', nbins=max(2, min(9, int(a.get_window_extent().width / fig.dpi / 0.8))))
+
+
 def make(ctx, folder, spec):
     view = dict(spec.get('view') or {})
     out = {}
@@ -76,6 +83,7 @@ def make(ctx, folder, spec):
     a.add_collection(LineCollection(wall, colors=colour, linewidths=1.8))
     a.set_xlim(detail[0], detail[1]), a.set_ylim(detail[2], detail[3]), a.set_aspect('equal')
     a.set_xlabel(names[0]), a.set_ylabel(names[1])
+    few_ticks(fig, [a])
     out['mesh'] = Path(folder) / 'pictures' / 'mesh.png'
     out['mesh'].parent.mkdir(exist_ok=True)
     fig.savefig(out['mesh'], dpi=130)
@@ -109,6 +117,8 @@ def make(ctx, folder, spec):
         a.locator_params(axis='x', nbins=view['ticks'])
     fig.colorbar(pc, ax=axes[:, 0], orientation='horizontal' if whole[1] - whole[0] > 1.6 * (whole[3] - whole[2]) else 'vertical', shrink=0.8, aspect=40,
                  label='%s (%s)' % (view.get('label') or NAMES.get(fid, fid), view.get('unit') or UNITS.get(fid, '-')))
+    if not view.get('ticks'):
+        few_ticks(fig, axes[:, 0])
     out['flow'] = Path(folder) / 'pictures' / 'flow.png'
     fig.savefig(out['flow'], dpi=130)
     plt.close(fig)

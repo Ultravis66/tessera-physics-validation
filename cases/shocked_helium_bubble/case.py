@@ -14,7 +14,8 @@ VARIANTS = ['main']
 MESH_TEXT = 'half of a tube 89 mm high, 200 mm long; cells 0.25 mm around the bubble and its path, 1 mm at the far ends'
 NOTES = '''The bubble holds helium with 28 % of air by mass (from leaks through its skin in the experiment), as in the calculation of Quirk and Karni. No viscosity to speak of, no surface tension, no skin.
 The domain is a plain box, so cut cells and snapped cells give nearly the same mesh.
-A first run was thrown away: the gas ahead of the shock had started at the speed of the inlet (114.5 m/s) instead of at rest, because the start speed was left at its default. It gave no result.'''
+A first run was thrown away: the gas ahead of the shock had started at the speed of the inlet (114.5 m/s) instead of at rest, because the start speed was left at its default. It gave no result.
+The edges of the bubble do not move at a constant speed. The back edge runs at about 177 m/s in the first 40 microseconds and at about 200 m/s later on. The time over which each speed is taken was fixed before the first run (10 to 100 microseconds for the back edge) and has stayed so.'''
 FIGURE = 'Way of the shock and of the bubble along the axis over time. Black: measured speeds.'
 G, R, T1, P1, MS = 1.4, 287.05, 293.15, 1.0e5, 1.22
 P2 = P1 * (1 + 2 * G / (G + 1) * (MS ** 2 - 1))
@@ -40,7 +41,7 @@ def spec(variant, kind):
                 ('boundaries.inlet.role', 'velocityInlet'), ('boundaries.inlet.speed', U2), ('boundaries.inlet.T', T2), ('boundaries.inlet.fluid', 'phase2'), ('boundaries.outlet.role', 'pressureOutlet'), ('boundaries.outlet.p', P1), ('initial.U', [0, 0, 0]),
                 ('run.endTime', END), ('run.deltaT', 5e-8), ('run.maxCo', 0.25), ('run.maxAlphaCo', 0.25), ('run.surfaceStep', 'free'), ('run.writeInterval', STEP)],
             'requests': [('solve/extra', {'action': 'add', 'item': {'start': 'shape', 'shape': {'type': 'box', 'min': [-1, -1, -1], 'max': [START, 1, 1]}, 'set': {'p_rgh': str(P2), 'p': str(P2), 'T': str(T2), 'U': '(%g 0 0)' % U2}}})],
-            'view': {'field': 'rho', 'whole': [-0.03, 0.075, 0, 0.0445], 'detail': [-0.03, -0.01, 0, 0.015], 'cmap': 'gray', 'times': [('%g' % t, '%.0f microseconds after the shock reached the bubble' % (1e6 * t - 36)) for t in (8.5e-5, 1.4e-4, 2.4e-4)]}}
+            'view': {'field': 'rho', 'label': 'density', 'unit': 'kg/m3', 'whole': [-0.03, 0.075, 0, 0.0445], 'detail': [-0.03, -0.01, 0, 0.015], 'cmap': 'gray', 'times': [('%g' % t, '%.0f microseconds after the shock reached the bubble' % (1e6 * t - 36)) for t in (8.5e-5, 1.4e-4, 2.4e-4)]}}
 
 
 def post(ctx):
