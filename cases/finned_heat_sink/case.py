@@ -18,7 +18,8 @@ Only the two gaps are judged, because the law is for a long row of plates. No ra
 first evaluation counted only the heat of the flat sides of a gap: 1.43 (cut cells) and 1.45 (snapped) at 8 mm, 0.37 (cut cells) and 0.38 (snapped) at 5 mm, all below the law by more than the 10 % allowed. That left out the heat of the round ends of the
 fins, which the air has already taken up when it enters between the flat sides, while the law is about all the heat a gap takes up. The result above is the heat the air carries through the upper end of the gaps, over the full height of the fins.
 With this evaluation the runs were done twice. First with a pressure for still air put together by hand (entrainmentPressure for p_rgh, heights counted from the top opening): 1.680 (cut cells) and 1.691 (snapped) at 8 mm, 0.494 and 0.501 at 5 mm.
-Then again, for the result above, with the choice Tessera has for it since.
+Then again, for the result above, with the choice Tessera has for it since. The numbers stayed the same to the second or third digit.
+A finer mesh at 8 mm (four times the cells) gives 1.676 and 1.677: the cells are fine enough, and the 3 % above the law are not an effect of the mesh.
 ''' + A.NOTE
 FIGURE = 'Heat transfer (Nusselt number on the gap) against the Elenbaas number. Black: law of Bar-Cohen and Rohsenow.'
 GAP = {'gap8': 0.008, 'gap5': 0.005, 'gap8fine': 0.008}

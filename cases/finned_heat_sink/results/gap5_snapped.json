@@ -1,0 +1,146 @@
+{
+ "case": "finned_heat_sink",
+ "variant": "gap5",
+ "kind": "snapped",
+ "date": "2026-12-29 10:43",
+ "tessera": "1ce57e65",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 18052,
+  "maxSkewness": 0.8470552940782976,
+  "maxNonOrthogonality": 36.03197055783628,
+  "status": "PASS cells=18052 maxSkew=0.8470552940782976 skewFaces=0 maxNonOrtho=36.03197055783628 severe70=0 time=2.2",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 301248,
+   "maxSkewness": 1.702681198559721,
+   "maxNonOrthogonality": 37.88598968857949
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs/finned_heat_sink/gap5_snapped/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.001,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 18052,
+      "patches": {
+       "gap": 784,
+       "open": 248,
+       "rest": 464,
+       "front": 18052,
+       "back": 18052
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 21.4,
+  "solidCells": 2496,
+  "joinedFaceToFace": true
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+ },
+ "solve": {
+  "cores": 4,
+  "steps": 6000,
+  "seconds": 208.4,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "rho": 0.0,
+   "h": 4.3409873e-06,
+   "e (metal)": 8.5155374e-09,
+   "p_rgh": 7.1450532e-06
+  }
+ },
+ "memory": {
+  "startMB": 639.5,
+  "endMB": 641.4,
+  "peakMB": 644.4,
+  "slopeMBper100Steps": -0.011,
+  "verdict": "steady",
+  "steps": 5958,
+  "growthPercent": -0.12
+ },
+ "conservation": {
+  "massError": -1.0
+ },
+ "comparison": [
+  {
+   "name": "nusselt",
+   "value": 0.5001722078837153,
+   "reference": 0.5056,
+   "unit": "-",
+   "tolerance": 0.1,
+   "errorAs": "relative",
+   "error": -0.010735348331259387,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "nu": {
+   "x": [
+    13.5606
+   ],
+   "y": [
+    0.500172
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 18052,
+ "peakDiskGB": 0.026,
+ "values": {
+  "nusselt": 0.5001722078837153
+ },
+ "more": {
+  "the same from the heat of the flat sides alone (first evaluation)": 0.38197,
+  "Elenbaas number": 13.561,
+  "heat of the gap walls still changes by (last fifth of the run, %)": 0.00077017
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs/finned_heat_sink/gap5_snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs/finned_heat_sink/gap5_snapped/pictures/flow.png"
+ },
+ "minutes": 3.96
+}
