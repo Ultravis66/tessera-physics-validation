@@ -6450,7 +6450,7 @@
    "boundaries": "flow rate in at one end, pressure at the other, and the other way round in a second run; symmetry at half depth; walls",
    "start": "at rest",
    "schemes": "Re 100: steady; Re 500: transient, 2nd order in time; the two directions are two runs on the same mesh",
-   "end": "Re 500: 10 s per direction, about two flow-through times, mean over the second half",
+   "end": "Re 500: 10 s per direction, about two flow-through times, mean over the second half; finer mesh: 4 s per direction, mean over the last 2 s (the pressure is steady from 2 s on)",
    "quantities": [
     {
      "name": "diodicity",
@@ -6485,6 +6485,16 @@
       "tolerance": 0.25,
       "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
       "errorAs": "absolute"
+     }
+    ],
+    "re500fine": [
+     {
+      "name": "diodicity",
+      "reference": 2.0,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "relative"
      }
     ]
    }
