@@ -7079,7 +7079,7 @@
    "boundaries": "walls without slip; open at the top",
    "start": "water at rest, 600 mm long and 300 mm high, let go at time 0",
    "schemes": "transient, MULES with compression",
-   "end": "0.9 s; the front arrives after about 0.5 s",
+   "end": "1.3 s, after the water has fallen back",
    "quantities": [
     {
      "name": "front_speed",

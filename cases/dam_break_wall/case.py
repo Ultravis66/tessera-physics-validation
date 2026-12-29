@@ -11,11 +11,14 @@ VARIANTS = ['main']
 MESH_TEXT = 'slice 1.61 m long and 0.6 m high; cells 5 mm, 2.5 mm along the floor and at the wall that is hit'
 FIGURE = 'Pressure at the three upper sensors (15, 30 and 80 mm over the floor). Dotted: median of the highest pressures of 100 repeats.'
 NOTES = '''The gate is not modelled: the water is simply let go. In the experiment the gate needs about 0.07 s to clear the way. The lowest sensor (3 mm) is shown but not judged: its peak scatters from 75 to 131 mbar
-from one repeat to the next. No turbulence model.'''
+from one repeat to the next. No turbulence model.
+
+**The first pair of runs was too short.** It ended at 0.9 s. The highest pressure at the uppermost sensor (80 mm) comes later, when the water that has run up the wall falls back (at about 1 s, as the paper says). That pair gave 19.4 mbar (cut cells) and 15.0 mbar (snapped) there, against 30.15 measured.
+The runs now go to 1.3 s. The other numbers are taken as before.'''
 H, L, W, TOP, G = 0.3, 0.6, 1.61, 0.6, 9.81
 SENSORS = {'s1': 0.003, 's2': 0.015, 's3': 0.030, 's4': 0.080}
 MEDIAN = {'s1': 91.44, 's2': 57.49, 's3': 43.76, 's4': 30.15}
-END = 0.9
+END = 1.3
 
 
 def spec(variant, kind):
