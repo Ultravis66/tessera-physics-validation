@@ -1,6 +1,6 @@
 # Physics validation of Tessera
 
-Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera's own GUI, and OpenFOAM Foundation 14 solves them. The tolerances in [cases.json](cases.json) were fixed before the first run. A miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of its tolerance or more.
+Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera's own GUI, and OpenFOAM Foundation 14 solves them. The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In three cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md) and [abl_empty_fetch](cases/abl_empty_fetch/README.md). A miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of its tolerance or more.
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 

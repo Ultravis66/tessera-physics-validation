@@ -65,6 +65,46 @@ which leaves through the two walls; the temperature in the gap has a closed solu
 
 - cut, change of the heat over the last 200 steps (%): -0.001
 
+**fine**: the first run with cells of half the size (40 across the gap)
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dT_max | 3.9706 | K | 3.641 | -8.29 % **miss** | 3.961 | -0.24 % | 3 % |
+| heat_out | 164.51 | W/m | 167 | +1.52 % | 166.2 | +1.05 % | 2 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | **miss** | 54548 | 0.922 | 15000 | - | 5 cores, 728 s | steady (+0.023 MB per 100 steps) | - |
+| cut | pass | 55193 | 2.66 | 15000 | - | 5 cores, 830 s | steady (-0.048 MB per 100 steps) | - |
+
+- snapped, share of the heat that leaves through the shaft: 0.5452
+
+- snapped, change of the heat over the last 200 steps (%): -0.008
+
+- cut, share of the heat that leaves through the shaft: 0.5259
+
+- cut, change of the heat over the last 200 steps (%): -0.010
+
+**lightFine**: the lighter liquid with cells of half the size
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dT_max | 3.9706 | K | 3.858 | -2.84 % | 3.976 | +0.14 % | 3 % |
+| heat_out | 164.51 | W/m | 166.7 | +1.33 % | 165.7 | +0.73 % | 2 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | pass | 54548 | 0.922 | 3837 | - | 5 cores, 164 s | steady (-0.17 MB per 100 steps) | - |
+| cut | pass | 55193 | 2.66 | 3606 | - | 5 cores, 179 s | steady (-0.044 MB per 100 steps) | - |
+
+- snapped, share of the heat that leaves through the shaft: 0.5414
+
+- snapped, change of the heat over the last 200 steps (%): -0.000
+
+- cut, share of the heat that leaves through the shaft: 0.5322
+
+- cut, change of the heat over the last 200 steps (%): -0.002
+
 ![results against the reference](figure.png)
 
 Temperature above that of the walls across the gap; every point is a cell.
@@ -78,8 +118,10 @@ What was looked at:
 - The likely reason: the exact flow only goes round. On a mesh of squares a small false flow across the gap is left, 4 to 5 mm/s against 2 m/s of the shaft. This oil flows fast and conducts badly (Prandtl number 13 000): even that false flow carries heat about 100 times better across the gap than conduction does, and it evens out the temperature.
 - The test of it: a liquid with a smaller heat capacity (Prandtl number 1950) has the same exact answer and the same false flow, but the flow carries 6.7 times less heat. The errors fall to -1.3 % (cut cells) and -10.7 % (snapped).
 
-So the reason holds for cut cells. For the snapped mesh it explains a part only: with the lighter liquid it still misses, though its false flow is no stronger. Why is not known.
-Oil films like this one need a mesh whose lines follow the film, or finer cells; do not trust the temperature of a thick oil on such a mesh because the heat is right.
+- The proof: the same runs with cells of half the size (40 across the gap). Every error shrinks: this oil from -7.6 to -0.2 % with cut cells and from -24.8 to -8.3 % snapped, the lighter liquid from -1.3 to +0.1 % and from -10.7 to -2.8 %. So it is
+the size of the cells, not a fault in the solver or the set-up. The snapped mesh needs still finer cells for this oil; why it does worse than cut cells of the same size was not looked into.
+
+The misses of the first runs stay in the table: 20 cells across the gap were what had been planned. Oil films like this one need a mesh whose lines follow the film, or finer cells; do not trust the temperature of a thick oil on such a mesh because the heat is right.
 **Relaxation of the energy.** With the usual 0.7 the run was far from its end after 6000 iterations: 1.42 K (snapped) and 1.37 K (cut) instead of 3.97 K, although the residuals were small and the heat through the walls changed by less than 0.1 % in 200 iterations.
 One iteration then stands for about 0.1 ms, and the heat needs seconds to cross the gap. With 0.99, used here, one iteration stands for some 30 times as much.
 
