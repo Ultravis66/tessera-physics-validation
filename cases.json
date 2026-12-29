@@ -1,0 +1,6600 @@
+{
+ "about": "Written by refs/make_plan.py. geometry: operations of the GUI pre-processor in order. mesh: meshDict entries. tolerance: set before any run. needs: keys of \"needs\".",
+ "openfoam": 14,
+ "needs": {
+  "formula": "start values from a formula of x, y, z (written as a field, or #codeStream/setFields-like expression)",
+  "function1": "boundary values that change in time or along the patch (table, sine, parabola): OpenFOAM Function1 / a profile table",
+  "regionsPT": "start regions (box, sphere, cylinder) with their own p, T, U for one gas (the VOF part has regions already)",
+  "gravity": "gravity and buoyancy for one fluid (fluid module: p_rgh, constant/g; Boussinesq or perfect gas)",
+  "wallHeat": "fluid walls with a given heat flux or convection (externalWallHeatFluxTemperature)",
+  "nonNewton": "laminar models generalisedNewtonian (powerLaw, CrossPowerLaw, BirdCarreau, HerschelBulkley, Casson)",
+  "visco": "laminar models Maxwell, Giesekus, PTT with the field sigma",
+  "porous": "fvModel porosityForce (Darcy-Forchheimer) on a zone or all cells",
+  "disk": "fvModel actuationDisk on a cell zone",
+  "radiation": "fvModel radiation with fvDOM / viewFactor / P1, emissivity per wall",
+  "melting": "fvModel solidificationMelting",
+  "viscousHeating": "fvModel viscousHeating",
+  "joule": "fvModel solidElectricalConduction with the field phi",
+  "solidOnly": "a case of one solid alone (module solid), outer walls as in the heat-transfer part",
+  "stress": "module solidDisplacement (elastic solid, plane strain/stress, thermal stress), tractionDisplacement walls",
+  "scalar": "function object scalarTransport (a carried scalar with its own field and diffusivity)",
+  "age": "function object age",
+  "comfort": "function object comfort",
+  "potential": "potentialFoam as a run of its own (it exists as a start for other runs)",
+  "atm": "atmospheric boundary-layer inlet, rough-ground wall function (nutkAtmRoughWallFunction), top shear stress",
+  "waves": "wave generation and damping (waveVelocity, waveAlpha, verticalDamping)",
+  "cVof": "module compressibleVoF",
+  "mVof": "module incompressibleMultiphaseVoF (3 or more fluids)",
+  "cavitation": "fvModel VoFCavitation (SchnerrSauer, Kunz, Merkle)",
+  "drift": "module incompressibleDriftFlux",
+  "euler": "module multiphaseEuler (phases, drag, turbulence per phase)",
+  "popbal": "population balance in multiphaseEuler",
+  "boiling": "wall boiling in multiphaseEuler",
+  "clouds": "Lagrangian clouds in one fluid (fvModel clouds: injection, forces, evaporation)",
+  "species": "module multicomponentFluid (species, thermo files, reactions, chemistry)",
+  "xi": "module XiFluid",
+  "film": "module isothermalFilm/film and the film mesh extruded from a wall patch",
+  "legacy": "the older programs electrostaticFoam, magneticFoam, mhdFoam, dsmcFoam as a run",
+  "slab2D": "slab-to-2D/wedge step in the GUI: slab with named sides back and front, extrudeMesh to one cell between empty or wedge, checkMesh after it"
+ },
+ "cases": [
+  {
+   "id": "couette_annulus",
+   "title": "Flow between two cylinders, the inner one turning",
+   "physics": "laminar, rotating wall; the same again with MRF and with a sliding mesh",
+   "module": "incompressibleFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.2
+      ],
+      "radius": 1.0,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.2
+      ],
+      "p1": [
+       0,
+       0,
+       0.4
+      ],
+      "radius": 0.5,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.025
+    },
+    "cut": {
+     "maxCellSize": 0.025,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 28000,
+    "cut": 45000
+   },
+   "setup": "laminar, rho 1, nu 0.025 (Re of the gap 10, below the first instability at about 68)",
+   "boundaries": "inner: wall, rotating about z at 9.5493 rpm; outer: wall at rest; sides: symmetry",
+   "start": "at rest",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "torque_per_m",
+     "reference": 0.1047198,
+     "unit": "N m/m",
+     "tolerance": 0.02,
+     "measuredBy": "function object forces on inner (moment z / 0.2 m)",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_theta_rms",
+     "reference": 0.0,
+     "unit": "m/s",
+     "tolerance": 0.005,
+     "measuredBy": "line sample along x at mid-thickness against data (share of the wall speed 0.5 m/s)",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": "couette_annulus.csv",
+   "source": "own calculation, refs/references.py; textbook: Schlichting, Boundary-Layer Theory, exact solutions",
+   "toleranceReason": "second order, 20 cells across the gap: below 1 % expected; the facets of the circle (128) cost 0.04 %",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.07,
+   "needs": [],
+   "risks": "sliding: two meshes joined at a ring; the split must not change the torque",
+   "note": "three set-ups of one answer: (a) turning wall, (b) rotating frame for all cells with the inner wall turning with it and the outer wall at rest, (c) sliding mesh with a ring at r = 0.75 (2 runs each)",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "cylinder_channel_re20",
+   "title": "Cylinder in a channel, Re 20",
+   "physics": "laminar, steady",
+   "module": "incompressibleFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       2.2,
+       0.41,
+       0.05
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0.2,
+       0.2,
+       -1.0
+      ],
+      "p1": [
+       0.2,
+       0.2,
+       1.05
+      ],
+      "radius": 0.05,
+      "name": "cylinder",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides"
+      ],
+      "b": [
+       "cylinder"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0125,
+     "localRefinement": {
+      "cylinder": {
+       "cellSize": 0.0016,
+       "refinementThickness": 0.02
+      }
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.0125,
+     "localRefinement": {
+      "cylinder": {
+       "cellSize": 0.0016,
+       "refinementThickness": 0.02
+      }
+     },
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 80000,
+    "cut": 130000
+   },
+   "setup": "laminar, rho 1, nu 1e-3",
+   "boundaries": "inlet: velocity, PARABOLIC 4*0.3*y*(0.41-y)/0.41^2; outlet: pressure 0; top, bottom, cylinder: wall; sides: symmetry",
+   "start": "0.2 m/s along x",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "Cd",
+     "reference": 5.57953523384,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "function object forceCoeffs, U 0.2, area 0.1 x thickness",
+     "errorAs": "relative"
+    },
+    {
+     "name": "Cl",
+     "reference": 0.010618948146,
+     "unit": "-",
+     "tolerance": 0.2,
+     "measuredBy": "same (a very small number: 0.2 % of the drag)",
+     "errorAs": "relative"
+    },
+    {
+     "name": "dp_front_rear",
+     "reference": 0.11752016697,
+     "unit": "Pa",
+     "tolerance": 0.02,
+     "measuredBy": "probes at (0.15,0.2) and (0.25,0.2)",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "M. Schaefer, S. Turek, Benchmark computations of laminar flow around a cylinder, 1996; high-order values on the FEATFLOW page \"DFG 2D-1\" of TU Dortmund (read 2026-12-29): wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html",
+   "toleranceReason": "the reference is exact for our purpose; 40 cells on the diameter give 1 to 2 %",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.2,
+   "needs": [
+    "function1"
+   ],
+   "risks": "",
+   "note": "without the parabola: put a straight inlet 2.2 m further upstream (developed after about 0.06 Re H): possible today, twice the cells",
+   "reuse": null,
+   "kind": "3D slab",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 16000,
+     "cut": 16000
+    },
+    "minutesPerRun": 0.5,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        2.2,
+        0.41,
+        0.05
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0.2,
+        0.2,
+        -1.0
+       ],
+       "p1": [
+        0.2,
+        0.2,
+        1.05
+       ],
+       "radius": 0.05,
+       "name": "cylinder",
+       "segments": 128
+      }
+     ],
+     [
+      "boolean",
+      {
+       "operation": "difference",
+       "a": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ],
+       "b": [
+        "cylinder"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0125,
+    "localRefinement": {
+     "cylinder": {
+      "cellSize": 0.0016,
+      "refinementThickness": 0.02
+     }
+    },
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "cylinder_channel_re100",
+   "title": "Cylinder in a channel, Re 100: vortex street",
+   "physics": "laminar, unsteady",
+   "module": "incompressibleFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       2.2,
+       0.41,
+       0.05
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0.2,
+       0.2,
+       -1.0
+      ],
+      "p1": [
+       0.2,
+       0.2,
+       1.05
+      ],
+      "radius": 0.05,
+      "name": "cylinder",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides"
+      ],
+      "b": [
+       "cylinder"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0125,
+     "localRefinement": {
+      "cylinder": {
+       "cellSize": 0.0016,
+       "refinementThickness": 0.02
+      }
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.0125,
+     "localRefinement": {
+      "cylinder": {
+       "cellSize": 0.0016,
+       "refinementThickness": 0.02
+      }
+     },
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 80000,
+    "cut": 130000
+   },
+   "setup": "laminar, rho 1, nu 1e-3",
+   "boundaries": "as re20 with 1.5 m/s in the middle (mean 1 m/s)",
+   "start": "the steady run, or 1 m/s along x",
+   "schemes": "transient, backward in time, linear (GUI \"accurate\"), Courant number at most 0.5",
+   "end": "8 s (about 24 periods); judged on the last 3 s",
+   "quantities": [
+    {
+     "name": "Cd_max",
+     "reference": 3.22,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "function object forceCoeffs",
+     "errorAs": "relative"
+    },
+    {
+     "name": "Cl_max",
+     "reference": 0.986,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    },
+    {
+     "name": "strouhal",
+     "reference": 0.3019,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "zero crossings of the lift",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "as above, page \"DFG 2D-2\", mesh level 6; the 1996 paper gives intervals (Cd 3.22 to 3.24, Cl 0.99 to 1.01, St 0.295 to 0.305: from memory, not opened)",
+   "toleranceReason": "published solutions spread 1 to 2 %",
+   "expected": "",
+   "minutesPerRun": 12,
+   "savedTimes": 1,
+   "peakGB": 0.2,
+   "needs": [
+    "function1"
+   ],
+   "risks": "time step set by the smallest cut cell: compare the steps of the two runs",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 16000,
+     "cut": 16000
+    },
+    "minutesPerRun": 4,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        2.2,
+        0.41,
+        0.05
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0.2,
+        0.2,
+        -1.0
+       ],
+       "p1": [
+        0.2,
+        0.2,
+        1.05
+       ],
+       "radius": 0.05,
+       "name": "cylinder",
+       "segments": 128
+      }
+     ],
+     [
+      "boolean",
+      {
+       "operation": "difference",
+       "a": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ],
+       "b": [
+        "cylinder"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0125,
+    "localRefinement": {
+     "cylinder": {
+      "cellSize": 0.0016,
+      "refinementThickness": 0.02
+     }
+    },
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "pipe_heat_wall_T",
+   "title": "Heat transfer in a laminar pipe, wall at a fixed temperature",
+   "physics": "forced convection",
+   "module": "fluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.4,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.001,
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.001,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": "cells D/20 with 3 wall layers"
+   },
+   "cells": {
+    "snapped": 100000,
+    "cut": 140000
+   },
+   "setup": "compressible with constant density, laminar; rho 1000, mu 1e-3, Cp 4000, Pr 5 (Re 20, Re Pr 100)",
+   "boundaries": "inlet: velocity 0.001 m/s, 290 K; wall: 300 K; outlet: pressure",
+   "start": "290 K",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "Nu_developed",
+     "reference": 3.656793,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "function object wallHeatFlux on rings of the wall, bulk temperature from plane averages weighted with the flow",
+     "errorAs": "relative"
+    },
+    {
+     "name": "theta_bulk(z=0.1)",
+     "reference": 0.3952988,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "(Tb - Tw)/(Tin - Tw) 0.1 m behind the inlet",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "graetz.csv",
+   "source": "own calculation, refs/references.py (Graetz-Nusselt series, eigenvalues by integration); same number in any heat transfer book",
+   "toleranceReason": "20 cells across: about 1 %",
+   "expected": "inlet region: the plug inlet instead of the parabola moves the first diameters; a run-in of 0.1 m with the wall at 290 K avoids it",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.21,
+   "needs": [],
+   "risks": "",
+   "note": "the outlet is at x/(R Re Pr) = 0.4; the Nusselt number is taken at 0.2 to 0.3, where the series is within 0.1 % of the developed value (at 0.1 it is still 1.5 % above)",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 16000,
+     "cut": 18000
+    },
+    "minutesPerRun": 1,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        0.4,
+        0.01,
+        0.002
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0005,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "pipe_heat_flux",
+   "title": "Heat transfer in a laminar pipe, even heat flux",
+   "physics": "forced convection, given heat flux",
+   "module": "fluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.4,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.001,
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.001,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 100000,
+    "cut": 140000
+   },
+   "setup": "as pipe_heat_wall_T",
+   "boundaries": "inlet: velocity 0.001 m/s, 290 K; wall: 100 W/m2; outlet: pressure",
+   "start": "290 K",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "Nu_developed",
+     "reference": 4.363636,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "wall temperature averaged round the pipe minus bulk temperature, at 0.6 L",
+     "errorAs": "relative"
+    },
+    {
+     "name": "dT_bulk",
+     "reference": 2.0,
+     "unit": "K",
+     "tolerance": 0.01,
+     "measuredBy": "bulk temperature out minus in (heat balance)",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (48/11)",
+   "toleranceReason": "20 cells across: about 1 %",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.21,
+   "needs": [
+    "wallHeat"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 16000,
+     "cut": 18000
+    },
+    "minutesPerRun": 1,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        0.4,
+        0.01,
+        0.002
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0005,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "cht_pipe",
+   "title": "Heat through a pipe wall into laminar flow",
+   "physics": "conjugate heat transfer",
+   "module": "multiRegion fluid + solid",
+   "wave": 1,
+   "geometry": {
+    "fluid": [
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0,
+        0,
+        0
+       ],
+       "p1": [
+        0.4,
+        0,
+        0
+       ],
+       "radius": 0.01,
+       "name": "wall",
+       "segments": 128,
+       "ends": [
+        "inlet",
+        "outlet"
+       ]
+      }
+     ]
+    ],
+    "solid": [
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0,
+        0,
+        0
+       ],
+       "p1": [
+        0.4,
+        0,
+        0
+       ],
+       "radius": 0.015,
+       "name": "outside",
+       "segments": 128,
+       "ends": [
+        "end0",
+        "end1"
+       ]
+      }
+     ],
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        -0.1,
+        0,
+        0
+       ],
+       "p1": [
+        0.5,
+        0,
+        0
+       ],
+       "radius": 0.01,
+       "name": "inside",
+       "segments": 128
+      }
+     ],
+     [
+      "boolean",
+      {
+       "operation": "difference",
+       "a": [
+        "outside",
+        "end0",
+        "end1"
+       ],
+       "b": [
+        "inside"
+       ]
+      }
+     ]
+    ]
+   },
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.001
+    },
+    "cut": {
+     "maxCellSize": 0.001,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 220000,
+    "cut": 300000
+   },
+   "setup": "fluid as pipe_heat_wall_T (kappa 0.8 W/(m K)); solid kappa 1 W/(m K)",
+   "boundaries": "outside: heat flux 1000 W/m2; ends adiabatic; wall and inside: joined face to face in the GUI (fluid inlet and outlet as pipe_heat_wall_T)",
+   "start": "300 K",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "dT_outer_minus_bulk",
+     "reference": 14.67573,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "patch average over a ring at 0.6 L minus bulk temperature there",
+     "errorAs": "relative"
+    },
+    {
+     "name": "heat_balance",
+     "reference": 1.0,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "heat taken up by the water / heat put in",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (Nu 48/11 inside, logarithm in the wall)",
+   "toleranceReason": "developed flow with an even flux: temperatures rise evenly along the pipe, so conduction along it changes nothing away from the ends",
+   "expected": "",
+   "minutesPerRun": 6,
+   "savedTimes": 1,
+   "peakGB": 0.45,
+   "needs": [],
+   "risks": "the solid heats slowly: steady coupling needs many iterations; watch the conformal join with cut cells",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "sloshing_cylinder",
+   "title": "Sloshing in an upright round tank",
+   "physics": "two fluids with a free surface: gravity waves",
+   "module": "incompressibleVoF",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.2
+      ],
+      "radius": 0.1,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "bottom",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.005
+    },
+    "cut": {
+     "maxCellSize": 0.005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 60000,
+    "cut": 80000
+   },
+   "setup": "water and air, laminar, sigma 0",
+   "boundaries": "wall and bottom: slip; top: atmosphere",
+   "start": "water region: box from z = 0 to 0.1 (a level surface); gravity turned by 2 degrees: (0.3424, 0, -9.8040): the water then swings about its tilted rest position",
+   "schemes": "transient, Euler, interface Courant number 0.3",
+   "end": "2.5 s (5 periods)",
+   "quantities": [
+    {
+     "name": "period",
+     "reference": 0.4794324,
+     "unit": "s",
+     "tolerance": 0.02,
+     "measuredBy": "function object interfaceHeight at x = +-0.09, zero crossings",
+     "errorAs": "relative"
+    },
+    {
+     "name": "volume_change",
+     "reference": 0.0,
+     "unit": "-",
+     "tolerance": 0.0001,
+     "measuredBy": "volume integral of alpha",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (linear potential theory: omega^2 = g k tanh(k h), k = 1.8412/R)",
+   "toleranceReason": "small swing (3.5 mm at the wall): nonlinear part below 0.5 %",
+   "expected": "",
+   "minutesPerRun": 8,
+   "savedTimes": 2,
+   "peakGB": 0.14,
+   "needs": [],
+   "risks": "numerical damping; the surface moves less than one cell at the axis",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "rising_bubble",
+   "title": "Rising bubble, benchmark case 1",
+   "physics": "two fluids: surface tension and buoyancy",
+   "module": "incompressibleVoF",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       1,
+       2,
+       0.0625
+      ],
+      "faces": [
+       "side",
+       "side",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0125
+    },
+    "cut": {
+     "maxCellSize": 0.0125,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair; 80 cells per metre as the middle mesh of the paper"
+   },
+   "cells": {
+    "snapped": 64000,
+    "cut": 64000
+   },
+   "setup": "rho 1000 / 100, mu 10 / 1, sigma 24.5, g 0.98 along -y; the bubble is fluid 2",
+   "boundaries": "bottom, top: wall; side: slip wall; sides: symmetry",
+   "start": "region: cylinder radius 0.25 about (0.5, 0.5)",
+   "schemes": "transient, Courant 0.3; steps also limited by surface tension",
+   "end": "3 s",
+   "quantities": [
+    {
+     "name": "v_max",
+     "reference": 0.2417,
+     "unit": "m/s",
+     "tolerance": 0.03,
+     "measuredBy": "volume integrals of (1-alpha) U_y and (1-alpha)",
+     "errorAs": "relative"
+    },
+    {
+     "name": "y_c(3 s)",
+     "reference": 1.0813,
+     "unit": "m",
+     "tolerance": 0.01,
+     "measuredBy": "same with y",
+     "errorAs": "relative"
+    },
+    {
+     "name": "circularity_min",
+     "reference": 0.9013,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "length of the 0.5 line",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "hysing_case1.csv",
+   "source": "S. Hysing et al., Quantitative benchmark computations of two-dimensional bubble dynamics, Int. J. Numer. Meth. Fluids 60 (2009) 1259-1288, Tables V, VIII, XI (read 2026-12-29); three codes agree to 0.2 %",
+   "toleranceReason": "the three codes agree to 0.2 to 0.5 %; algebraic VOF smears the surface over 2 to 3 cells",
+   "expected": "",
+   "minutesPerRun": 6,
+   "savedTimes": 3,
+   "peakGB": 0.13,
+   "needs": [],
+   "risks": "slip walls along y must let the liquid slide; algebraic VOF: spurious currents",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 12800,
+     "cut": 13500
+    },
+    "minutesPerRun": 2,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        1,
+        2,
+        0.0625
+       ],
+       "faces": [
+        "side",
+        "side",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0125,
+    "localRefinement": null,
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "droplet_pressure",
+   "title": "Drop at rest: pressure inside",
+   "physics": "surface tension",
+   "module": "incompressibleVoF",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       -0.005,
+       -0.005,
+       -0.005
+      ],
+      "max": [
+       0.005,
+       0.005,
+       0.005
+      ],
+      "faces": [
+       "far",
+       "far",
+       "far",
+       "far",
+       "far",
+       "far"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.00025
+    },
+    "cut": {
+     "maxCellSize": 0.00025,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 64000,
+    "cut": 64000
+   },
+   "setup": "water drop in air, sigma 0.07, no gravity",
+   "boundaries": "far: atmosphere",
+   "start": "region: sphere radius 2 mm",
+   "schemes": "transient, capillary time step",
+   "end": "0.02 s",
+   "quantities": [
+    {
+     "name": "dp",
+     "reference": 70.0,
+     "unit": "Pa",
+     "tolerance": 0.05,
+     "measuredBy": "mean p where alpha > 0.99 minus p outside",
+     "errorAs": "relative"
+    },
+    {
+     "name": "spurious_speed",
+     "reference": 0.0,
+     "unit": "m/s",
+     "tolerance": 0.1,
+     "measuredBy": "largest speed (information)",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (Young-Laplace)",
+   "toleranceReason": "interFoam-type curvature is known to give the jump some percent low; spurious currents are expected",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.1,
+   "needs": [],
+   "risks": "tiny time steps",
+   "note": "no wall near the drop: the two kinds differ only at the far faces",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "capillary_rise",
+   "title": "Water climbing in a narrow tube",
+   "physics": "surface tension with a contact angle",
+   "module": "incompressibleVoF",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.02
+      ],
+      "radius": 0.001,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "bottom",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0001
+    },
+    "cut": {
+     "maxCellSize": 0.0001,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 80000,
+    "cut": 110000
+   },
+   "setup": "water and air, sigma 0.07, contact angle 45 degrees at the wall, laminar",
+   "boundaries": "bottom: \"Pressure outlet\" with backflow allowed, p = 0 at height 0 (the free level of the reservoir), water coming in; top: atmosphere; wall: contact angle 45",
+   "start": "region: water up to 8 mm",
+   "schemes": "transient",
+   "end": "0.3 s or until the height rests",
+   "quantities": [
+    {
+     "name": "mean_height",
+     "reference": 0.01012159,
+     "unit": "m",
+     "tolerance": 0.05,
+     "measuredBy": "volume of water / cross-section",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (Jurin, force balance on the tube)",
+   "toleranceReason": "the balance is exact for the mean height; the contact line on cut faces is the open question",
+   "expected": "",
+   "minutesPerRun": 12,
+   "savedTimes": 2,
+   "peakGB": 0.2,
+   "needs": [],
+   "risks": "the backflow at the bottom must bring water, not air: check inletOutlet value; capillary time step about 3e-5 s: 10 000 steps",
+   "note": "with R 2 mm the height is 5 mm and the step 3 times larger, should it be too slow",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 8000,
+     "cut": 9000
+    },
+    "minutesPerRun": 4,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        0.02,
+        0.001,
+        0.0002
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 5e-05,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "wedge_mach5",
+   "title": "Mach 5 on a wedge of 15 degrees",
+   "physics": "supersonic/hypersonic, oblique shock",
+   "module": "shockFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       -0.2,
+       0,
+       0
+      ],
+      "max": [
+       1.0,
+       0.8,
+       0.1
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "rotate",
+     {
+      "axis": "z",
+      "angle": -15.0,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "cut_plane",
+     {
+      "axis": "y",
+      "position": 0.0,
+      "keep": "+",
+      "cap": true,
+      "name": "ramp",
+      "type": "wall"
+     }
+    ],
+    [
+     "rotate",
+     {
+      "axis": "z",
+      "angle": 15.0,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0125
+    },
+    "cut": {
+     "maxCellSize": 0.0125,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 30000,
+    "cut": 45000
+   },
+   "setup": "air as a perfect gas, inviscid; Kurganov flux, and once AUSM+-up",
+   "boundaries": "inlet: supersonic, M 5, 288.15 K, 101325 Pa; outlet, top: supersonic outlet; bottom, ramp: slip",
+   "start": "the inflow",
+   "schemes": "local time stepping; second order (vanLeer), Courant 0.2",
+   "end": "steady mass flow",
+   "quantities": [
+    {
+     "name": "p2_over_p1",
+     "reference": 4.780827,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "plane average behind the shock",
+     "errorAs": "relative"
+    },
+    {
+     "name": "shock_angle",
+     "reference": 24.32171,
+     "unit": "deg",
+     "tolerance": 0.01,
+     "measuredBy": "place of the middle density on two lines",
+     "errorAs": "relative"
+    },
+    {
+     "name": "M2",
+     "reference": 3.50405,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "MachNo behind the shock",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (oblique-shock relations; checked with NACA Report 1135 at Mach 2)",
+   "toleranceReason": "mesh Mach 2 ramp passed at 0.1 % on such cells",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.07,
+   "needs": [],
+   "risks": "tiny cut cells at the ramp with explicit steps: keep the cell merging on",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "prandtl_meyer",
+   "title": "Mach 2 round a corner of 15 degrees",
+   "physics": "supersonic expansion",
+   "module": "shockFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       -0.8999999999999999,
+       -0.8999999999999999,
+       -0.1
+      ],
+      "max": [
+       3.0,
+       0,
+       0.2
+      ],
+      "faces": [
+       "solid",
+       "solid",
+       "solid",
+       "solid",
+       "solid",
+       "solid"
+      ]
+     }
+    ],
+    [
+     "rotate",
+     {
+      "axis": "z",
+      "angle": 15.0,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "cut_plane",
+     {
+      "axis": "y",
+      "position": 0.0,
+      "keep": "-",
+      "cap": true,
+      "name": "ramp",
+      "type": "wall"
+     }
+    ],
+    [
+     "rotate",
+     {
+      "axis": "z",
+      "angle": -15.0,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "add_box",
+     {
+      "min": [
+       -0.3,
+       -0.3,
+       0
+      ],
+      "max": [
+       1.0,
+       0.6,
+       0.1
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides"
+      ],
+      "b": [
+       "solid",
+       "ramp"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0125
+    },
+    "cut": {
+     "maxCellSize": 0.0125,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 36000,
+    "cut": 50000
+   },
+   "setup": "air, inviscid",
+   "boundaries": "inlet: supersonic, M 2; outlet, top: supersonic outlet; ramp, solid: slip",
+   "start": "the inflow",
+   "schemes": "as wedge_mach5",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "p2_over_p1",
+     "reference": 0.3930678,
+     "unit": "-",
+     "tolerance": 0.015,
+     "measuredBy": "wall pressure on the last half of the slope",
+     "errorAs": "relative"
+    },
+    {
+     "name": "M2",
+     "reference": 2.598446,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "MachNo there",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (Prandtl-Meyer function, NACA Report 1135)",
+   "toleranceReason": "smooth flow: below 1 %",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.07,
+   "needs": [],
+   "risks": "",
+   "note": "the wall is two patches: \"solid\" (upstream) and \"ramp\"",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "oscillating_cylinder",
+   "title": "Cylinder swinging in a filled round vessel",
+   "physics": "moving mesh, prescribed motion",
+   "module": "incompressibleFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.02
+      ],
+      "radius": 0.1,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.02
+      ],
+      "p1": [
+       0,
+       0,
+       0.04
+      ],
+      "radius": 0.05,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0025
+    },
+    "cut": {
+     "maxCellSize": 0.0025,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 20000,
+    "cut": 32000
+   },
+   "setup": "laminar, rho 1000, nu 4e-4",
+   "boundaries": "outer: wall; sides: symmetry; inner: wall that travels to and fro along x, 2 mm, 1 Hz (\"a body given by its walls\")",
+   "start": "at rest",
+   "schemes": "transient, backward in time, linear (GUI \"accurate\"), Courant number at most 0.5; 400 steps a period",
+   "end": "4 periods, judged on the last",
+   "quantities": [
+    {
+     "name": "added_mass_coefficient",
+     "reference": 2.424145,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "function object forces on inner, first harmonic",
+     "errorAs": "relative"
+    },
+    {
+     "name": "damping",
+     "reference": 65.84433,
+     "unit": "N s/m2",
+     "tolerance": 0.05,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (linearised Navier-Stokes in the annulus; limits checked against Stokes 1851 and the inviscid added mass); problem of S. S. Chen, M. W. Wambsganss, J. A. Jendrzejczyk, J. Appl. Mech. 43 (1976) 325",
+   "toleranceReason": "amplitude 4 % of the radius: nonlinear part about 1 %",
+   "expected": "",
+   "minutesPerRun": 5,
+   "savedTimes": 1,
+   "peakGB": 0.05,
+   "needs": [],
+   "risks": "mesh motion with cut cells: small wall cells must move with the body (inner band)",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "spring_cylinder",
+   "title": "Cylinder on a spring, let go in the filled vessel",
+   "physics": "body moved by the flow (rigid body motion)",
+   "module": "incompressibleFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.02
+      ],
+      "radius": 0.1,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.02
+      ],
+      "p1": [
+       0,
+       0,
+       0.04
+      ],
+      "radius": 0.05,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0025
+    },
+    "cut": {
+     "maxCellSize": 0.0025,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 20000,
+    "cut": 32000
+   },
+   "setup": "as above; body 15.708 kg/m, spring 1395.3 N/m (times 0.02 m), free along x only",
+   "boundaries": "inner: moved by the flow, spring",
+   "start": "body starts at the spring's rest point with 0.02 m/s",
+   "schemes": "transient, backward in time, linear (GUI \"accurate\"), Courant number at most 0.5",
+   "end": "4 s",
+   "quantities": [
+    {
+     "name": "f_damped",
+     "reference": 0.990043,
+     "unit": "Hz",
+     "tolerance": 0.02,
+     "measuredBy": "body position",
+     "errorAs": "relative"
+    },
+    {
+     "name": "log_decrement",
+     "reference": 0.9678624,
+     "unit": "-",
+     "tolerance": 0.08,
+     "measuredBy": "ratio of successive peaks",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (same force law with a complex frequency)",
+   "toleranceReason": "the added mass equals the body mass: strong coupling, a hard test of the mover",
+   "expected": "",
+   "minutesPerRun": 6,
+   "savedTimes": 1,
+   "peakGB": 0.05,
+   "needs": [],
+   "risks": "light body: needs outer correctors; Newmark settings; the decay law holds after the first swing (start-up memory of the fluid)",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "t3a_plate",
+   "title": "Flat plate T3A: transition",
+   "physics": "laminar-turbulent transition (k-omega SST LM, k-kL-omega)",
+   "module": "incompressibleFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       -0.04,
+       0,
+       0
+      ],
+      "max": [
+       1.7,
+       0.4,
+       0.08
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "rotate",
+     {
+      "axis": "z",
+      "angle": -0.05,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "cut_plane",
+     {
+      "axis": "y",
+      "position": 0.0,
+      "keep": "+",
+      "cap": true,
+      "name": "ramp",
+      "type": "wall"
+     }
+    ],
+    [
+     "rotate",
+     {
+      "axis": "z",
+      "angle": 0.05,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.02,
+     "localRefinement": {
+      "ramp": {
+       "cellSize": 0.0025,
+       "refinementThickness": 0.02
+      }
+     },
+     "boundaryLayers": {
+      "nLayers": 18,
+      "thicknessRatio": 1.15,
+      "maxFirstLayerThickness": 5e-05,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.02,
+     "localRefinement": {
+      "ramp": {
+       "cellSize": 0.0025,
+       "refinementThickness": 0.02
+      }
+     },
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 18,
+      "thicknessRatio": 1.15,
+      "maxFirstLayerThickness": 5e-05,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": "slab; too many cells in 3D, so this one waits for the one-cell-thick step (snapped: the 2D mesher does it today); first cell y+ below 1"
+   },
+   "cells": {
+    "snapped": 600000,
+    "cut": 650000
+   },
+   "setup": "nu 1.5e-5 m2/s, 5.4 m/s; k 0.047633 m2/s2 and omega 264.63 1/s at the inlet (values of the OpenFOAM tutorial: 3.3 % at the inlet, falling along the plate)",
+   "boundaries": "inlet: velocity; outlet: pressure; ramp (the plate): wall; bottom (the floor before it): symmetry; top: slip; sides: symmetry (or empty)",
+   "start": "SST settled, then the transition model",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "x_onset",
+     "reference": 0.4,
+     "unit": "m",
+     "tolerance": 0.3,
+     "measuredBy": "smallest Cf along the plate",
+     "errorAs": "relative"
+    },
+    {
+     "name": "Cf(1.095 m)",
+     "reference": 0.004553,
+     "unit": "-",
+     "tolerance": 0.1,
+     "measuredBy": "function object wallShearStress",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "t3a_expt.csv",
+   "source": "ERCOFTAC test case T3A (experiment of Rolls-Royce, J. Coupland); numbers as shipped with OpenFOAM 14 in tutorials/incompressibleFluid/T3A/validation/exptData; A. M. Savill 1993, 1996",
+   "toleranceReason": "measured at Tu 3 %; the onset hangs on how the turbulence decays; models scatter 25 %",
+   "expected": "",
+   "minutesPerRun": 40,
+   "savedTimes": 1,
+   "peakGB": 0.97,
+   "needs": [],
+   "risks": "MEMORY: OpenFOAM's own kOmegaSSTLM is replaced by our transitionSST; watch memory growth over all iterations. Known: SST-transition 0.30 m, k-kL-omega 0.24 to 0.27 m",
+   "note": "sharp front edge; the tutorial has a round one of 0.75 mm. A round nose could not be cut out with the pre-processor (subtract gave an open surface), and a flat floor cannot be split along a line there; so the plate rises by 0.05 degrees (0.4 % less height at the end), which makes it a patch of its own",
+   "reuse": "numbers of December 2026 exist, but on the block mesh of the OpenFOAM tutorial (tests/solver/transition/run.py), not on a Tessera mesh",
+   "kind": "3D slab",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 30000,
+     "cut": 34000
+    },
+    "minutesPerRun": 4,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        -0.04,
+        0,
+        0
+       ],
+       "max": [
+        1.7,
+        0.4,
+        0.08
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "rotate",
+      {
+       "axis": "z",
+       "angle": -0.05,
+       "origin": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     [
+      "cut_plane",
+      {
+       "axis": "y",
+       "position": 0.0,
+       "keep": "+",
+       "cap": true,
+       "name": "ramp",
+       "type": "wall"
+      }
+     ],
+     [
+      "rotate",
+      {
+       "axis": "z",
+       "angle": 0.05,
+       "origin": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.02,
+    "localRefinement": {
+     "ramp": {
+      "cellSize": 0.0025,
+      "refinementThickness": 0.02
+     }
+    },
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "pipe_turbulent_models",
+   "title": "Turbulent pipe, Re 100 000: the RAS models",
+   "physics": "RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras)",
+   "module": "incompressibleFluid",
+   "wave": 1,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       5.0,
+       0,
+       0
+      ],
+      "radius": 0.05,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.005,
+     "boundaryLayers": {
+      "nLayers": 2,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.005,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 2,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 330000,
+    "cut": 400000
+   },
+   "setup": "water, 1.002 m/s",
+   "boundaries": "inlet: velocity, 5 %, 7 mm; outlet: pressure; wall: wall functions, first cell centre y+ 40",
+   "start": "inflow",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "friction_factor",
+     "reference": 0.018,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "pressure drop from 60 to 80 D",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_centre_over_bulk",
+     "reference": null,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "information: missed in November (-6 %)",
+     "errorAs": "no verdict"
+    }
+   ],
+   "dataFile": null,
+   "source": "Prandtl-Karman friction law for smooth pipes, 1/sqrt(f) = 2 log10(Re sqrt f) - 0.8; S. E. Haaland, J. Fluids Eng. 105 (1983) 89 gives the same within 1 %",
+   "toleranceReason": "the law itself is good to about 2 %; wall functions 3 to 5 %",
+   "expected": "",
+   "minutesPerRun": 10,
+   "savedTimes": 1,
+   "peakGB": 0.6,
+   "needs": [],
+   "risks": "",
+   "note": "the centre speed came out 1.148 times the mean in November (measured pipes 1.20 to 1.22) on four meshes; the case notes put it down to the model with wall functions, not the mesh. Report it again per model, do not tune",
+   "reuse": "November run: friction -2.4 %",
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 10000,
+     "cut": 13000
+    },
+    "minutesPerRun": 2,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        5.0,
+        0.05,
+        0.02
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.005,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "womersley_pipe",
+   "title": "Pulsating pipe flow",
+   "physics": "laminar, unsteady, time-varying boundary",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.02,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0008,
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.0008,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 12000,
+    "cut": 17000
+   },
+   "setup": "laminar, rho 1000, nu 1e-5; Womersley number 4",
+   "boundaries": "inlet: p = 0.4 Pa x cos(2 pi t / 3.927 s) (rho K L with K 0.02 m/s2, L 0.02 m); outlet: 0; both let flow in; wall",
+   "start": "at rest",
+   "schemes": "transient, backward in time, linear (GUI \"accurate\"), Courant number at most 0.5, 400 steps a period",
+   "end": "3 periods, judged on the last",
+   "quantities": [
+    {
+     "name": "u_centre_amplitude",
+     "reference": 0.01540097,
+     "unit": "m/s",
+     "tolerance": 0.02,
+     "measuredBy": "probe on the axis",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_centre_phase",
+     "reference": -80.94801,
+     "unit": "deg",
+     "tolerance": 0.02,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    },
+    {
+     "name": "Q_amplitude",
+     "reference": 2.773232e-06,
+     "unit": "m3/s",
+     "tolerance": 0.02,
+     "measuredBy": "flow monitor",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "womersley_pipe.csv",
+   "source": "own calculation, refs/references.py (J. R. Womersley, J. Physiol. 127 (1955) 553)",
+   "toleranceReason": "second order in time: below 1 %",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.03,
+   "needs": [
+    "function1"
+   ],
+   "risks": "",
+   "note": "both ends are \"Pressure outlet\" with backflow \"Let it in\": the pressure difference drives a developed flow at once, so a pipe of one or two diameters is enough. Tried on 2026-12-29: mean speed -0.3 % (snapped) and +0.5 % (cut) on 5 000 to 7 000 cells. The GUI warns \"nothing drives the flow\"; run anyway",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "taylor_green_2d",
+   "title": "Decaying vortex in a turned box",
+   "physics": "laminar, unsteady; order of accuracy without walls",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       1.0,
+       1.0,
+       0.1
+      ],
+      "faces": [
+       "wall",
+       "wall",
+       "wall",
+       "wall",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "rotate",
+     {
+      "axis": "z",
+      "angle": 20.0,
+      "origin": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.02
+    },
+    "cut": {
+     "maxCellSize": 0.02,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair; also with 0.01 to give the order"
+   },
+   "cells": {
+    "snapped": 12500,
+    "cut": 16000
+   },
+   "setup": "laminar, nu 0.01",
+   "boundaries": "wall: symmetry (the vortex fills the box and slips along its sides); sides: symmetry",
+   "start": "u = sin(pi x') cos(pi y'), v = -cos(pi x') sin(pi y') in the turned axes",
+   "schemes": "transient, backward in time, linear (GUI \"accurate\"), Courant number at most 0.5",
+   "end": "2.5 s",
+   "quantities": [
+    {
+     "name": "E_end_over_E_start",
+     "reference": 0.3727078,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "volume integral of U^2/2",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "taylor_green_2d.csv",
+   "source": "own calculation, refs/references.py (exact solution of Navier-Stokes)",
+   "toleranceReason": "numerical dissipation shows directly",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.02,
+   "needs": [
+    "formula"
+   ],
+   "risks": "",
+   "note": "the turned box gives cut cells of every size",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "tgv_re1600",
+   "title": "Taylor-Green vortex, Re 1600",
+   "physics": "LES (WALE, Smagorinsky, k equation; no model as a control)",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       3.141592653589793,
+       3.141592653589793,
+       3.141592653589793
+      ],
+      "faces": [
+       "sym",
+       "sym",
+       "sym",
+       "sym",
+       "sym",
+       "sym"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0491
+    },
+    "cut": {
+     "maxCellSize": 0.0491,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 262144,
+    "cut": 262144
+   },
+   "setup": "nu 1/1600",
+   "boundaries": "sym: symmetry (one eighth of the periodic box: exact for this flow)",
+   "start": "u = sin x cos y cos z, v = -cos x sin y cos z, w = 0",
+   "schemes": "transient, backward, linear, step 0.01",
+   "end": "12 s",
+   "quantities": [
+    {
+     "name": "peak_dissipation",
+     "reference": 0.01293,
+     "unit": "-",
+     "tolerance": 0.1,
+     "measuredBy": "minus the slope of the mean kinetic energy",
+     "errorAs": "relative"
+    },
+    {
+     "name": "t_peak",
+     "reference": 8.85,
+     "unit": "s",
+     "tolerance": 0.06,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "tgv_re1600_n128.csv",
+   "source": "own pseudo-spectral calculation with the symmetries of the flow (refs/tgv_spectral.py, equal to 192^3 and 256^3 periodic boxes); literature puts the peak at about t = 9: M. E. Brachet et al., J. Fluid Mech. 130 (1983) 411; W. M. van Rees et al., J. Comput. Phys. 230 (2011) 2794",
+   "toleranceReason": "64^3 per eighth resolves most of the flow; LES models are known to dissipate too early",
+   "expected": "",
+   "minutesPerRun": 12,
+   "savedTimes": 2,
+   "peakGB": 0.47,
+   "needs": [
+    "formula"
+   ],
+   "risks": "LES memory: watch dynamic models",
+   "note": "the box lies along the axes; the kinds differ in the cells at its faces (snapped: stretched, cut: thin slices), and the vortex moves along those faces. A run in the periodic box would need cyclic pairs",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "annulus_convection",
+   "title": "Natural convection between two horizontal cylinders",
+   "physics": "buoyancy",
+   "module": "fluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.01
+      ],
+      "radius": 0.065,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.01
+      ],
+      "p1": [
+       0,
+       0,
+       0.02
+      ],
+      "radius": 0.025,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.00125,
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.00125,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 36000,
+    "cut": 50000
+   },
+   "setup": "air-like gas, Pr 0.7, small temperature difference (3 K); Ra on the gap 1e4 and 5e4, set through the viscosity",
+   "boundaries": "inner: warm; outer: cold; sides: symmetry; gravity along -y",
+   "start": "mean temperature",
+   "schemes": "steady",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "keq(Ra 1e4)",
+     "reference": 2.01,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "function object wallHeatFlux / pure conduction",
+     "errorAs": "relative"
+    },
+    {
+     "name": "keq(Ra 5e4) inner",
+     "reference": 3.024,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "kuehn_goldstein.csv",
+   "source": "T. H. Kuehn, R. J. Goldstein, J. Fluid Mech. 74 (1976) 695-719 (numerical solution); numbers read from two later works that quote the table (thesis of X. Yuan, UC Riverside 2014, Table 3; an open article, PMC7512296, Table 1); the original was not read",
+   "toleranceReason": "their inner and outer values differ by 0.2 % (1e4) and 1.7 % (5e4); later work is 1.6 to 2.2 % lower",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.07,
+   "needs": [
+    "gravity"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 5000,
+     "cut": 5500
+    },
+    "minutesPerRun": 1,
+    "geometry": [
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0,
+        0,
+        0
+       ],
+       "p1": [
+        0,
+        0,
+        0.01
+       ],
+       "radius": 0.065,
+       "name": "outer",
+       "segments": 128,
+       "ends": [
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0,
+        0,
+        -0.01
+       ],
+       "p1": [
+        0,
+        0,
+        0.02
+       ],
+       "radius": 0.025,
+       "name": "inner",
+       "segments": 128
+      }
+     ],
+     [
+      "boolean",
+      {
+       "operation": "difference",
+       "a": [
+        "outer",
+        "back",
+        "front"
+       ],
+       "b": [
+        "inner"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.00125,
+    "localRefinement": null,
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "cavity_convection",
+   "title": "Heated square cavity, Ra 1e5",
+   "physics": "buoyancy",
+   "module": "fluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       1,
+       1,
+       0.0625
+      ],
+      "faces": [
+       "hot",
+       "cold",
+       "level",
+       "level",
+       "sides",
+       "sides"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0125
+    },
+    "cut": {
+     "maxCellSize": 0.0125,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 32000,
+    "cut": 32000
+   },
+   "setup": "Pr 0.71, Boussinesq-like small difference",
+   "boundaries": "hot, cold: fixed temperature; level: adiabatic; gravity -y",
+   "start": "mean temperature",
+   "schemes": "steady",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "Nu(1e4)",
+     "reference": 2.243,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "function object wallHeatFlux",
+     "errorAs": "relative"
+    },
+    {
+     "name": "Nu(1e5)",
+     "reference": 4.519,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "G. de Vahl Davis, Int. J. Numer. Meth. Fluids 3 (1983) 249-264; numbers read in arXiv physics/0305049, Table 1, whose own spectral values are 2.245 and 4.522",
+   "toleranceReason": "reference good to 0.1 to 0.3 %",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.05,
+   "needs": [
+    "gravity"
+   ],
+   "risks": "",
+   "note": "optional second pair with box AND gravity turned by 20 degrees",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "sphere_cooling",
+   "title": "Hot ball cooling in air",
+   "physics": "heat conduction in a solid, unsteady",
+   "module": "solid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_sphere",
+     {
+      "centre": [
+       0,
+       0,
+       0
+      ],
+      "radius": 0.05,
+      "name": "surface",
+      "segments": 96
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.005
+    },
+    "cut": {
+     "maxCellSize": 0.005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 5500,
+    "cut": 8500
+   },
+   "setup": "steel: kappa 16.2, rho 8000, Cp 500",
+   "boundaries": "surface: convection h 324 W/(m2 K) (Biot number 1), air 300 K",
+   "start": "400 K",
+   "schemes": "transient, backward, 2 s steps",
+   "end": "1200 s",
+   "quantities": [
+    {
+     "name": "theta_centre(Fo 1)",
+     "reference": 0.107977,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "probe (error as a share of the starting difference)",
+     "errorAs": "absolute difference"
+    },
+    {
+     "name": "theta_surface(Fo 1)",
+     "reference": 0.06874032,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "patch average",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": "sphere_cooling.csv",
+   "source": "own calculation, refs/references.py (series solution; Heisler chart)",
+   "toleranceReason": "conduction: below 1 %",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 5,
+   "peakGB": 0.02,
+   "needs": [
+    "solidOnly"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "sod_tube",
+   "title": "Shock tube in a round pipe",
+   "physics": "compressible, unsteady: shock, contact, expansion",
+   "module": "shockFluid (and fluid)",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       -0.5,
+       0,
+       0
+      ],
+      "p1": [
+       0.5,
+       0,
+       0
+      ],
+      "radius": 0.05,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "left",
+       "right"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.005
+    },
+    "cut": {
+     "maxCellSize": 0.005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 60000,
+    "cut": 85000
+   },
+   "setup": "gamma 1.4, inviscid",
+   "boundaries": "all walls slip",
+   "start": "left half 1e5 Pa and 348.31 K, right half 1e4 Pa and 278.65 K (density 1 and 0.125)",
+   "schemes": "transient, vanLeer, Courant 0.2",
+   "end": "0.6 ms",
+   "quantities": [
+    {
+     "name": "rho_L1_error",
+     "reference": 0.0,
+     "unit": "kg/m3",
+     "tolerance": 0.01,
+     "measuredBy": "mean difference on the axis against data",
+     "errorAs": "absolute difference"
+    },
+    {
+     "name": "p_star",
+     "reference": 30313.02,
+     "unit": "Pa",
+     "tolerance": 0.01,
+     "measuredBy": "plateau",
+     "errorAs": "relative"
+    },
+    {
+     "name": "shock_speed",
+     "reference": 554.0803,
+     "unit": "m/s",
+     "tolerance": 0.01,
+     "measuredBy": "probes",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "sod_tube.csv",
+   "source": "own calculation, refs/references.py (exact Riemann solution; G. A. Sod, J. Comput. Phys. 27 (1978) 1)",
+   "toleranceReason": "200 cells along the tube",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 2,
+   "peakGB": 0.15,
+   "needs": [
+    "regionsPT"
+   ],
+   "risks": "the flow must stay one-dimensional: spread over the cross-section shows errors of the cut wall",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "acoustic_cavity",
+   "title": "Ringing of a round air-filled can",
+   "physics": "acoustics",
+   "module": "fluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.01
+      ],
+      "radius": 0.1,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0025
+    },
+    "cut": {
+     "maxCellSize": 0.0025,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 20000,
+    "cut": 30000
+   },
+   "setup": "air 288.15 K, laminar",
+   "boundaries": "all walls slip",
+   "start": "region: cylinder of radius 30 mm on the axis with 100 Pa more",
+   "schemes": "transient, backward/Crank-Nicolson, linear, acoustic Courant 0.2",
+   "end": "10 ms (20 periods)",
+   "quantities": [
+    {
+     "name": "f01",
+     "reference": 2075.408,
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "measuredBy": "spectrum of p on the axis",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (Bessel function J1 zero 3.8317)",
+   "toleranceReason": "80 cells a wavelength: 0.2 %",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.04,
+   "needs": [
+    "regionsPT"
+   ],
+   "risks": "",
+   "note": "the cylinder only (no inner wall): flat round can",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "pipe_scalar_age",
+   "title": "A dye and the age of the water in a laminar pipe",
+   "physics": "passive scalar, residence time",
+   "module": "incompressibleFluid + functions",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.4,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.001,
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.001,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 100000,
+    "cut": 140000
+   },
+   "setup": "rho 1000, nu 1e-6, 0.001 m/s: Re 20, Schmidt number 5",
+   "boundaries": "inlet: scalar 1; wall: scalar 0",
+   "start": "0",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "Sh_developed",
+     "reference": 3.656793,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "slope of the mean scalar along the pipe",
+     "errorAs": "relative"
+    },
+    {
+     "name": "mean_age_outlet",
+     "reference": 400.0,
+     "unit": "s",
+     "tolerance": 0.02,
+     "measuredBy": "age at the outlet weighted with the flow = volume / flow (exact)",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "graetz.csv",
+   "source": "own calculation, refs/references.py",
+   "toleranceReason": "as pipe_heat_wall_T",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.21,
+   "needs": [
+    "scalar",
+    "age"
+   ],
+   "risks": "age without diffusion: huge near the wall; the weighted mean stays V/Q",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 16000,
+     "cut": 18000
+    },
+    "minutesPerRun": 1,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        0.4,
+        0.01,
+        0.002
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0005,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "pipe_power_law",
+   "title": "Shear-thinning liquid in a pipe",
+   "physics": "non-Newtonian",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.02,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0008,
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.0008,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 12000,
+    "cut": 17000
+   },
+   "setup": "power law n 0.5, k 1e-3 m2/s s^-0.5, nuMin 1e-8, nuMax 1",
+   "boundaries": "p at the inlet = rho K L with K 1.4142 m/s2; outlet 0; wall",
+   "start": "at rest",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "u_mean",
+     "reference": 0.1,
+     "unit": "m/s",
+     "tolerance": 0.03,
+     "measuredBy": "flow monitor",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_max_over_u_mean",
+     "reference": 1.666667,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "probe",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "pipe_power_law.csv",
+   "source": "own calculation, refs/references.py (power-law pipe flow, Metzner and Reed 1955)",
+   "toleranceReason": "24 cells across; the flow follows the square of the pressure drop, so errors double",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.03,
+   "needs": [
+    "nonNewton"
+   ],
+   "risks": "",
+   "note": "both ends are \"Pressure outlet\" with backflow \"Let it in\": the pressure difference drives a developed flow at once, so a pipe of one or two diameters is enough. Tried on 2026-12-29: mean speed -0.3 % (snapped) and +0.5 % (cut) on 5 000 to 7 000 cells. The GUI warns \"nothing drives the flow\"; run anyway",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "pipe_oldroyd",
+   "title": "Elastic liquid set in motion in a pipe",
+   "physics": "viscoelastic (Maxwell with solvent = Oldroyd-B)",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.02,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0008
+    },
+    "cut": {
+     "maxCellSize": 0.0008,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 12000,
+    "cut": 17000
+   },
+   "setup": "solvent nu 1e-4, nuM 9e-4, lambda 0.1 s",
+   "boundaries": "pressure step K 0.8 m/s2",
+   "start": "at rest, sigma 0",
+   "schemes": "transient, step 2e-4 s",
+   "end": "1.5 s",
+   "quantities": [
+    {
+     "name": "overshoot",
+     "reference": 2.50518,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "probe on the axis",
+     "errorAs": "relative"
+    },
+    {
+     "name": "t_overshoot",
+     "reference": 0.08,
+     "unit": "s",
+     "tolerance": 0.05,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_centre_steady",
+     "reference": 0.02,
+     "unit": "m/s",
+     "tolerance": 0.02,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "pipe_oldroyd.csv",
+   "source": "own calculation, refs/references.py (series, checked by a second numerical method; problem of N. D. Waters, M. J. King, Rheol. Acta 9 (1970) 345 for the channel)",
+   "toleranceReason": "the stress has no diffusion of its own",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.03,
+   "needs": [
+    "visco"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "pipe_brinkman",
+   "title": "Flow through a pipe filled with porous matter",
+   "physics": "porous medium (Darcy with wall friction)",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.02,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0005,
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.0005,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 3,
+      "thicknessRatio": 1.2,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 45000,
+    "cut": 60000
+   },
+   "setup": "nu 1e-5, Darcy d 2.5e5 1/m2 everywhere",
+   "boundaries": "pressure step K 0.038902 m/s2",
+   "start": "at rest",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "u_mean",
+     "reference": 0.01,
+     "unit": "m/s",
+     "tolerance": 0.02,
+     "measuredBy": "flow monitor",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_max_over_u_mean",
+     "reference": 1.49894,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "probe",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "pipe_brinkman.csv",
+   "source": "own calculation, refs/references.py (Brinkman equation, Bessel function I0)",
+   "toleranceReason": "wall layer R/5 with 4 cells and layers",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.09,
+   "needs": [
+    "porous"
+   ],
+   "risks": "",
+   "note": "both ends are \"Pressure outlet\" with backflow \"Let it in\": the pressure difference drives a developed flow at once, so a pipe of one or two diameters is enough. Tried on 2026-12-29: mean speed -0.3 % (snapped) and +0.5 % (cut) on 5 000 to 7 000 cells. The GUI warns \"nothing drives the flow\"; run anyway",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "actuator_disk",
+   "title": "Actuator disk in a free stream",
+   "physics": "momentum source",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       -5,
+       0,
+       0
+      ],
+      "p1": [
+       10,
+       0,
+       0
+      ],
+      "radius": 5,
+      "name": "side",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.25
+    },
+    "cut": {
+     "maxCellSize": 0.25,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "box refinement 0.05 m round the disk and wake; cylinder far field"
+   },
+   "cells": {
+    "snapped": 220000,
+    "cut": 260000
+   },
+   "setup": "air 10 m/s, k-omega SST with 0.1 % turbulence, disk diameter 1 m, 2 cells thick, a 0.1 (Cp 0.324, Ct 0.36)",
+   "boundaries": "inlet, outlet, side: slip",
+   "start": "10 m/s",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "u_disk/U",
+     "reference": 0.9,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "average over the zone",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_wake/U",
+     "reference": 0.8,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "mean over the wake core 2 D behind",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (Rankine-Froude momentum theory)",
+   "toleranceReason": "blockage 1 %, about 0.3 % on the speed; the wake mixes behind 3 D",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.39,
+   "needs": [
+    "disk"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 12000,
+     "cut": 13000
+    },
+    "minutesPerRun": 1,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        15.0,
+        5.0,
+        1.0
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.25,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "stefan_melting",
+   "title": "Melting front in a block",
+   "physics": "melting and solidification",
+   "module": "fluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.03,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0005
+    },
+    "cut": {
+     "maxCellSize": 0.0005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 75000,
+    "cut": 90000
+   },
+   "setup": "kappa 0.6, rho 1000, Cp 4200, latent heat 84 kJ/kg, no gravity",
+   "boundaries": "inlet end: wall 10 K above melting; other walls adiabatic",
+   "start": "solid at the melting temperature",
+   "schemes": "transient, 0.1 s steps",
+   "end": "1000 s",
+   "quantities": [
+    {
+     "name": "front(1000 s)",
+     "reference": 0.01111051,
+     "unit": "m",
+     "tolerance": 0.03,
+     "measuredBy": "volume of melt / cross-section",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "stefan_melting.csv",
+   "source": "own calculation, refs/references.py (Stefan/Neumann solution)",
+   "toleranceReason": "enthalpy method: steps of one cell (0.5 mm of 11 mm)",
+   "expected": "",
+   "minutesPerRun": 5,
+   "savedTimes": 4,
+   "peakGB": 0.22,
+   "needs": [
+    "melting"
+   ],
+   "risks": "the source needs small relaxation; far end must stay cold: it is at the melting point, fine",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "radiation_cylinders",
+   "title": "Radiation between two round walls",
+   "physics": "radiation (discrete ordinates; view factors)",
+   "module": "fluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.1
+      ],
+      "radius": 0.5,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.1
+      ],
+      "p1": [
+       0,
+       0,
+       0.2
+      ],
+      "radius": 0.1,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.02
+    },
+    "cut": {
+     "maxCellSize": 0.02,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 21000,
+    "cut": 34000
+   },
+   "setup": "transparent gas at rest, emissivity 0.5; fvDOM with 2 x 32 rays",
+   "boundaries": "inner 400 K, outer 800 K; sides: symmetry",
+   "start": "600 K",
+   "schemes": "steady",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "q_rad_cylinders",
+     "reference": 6218.708,
+     "unit": "W/m",
+     "tolerance": 0.03,
+     "measuredBy": "qr on the inner wall",
+     "errorAs": "relative"
+    },
+    {
+     "name": "q_rad_spheres",
+     "reference": 1341.29,
+     "unit": "W",
+     "tolerance": 0.03,
+     "measuredBy": "second geometry: spheres, view factors",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (grey concentric walls; the same number, 6218 W, is in the README of tutorials/fluid/concentricCylinders)",
+   "toleranceReason": "ray effect of fvDOM 1 to 3 %",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.05,
+   "needs": [
+    "radiation"
+   ],
+   "risks": "memory: 64 intensity fields; symmetry planes are right only because the slab does not change along z",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "viscous_heating",
+   "title": "Oil film warmed by its own shear",
+   "physics": "viscous heating",
+   "module": "fluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.0004
+      ],
+      "radius": 0.012,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.0004
+      ],
+      "p1": [
+       0,
+       0,
+       0.0008
+      ],
+      "radius": 0.01,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0001
+    },
+    "cut": {
+     "maxCellSize": 0.0001,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 55000,
+    "cut": 80000
+   },
+   "setup": "mu 1 Pa s, kappa 0.15, constant density",
+   "boundaries": "inner: turning at 200 rad/s; both walls 300 K",
+   "start": "300 K",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "dT_max",
+     "reference": 3.970598,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "line sample",
+     "errorAs": "relative"
+    },
+    {
+     "name": "heat_out",
+     "reference": 164.5052,
+     "unit": "W/m",
+     "tolerance": 0.02,
+     "measuredBy": "function object wallHeatFlux, both walls = shaft power",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "viscous_heating.csv",
+   "source": "own calculation, refs/references.py",
+   "toleranceReason": "20 cells across the gap",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.12,
+   "needs": [
+    "viscousHeating"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "joule_wire",
+   "title": "Wire warmed by a current",
+   "physics": "electric conduction with heating",
+   "module": "solid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.01,
+       0,
+       0
+      ],
+      "radius": 0.002,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0002
+    },
+    "cut": {
+     "maxCellSize": 0.0002,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 16000,
+    "cut": 22000
+   },
+   "setup": "sigma 1e6 S/m, kappa 20",
+   "boundaries": "ends: 0.02 V and 0 V, adiabatic; wall 300 K",
+   "start": "300 K",
+   "schemes": "steady",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "dT_axis",
+     "reference": 0.2,
+     "unit": "K",
+     "tolerance": 0.02,
+     "measuredBy": "probe",
+     "errorAs": "relative"
+    },
+    {
+     "name": "current",
+     "reference": 25.13274,
+     "unit": "A",
+     "tolerance": 0.01,
+     "measuredBy": "flux of phi",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py",
+   "toleranceReason": "conduction only",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.03,
+   "needs": [
+    "solidOnly",
+    "joule"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "plate_hole",
+   "title": "Plate with a hole under tension",
+   "physics": "elastic stress",
+   "module": "solidDisplacement",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       5.0,
+       5.0,
+       0.4
+      ],
+      "faces": [
+       "left",
+       "right",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.4
+      ],
+      "p1": [
+       0,
+       0,
+       0.8
+      ],
+      "radius": 0.5,
+      "name": "hole",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "left",
+       "right",
+       "bottom",
+       "top",
+       "sides"
+      ],
+      "b": [
+       "hole"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.1,
+     "localRefinement": {
+      "hole": {
+       "cellSize": 0.02,
+       "refinementThickness": 0.3
+      }
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.1,
+     "localRefinement": {
+      "hole": {
+       "cellSize": 0.02,
+       "refinementThickness": 0.3
+      }
+     },
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 35000,
+    "cut": 50000
+   },
+   "setup": "steel, load 10 kPa; plate 10 hole diameters wide",
+   "boundaries": "left, bottom: symmetry; right: traction 1e4 Pa; top: free; hole: free",
+   "start": "0",
+   "schemes": "steady",
+   "end": "residual 1e-6",
+   "quantities": [
+    {
+     "name": "sigma_xx_max/load",
+     "reference": 3.032222,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "at the top of the hole, carried on to the wall",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "plate_hole.csv",
+   "source": "G. Kirsch 1898; S. Timoshenko, J. N. Goodier, Theory of Elasticity: factor 3 for an endless plate; W. D. Pilkey, Peterson's Stress Concentration Factors for the finite width",
+   "toleranceReason": "Heywood's fit for the finite width is good to about 1 %; steep stress gradient at the hole",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.07,
+   "needs": [
+    "stress"
+   ],
+   "risks": "",
+   "note": "one quarter, x and y symmetry (no curved axis here, so quarters are fine); between the two side faces plane strain or plane stress gives the same in-plane stress",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "lame_cylinder",
+   "title": "Thick pipe under pressure; the same with a hot inside",
+   "physics": "elastic stress, thermal stress",
+   "module": "solidDisplacement",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.04
+      ],
+      "radius": 0.2,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.04
+      ],
+      "p1": [
+       0,
+       0,
+       0.08
+      ],
+      "radius": 0.1,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.005
+    },
+    "cut": {
+     "maxCellSize": 0.005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 30000,
+    "cut": 48000
+   },
+   "setup": "steel, plane strain",
+   "boundaries": "inner: pressure 100 bar; outer: free; sides: symmetry (plane strain); thermal: inside 100 K hotter",
+   "start": "0",
+   "schemes": "steady",
+   "end": "residual 1e-7",
+   "quantities": [
+    {
+     "name": "sigma_theta_inner",
+     "reference": 16666670.0,
+     "unit": "Pa",
+     "tolerance": 0.03,
+     "measuredBy": "line sample carried on to the wall",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_r_inner",
+     "reference": 9.533333e-06,
+     "unit": "m",
+     "tolerance": 0.02,
+     "measuredBy": "patch average",
+     "errorAs": "relative"
+    },
+    {
+     "name": "sigma_theta_inner_thermal",
+     "reference": -209823700.0,
+     "unit": "Pa",
+     "tolerance": 0.05,
+     "measuredBy": "second set-up",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "lame_cylinder.csv",
+   "source": "own calculation, refs/references.py (Lame; Timoshenko and Goodier)",
+   "toleranceReason": "cell values half a cell from the wall: carry on linearly",
+   "expected": "",
+   "minutesPerRun": 5,
+   "savedTimes": 1,
+   "peakGB": 0.07,
+   "needs": [
+    "stress"
+   ],
+   "risks": "segregated solver converges slowly; nothing holds the ring in x and y: fix through symmetry quarter if it drifts",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "potential_cylinder",
+   "title": "Ideal flow round a cylinder",
+   "physics": "potential flow",
+   "module": "potentialFoam",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       -10,
+       -10,
+       0
+      ],
+      "max": [
+       10,
+       10,
+       1.6
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -1.0
+      ],
+      "p1": [
+       0,
+       0,
+       2.6
+      ],
+      "radius": 0.5,
+      "name": "cylinder",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "inlet",
+       "outlet",
+       "bottom",
+       "top",
+       "sides"
+      ],
+      "b": [
+       "cylinder"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.4,
+     "localRefinement": {
+      "cylinder": {
+       "cellSize": 0.025,
+       "refinementThickness": 0.3
+      }
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.4,
+     "localRefinement": {
+      "cylinder": {
+       "cellSize": 0.025,
+       "refinementThickness": 0.3
+      }
+     },
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 60000,
+    "cut": 90000
+   },
+   "setup": "none",
+   "boundaries": "inlet 1 m/s; outlet p 0; top, bottom: slip",
+   "start": "-",
+   "schemes": "non-orthogonal correctors 10",
+   "end": "-",
+   "quantities": [
+    {
+     "name": "Cp_min",
+     "reference": -3.0,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "on the cylinder at 90 degrees",
+     "errorAs": "relative"
+    },
+    {
+     "name": "Cp_rms",
+     "reference": 0.0,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "against 1 - 4 sin^2",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py",
+   "toleranceReason": "walls 10 D away raise the top speed by 0.2 % (Cp -3.016)",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.14,
+   "needs": [
+    "potential"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 8000,
+     "cut": 8500
+    },
+    "minutesPerRun": 0.2,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        -10,
+        -10,
+        0
+       ],
+       "max": [
+        10,
+        10,
+        1.6
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0,
+        0,
+        -1.0
+       ],
+       "p1": [
+        0,
+        0,
+        2.6
+       ],
+       "radius": 0.5,
+       "name": "cylinder",
+       "segments": 128
+      }
+     ],
+     [
+      "boolean",
+      {
+       "operation": "difference",
+       "a": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ],
+       "b": [
+        "cylinder"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.4,
+    "localRefinement": {
+     "cylinder": {
+      "cellSize": 0.025,
+      "refinementThickness": 0.3
+     }
+    },
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "abl_empty_fetch",
+   "title": "Wind profile over open ground",
+   "physics": "atmospheric boundary layer",
+   "module": "incompressibleFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       1000,
+       40,
+       200
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "side",
+       "side",
+       "ground",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 8
+    },
+    "cut": {
+     "maxCellSize": 8,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 120000,
+    "cut": 120000
+   },
+   "setup": "k-epsilon with kappa 0.41, z0 0.03 m, u* 0.4",
+   "boundaries": "inlet: atmBoundaryLayer; ground: rough wall function; top: shear or fixed values; side: symmetry",
+   "start": "inlet profile",
+   "schemes": "steady SIMPLE, linearUpwind (GUI \"balanced\"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "U(10 m) at the outlet",
+     "reference": 5.670379,
+     "unit": "m/s",
+     "tolerance": 0.03,
+     "measuredBy": "line sample",
+     "errorAs": "relative"
+    },
+    {
+     "name": "k(10 m) at the outlet",
+     "reference": 0.5333333,
+     "unit": "m2/s2",
+     "tolerance": 0.1,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "abl_empty_fetch.csv",
+   "source": "own calculation, refs/references.py (P. J. Richards, R. P. Hoxey, J. Wind Eng. Ind. Aerodyn. 46-47 (1993) 145: the profile must come out as it went in)",
+   "toleranceReason": "the known fault is a rise of k near the ground",
+   "expected": "",
+   "minutesPerRun": 3,
+   "savedTimes": 1,
+   "peakGB": 0.18,
+   "needs": [
+    "atm"
+   ],
+   "risks": "",
+   "note": "flat ground, but the cut kind can leave a thin first cell: check y+ and z0 against the cell height",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "species_tube",
+   "title": "Two gases mixing in a closed tube",
+   "physics": "species diffusion",
+   "module": "multicomponentFluid",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0.1,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "endLeft",
+       "endRight"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.001
+    },
+    "cut": {
+     "maxCellSize": 0.001,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 30000,
+    "cut": 42000
+   },
+   "setup": "two species of equal properties, D 2e-5 (Schmidt/Lewis number set for it), no reactions",
+   "boundaries": "closed",
+   "start": "left half gas A, right half gas B",
+   "schemes": "transient, 0.05 s",
+   "end": "60 s",
+   "quantities": [
+    {
+     "name": "Y(x=0, 60 s)",
+     "reference": 0.6947651,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "probe",
+     "errorAs": "absolute difference"
+    },
+    {
+     "name": "Y_rms",
+     "reference": 0.0,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "line samples at 10, 30, 60 s",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": "species_tube.csv",
+   "source": "own calculation, refs/references.py",
+   "toleranceReason": "diffusion only",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 3,
+   "peakGB": 0.09,
+   "needs": [
+    "species",
+    "regionsPT"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "settling_particle",
+   "title": "Small glass ball sinking in water",
+   "physics": "Lagrangian particles",
+   "module": "incompressibleFluid + clouds",
+   "wave": 2,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.05
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "bottom",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.002
+    },
+    "cut": {
+     "maxCellSize": 0.002,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 4000,
+    "cut": 6000
+   },
+   "setup": "water at rest; sphere 0.1 mm, 2500 kg/m3; sphereDrag, gravity (with buoyancy)",
+   "boundaries": "walls",
+   "start": "one particle at the top",
+   "schemes": "transient, 1 ms",
+   "end": "3 s",
+   "quantities": [
+    {
+     "name": "u_terminal",
+     "reference": 0.007205667,
+     "unit": "m/s",
+     "tolerance": 0.01,
+     "measuredBy": "particle speed",
+     "errorAs": "relative"
+    },
+    {
+     "name": "u_terminal_SN",
+     "reference": 0.007290587,
+     "unit": "m/s",
+     "tolerance": 0.03,
+     "measuredBy": "against the usual drag law",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py with the drag law found in SphereDragForce.C (24 (1 + Re^(2/3)/6)); L. Schiller, A. Naumann 1935",
+   "toleranceReason": "one-way coupled: exact for the law",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.01,
+   "needs": [
+    "clouds"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "nurick_orifice",
+   "title": "Cavitating orifice",
+   "physics": "cavitation",
+   "module": "incompressibleVoF + VoFCavitation",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       16,
+       0,
+       0
+      ],
+      "radius": 11.5,
+      "name": "wallBig",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "face"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       12,
+       0,
+       0
+      ],
+      "p1": [
+       48,
+       0,
+       0
+      ],
+      "radius": 4,
+      "name": "hole",
+      "segments": 128,
+      "ends": [
+       "inside",
+       "outlet"
+      ]
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "union",
+      "a": [
+       "wallBig",
+       "inlet",
+       "face"
+      ],
+      "b": [
+       "hole",
+       "inside",
+       "outlet"
+      ]
+     }
+    ],
+    [
+     "scale",
+     {
+      "factor": 0.001
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.001,
+     "localRefinement": {
+      "hole": {
+       "cellSize": 0.00025,
+       "refinementThickness": 0.001
+      }
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.001,
+     "localRefinement": {
+      "hole": {
+       "cellSize": 0.00025,
+       "refinementThickness": 0.001
+      }
+     },
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 250000,
+    "cut": 300000
+   },
+   "setup": "water 1000 / vapour 0.02558 kg/m3, pv 3540 Pa, Schnerr-Sauer, k-omega SST",
+   "boundaries": "inlet: total pressure 2.5, 5, 10 bar; outlet 0.95 bar",
+   "start": "water",
+   "schemes": "transient to steady",
+   "end": "flow rate steady",
+   "quantities": [
+    {
+     "name": "Cd(2.5 bar)",
+     "reference": 0.7818061,
+     "unit": "-",
+     "tolerance": 0.06,
+     "measuredBy": "mass flow / (A sqrt(2 rho dp))",
+     "errorAs": "relative"
+    },
+    {
+     "name": "Cd(5 bar)",
+     "reference": 0.6864459,
+     "unit": "-",
+     "tolerance": 0.06,
+     "measuredBy": "same",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "W. H. Nurick, J. Fluids Eng. 98 (1976) 681: Cd = 0.62 sqrt((P1-Pv)/(P1-P2)); sizes and the value 0.78 at 2.5 bar as in the Ansys verification case VMFL022 (read 2026-12-29); the paper itself was not read",
+   "toleranceReason": "the correlation scatters about 5 %",
+   "expected": "",
+   "minutesPerRun": 15,
+   "savedTimes": 1,
+   "peakGB": 0.45,
+   "needs": [
+    "cavitation"
+   ],
+   "risks": "real vapour density is 40 000 times smaller: use 1 kg/m3 if it does not run; sharp edge: cut and snapped may round it differently",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 7000,
+     "cut": 8000
+    },
+    "minutesPerRun": 4,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        48,
+        11.5,
+        2
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wallBig",
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "add_box",
+      {
+       "min": [
+        16,
+        4,
+        -2
+       ],
+       "max": [
+        80,
+        23.0,
+        4
+       ],
+       "faces": [
+        "face",
+        "cutaway",
+        "hole",
+        "cutaway",
+        "cutaway",
+        "cutaway"
+       ]
+      }
+     ],
+     [
+      "boolean",
+      {
+       "operation": "difference",
+       "a": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wallBig",
+        "back",
+        "front"
+       ],
+       "b": [
+        "face",
+        "cutaway",
+        "hole"
+       ]
+      }
+     ],
+     [
+      "scale",
+      {
+       "factor": 0.001
+      }
+     ]
+    ],
+    "maxCellSize": 0.0005,
+    "localRefinement": {
+     "hole": {
+      "cellSize": 0.000125,
+      "refinementThickness": 0.001
+     }
+    },
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "wave_channel",
+   "title": "Regular wave in a channel",
+   "physics": "water waves",
+   "module": "incompressibleVoF + waves",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       8,
+       0.1,
+       0.6
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "side",
+       "side",
+       "bottom",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.025
+    },
+    "cut": {
+     "maxCellSize": 0.025,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "cells of 0.005 m at the surface: refinement box; cubes make it dear"
+   },
+   "cells": {
+    "snapped": 150000,
+    "cut": 150000
+   },
+   "setup": "Airy/Stokes wave, period 1.2 s, height 0.04 m, depth 0.4 m",
+   "boundaries": "inlet: wave; outlet: damping",
+   "start": "level",
+   "schemes": "transient",
+   "end": "12 s",
+   "quantities": [
+    {
+     "name": "wavelength",
+     "reference": 1.936248,
+     "unit": "m",
+     "tolerance": 0.02,
+     "measuredBy": "phase between gauges",
+     "errorAs": "relative"
+    },
+    {
+     "name": "height_at_4m",
+     "reference": 0.04,
+     "unit": "m",
+     "tolerance": 0.1,
+     "measuredBy": "function object interfaceHeight",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (linear dispersion)",
+   "toleranceReason": "height decays numerically",
+   "expected": "",
+   "minutesPerRun": 12,
+   "savedTimes": 2,
+   "peakGB": 0.27,
+   "needs": [
+    "waves"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 25000,
+     "cut": 26000
+    },
+    "minutesPerRun": 4,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        8,
+        0.6,
+        0.1
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "bottom",
+        "top",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.025,
+    "localRefinement": null,
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "bubble_minnaert",
+   "title": "Ringing gas bubble",
+   "physics": "compressible two-phase",
+   "module": "compressibleVoF",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_sphere",
+     {
+      "centre": [
+       0,
+       0,
+       0
+      ],
+      "radius": 0.05,
+      "name": "outer",
+      "segments": 96
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.002
+    },
+    "cut": {
+     "maxCellSize": 0.002,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "refinement 1 mm up to 12 mm radius"
+   },
+   "cells": {
+    "snapped": 120000,
+    "cut": 140000
+   },
+   "setup": "air bubble 10 mm in water, no viscosity needed, sigma 0",
+   "boundaries": "outer: pressure 1 atm fixed",
+   "start": "bubble with 5 % more pressure",
+   "schemes": "transient",
+   "end": "15 ms",
+   "quantities": [
+    {
+     "name": "f",
+     "reference": 367.0778,
+     "unit": "Hz",
+     "tolerance": 0.04,
+     "measuredBy": "mean p in the bubble",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (M. Minnaert 1933 with the outer sphere of the domain included)",
+   "toleranceReason": "water nearly incompressible: heat exchange small",
+   "expected": "",
+   "minutesPerRun": 12,
+   "savedTimes": 1,
+   "peakGB": 0.21,
+   "needs": [
+    "cVof"
+   ],
+   "risks": "acoustic steps in water",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 6000,
+     "cut": 6500
+    },
+    "minutesPerRun": 3,
+    "geometry": [
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0,
+        0,
+        0
+       ],
+       "p1": [
+        0,
+        0,
+        0.008
+       ],
+       "radius": 0.05,
+       "name": "outer",
+       "segments": 128,
+       "ends": [
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "cut_plane",
+      {
+       "axis": "y",
+       "position": 0.0,
+       "keep": "+",
+       "cap": true,
+       "name": "axis",
+       "type": "patch"
+      }
+     ]
+    ],
+    "maxCellSize": 0.002,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "liquid_lens",
+   "title": "Drop of one liquid between two others",
+   "physics": "three fluids",
+   "module": "incompressibleMultiphaseVoF",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       -0.5,
+       -0.35,
+       0
+      ],
+      "max": [
+       0.5,
+       0.35,
+       0.05
+      ],
+      "faces": [
+       "wall",
+       "wall",
+       "wall",
+       "wall",
+       "sides",
+       "sides"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0125
+    },
+    "cut": {
+     "maxCellSize": 0.0125,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 18000,
+    "cut": 18000
+   },
+   "setup": "three liquids of equal density, equal tensions",
+   "boundaries": "walls",
+   "start": "cylinder radius 0.15 on the boundary of the two others",
+   "schemes": "transient",
+   "end": "rest",
+   "quantities": [
+    {
+     "name": "lens_length",
+     "reference": 0.4154916,
+     "unit": "m",
+     "tolerance": 0.05,
+     "measuredBy": "extent of the third fluid",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (Neumann triangle, 120 degrees)",
+   "toleranceReason": "diffuse triple line",
+   "expected": "",
+   "minutesPerRun": 10,
+   "savedTimes": 1,
+   "peakGB": 0.03,
+   "needs": [
+    "mVof"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab",
+   "oneCellThick": {
+    "kind": "2D",
+    "cells": {
+     "snapped": 4500,
+     "cut": 4800
+    },
+    "minutesPerRun": 4,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        -0.5,
+        -0.35,
+        0
+       ],
+       "max": [
+        0.5,
+        0.35,
+        0.05
+       ],
+       "faces": [
+        "wall",
+        "wall",
+        "wall",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0125,
+    "localRefinement": null,
+    "extrude": "straight, one layer: forces per thickness",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "drift_settling",
+   "title": "Settling suspension",
+   "physics": "drift flux",
+   "module": "incompressibleDriftFlux",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.2
+      ],
+      "radius": 0.05,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "bottom",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.005
+    },
+    "cut": {
+     "maxCellSize": 0.005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 12000,
+    "cut": 17000
+   },
+   "setup": "solids 2000 in water 1000 kg/m3, share 0.1; relative velocity \"simple\" with a 2, Vc 1.0194e-4 s; laminar",
+   "boundaries": "closed, slip side wall",
+   "start": "even mixture",
+   "schemes": "transient",
+   "end": "100 s",
+   "quantities": [
+    {
+     "name": "interface_speed",
+     "reference": 0.0005735976,
+     "unit": "m/s",
+     "tolerance": 0.03,
+     "measuredBy": "height where the share is 0.05",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "drift_settling.csv",
+   "source": "own calculation, refs/references.py (G. J. Kynch 1952: the clear front falls with the settling speed of the mixture; formula of simple.C)",
+   "toleranceReason": "one-dimensional while the front is sharp",
+   "expected": "",
+   "minutesPerRun": 3,
+   "savedTimes": 5,
+   "peakGB": 0.05,
+   "needs": [
+    "drift"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "bubble_column_holdup",
+   "title": "Even bubble flow in a column",
+   "physics": "gas-liquid Euler-Euler",
+   "module": "multiphaseEuler",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.5
+      ],
+      "radius": 0.05,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "bottom",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.01
+    },
+    "cut": {
+     "maxCellSize": 0.01,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 4000,
+    "cut": 6000
+   },
+   "setup": "air bubbles 3 mm in water; drag Schiller-Naumann only, laminar",
+   "boundaries": "bottom: gas at 0.01 m/s (superficial); wall: slip; top: open",
+   "start": "water",
+   "schemes": "transient",
+   "end": "steady hold-up",
+   "quantities": [
+    {
+     "name": "gas_holdup",
+     "reference": 0.0350039,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "mean share of gas in the middle half",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (drag = buoyancy, zero net liquid flow)",
+   "toleranceReason": "even flow can break up into plumes: then only the first seconds count",
+   "expected": "",
+   "minutesPerRun": 5,
+   "savedTimes": 1,
+   "peakGB": 0.01,
+   "needs": [
+    "euler"
+   ],
+   "risks": "surface at the top; start-up circulation",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "packed_bed_dp",
+   "title": "Air through a resting bed of beads",
+   "physics": "gas-solid Euler-Euler, packed bed",
+   "module": "multiphaseEuler",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.3
+      ],
+      "radius": 0.025,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "bottom",
+       "top"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.005
+    },
+    "cut": {
+     "maxCellSize": 0.005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 4500,
+    "cut": 6500
+   },
+   "setup": "beads 0.5 mm, 2500 kg/m3, bed 0.1 m, void 0.42",
+   "boundaries": "bottom: air at half the minimum speed for fluidisation (0.2485 m/s)",
+   "start": "bed at rest",
+   "schemes": "transient",
+   "end": "3 s",
+   "quantities": [
+    {
+     "name": "dp_half",
+     "reference": 660.1151,
+     "unit": "Pa",
+     "tolerance": 0.05,
+     "measuredBy": "pressure drop",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (S. Ergun 1952)",
+   "toleranceReason": "Ergun is the drag model itself: tests the set-up and the numbers",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.01,
+   "needs": [
+    "euler"
+   ],
+   "risks": "the bed must stay at rest: frictional pressure, or a very high particle viscosity",
+   "note": "the fluidised state and the particle method are number 8 of the cool list",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "coalescence",
+   "title": "Drops merging",
+   "physics": "population balance",
+   "module": "multiphaseEuler + populationBalance",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       0.1,
+       0.1,
+       0.1
+      ],
+      "faces": [
+       "wall",
+       "wall",
+       "wall",
+       "wall",
+       "wall",
+       "wall"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.02
+    },
+    "cut": {
+     "maxCellSize": 0.02,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 125,
+    "cut": 125
+   },
+   "setup": "constant kernel 1e-10 m3/s, 1e9 drops/m3",
+   "boundaries": "closed",
+   "start": "all drops of one size",
+   "schemes": "transient",
+   "end": "20 s",
+   "quantities": [
+    {
+     "name": "N/N0(20 s)",
+     "reference": 0.5,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "function object populationBalanceMoments",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "coalescence.csv",
+   "source": "own calculation, refs/references.py (M. von Smoluchowski 1916)",
+   "toleranceReason": "size classes: 1 to 3 %",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.0,
+   "needs": [
+    "euler",
+    "popbal"
+   ],
+   "risks": "",
+   "note": "one point in space: the mesh does not matter",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "wall_boiling",
+   "title": "Boiling refrigerant in a heated pipe (DEBORA 1)",
+   "physics": "wall boiling",
+   "module": "multiphaseEuler",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       3.5,
+       0,
+       0
+      ],
+      "radius": 0.0096,
+      "name": "wall",
+      "segments": 128,
+      "ends": [
+       "inlet",
+       "outlet"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0016
+    },
+    "cut": {
+     "maxCellSize": 0.0016,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 400000,
+    "cut": 480000
+   },
+   "setup": "as tutorials/multiphaseEuler/wallBoilingIATE",
+   "boundaries": "as there",
+   "start": "as there",
+   "schemes": "transient",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "void_profile_rms",
+     "reference": 0.0,
+     "unit": "-",
+     "tolerance": 0.08,
+     "measuredBy": "share of vapour over r/R at the end of the heated length, against data",
+     "errorAs": "absolute difference"
+    },
+    {
+     "name": "T_liquid_rms",
+     "reference": 0.0,
+     "unit": "K",
+     "tolerance": 2.0,
+     "measuredBy": "same, column T",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": "debora1_expt.csv",
+   "source": "experiment DEBORA (J. Garnier, E. Manon, G. Cubizolles, Multiphase Sci. Technol. 13 (2001) 1); data shipped with OpenFOAM 14 (validation/exptData)",
+   "toleranceReason": "model scatter 20 %",
+   "expected": "",
+   "minutesPerRun": 40,
+   "savedTimes": 1,
+   "peakGB": 0.72,
+   "needs": [
+    "boiling",
+    "euler"
+   ],
+   "risks": "long pipe, thin cells: too big for a 3D mesh of cubes: only as a wedge (the tutorial is one). LAST in order; may stay undone",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 55000,
+     "cut": 62000
+    },
+    "minutesPerRun": 20,
+    "geometry": [
+     [
+      "add_box",
+      {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        3.5,
+        0.0096,
+        0.0032
+       ],
+       "faces": [
+        "inlet",
+        "outlet",
+        "axis",
+        "wall",
+        "back",
+        "front"
+       ]
+      }
+     ]
+    ],
+    "maxCellSize": 0.0008,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "falling_film",
+   "title": "Water film running down a rod",
+   "physics": "liquid film",
+   "module": "isothermalFilm",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.3
+      ],
+      "radius": 0.02,
+      "name": "rod",
+      "segments": 128,
+      "ends": [
+       "top",
+       "bottom"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.002
+    },
+    "cut": {
+     "maxCellSize": 0.002,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 20000,
+    "cut": 25000
+   },
+   "setup": "water, 0.02 kg/s per metre of rim, laminar",
+   "boundaries": "film mesh drawn out of the rod's wall patch",
+   "start": "thin film",
+   "schemes": "transient",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "thickness",
+     "reference": 0.0001832195,
+     "unit": "m",
+     "tolerance": 0.02,
+     "measuredBy": "delta",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (W. Nusselt 1916)",
+   "toleranceReason": "laminar and smooth by assumption",
+   "expected": "",
+   "minutesPerRun": 3,
+   "savedTimes": 1,
+   "peakGB": 0.04,
+   "needs": [
+    "film"
+   ],
+   "risks": "polygonal wall faces as a film mesh: new ground",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "reactor_0d",
+   "title": "Self-ignition in a closed ball",
+   "physics": "chemistry",
+   "module": "multicomponentFluid",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_sphere",
+     {
+      "centre": [
+       0,
+       0,
+       0
+      ],
+      "radius": 0.01,
+      "name": "wall",
+      "segments": 96
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.004
+    },
+    "cut": {
+     "maxCellSize": 0.004,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 100,
+    "cut": 200
+   },
+   "setup": "one-step reaction A -> B, k = 1e6 exp(-12000/T), heat 1.2 MJ/kg, cv 1000",
+   "boundaries": "closed, adiabatic",
+   "start": "900 K",
+   "schemes": "transient, ode solver",
+   "end": "0.1 s",
+   "quantities": [
+    {
+     "name": "ignition_delay",
+     "reference": 0.0461,
+     "unit": "s",
+     "tolerance": 0.01,
+     "measuredBy": "steepest rise of T",
+     "errorAs": "relative"
+    },
+    {
+     "name": "T_end",
+     "reference": 2100.0,
+     "unit": "K",
+     "tolerance": 0.005,
+     "measuredBy": "last value",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "reactor_0d.csv",
+   "source": "own calculation, refs/references.py (ordinary differential equation, checked by quadrature)",
+   "toleranceReason": "no space, only chemistry",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.0,
+   "needs": [
+    "species"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "closed_flame",
+   "title": "Flame ball in a closed vessel",
+   "physics": "premixed combustion",
+   "module": "XiFluid",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_sphere",
+     {
+      "centre": [
+       0,
+       0,
+       0
+      ],
+      "radius": 0.1,
+      "name": "wall",
+      "segments": 96
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.004
+    },
+    "cut": {
+     "maxCellSize": 0.004,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 65000,
+    "cut": 80000
+   },
+   "setup": "burning speed constant 0.4 m/s, expansion 7, gamma 1.4",
+   "boundaries": "closed, adiabatic",
+   "start": "ignition in the middle",
+   "schemes": "transient",
+   "end": "0.06 s",
+   "quantities": [
+    {
+     "name": "p_end/p0",
+     "reference": 9.4,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "mean p",
+     "errorAs": "relative"
+    },
+    {
+     "name": "p(t)_rms",
+     "reference": 0.0,
+     "unit": "-",
+     "tolerance": 0.08,
+     "measuredBy": "against data",
+     "errorAs": "absolute difference"
+    }
+   ],
+   "dataFile": "closed_flame.csv",
+   "source": "own calculation, refs/references.py (B. Lewis, G. von Elbe; equal gamma)",
+   "toleranceReason": "two-zone theory, wrinkling off",
+   "expected": "",
+   "minutesPerRun": 12,
+   "savedTimes": 1,
+   "peakGB": 0.12,
+   "needs": [
+    "xi"
+   ],
+   "risks": "flame thickness of the b equation on cubes; heptane/propane tables fix gamma and E: rework the reference with them",
+   "note": "",
+   "reuse": null,
+   "kind": "3D",
+   "oneCellThick": {
+    "kind": "wedge",
+    "cells": {
+     "snapped": 3800,
+     "cut": 4000
+    },
+    "minutesPerRun": 3,
+    "geometry": [
+     [
+      "add_cylinder",
+      {
+       "p0": [
+        0,
+        0,
+        0
+       ],
+       "p1": [
+        0,
+        0,
+        0.008
+       ],
+       "radius": 0.1,
+       "name": "wall",
+       "segments": 128,
+       "ends": [
+        "back",
+        "front"
+       ]
+      }
+     ],
+     [
+      "cut_plane",
+      {
+       "axis": "y",
+       "position": 0.0,
+       "keep": "+",
+       "cap": true,
+       "name": "axis",
+       "type": "patch"
+      }
+     ]
+    ],
+    "maxCellSize": 0.002,
+    "localRefinement": null,
+    "extrude": "wedge about x, 2 degrees: forces and flows x 180",
+    "needs": [
+     "slab2D"
+    ]
+   }
+  },
+  {
+   "id": "droplet_evaporation",
+   "title": "Water drop drying in warm air",
+   "physics": "evaporating particles (spray physics)",
+   "module": "multicomponentFluid + clouds",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_sphere",
+     {
+      "centre": [
+       0,
+       0,
+       0
+      ],
+      "radius": 0.05,
+      "name": "wall",
+      "segments": 96
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.01
+    },
+    "cut": {
+     "maxCellSize": 0.01,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 500,
+    "cut": 700
+   },
+   "setup": "dry air 350 K, 1 bar; drop 0.1 mm",
+   "boundaries": "as parcelInBox",
+   "start": "one drop",
+   "schemes": "transient",
+   "end": "2.5 s",
+   "quantities": [
+    {
+     "name": "T_drop",
+     "reference": 297.772,
+     "unit": "K",
+     "tolerance": 0.005,
+     "measuredBy": "parcel",
+     "errorAs": "relative"
+    },
+    {
+     "name": "K_d2",
+     "reference": 4.874616e-09,
+     "unit": "m2/s",
+     "tolerance": 0.1,
+     "measuredBy": "slope of d^2",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (W. E. Ranz, W. R. Marshall 1952, constant properties)",
+   "toleranceReason": "property data at film temperature: 5 to 10 % on K",
+   "expected": "",
+   "minutesPerRun": 2,
+   "savedTimes": 1,
+   "peakGB": 0.0,
+   "needs": [
+    "clouds",
+    "species"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "dsmc_sphere",
+   "title": "Ball in a very thin gas",
+   "physics": "molecular gas (DSMC)",
+   "module": "dsmcFoam",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       -1,
+       -1,
+       -1
+      ],
+      "max": [
+       1,
+       1,
+       1
+      ],
+      "faces": [
+       "flow",
+       "flow",
+       "flow",
+       "flow",
+       "flow",
+       "flow"
+      ]
+     }
+    ],
+    [
+     "add_sphere",
+     {
+      "centre": [
+       0,
+       0,
+       0
+      ],
+      "radius": 0.2,
+      "name": "ball",
+      "segments": 96
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.1
+    },
+    "cut": {
+     "maxCellSize": 0.1,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 12000,
+    "cut": 15000
+   },
+   "setup": "argon, speed ratio 5, mean free path 100 ball diameters",
+   "boundaries": "flow: free stream; ball: diffuse, wall at gas temperature",
+   "start": "free stream",
+   "schemes": "transient, averaged",
+   "end": "-",
+   "quantities": [
+    {
+     "name": "Cd",
+     "reference": 2.315527,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "mean of the force density",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py (G. A. Bird, Molecular Gas Dynamics: free-molecule sphere)",
+   "toleranceReason": "statistical noise 1 %",
+   "expected": "",
+   "minutesPerRun": 8,
+   "savedTimes": 1,
+   "peakGB": 0.02,
+   "needs": [
+    "legacy"
+   ],
+   "risks": "memory with many molecules; cut cells: particle tracking in split cells",
+   "note": "",
+   "reuse": null,
+   "kind": "3D"
+  },
+  {
+   "id": "coax_field",
+   "title": "Electric field in a coaxial cable",
+   "physics": "electrostatics",
+   "module": "electrostaticFoam",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       0
+      ],
+      "p1": [
+       0,
+       0,
+       0.008
+      ],
+      "radius": 0.05,
+      "name": "outer",
+      "segments": 128,
+      "ends": [
+       "sides",
+       "sides"
+      ]
+     }
+    ],
+    [
+     "add_cylinder",
+     {
+      "p0": [
+       0,
+       0,
+       -0.008
+      ],
+      "p1": [
+       0,
+       0,
+       0.016
+      ],
+      "radius": 0.01,
+      "name": "inner",
+      "segments": 128
+     }
+    ],
+    [
+     "boolean",
+     {
+      "operation": "difference",
+      "a": [
+       "outer",
+       "sides"
+      ],
+      "b": [
+       "inner"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.001
+    },
+    "cut": {
+     "maxCellSize": 0.001,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 60000,
+    "cut": 85000
+   },
+   "setup": "no charge",
+   "boundaries": "inner 1000 V, outer 0",
+   "start": "0",
+   "schemes": "steady",
+   "end": "-",
+   "quantities": [
+    {
+     "name": "E_inner",
+     "reference": 62133.49,
+     "unit": "V/m",
+     "tolerance": 0.02,
+     "measuredBy": "gradient at the wall",
+     "errorAs": "relative"
+    },
+    {
+     "name": "phi(0.02 m)/V",
+     "reference": 0.5693234,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "probe",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "own calculation, refs/references.py",
+   "toleranceReason": "Laplace equation",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.13,
+   "needs": [
+    "legacy"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "hartmann",
+   "title": "Liquid metal in a magnetic field",
+   "physics": "magnetohydrodynamics",
+   "module": "mhdFoam",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       -1,
+       0
+      ],
+      "max": [
+       20,
+       1,
+       0.4
+      ],
+      "faces": [
+       "inlet",
+       "outlet",
+       "wall",
+       "wall",
+       "sides",
+       "sides"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.1,
+     "boundaryLayers": {
+      "nLayers": 5,
+      "thicknessRatio": 1.3,
+      "boundaryLayerArchitecture": "constraintPlanner"
+     }
+    },
+    "cut": {
+     "maxCellSize": 0.1,
+     "cutCell": {
+      "enabled": true
+     },
+     "boundaryLayers": {
+      "nLayers": 5,
+      "thicknessRatio": 1.3,
+      "boundaryLayerArchitecture": "offsetLayers"
+     }
+    },
+    "note": "slab, at least 4 cells thick between two symmetry patches; the 2D mesher makes snapped cells only, so it cannot give the pair"
+   },
+   "cells": {
+    "snapped": 16000,
+    "cut": 16000
+   },
+   "setup": "Hartmann number 20",
+   "boundaries": "as the tutorial",
+   "start": "-",
+   "schemes": "transient",
+   "end": "steady",
+   "quantities": [
+    {
+     "name": "u_centre/u_mean",
+     "reference": 1.052632,
+     "unit": "-",
+     "tolerance": 0.02,
+     "measuredBy": "line sample",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": "hartmann.csv",
+   "source": "own calculation, refs/references.py (J. Hartmann 1937)",
+   "toleranceReason": "wall layer 1/20 of the half width: 4 layers",
+   "expected": "",
+   "minutesPerRun": 4,
+   "savedTimes": 1,
+   "peakGB": 0.02,
+   "needs": [
+    "legacy"
+   ],
+   "risks": "",
+   "note": "",
+   "reuse": null,
+   "kind": "3D slab"
+  },
+  {
+   "id": "comfort_index",
+   "title": "Thermal comfort numbers",
+   "physics": "function object comfort (ISO 7730)",
+   "module": "fluid",
+   "wave": 3,
+   "geometry": [
+    [
+     "add_box",
+     {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       1,
+       1,
+       1
+      ],
+      "faces": [
+       "wall",
+       "wall",
+       "wall",
+       "wall",
+       "wall",
+       "wall"
+      ]
+     }
+    ]
+   ],
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.25
+    },
+    "cut": {
+     "maxCellSize": 0.25,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {
+    "snapped": 64,
+    "cut": 64
+   },
+   "setup": "even state: 22 C, 0.1 m/s, 60 %, 1.2 met, 0.5 clo; five states",
+   "boundaries": "-",
+   "start": "even",
+   "schemes": "-",
+   "end": "-",
+   "quantities": [
+    {
+     "name": "PMV(22 C)",
+     "reference": -0.753,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "function object comfort",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "ISO 7730 equations, own program refs/references.py; the table of the standard was not read",
+   "toleranceReason": "the same equations: 0.01 in PMV",
+   "expected": "",
+   "minutesPerRun": 1,
+   "savedTimes": 1,
+   "peakGB": 0.0,
+   "needs": [
+    "comfort"
+   ],
+   "risks": "",
+   "note": "one state in space: the mesh does not matter",
+   "reuse": null,
+   "kind": "3D"
+  }
+ ],
+ "existing": [
+  {
+   "kind": "laminar pipe",
+   "case": "pipe_laminar",
+   "result": "cut -0.6 %, snapped -0.6 % (pressure gradient)",
+   "action": "run again (h16, h16_cut): 1 min"
+  },
+  {
+   "kind": "external laminar",
+   "case": "cylinder_re40",
+   "result": "cut and snapped pass (Cd, eddy length)",
+   "action": "run again d40, d40_cut: 10 min each"
+  },
+  {
+   "kind": "vortex street",
+   "case": "cylinder_re100",
+   "result": "d20, d20_cut pass (St +0.8 %, Cd +1.3 %)",
+   "action": "link; 30 min each; cylinder_channel_re100 takes its place"
+  },
+  {
+   "kind": "laminar 3D",
+   "case": "sphere_re100",
+   "result": "snapped d64 passes, cut only with layers (d64_bl); d32_cut misses",
+   "action": "run again d64, d64_bl: 1 min"
+  },
+  {
+   "kind": "boundary layer",
+   "case": "flat_plate",
+   "result": "cut (offset layers) and snapped pass",
+   "action": "run again offset_bl_coarse_tall, planner: 1 min"
+  },
+  {
+   "kind": "driven cavity",
+   "case": "lid_cavity",
+   "result": "2D and slab, snapped only",
+   "action": "run again re400_slab64 with a cut twin"
+  },
+  {
+   "kind": "free surface",
+   "case": "dam_break",
+   "result": "2D snapped only: front -8.6 %",
+   "action": "new slab pair, cut and snapped, a/20"
+  },
+  {
+   "kind": "supersonic ramp",
+   "case": "ramp_mach2",
+   "result": "cut -0.0 %, snapped pass",
+   "action": "run again h020 and a cut twin: 1 min"
+  },
+  {
+   "kind": "nozzle, shock",
+   "case": "nozzle_shock",
+   "result": "cut -0.3 %, snapped pass",
+   "action": "run again h010, h010_cut_m20: 1 min"
+  },
+  {
+   "kind": "nozzle, subsonic",
+   "case": "nozzle_subsonic",
+   "result": "cut -0.5 %, snapped pass",
+   "action": "run again h010, h010_cut: 1 min"
+  },
+  {
+   "kind": "blunt body",
+   "case": "sphere_mach3",
+   "result": "cut and snapped pass (stand-off +5.5 %)",
+   "action": "link; the new run is number 13 of the cool list"
+  },
+  {
+   "kind": "separation, RAS",
+   "case": "backward_step",
+   "result": "2D snapped only; passes",
+   "action": "link (40 min)"
+  },
+  {
+   "kind": "turbulent plate, RAS",
+   "case": "tmr_flat_plate",
+   "result": "2D snapped only; passes with the first cell at y+ 0.2",
+   "action": "link (50 min)"
+  },
+  {
+   "kind": "transonic, viscous",
+   "case": "sajben_diffuser",
+   "result": "cut with offset layers passes",
+   "action": "link (15 to 200 min)"
+  },
+  {
+   "kind": "airfoil",
+   "case": "naca0012_*",
+   "result": "cut with offset layers; passes at chosen angles",
+   "action": "link"
+  },
+  {
+   "kind": "turbomachine",
+   "case": "rotor37",
+   "result": "cut with offset layers; passes near choke",
+   "action": "link to its own repository"
+  },
+  {
+   "kind": "turbulent pipe",
+   "case": "pipe_turbulent",
+   "result": "MISS (centre speed -6 %); friction -2.4 %",
+   "action": "new: pipe_turbulent_models"
+  },
+  {
+   "kind": "bump",
+   "case": "tmr_bump",
+   "result": "MISS",
+   "action": "not repeated; say so with a link"
+  },
+  {
+   "kind": "cone at Mach 2, floating body, fluidised bed, spinning-cylinder vortices, fins",
+   "case": "cool list, numbers 14, 1, 8, 6, 12",
+   "result": "-",
+   "action": "taken from there, not planned here"
+  },
+  {
+   "kind": "marine propeller",
+   "case": "propeller; VP1304 repository",
+   "result": "old one MISS; VP1304 validated at J 1.2 in December",
+   "action": "link (private repository)"
+  }
+ ],
+ "notPlanned": [
+  {
+   "what": "kOmegaSSTDES, SpalartAllmarasDDES",
+   "why": "a small case that says something about DES does not exist: cylinder Re 3900 needs about 0.5 M cells and an hour or more. Offered as a long extra."
+  },
+  {
+   "what": "laminar flame speed, counter-flow flame, Sandia D",
+   "why": "reference needs a 1D flame program (Cantera is not installed) or a big case; reactor_0d and closed_flame stand in."
+  },
+  {
+   "what": "multiphaseEuler nucleation, titania, condensation (CONAN)",
+   "why": "tutorials with measured data exist in OpenFOAM 14; follow-up once the module is in the GUI."
+  },
+  {
+   "what": "rotorDisk, propellerDisk, heat exchangers, fans",
+   "why": "variants of the momentum/heat sources; actuator_disk stands for them."
+  },
+  {
+   "what": "mdFoam, mdEquilibrationFoam",
+   "why": "molecular dynamics: no mesh question."
+  },
+  {
+   "what": "financialFoam, laplacianFoam",
+   "why": "option prices are not physics; laplacianFoam is sphere_cooling without the thermophysics."
+  },
+  {
+   "what": "shallowWaterFoam",
+   "why": "2D only, one cell; a dam break on it (Ritter) could follow."
+  },
+  {
+   "what": "adjointShapeOptimisationFoam",
+   "why": "optimisation, no reference."
+  },
+  {
+   "what": "movingMesh, functions modules",
+   "why": "helpers of others: used inside oscillating_cylinder and pipe_scalar_age."
+  }
+ ]
+}

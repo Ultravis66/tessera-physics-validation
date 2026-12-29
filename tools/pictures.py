@@ -1,0 +1,96 @@
+"""Pictures of one run: the cells near the body (mesh) and the flow on a plane (flow), from the GUI's own field reader.
+
+spec['view'] = {field, label, normal, u, origin, whole: [u0, u1, v0, v1], detail: [u0, u1, v0, v1], range: [lo, hi],
+                time, log: False}; whatever is missing is taken from the mesh."""
+from pathlib import Path
+
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.collections import LineCollection  # noqa: E402
+from matplotlib.tri import Triangulation  # noqa: E402
+
+UNITS = {'U': 'm/s', 'U:x': 'm/s', 'U:y': 'm/s', 'p': 'Pa', 'T': 'K', 'Ma': '-', 'k': 'm2/s2'}
+NAMES = {'U': 'speed', 'U:x': 'velocity x', 'U:y': 'velocity y', 'p': 'pressure', 'T': 'temperature', 'Ma': 'Mach number'}
+plt.rcParams.update({'font.size': 10, 'axes.titlesize': 10, 'savefig.facecolor': 'white'})
+
+
+def frame(spec, data):
+    n = np.asarray(spec.get('normal', [0, 0, 1]), float)
+    n /= np.linalg.norm(n)
+    u = np.asarray(spec.get('u', [1, 0, 0]), float)
+    u -= (u @ n) * n
+    u /= np.linalg.norm(u)
+    b = np.array(data.grid.GetBounds()).reshape(3, 2)
+    c = b.mean(1) + 0.0137 * n * (b[:, 1] - b[:, 0])
+    return n, u, np.cross(n, u), np.asarray(spec.get('origin') or c, float), b
+
+
+def segments(case, o, n, u, v, box):
+    """(inner, wall) edges of the cells the plane cuts, inside the box."""
+    from layer_report import Mesh
+    from mesh_slice import cut_polys
+    m = Mesh(str(case))
+    s = max(box[1] - box[0], box[3] - box[2])
+    c = m.fCentre
+    cu, cv = c @ u, c @ v
+    near = (np.abs((c - o) @ n) < s) & (cu > box[0] - s) & (cu < box[1] + s) & (cv > box[2] - s) & (cv < box[3] + s)
+    wall = np.zeros(m.nFaces, bool)
+    for q in m.patches:
+        if q['type'] == 'wall':
+            wall[q['start']:q['start'] + q['n']] = True
+    ids = np.where(near)[0]
+    shift = np.array([o @ u, o @ v])
+    local = [box[0] - shift[0], box[1] - shift[0], box[2] - shift[1], box[3] - shift[1]]
+    out = []
+    for which in (False, True):
+        q = cut_polys(m.P, [m.face_points(f) for f in ids if wall[f] == which], o, n, u, v, local)
+        out.append([(np.add(a, shift), np.add(b, shift)) for a, b in q])
+    return out
+
+
+def shape(box, width=7.0, lo=2.2, hi=6.0):
+    w, h = box[1] - box[0], box[3] - box[2]
+    return width, min(max(width * 0.88 * h / w, lo), hi) + 0.7
+
+
+def make(ctx, folder, spec):
+    view = dict(spec.get('view') or {})
+    out = {}
+    sub = ctx.at_time(view['time'](ctx.times)) if callable(view.get('time')) else ctx
+    data = sub.data
+    n, u, v, o, b = frame(view, data)
+    pts = np.array([[x, y, z] for x in b[0] for y in b[1] for z in b[2]])
+    whole = view.get('whole') or [(pts @ u).min(), (pts @ u).max(), (pts @ v).min(), (pts @ v).max()]
+    detail = view.get('detail') or whole
+    ax_names = ['xyz'[int(np.argmax(np.abs(w)))] + ' (m)' for w in (u, v)]
+    colour = '#D55E00' if ctx.kind == 'cut' else '#0072B2'
+
+    inner, wall = segments(ctx.case, o, n, u, v, detail)
+    fig, a = plt.subplots(figsize=shape(detail), constrained_layout=True)
+    a.add_collection(LineCollection(inner, colors='0.25', linewidths=0.6))
+    a.add_collection(LineCollection(wall, colors=colour, linewidths=1.8))
+    a.set_xlim(detail[0], detail[1]), a.set_ylim(detail[2], detail[3]), a.set_aspect('equal')
+    a.set_xlabel(ax_names[0]), a.set_ylabel(ax_names[1])
+    out['mesh'] = Path(folder) / 'pictures' / 'mesh.png'
+    out['mesh'].parent.mkdir(exist_ok=True)
+    fig.savefig(out['mesh'], dpi=130)
+    plt.close(fig)
+
+    P, T, cd = sub.plane(o, n, cells=False)
+    fid = view.get('field', 'U')
+    val = np.asarray(sub.values(cd, fid), float)
+    lo, hi = view.get('range') or np.nanpercentile(val, [0.3, 99.7])
+    fig, a = plt.subplots(figsize=shape(whole, lo=1.6), constrained_layout=True)
+    pc = a.tripcolor(Triangulation(P @ u, P @ v, T), val, shading='gouraud', cmap=view.get('cmap', 'viridis'), vmin=lo, vmax=hi, rasterized=True)
+    if view.get('contour') is not None:
+        a.tricontour(Triangulation(P @ u, P @ v, T), val, levels=[view['contour']], colors='white', linewidths=1)
+    a.set_xlim(whole[0], whole[1]), a.set_ylim(whole[2], whole[3]), a.set_aspect('equal' if not view.get('stretch') else 'auto')
+    a.set_xlabel(ax_names[0]), a.set_ylabel(ax_names[1])
+    fig.colorbar(pc, ax=a, orientation='horizontal' if whole[1] - whole[0] > 1.6 * (whole[3] - whole[2]) else 'vertical', shrink=0.8, aspect=40,
+                 label='%s (%s)' % (view.get('label') or NAMES.get(fid, fid), view.get('unit') or UNITS.get(fid, '-')))
+    out['flow'] = Path(folder) / 'pictures' / 'flow.png'
+    fig.savefig(out['flow'], dpi=130)
+    plt.close(fig)
+    return {k: str(f) for k, f in out.items()}

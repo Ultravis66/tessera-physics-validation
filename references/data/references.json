@@ -1,0 +1,290 @@
+{
+ "pipe_laminar": {
+  "D": 0.02,
+  "U_mean": 0.005019034,
+  "dpdx": 0.4023258,
+  "u_max": 0.01003807
+ },
+ "couette_annulus": {
+  "torque_per_m": 0.1047198,
+  "u_theta_mid(r=0.75)": 0.1944444,
+  "Re_gap": 10.0,
+  "rpm": 9.549297
+ },
+ "womersley_pipe": {
+  "R": 0.01,
+  "nu": 1e-05,
+  "alpha": 4.0,
+  "period_s": 3.926991,
+  "K_m_s2": 0.02,
+  "u_centre_amplitude": 0.01540097,
+  "u_centre_phase_deg": -80.94801,
+  "Q_amplitude": 2.773232e-06,
+  "Q_phase_deg": -65.56827
+ },
+ "taylor_green_2d": {
+  "E(2.5)/E(0)": 0.3727078,
+  "decay_rate_of_E": 0.3947842
+ },
+ "pipe_power_law": {
+  "n": 0.5,
+  "k": 0.001,
+  "R": 0.01,
+  "K_m_s2": 1.414214,
+  "u_mean": 0.1,
+  "u_max/u_mean": 1.666667,
+  "Re_MetznerReed": 11.31371
+ },
+ "pipe_oldroyd": {
+  "R": 0.01,
+  "nu_solvent": 0.0001,
+  "nu_polymer": 0.0009,
+  "lambda": 0.1,
+  "K_m_s2": 0.8,
+  "u_centre_steady": 0.02,
+  "overshoot_u_max/u_steady": 2.50518,
+  "t_of_overshoot": 0.08
+ },
+ "pipe_brinkman": {
+  "d_1/m2": 250000.0,
+  "K_m_s2": 0.03890162,
+  "u_max/u_mean": 1.49894,
+  "dpdx_ratio_to_empty_pipe": 4.862703
+ },
+ "graetz": {
+  "lambda0": 2.704364,
+  "Nu_fixed_T": 3.656793,
+  "Nu_fixed_flux": 4.363636,
+  "theta_bulk(z=0.1)": 0.3952988,
+  "Nu(z=0.1)": 3.709988,
+  "theta_bulk(z=0.4)": 0.04411431
+ },
+ "oscillating_cylinder": {
+  "Ca": 2.424145,
+  "Ca_inviscid": 1.666667,
+  "damping_N_s_per_m2": 65.84433,
+  "force_amplitude_N_per_m": 1.715944,
+  "phase_ahead_of_velocity_deg": 61.17097
+ },
+ "spring_cylinder": {
+  "mass_per_m": 15.70796,
+  "stiffness_per_m": 1395.282,
+  "f_in_vacuum": 1.5,
+  "f_damped": 0.990043,
+  "decay_per_cycle": 0.3798942,
+  "log_decrement": 0.9678624
+ },
+ "cht_pipe": {
+  "dT_outer_wall_minus_bulk": 14.67573,
+  "dT_solid": 6.081977,
+  "q_inner": 1500.0
+ },
+ "sphere_cooling": {
+  "h": 324.0,
+  "t(Fo=1)": 617.284,
+  "theta_centre(Fo=1)": 0.107977,
+  "theta_surface(Fo=1)": 0.06874032
+ },
+ "radiation": {
+  "cylinders_W_per_m": 6218.708,
+  "spheres_W": 1341.29
+ },
+ "stefan_melting": {
+  "Ste": 0.5,
+  "lambda": 0.4647859,
+  "front_m(1000 s)": 0.01111051
+ },
+ "viscous_heating": {
+  "T_max_minus_Twall": 3.970598,
+  "r_of_max": 0.010925,
+  "heat_W_per_m": 164.5052
+ },
+ "joule_wire": {
+  "q_W_m3": 4000000.0,
+  "T_axis_minus_Tsurface": 0.2,
+  "current_A": 25.13274
+ },
+ "sod_tube": {
+  "t_s": 0.0006,
+  "p_star": 30313.02,
+  "u_star": 293.2863,
+  "rho3": 0.4263194,
+  "rho4": 0.2655737,
+  "shock_speed": 554.0803,
+  "TL": 348.3087,
+  "TR": 278.647
+ },
+ "wedge": {
+  "M5_15deg_angle": 24.32171,
+  "M5_15deg_p2/p1": 4.780827,
+  "M5_15deg_rho2/rho1": 2.753496,
+  "M5_15deg_M2": 3.50405,
+  "M5_15deg_T2/T1": 1.736275
+ },
+ "prandtl_meyer": {
+  "M1": 2,
+  "turn_deg": 15,
+  "M2": 2.598446,
+  "p2/p1": 0.3930678,
+  "T2/T1": 0.7658321,
+  "fan_first_deg": 30.0,
+  "fan_last_deg": 7.63414
+ },
+ "cone": {
+  "M1": 2.0,
+  "half_angle_deg": 15,
+  "shock_angle_deg": 33.9147,
+  "M_surface": 1.706868,
+  "p_surface/p1": 1.566293,
+  "Cp_surface": 0.2022475,
+  "p_behind_shock/p1": 1.286147
+ },
+ "acoustic_cavity": {
+  "radius": 0.1,
+  "c": 340.3229,
+  "f01_Hz": 2075.408,
+  "f02_Hz": 3799.927
+ },
+ "sloshing_cylinder": {
+  "R": 0.1,
+  "depth": 0.1,
+  "f1_Hz": 2.0858,
+  "period_s": 0.4794324
+ },
+ "capillary_rise": {
+  "mean_height_m(from the force on the wall line)": 0.01012159,
+  "lowest_point_m": 0.009926331
+ },
+ "droplet": {
+  "dp_sphere_Pa": 70.0,
+  "f_n2_Hz": 42.12951
+ },
+ "wave": {
+  "period": 1.2,
+  "depth": 0.4,
+  "wavelength_m": 1.936248,
+  "phase_speed": 1.61354
+ },
+ "minnaert": {
+  "R": 0.01,
+  "outer_radius": 0.05,
+  "f_Hz(p fixed at the outer sphere)": 367.0778,
+  "f_Hz(endless liquid)": 328.3243
+ },
+ "nurick": {
+  "Cd(P1=2.5 bar)": 0.7818061,
+  "Cd(P1=5 bar)": 0.6864459,
+  "Cd(P1=10 bar)": 0.6505749
+ },
+ "liquid_lens": {
+  "lens_length_equal_tensions": 0.4154916
+ },
+ "drift_settling": {
+  "alpha0": 0.1,
+  "interface_speed_m_s": 0.0005735976
+ },
+ "bubble_column": {
+  "gas_holdup": 0.0350039,
+  "slip_speed": 0.2856825,
+  "Re_bubble": 853.7971
+ },
+ "fluidised_bed": {
+  "u_mf(Ergun)": 0.2485207,
+  "dp_weight_Pa": 1421.767,
+  "dp_Ergun_at_half_umf": 660.1151
+ },
+ "coalescence": {
+  "N/N0(20 s)": 0.5
+ },
+ "floating": {
+  "cylinder_draft/R(density ratio 0.3)": 0.6803085,
+  "sphere_draft/R(density ratio 0.3)": 0.726515
+ },
+ "settling_particle": {
+  "u_terminal(drag law of OpenFOAM)": 0.007205667,
+  "u_terminal(Schiller-Naumann)": 0.007290587,
+  "u_Stokes": 0.008168473,
+  "Re": 0.717834
+ },
+ "dsmc_sphere": {
+  "speed_ratio": 5.0,
+  "Cd_free_molecular_diffuse(Tw=Tinf)": 2.315527,
+  "Cd_specular": 2.0792
+ },
+ "falling_film": {
+  "Gamma_kg_m_s": 0.02,
+  "thickness_m": 0.0001832195,
+  "u_mean": 0.1093555,
+  "Re_4G/mu": 79.84032
+ },
+ "reactor": {
+  "ignition_delay_s(steepest T)": 0.0461,
+  "T_end": 2100.0
+ },
+ "species_tube": {
+  "Y(x=0,60 s)": 0.6947651
+ },
+ "closed_flame": {
+  "p_end/p0": 9.4,
+  "time_to_burn_s": 0.06014502
+ },
+ "lame_cylinder": {
+  "sigma_theta_inner": 16666670.0,
+  "sigma_theta_outer": 6666667.0,
+  "u_r_inner(plane strain)": 9.533333e-06
+ },
+ "plate_hole": {
+  "K_endless_plate": 3.0,
+  "K_gross(d/W=0.1, Heywood)": 3.032222
+ },
+ "thermal_cylinder": {
+  "sigma_theta_inner(inside hotter by 100 K)": -209823700.0,
+  "sigma_theta_outer": 133033400.0
+ },
+ "coax_field": {
+  "E_inner": 62133.49,
+  "phi(r=0.02)/V": 0.5693234,
+  "charge_per_m": 3.456642e-08
+ },
+ "hartmann": {
+  "Ha": 20.0,
+  "u_centre/u_mean": 1.052632
+ },
+ "actuator_disk": {
+  "a(1 - Cp/Ct)": 0.1,
+  "u_disk/U": 0.9,
+  "u_wake/U": 0.8,
+  "Ct": 0.36
+ },
+ "abl": {
+  "U(10 m)": 5.670379,
+  "k": 0.5333333
+ },
+ "comfort": {
+  "PMV,PPD (22, 22, 0.1, 60, 1.2, 0.5)": [
+   -0.753,
+   16.9
+  ],
+  "PMV,PPD (27, 27, 0.1, 60, 1.2, 0.5)": [
+   0.764,
+   17.3
+  ],
+  "PMV,PPD (27, 27, 0.3, 60, 1.2, 0.5)": [
+   0.433,
+   8.9
+  ],
+  "PMV,PPD (23.5, 25.5, 0.1, 60, 1.2, 0.5)": [
+   -0.014,
+   5.0
+  ],
+  "PMV,PPD (23.5, 25.5, 0.3, 60, 1.2, 0.5)": [
+   -0.556,
+   11.5
+  ]
+ },
+ "wet_bulb": {
+  "T_drop(constant properties)": 297.772,
+  "K_m2_s(d^2 law)": 4.874616e-09,
+  "life_of_100um_s": 2.051444
+ }
+}

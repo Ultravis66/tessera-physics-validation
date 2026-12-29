@@ -1,0 +1,236 @@
+"""Figures and pages from the saved results: cases/<case>/results/*.json -> figure.png, README.md, the main README, MEMORY.md."""
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt  # noqa: E402
+
+import physics as PH  # noqa: E402
+
+ROOT = PH.ROOT
+STYLE = {'cut': dict(color='#D55E00', ls='--', marker='s', mfc='none', label='cut cells'),
+         'snapped': dict(color='#0072B2', ls='-', marker='o', mfc='none', label='snapped')}
+SIGN = {'PASS': 'pass', 'MISS': '**miss**', 'BADMESH': '**bad mesh**', 'ERROR': '**failed**', 'INFO': 'info', None: '-'}
+
+
+def results(name):
+    """{(variant, kind): result}, in the order of the case's variants."""
+    mod = PH.load_case(name)
+    out = {}
+    for v in mod.VARIANTS + getattr(mod, 'EXTRA', []):
+        for k in ('snapped', 'cut'):
+            f = ROOT / 'cases' / name / 'results' / (PH.run_name(v, k) + '.json')
+            if f.is_file():
+                out[(v, k)] = json.loads(f.read_text())
+    return out
+
+
+def reference(ax, x, y, points=False, label='reference'):
+    """The reference: a thin black line, or open black markers for measured or tabulated points."""
+    if points:
+        ax.plot(x, y, 'k', ls='none', marker='D', mfc='none', ms=5, label=label, zorder=5)
+    else:
+        ax.plot(x, y, 'k-', lw=1.2, label=label, zorder=1)
+
+
+def curve(ax, r, name, kind, every=None, label=None, **kw):
+    c = r['curves'].get(name)
+    if not c:
+        return
+    s = dict(STYLE[kind], lw=1.6, ms=5, markevery=every or max(1, len(c['x']) // 14))
+    s.update(kw)
+    if label:
+        s['label'] = label
+    ax.plot(c['x'], c['y'], **s)
+
+
+def figure(name):
+    mod, res = PH.load_case(name), results(name)
+    if not res or not hasattr(mod, 'figure'):
+        return
+    n = getattr(mod, 'PANELS', 1)
+    fig, ax = plt.subplots(1, n, figsize=(7 if n == 1 else 7.4, 4.2 if n == 1 else 3.9), constrained_layout=True)
+    mod.figure(ax, res)
+    for a in (ax if n > 1 else [ax]):
+        a.grid(color='#e4e3dc', lw=0.6)
+        a.spines[['top', 'right']].set_visible(False)
+    fig.savefig(ROOT / 'cases' / name / 'figure.png', dpi=130)
+    plt.close(fig)
+
+
+def num(x, digits=4):
+    return '-' if x is None else '%.*g' % (digits, x)
+
+
+def err(q):
+    if q.get('error') is None:
+        return '-'
+    return '%+.2f %%' % (100 * q['error']) if q['errorAs'] == 'relative' else '%+.2g %s' % (q['error'], '' if q['unit'] in ('-', '') else q['unit'])
+
+
+def tol(q):
+    if q.get('tolerance') is None:
+        return '-'
+    return '%g %%' % (100 * q['tolerance']) if q['errorAs'] == 'relative' else '%g %s' % (q['tolerance'], '' if q['unit'] in ('-', '') else q['unit'])
+
+
+def flagged(q):
+    return err(q) + ('' if q['pass'] is not False else ' **miss**')
+
+
+def table(head, rows):
+    return ['| ' + ' | '.join(head) + ' |', '| ' + ' | '.join('---' for _ in head) + ' |'] + ['| ' + ' | '.join(str(x) for x in r) + ' |' for r in rows] + ['']
+
+
+def memory_text(m):
+    if not m or m.get('verdict') in (None, 'too short'):
+        return 'too short' if m else '-'
+    return '%s (%+.2g MB per 100 steps)' % (m['verdict'], m['slopeMBper100Steps'])
+
+
+def case_page(name):
+    mod, res = PH.load_case(name), results(name)
+    plan = PH.PLAN[getattr(mod, 'PLAN_ID', name)]
+    here = ROOT / 'cases' / name
+    L = ['# ' + mod.TITLE, '', mod.ABOUT.strip(), '', '[All cases](../../README.md)', '', '## Result', '']
+    for v in [x for x in mod.VARIANTS + getattr(mod, 'EXTRA', []) if any(k[0] == x for k in res)]:
+        s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
+        if v != 'main':
+            L += ['**%s**: %s' % (v, getattr(mod, 'VARIANT_TEXT', {}).get(v, '')), '']
+        names = []
+        for r in (s, c):
+            names += [q['name'] for q in (r or {}).get('comparison', []) if q['name'] not in names]
+        rows = []
+        for q in names:
+            a = next((x for x in (s or {}).get('comparison', []) if x['name'] == q), None)
+            b = next((x for x in (c or {}).get('comparison', []) if x['name'] == q), None)
+            w = a or b
+            ref = num(w['reference'], 5) if isinstance(w['reference'], (int, float)) else str(w['reference'])
+            rows.append([q.replace('|', '/'), ref, w['unit'] or '-'] + sum([[num(x['value']), flagged(x)] if x else ['-', '-'] for x in (a, b)], []) + [tol(w)])
+        if rows:
+            L += table(['Quantity', 'Reference', 'Unit', 'Snapped', 'Error', 'Cut cells', 'Error', 'Tolerance'], rows)
+        L += table(['Run', 'Status', 'Cells', 'Max. skewness', 'Steps', 'Smallest step', 'Time on', 'Memory', 'Mass balance'],
+                   [[k, SIGN.get(r['status'], r['status']), r.get('cells') or '-', num(r['mesh'].get('maxSkewness'), 3), r['solve'].get('steps', '-'),
+                     '-' if not r['solve'].get('smallestTimeStep') else num(r['solve']['smallestTimeStep'], 2) + ' s',
+                     '-' if not r['solve'] else '%s core%s, %.0f s' % (r['solve']['cores'], 's' if r['solve']['cores'] > 1 else '', r['solve']['seconds']),
+                     memory_text(r['memory']), num(r['conservation'].get('massError'), 2) if 'massError' in r['conservation'] else
+                     (num(r['conservation']['liquidChange'], 2) + ' (liquid)' if 'liquidChange' in r['conservation'] else '-')]
+                    for k, r in (('snapped', s), ('cut', c)) if r])
+        for k, r in (('snapped', s), ('cut', c)):
+            if r and (r.get('note') or r.get('meshRemark')):
+                L += ['- %s: %s' % (k, '; '.join(x for x in (r.get('meshRemark'), r.get('note')) if x)), '']
+            for text, value in ((r or {}).get('more') or {}).items():
+                L += ['- %s, %s: %s' % (k, text, value), '']
+    if (here / 'figure.png').is_file():
+        L += ['![results against the reference](figure.png)', '', getattr(mod, 'FIGURE', ''), '']
+    if getattr(mod, 'NOTES', '').strip():
+        L += ['## What to know', '', mod.NOTES.strip(), '']
+    first = next(iter(res.values()), None)
+    shown = getattr(mod, 'PICTURE_OF', mod.VARIANTS[0])
+    pics = [('mesh', 'snapped'), ('mesh', 'cut'), ('flow', 'snapped'), ('flow', 'cut')]
+    have = [(w, k, '%s_%s.png' % (w, PH.run_name(shown, k))) for w, k in pics]
+    have = [x for x in have if (here / x[2]).is_file()]
+    if have:
+        L += ['## Pictures', '']
+        for w, k, f in have:
+            L += ['%s, %s' % ('Cells near the body' if w == 'mesh' else 'The flow', 'cut cells' if k == 'cut' else 'snapped'), '', '![%s %s](%s)' % (w, k, f), '']
+    L += ['## Set-up', '']
+    rows = [['Physics', plan['physics']], ['Solver module', ', '.join(sorted({r['setup'].get('module') or '' for r in res.values()} - {''})) or plan['module']],
+            ['Mesh', getattr(mod, 'MESH_TEXT', plan['mesh'].get('note', ''))], ['Fluid and model', plan['setup']], ['Boundaries', getattr(mod, 'BOUNDARIES', plan['boundaries'])],
+            ['Start', plan['start']], ['Numerics', getattr(mod, 'NUMERICS', plan['schemes'])], ['End', plan['end']]]
+    L += table(['', ''], [r for r in rows if r[1]])
+    by_hand = sorted({h for r in res.values() for h in r['setup'].get('byHand', [])})
+    L += ['Not possible in the GUI, done by hand: ' + ('; '.join(by_hand) if by_hand else 'nothing.'), '']
+    L += ['## Reference', '', plan['source'], '']
+    if plan.get('toleranceReason'):
+        L += ['Why this tolerance: ' + plan['toleranceReason'], '']
+    if plan.get('dataFile'):
+        L += ['Data: [%s](../../references/data/%s)' % (plan['dataFile'], plan['dataFile']), '']
+    if first:
+        L += ['Run with Tessera %s, mesher %s, OpenFOAM %s. Repeat: `tools/physics.py run %s`. Set-ups without the mesh: `setup/`.' % (
+            first['tessera'], first['mesherBuild'], first['openfoam'], name), '']
+    (here / 'README.md').write_text('\n'.join(L).rstrip() + '\n')
+
+
+def worst(rows):
+    q = [x for x in rows if x.get('error') is not None and x['pass'] is not None]
+    if not q:
+        return '-'
+    w = max(q, key=lambda x: abs(x['error']) / (x['tolerance'] or 1e-9))
+    return '%s (%s)' % (err(w), w['name'])
+
+
+def summary():
+    rows, count = [], {}
+    memory, missing = [], []
+    for name, plan in PH.PLAN.items():
+        if not (ROOT / 'cases' / name / 'case.py').is_file():
+            missing.append(plan)
+    for name in PH.available():
+        mod, res = PH.load_case(name), results(name)
+        plan = PH.PLAN[getattr(mod, 'PLAN_ID', name)]
+        for v in mod.VARIANTS:
+            s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
+            for r in (s, c):
+                if r:
+                    count[r['status']] = count.get(r['status'], 0) + 1
+                    memory.append((r['setup'].get('module') or '-', name, v, r))
+            if not s and not c:
+                continue
+            cell = lambda r, f: f(r) if r else '-'           # noqa: E731
+            text = getattr(mod, 'VARIANT_TEXT', {}).get(v, '')
+            rows.append([getattr(mod, 'PHYSICS', plan['physics']), '[%s](cases/%s/README.md)%s' % (mod.TITLE, name, '' if v == 'main' else ', ' + v),
+                         '%s / %s' % (cell(s, lambda r: r.get('cells') or '-'), cell(c, lambda r: r.get('cells') or '-')),
+                         cell(s, lambda r: worst(r['comparison'])), cell(c, lambda r: worst(r['comparison'])),
+                         '%s / %s' % (cell(s, lambda r: r['memory'].get('verdict', '-')), cell(c, lambda r: r['memory'].get('verdict', '-'))),
+                         '%s / %s' % (cell(s, lambda r: SIGN[r['status']]), cell(c, lambda r: SIGN[r['status']]))])
+    total = sum(count.values())
+    words = {'PASS': 'passed', 'MISS': 'missed the tolerance', 'BADMESH': 'on a mesh that fails its check', 'ERROR': 'did not run through', 'INFO': 'for information'}
+    L = ['# Physics validation of Tessera', '',
+         'Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with '
+         'snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera\'s own GUI, and OpenFOAM Foundation 14 solves them. '
+         'The tolerances in [cases.json](cases.json) were fixed before the first run. A miss stays in the table and the page of the case says why.', '',
+         '**%d runs of %d cases: %s.**' % (total, len({r[1].split(']')[0] for r in rows}), ', '.join('%d %s' % (count[k], w) for k, w in words.items() if count.get(k))), '',
+         '## Results', '',
+         'The error shown is the one closest to (or furthest over) its tolerance; every compared number is on the page of the case. Two values: snapped / cut cells.', '']
+    L += table(['Physics', 'Case', 'Cells', 'Error snapped', 'Error cut cells', 'Memory', 'Status'], rows)
+    L += ['## How to repeat', '', '```', 'export TESSERA=/path/to/tessera        # a checkout with its build (build-of14)',
+          'export PHYSICS_RUNS=/path/for/the/runs  # about 1 GB while running, a few MB afterwards',
+          'python3 tools/physics.py run couette_annulus            # one case, both meshes', 'python3 tools/physics.py run couette_annulus wall --kind cut',
+          'python3 tools/physics.py all --jobs 4                   # every case', 'python3 tools/physics.py report                         # pages from the saved results', '```', '',
+          'Needs OpenFOAM Foundation 14, Python 3 with numpy, scipy, matplotlib and vtk.', '',
+          '## What is where', '', '- `cases/<case>/README.md`: the problem, both runs against the reference, figure, pictures, source',
+          '- `cases/<case>/results/*.json`: everything measured in a run; `setup/*.zip`: the case without its mesh', '- `references/`: the programs and data the references come from',
+          '- [MEMORY.md](MEMORY.md): does the solver\'s memory grow?', '']
+    if missing:
+        L += ['## Planned, not run yet', '', ', '.join('%s (%s)' % (p['title'], p['physics'].split(':')[0].split(';')[0]) for p in missing) + '.', '']
+    (ROOT / 'README.md').write_text('\n'.join(L).rstrip() + '\n')
+    memory_page(memory)
+
+
+def memory_page(rows):
+    L = ['# Memory check', '', 'During every run the resident memory of all solver processes is recorded together with the step number. The slope is a straight line '
+         'through the second half of the run. LEAK? means: more than 1 MB per 100 steps, more than 5 % growth over that part, and still growing in its last quarter. '
+         'Runs under 200 steps get no verdict.', '', '## Per solver module', '']
+    groups = {}
+    for module, name, v, r in rows:
+        if r['memory'].get('slopeMBper100Steps') is not None:
+            groups.setdefault(module, []).append((r['memory']['slopeMBper100Steps'], r['memory']['steps'], name, v, r['kind'], r['memory']['verdict']))
+    L += table(['Module', 'Runs with a verdict', 'Longest run (steps)', 'Largest slope (MB per 100 steps)', 'in', 'Verdict'],
+               [[m, len(g), max(x[1] for x in g), '%+.3g' % max(g)[0], '%s %s %s' % tuple(max(g)[2:5]), 'LEAK?' if any(x[5] != 'steady' for x in g) else 'steady'] for m, g in sorted(groups.items())])
+    L += ['## Every run', '']
+    L += table(['Module', 'Case', 'Mesh', 'Steps', 'Start MB', 'End MB', 'Slope (MB per 100 steps)', 'Verdict'],
+               [[m, name + ('' if v == 'main' else ' ' + v), r['kind'], r['memory'].get('steps', '-'), num(r['memory'].get('startMB')), num(r['memory'].get('endMB')),
+                 num(r['memory'].get('slopeMBper100Steps'), 2), r['memory'].get('verdict', '-')] for m, name, v, r in sorted(rows, key=lambda x: x[:3])])
+    (ROOT / 'MEMORY.md').write_text('\n'.join(L).rstrip() + '\n')
+
+
+def main(what, names):
+    for n in names:
+        if what == 'figures':
+            figure(n)
+        else:
+            case_page(n)
+    if what == 'report':
+        summary()

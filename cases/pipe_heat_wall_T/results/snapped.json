@@ -1,0 +1,224 @@
+{
+ "case": "pipe_heat_wall_T",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-29 02:03",
+ "tessera": "66e8578e",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 17964,
+  "maxSkewness": 0.3329272165359066,
+  "maxNonOrthogonality": 4.755365020030156,
+  "status": "PASS cells=17964 maxSkew=0.33292721653590662 maxNonOrtho=4.7553650200301556",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 35928,
+   "maxSkewness": 0.07120756573174775,
+   "maxNonOrthogonality": 3.620594513552354
+  },
+  "flatten": {
+   "kind": "round",
+   "cells": 17964,
+   "faces": 71874,
+   "points": 36963,
+   "removedPoints": 0,
+   "joinedCells": 0,
+   "splitCells": 0,
+   "patches": {
+    "inlet": 18,
+    "outlet": 18,
+    "runin": 199,
+    "wall": 799,
+    "front": 17964,
+    "back": 17964
+   },
+   "droppedPatches": [
+    "axis"
+   ],
+   "angle": 2.0
+  },
+  "seconds": 12.5
+ },
+ "setup": {
+  "byHand": [
+   "one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI"
+  ],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+ },
+ "solve": {
+  "cores": 2,
+  "steps": 1181,
+  "seconds": 64.1,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: Tout (average temperature on outlet), 0.000346 %; iteration 1179)",
+  "lastResiduals": {
+   "U": 0.017633053,
+   "e": 3.4587467e-12,
+   "p": 1.1029449e-05
+  }
+ },
+ "memory": {
+  "startMB": 334.6,
+  "endMB": 331.2,
+  "peakMB": 346.2,
+  "slopeMBper100Steps": 0.235,
+  "verdict": "steady",
+  "steps": 1179,
+  "growthPercent": -1.13
+ },
+ "conservation": {
+  "massError": 0.0
+ },
+ "comparison": [
+  {
+   "name": "Nu_developed",
+   "value": 3.7248968556514037,
+   "reference": 3.656793,
+   "unit": "-",
+   "tolerance": 0.02,
+   "errorAs": "relative",
+   "error": 0.018623929670452705,
+   "pass": true
+  },
+  {
+   "name": "theta_bulk(z=0.1)",
+   "value": 0.3892647635042977,
+   "reference": 0.3952988,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.015264494847194913,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "theta": {
+   "x": [
+    0.002,
+    0.004,
+    0.006,
+    0.008,
+    0.01,
+    0.012,
+    0.014,
+    0.016,
+    0.018,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.31,
+    0.32,
+    0.33,
+    0.34,
+    0.35,
+    0.36,
+    0.37,
+    0.38,
+    0.39
+   ],
+   "y": [
+    0.940584,
+    0.899949,
+    0.873706,
+    0.853169,
+    0.829975,
+    0.815236,
+    0.792666,
+    0.77995,
+    0.759909,
+    0.744993,
+    0.680918,
+    0.622373,
+    0.573192,
+    0.527873,
+    0.489987,
+    0.452679,
+    0.419566,
+    0.389265,
+    0.359935,
+    0.335149,
+    0.310498,
+    0.288555,
+    0.266907,
+    0.247603,
+    0.230665,
+    0.214092,
+    0.197973,
+    0.18434,
+    0.171084,
+    0.158313,
+    0.147494,
+    0.136395,
+    0.127075,
+    0.117658,
+    0.109484,
+    0.101623,
+    0.0939769,
+    0.0875144,
+    0.0812705,
+    0.0751544,
+    0.0699268,
+    0.0649921,
+    0.0601022,
+    0.05591,
+    0.0519753,
+    0.0480647,
+    0.0446138
+   ]
+  }
+ },
+ "form": "round",
+ "description": "",
+ "cells": 17964,
+ "peakDiskGB": 0.011,
+ "values": {
+  "Nu_developed": 3.7248968556514037,
+  "theta_bulk(z=0.1)": 0.3892647635042977
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs/pipe_heat_wall_T/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs/pipe_heat_wall_T/snapped/pictures/flow.png"
+ },
+ "minutes": 1.33
+}

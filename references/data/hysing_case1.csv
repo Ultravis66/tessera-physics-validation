@@ -1,0 +1,9 @@
+quantity,value,time_s,group,where
+circularity_min,0.9013,1.9041,TP2D 1/h=320,Table V
+circularity_min,0.9013,1.9000,MooNMD 900 dofs on the interface,Table XI
+rise_velocity_max,0.2417,0.9213,TP2D 1/h=320,Table V
+rise_velocity_max,0.2417,0.9239,MooNMD 900 dofs on the interface,Table XI
+rise_velocity_max,0.2421,0.9313,FreeLIFE finest,Table VIII
+centre_of_mass_y,1.0813,3,TP2D 1/h=320,Table V
+centre_of_mass_y,1.0817,3,MooNMD 900 dofs on the interface,Table XI
+centre_of_mass_y,1.0799,3,FreeLIFE finest,Table VIII
