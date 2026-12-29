@@ -9,13 +9,13 @@ ABOUT = '''Methane streams out of a thin tube into air and burns where the two m
 to the Reynolds number of the gas. Without gravity the flame is half as long again.'''
 VARIANTS = ['nogravity', 'gravity']
 VARIANT_TEXT = {'nogravity': 'no gravity', 'gravity': 'normal gravity, flame upwards'}
-MESH_TEXT = 'wedge one cell thick; tube 2 mm wide inside, 0.3 mm wall, sticking up 5 mm; domain 30 mm in radius, 60 mm above the tube; cells 0.125 mm around the flame, 1 mm far away'
+MESH_TEXT = 'wedge one cell thick; tube 2 mm wide inside, 0.3 mm wall, sticking up 5 mm; domain 30 mm in radius, 60 mm above the tube; cells 0.2 mm around the flame, 0.1 mm at the lip of the tube, 1.6 mm far away'
 NOTES = 'With gravity: ' + A.NOTE[0].lower() + A.NOTE[1:]
 FIGURE = 'Mixture fraction along the axis. Where it falls to 0.055 the flame ends. Dotted: measured lengths.'
 D, RE, NU, ZST = 0.002, 50.0, 1.70e-5, 0.055
 U = RE * NU / D
 LAW = {'nogravity': 0.192, 'gravity': 0.129}
-END = 0.30
+END = 0.60
 
 
 def spec(variant, kind):
@@ -29,16 +29,17 @@ def spec(variant, kind):
     grav = [(p + 'gravityOn', True), (p + 'gravity', [-9.81, 0, 0])] if variant == 'gravity' else []
     return {'form': 'round', 'flatten': {'angle': 2.0}, 'ops': [['add_outline', dict(rows=rows, thickness=0.004)]],
             'types': dict(M.SIDES, axis='symmetryPlane', fuel='patch', air='patch', top='patch', side='patch', tube='wall'),
-            'mesh': {'maxCellSize': 0.001, 'objectRefinements': {'flame': box(0.000125, 0.028, 0.006), 'round': box(0.00025, 0.04, 0.010)}},
+            'mesh': {'maxCellSize': 0.0016, 'objectRefinements': {'flame': box(0.0002, 0.030, 0.008), 'round': box(0.0004, 0.045, 0.012),
+                                                                      'lip': {'type': 'box', 'cellSize': 0.0001, 'centre': [0, 0, 0.002], 'lengthX': 0.002, 'lengthY': 0.0032, 'lengthZ': 0.02}}},
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
-            'setup': [('physics.flow', 'compressible')] + [('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('role', 'totalPressureInlet'), ('direction', 'normal'))] + [('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 298.0), ('initial.p', 101325.0), ('initial.U', [0.05, 0, 0])] + grav + [
+            'setup': [('physics.flow', 'compressible')] + [('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('role', 'pressureOutlet'), ('backflow', 'allow'))] + [('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 298.0), ('initial.p', 101325.0), ('initial.U', [0.05, 0, 0])] + grav + [
                       (p + 'mix', 'air 1'), (p + 'chemistry', 'list'), (p + 'combustion', 'laminar'), ('numerics.outerCorrectors', 2),
                       ('run.endTime', END), ('run.deltaT', 2e-6), ('run.maxCo', 0.4), ('run.writeInterval', END / 3)],
             'requests': [('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'CO2'}), ('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'H2O'}),
                          ('solve/rows', {'module': 'species', 'list': 'reactions', 'action': 'add', 'kind': 'CH4'}),
                          s('boundaries.fuel.role', 'velocityInlet'), s('boundaries.fuel.speed', U), s('boundaries.fuel.T', 298.0), s('boundaries.fuel.mix', 'CH4 1'), s('boundaries.fuel.profile', 'laminar'),
                          s('boundaries.air.role', 'velocityInlet'), s('boundaries.air.speed', 0.05), s('boundaries.air.T', 298.0), s('boundaries.air.mix', 'air 1')] +
-                        [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('p0', 101325.0), ('T0', 298.0), ('mix', 'air 1'))] + [
+                        [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('p', 101325.0), ('T', 298.0), ('mix', 'air 1'))] + [
                          ('solve/rows', {'module': 'species', 'list': 'zones', 'action': 'add', 'kind': 'zone'}),
                          ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})],
             'view': {'field': 'T', 'origin': [0, 0, 0], 'cmap': 'inferno', 'whole': [-0.005, 0.045, 0, 0.012], 'detail': [-0.004, 0.003, 0, 0.004]}}
