@@ -11,9 +11,9 @@ During every run the resident memory of all solver processes is recorded togethe
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
 | fluid | 28 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
-| incompressibleFluid | 58 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
+| incompressibleFluid | 72 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 5 | 20002 | +0.009 | liquid_lens coarse cut | steady |
-| incompressibleVoF | 16 | 81005 | +0.851 | droplet_pressure main snapped | steady |
+| incompressibleVoF | 16 | 81005 | +0.078 | rising_bubble main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 5 | 2473 | +0.041 | species_tube main cut | steady |
 | multiphaseEuler | 10 | 14408 | +0.067 | packed_bed_dp still cut | steady |
@@ -135,7 +135,21 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | taylor_green_2d h20 | cut | 1250 | 134.1 | 133.8 | 0.018 | steady |
 | incompressibleFluid | taylor_green_2d loops | snapped | 1250 | 133.7 | 133.9 | 0.073 | steady |
 | incompressibleFluid | taylor_green_2d loops | cut | 1237 | 133.7 | 134.5 | 0.039 | steady |
+| incompressibleFluid | tgv_re1600 Smagorinsky_32 | snapped | 1199 | 637.8 | 634.4 | -0.075 | steady |
+| incompressibleFluid | tgv_re1600 Smagorinsky_32 | cut | 1195 | 640.4 | 634 | -1.1 | steady |
+| incompressibleFluid | tgv_re1600 WALE | snapped | 1200 | 1559 | 1539 | -0.4 | steady |
 | incompressibleFluid | tgv_re1600 WALE | cut | 1199 | 1587 | 1558 | -1.6 | steady |
+| incompressibleFluid | tgv_re1600 WALE_32 | snapped | 1191 | 641.1 | 636.5 | -1.4 | steady |
+| incompressibleFluid | tgv_re1600 WALE_32 | cut | 1194 | 643.3 | 636 | -1.3 | steady |
+| incompressibleFluid | tgv_re1600 WALE_32_linear | snapped | 1192 | 634.1 | 633.4 | 0.012 | steady |
+| incompressibleFluid | tgv_re1600 WALE_32_linear | cut | 1200 | 640.2 | 635.3 | -0.052 | steady |
+| incompressibleFluid | tgv_re1600 WALE_linear | cut | 1200 | 1547 | 1469 | -1.3 | steady |
+| incompressibleFluid | tgv_re1600 kEqn_32 | snapped | 1197 | 640.2 | 632.6 | -0.22 | steady |
+| incompressibleFluid | tgv_re1600 kEqn_32 | cut | 1194 | 643.2 | 632.8 | -0.23 | steady |
+| incompressibleFluid | tgv_re1600 laminar_32 | snapped | 1192 | 615.7 | 608.6 | -0.67 | steady |
+| incompressibleFluid | tgv_re1600 laminar_32 | cut | 1197 | 620.8 | 616.7 | -0.79 | steady |
+| incompressibleFluid | tgv_re1600 laminar_32_linear | snapped | 1193 | 613.2 | 611.8 | -0.24 | steady |
+| incompressibleFluid | tgv_re1600 laminar_32_linear | cut | 1191 | 616.4 | 612.9 | -0.3 | steady |
 | incompressibleFluid | womersley_pipe long | snapped | 1193 | 530 | 520.7 | -0.85 | steady |
 | incompressibleFluid | womersley_pipe long | cut | 1200 | 538.3 | 541.1 | -0.14 | steady |
 | incompressibleFluid | womersley_pipe | snapped | 1197 | 328.6 | 328.8 | -0.017 | steady |
@@ -149,14 +163,14 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleVoF | capillary_rise fine | cut | 40060 | 159.7 | 163.3 | -0.006 | steady |
 | incompressibleVoF | capillary_rise | snapped | 29893 | 146 | 147.4 | 0.001 | steady |
 | incompressibleVoF | capillary_rise | cut | 81005 | 146 | 146.3 | 0.002 | steady |
-| incompressibleVoF | droplet_pressure | snapped | 316 | 727 | 729.6 | 0.85 | steady |
-| incompressibleVoF | droplet_pressure | cut | 537 | 751.6 | 751 | -3.4 | steady |
+| incompressibleVoF | droplet_pressure | snapped | 315 | 708 | 711.4 | -1.9 | steady |
+| incompressibleVoF | droplet_pressure | cut | 532 | 745.5 | 746 | -0.76 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | snapped | 13617 | 478.1 | 476.3 | -0.034 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | cut | 10028 | 481.5 | 481 | -0.005 | steady |
 | incompressibleVoF | nurick_orifice p5 | snapped | 14148 | 478.4 | 479.2 | 0.019 | steady |
 | incompressibleVoF | nurick_orifice p5 | cut | 10268 | 479.6 | 480.2 | 0.009 | steady |
-| incompressibleVoF | rising_bubble | snapped | 6480 | 695.4 | 689.9 | -0.074 | steady |
-| incompressibleVoF | rising_bubble | cut | 6474 | 692 | 684.5 | -0.071 | steady |
+| incompressibleVoF | rising_bubble | snapped | 6469 | 673.7 | 669.9 | 0.078 | steady |
+| incompressibleVoF | rising_bubble | cut | 6484 | 685.8 | 676 | -0.42 | steady |
 | incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
 | incompressibleVoF | sloshing_cylinder | cut | 1162 | 715.5 | 710.2 | -0.36 | steady |
 | incompressibleVoF | wave_channel | snapped | 1652 | 566.9 | 563.4 | -0.25 | steady |
