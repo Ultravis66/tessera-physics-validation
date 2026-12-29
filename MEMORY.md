@@ -55,8 +55,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | oscillating_cylinder | cut | 1592 | 645.3 | 642 | -0.15 | steady |
 | incompressibleFluid | pipe_brinkman | snapped | 723 | 538.7 | 536.6 | -0.79 | steady |
 | incompressibleFluid | pipe_brinkman | cut | 941 | 539.8 | 536.5 | -1.8 | steady |
-| incompressibleFluid | pipe_scalar_age | snapped | 1500 | 331.1 | 330.4 | 0.054 | steady |
-| incompressibleFluid | pipe_scalar_age | cut | 1496 | 332.4 | 332.1 | -0.11 | steady |
+| incompressibleFluid | pipe_scalar_age | snapped | 1499 | 328.8 | 328.9 | -0.23 | steady |
+| incompressibleFluid | pipe_scalar_age | cut | 1500 | 333.3 | 331.6 | -0.08 | steady |
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | snapped | 974 | 643.8 | 639.3 | -0.083 | steady |
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | cut | 959 | 658.3 | 659.3 | 0.42 | steady |
 | incompressibleFluid | pipe_turbulent_models SpalartAllmaras | snapped | 845 | 641.5 | 642.4 | -0.48 | steady |

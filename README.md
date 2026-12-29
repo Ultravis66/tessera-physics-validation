@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**88 runs of 34 cases: 72 passed, 15 missed the tolerance, 1 did not run through.**
+**88 runs of 34 cases: 73 passed, 14 missed the tolerance, 1 did not run through.**
 
 ## Results
 
@@ -34,7 +34,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | porous medium (Darcy with wall friction) | [Pipe filled with porous matter](cases/pipe_brinkman/README.md) | 61712 / 69597 | -0.18 % (u_max_over_u_mean) | -0.14 % (u_max_over_u_mean) | steady / steady | pass / pass |
 | forced convection, given heat flux | [Heat transfer in a laminar pipe, even heat flux](cases/pipe_heat_flux/README.md) | 14364 / 16589 | +0.68 % (Nu_developed) | -0.20 % (dT_bulk) | steady / steady | pass / pass |
 | forced convection | [Heat transfer in a laminar pipe, wall at a fixed temperature](cases/pipe_heat_wall_T/README.md) | 17964 / 20496 | +1.86 % (Nu_developed) | +1.83 % (Nu_developed) | steady / steady | pass, narrowly / pass, narrowly |
-| passive scalar, residence time | [Dye and age of the water in a laminar pipe](cases/pipe_scalar_age/README.md) | 14364 / 16589 | +0.13 % (Sh_developed) | -83.55 % (mean_age_outlet) | steady / steady | pass / **miss** |
+| passive scalar, residence time | [Dye and age of the water in a laminar pipe](cases/pipe_scalar_age/README.md) | 14364 / 16589 | -0.32 % (mean_age_outlet) | -0.32 % (mean_age_outlet) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kOmegaSST | 19980 / 24012 | -1.84 % (friction_factor) | -0.99 % (friction_factor) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kEpsilon | 19980 / 24012 | -0.00 % (friction_factor) | -0.29 % (friction_factor) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), realizableKE | 19980 / 24012 | -4.17 % (friction_factor) | -4.63 % (friction_factor) | steady / steady | pass / pass, narrowly |
