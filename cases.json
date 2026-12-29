@@ -6653,7 +6653,7 @@
    "boundaries": "water and air come in at 0.80 m/s with the calm level; floor moves along; beach (damping zone) before the outlet; open to the air above",
    "start": "uniform stream, level surface",
    "schemes": "transient, k-omega SST with wall functions",
-   "end": "12 s, mean over the last 3 s",
+   "end": "10 s, mean over the last 4 s (one swing of the tank)",
    "quantities": [
     {
      "name": "wave_length_over_chord",

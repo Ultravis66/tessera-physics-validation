@@ -11,10 +11,17 @@ ABOUT = '''A small wing moves along under calm water and never touches the surfa
 these waves are depends on the speed only.'''
 VARIANTS = ['main']
 MESH_TEXT = 'NACA 0012 of 203 mm chord at 5 degrees, 0.21 m under the surface, 0.175 m above the floor; cells 2.5 mm at the water line, 1.25 mm at the wing, no wall layers'
-FIGURE = 'Height of the water behind the wing (nose of the wing at 0), mean over the last 3 s.'
+FIGURE = 'Height of the water behind the wing (nose of the wing at 0), mean over the last 4 s.'
+NOTES = '''**The water in the tank swings to and fro.** The flow starts at full speed, and that sets off a long wave of about 20 mm between the two ends. It repeats every 4 s and does not die away within the 10 s of the run.
+The waves of the wing (about 13 mm at the first crest) sit on top of it and stand still.
+
+The evaluation was changed after the first result. At first the mean was taken over the last 3 s, of which only three moments had been saved (1 s, a quarter of a swing), and gave 2.012 chords with cut cells. Now it is taken over the last eight half seconds,
+one whole swing, so that the long wave cancels out. Both numbers lie within the tolerance. The runs were planned for 12 s; the one with cut cells reached its time limit at 10 s, so 10 s is now the end for both.
+
+Only the length of the waves is judged, not their height.'''
 C, U, LEVEL, FLOOR, ANGLE = 0.203, 0.80, 0.0, 0.86, 5.0
 H = 1.034 * C                                              # depth of the middle of the wing
-END = 12.0
+END = 10.0
 
 
 def naca(n=80):
@@ -35,7 +42,7 @@ def spec(variant, kind):
     return {'form': 'flat', 'flatten': {'thickness': 0.01}, 'ops': [['add_outline', dict(rows=rows, thickness=0.04)]], 'types': dict(M.SIDES, floor='wall', wing='wall', inlet='patch', outlet='patch', air='patch'),
             'mesh': {'maxCellSize': 0.01, 'localRefinement': {'wing': {'cellSize': 0.00125, 'refinementThickness': 0.006}},
                      'objectRefinements': {'line': box(0.0025, -0.3, 2.0, -0.03, 0.03), 'line2': box(0.005, -1.1, 3.5, -0.04, 0.04), 'wing': box(0.005, -0.1, 0.5, -0.32, 0.0)}},
-            'cores': 14, 'threads': 14, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 75,
             'setup': V.base(1000.0, 1.0e-3, 1.2, 1.8e-5, 0.07, [0, -9.81, 0]) + [('physics.turbulence', 'kOmegaSST'), ('initial.fill', 'level'), ('initial.fillLevel', LEVEL), ('initial.U', [U, 0, 0]), ('initial.intensity', 0.01),
                      ('px.waves.on', True), ('px.waves.current', [U, 0, 0]), ('px.waves.end', 'damping'), ('px.waves.endLength', 1.2),
                      ('boundaries.inlet.role', 'waveInlet'), ('boundaries.outlet.role', 'channelOutlet'), ('boundaries.outlet.outlet', 'mean'), ('boundaries.outlet.speed', U), ('boundaries.air.role', 'atmosphere'),
@@ -58,7 +65,7 @@ def water(ctx, t, x):
 
 def post(ctx):
     x = np.arange(-0.3, 1.9, 0.005)
-    late = [t for t in ctx.times if float(t) >= END - 3 - 1e-9]
+    late = [t for t in ctx.times if (2 * float(t)).is_integer()][-8:]                      # one full swing of the tank (4 s), saved every half second
     all_ = np.array([water(ctx, t, x) for t in late])
     y = np.convolve(np.pad(all_.mean(0), 2, 'edge'), np.ones(5) / 5, 'valid')
 
