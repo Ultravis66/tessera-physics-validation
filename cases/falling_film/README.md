@@ -14,7 +14,7 @@ first; the mesh of the film is one layer of cells drawn out of its wall, so it t
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 10656 | 0.12 | 900 | 0.00012 s | 2 cores, 34 s | steady (+0.064 MB per 100 steps) | -0.00019 |
-| cut | **failed** | 9966 | 4.41 | 24811 | 3.5e-07 s | 2 cores, 746 s | steady (+0.012 MB per 100 steps) | -1 |
+| cut | **failed** | 9966 | 4.41 | 24811 | 3.5e-07 s | 2 cores, 746 s | steady (+0.012 MB per 100 steps) | - |
 
 - snapped, thinnest and thickest cell away from the rims (mm): 0.1828, 0.1836
 

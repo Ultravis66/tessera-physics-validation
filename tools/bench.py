@@ -659,7 +659,8 @@ def conservation(case):
             w = a[a[:, 0] >= 0.5 * (a[0, 0] + a[-1, 0])]
             ends.append(float(np.trapz(w[:, 1], w[:, 0]) / (w[-1, 0] - w[0, 0])) if len(w) > 1 else float(a[-1, 1]))
     into = -sum(x for x in ends if x < 0)
-    if into > 0:
+    # (with one opening, or where nothing has come out yet, there is nothing to hold it against: it always gave -1)
+    if into > 0 and max(ends) > 0:
         out['massError'] = float('%.3g' % (sum(ends) / into))
     if (base / 'fluidVolume').is_dir():
         a = dat(case, 'fluidVolume')

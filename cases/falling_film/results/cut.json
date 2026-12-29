@@ -60,9 +60,7 @@
   "steps": 24794,
   "growthPercent": 0.22
  },
- "conservation": {
-  "massError": -1.0
- },
+ "conservation": {},
  "comparison": [
   {
    "name": "thickness",

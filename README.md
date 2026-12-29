@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**158 runs of 60 cases: 123 passed, 29 missed the tolerance, 2 did not run through, 4 for information.**
+**158 runs of 60 cases: 124 passed, 29 missed the tolerance, 1 did not run through, 4 for information.**
 
 ## Results
 
@@ -87,7 +87,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | laminar flow that turns unsteady | [Tesla's valve: a pipe without moving parts that likes one direction](cases/tesla_valve/README.md), re100 | 62156 / 150848 | +0.28  (diodicity) | +0.18  (diodicity) | steady / steady | **miss** / pass |
 | LES (WALE, Smagorinsky, k equation; no model as a control) | [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE | 262144 / 274480 | -5.08 % (t_peak) | -5.08 % (t_peak) | steady / steady | pass / pass |
 | viscous heating | [Oil film warmed by its own shear](cases/viscous_heating/README.md) | 13440 / 13760 | -24.79 % (dT_max) | -7.59 % (dT_max) | steady / steady | **miss** / **miss** |
-| wall boiling | [Boiling refrigerant in a heated pipe](cases/wall_boiling/README.md) | 8744 / 14530 | +0.1  (void_profile_rms) | broke off | steady / steady | **miss** / **failed** |
+| wall boiling | [Boiling refrigerant in a heated pipe](cases/wall_boiling/README.md) | 8744 / 14530 | +0.1  (void_profile_rms) | +0.077  (void_profile_rms) | steady / steady | **miss** / pass, narrowly |
 | water waves | [Regular wave in a channel](cases/wave_channel/README.md) | 37672 / 33832 | +0.53 % (wavelength) | +0.64 % (wavelength) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), central | 20653 / 21224 | -0.19 % (M2) | -0.46 % (M2) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), ausm | 20653 / 21224 | -0.22 % (M2) | -0.51 % (M2) | steady / steady | pass / pass |
@@ -114,7 +114,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 <tr><td align="center"><a href="cases/sod_tube/README.md"><img src="cases/sod_tube/flow_cut.png" width="260"><br>Shock tube in a round pipe</a></td><td align="center"><a href="cases/species_tube/README.md"><img src="cases/species_tube/flow_cut.png" width="260"><br>Two gases mixing in a closed tube</a></td><td align="center"><a href="cases/sphere_cooling/README.md"><img src="cases/sphere_cooling/flow_cut.png" width="260"><br>Hot ball cooling in air</a></td></tr>
 <tr><td align="center"><a href="cases/spring_cylinder/README.md"><img src="cases/spring_cylinder/flow_cut.png" width="260"><br>Cylinder on a spring, moved by the liquid</a></td><td align="center"><a href="cases/stefan_melting/README.md"><img src="cases/stefan_melting/flow_cut.png" width="260"><br>Melting front in a block</a></td><td align="center"><a href="cases/t3a_plate/README.md"><img src="cases/t3a_plate/flow_kOmegaSSTLM_cut.png" width="260"><br>Flat plate T3A: laminar to turbulent</a></td></tr>
 <tr><td align="center"><a href="cases/taylor_green_2d/README.md"><img src="cases/taylor_green_2d/flow_h10_cut.png" width="260"><br>Decaying vortex in a turned box</a></td><td align="center"><a href="cases/taylor_vortices/README.md"><img src="cases/taylor_vortices/flow_cut.png" width="260"><br>Taylor vortices: doughnuts between two cylinders</a></td><td align="center"><a href="cases/tesla_valve/README.md"><img src="cases/tesla_valve/flow_re100_cut.png" width="260"><br>Tesla's valve: a pipe without moving parts that likes one direction</a></td></tr>
-<tr><td align="center"><a href="cases/tgv_re1600/README.md"><img src="cases/tgv_re1600/flow_Smagorinsky_32_cut.png" width="260"><br>Taylor-Green vortex, Re 1600</a></td><td align="center"><a href="cases/viscous_heating/README.md"><img src="cases/viscous_heating/flow_cut.png" width="260"><br>Oil film warmed by its own shear</a></td><td align="center"><a href="cases/wall_boiling/README.md"><img src="cases/wall_boiling/flow_snapped.png" width="260"><br>Boiling refrigerant in a heated pipe</a></td></tr>
+<tr><td align="center"><a href="cases/tgv_re1600/README.md"><img src="cases/tgv_re1600/flow_Smagorinsky_32_cut.png" width="260"><br>Taylor-Green vortex, Re 1600</a></td><td align="center"><a href="cases/viscous_heating/README.md"><img src="cases/viscous_heating/flow_cut.png" width="260"><br>Oil film warmed by its own shear</a></td><td align="center"><a href="cases/wall_boiling/README.md"><img src="cases/wall_boiling/flow_cut.png" width="260"><br>Boiling refrigerant in a heated pipe</a></td></tr>
 <tr><td align="center"><a href="cases/wave_channel/README.md"><img src="cases/wave_channel/flow_cut.png" width="260"><br>Regular wave in a channel</a></td><td align="center"><a href="cases/wedge_mach5/README.md"><img src="cases/wedge_mach5/flow_ausm_cut.png" width="260"><br>Mach 5 on a wedge of 15 degrees</a></td><td align="center"><a href="cases/womersley_pipe/README.md"><img src="cases/womersley_pipe/flow_cut.png" width="260"><br>Pulsating pipe flow</a></td></tr>
 </table>
 

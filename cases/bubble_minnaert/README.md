@@ -13,8 +13,8 @@ Minnaert worked out the note in 1933. The reference includes that the water ends
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 69744 | 1.49 | 1500 | - | 3 cores, 527 s | steady (-0.13 MB per 100 steps) | -1 |
-| cut | **miss** | 77598 | 3.45 | 1500 | - | 3 cores, 617 s | steady (-0.15 MB per 100 steps) | -1 |
+| snapped | **miss** | 69744 | 1.49 | 1500 | - | 3 cores, 527 s | steady (-0.13 MB per 100 steps) | -0.00027 (liquid) |
+| cut | **miss** | 77598 | 3.45 | 1500 | - | 3 cores, 617 s | steady (-0.15 MB per 100 steps) | -0.00027 (liquid) |
 
 - snapped, whole swings counted: 4.0
 

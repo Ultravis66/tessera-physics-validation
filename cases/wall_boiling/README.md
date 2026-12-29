@@ -9,19 +9,21 @@ At the end of the heated length the share of vapour and the temperature of the l
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| void_profile_rms | 0 | - | 0.1006 | +0.1  **miss** | - | - | 0.08  |
-| T_liquid_rms | 0 | K | 0.6333 | +0.63 K | - | - | 2 K |
+| void_profile_rms | 0 | - | 0.1006 | +0.1  **miss** | 0.07693 | +0.077  | 0.08  |
+| T_liquid_rms | 0 | K | 0.6333 | +0.63 K | 1.362 | +1.4 K | 2 K |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | **miss** | 8744 | 0.333 | 14416 | 0.00012 s | 4 cores, 934 s | steady (-0.011 MB per 100 steps) | - |
-| cut | **failed** | 14530 | 2 | 6326 | 0.00012 s | 4 cores, 589 s | steady (+0.002 MB per 100 steps) | - |
+| cut | pass | 14530 | 2 | 30664 | 0.00011 s | 4 cores, 3775 s | steady (+0 MB per 100 steps) | - |
 
 - snapped, mean difference of the share of vapour, of the temperature (K): -0.008, -0.39
 
 - snapped, largest change of the share over the last second: 0.0749
 
-- cut: evaluation: IndexError: list index out of range
+- cut, mean difference of the share of vapour, of the temperature (K): +0.018, -0.85
+
+- cut, largest change of the share over the last second: 0.0397
 
 ![results against the reference](figure.png)
 
@@ -29,12 +31,11 @@ Share of vapour (left axis) and temperature of the liquid (right axis, dashed) a
 
 ## What to know
 
-**A miss on the snapped mesh, and no result with cut cells.** The temperature of the liquid is right (0.6 K off, limit 2 K). The share of vapour is not: 0.101 off, limit 0.08. The amount is about right (0.27 on average over the pipe, measured 0.23), but in the run the vapour stays at the wall, with almost none in the middle, where 4 % was measured.
-The likely reason is the mesh, but that was not proved. OpenFOAM's own example of this pipe has 40 rows of cells across the radius, each 40 times longer than wide. This mesher makes cells about as long as wide; in a run of minutes that leaves 4 rows here. Finer cells would take hours.
-The run had also not settled: the profile still changed by up to 0.07 in the last second.
+**Cut cells pass, by a small margin; the snapped mesh misses.** The temperature of the liquid is right on both (1.4 K and 0.6 K off, limit 2 K). The share of vapour is 0.077 off with cut cells and 0.101 off on the snapped mesh, limit 0.08. The amount is about right on both, but in the runs the vapour stays too close to the wall, with almost none in the middle, where 4 % was measured. So the pass with cut cells is one of the average, not of the shape of the curve.
+The likely reason is the mesh, but that was not proved. OpenFOAM's own example of this pipe has 40 rows of cells across the radius, each 40 times longer than wide. This mesher makes cells about as long as wide; in a run of an hour or less that leaves 7 rows with cut cells and 4 rows on the snapped mesh. So this compares two mesh sizes as much as two kinds of mesh. Finer cells would take hours.
+Neither run had fully settled: over the last second the share still changed by up to 0.04 with cut cells and 0.07 on the snapped mesh.
 The page's start "Boiling pipe" holds the models of that example, with one difference: the lift force takes the shape of the bubbles from a formula (Wellek), the example takes round ones. What that changes was not tested.
-**Why the run with cut cells stopped.** At 0.93 s the temperature of the vapour in one cell fell out of the table of the refrigerant (325 K). That cell held next to no vapour (a share of 1e-9) and the liquid in it was a normal 350 K, so the number has no meaning, but the solver stops all the same.
-Such cold spells come and go in every run: less than 1 K below the coldest inflow on the snapped mesh, 6 to 10 K with cut cells before the one that ended the run. A tighter solver for the energy, as in OpenFOAM's example, did not help: it stopped at the same moment. With a larger grid shift (two thirds of a cell instead of one, so larger cells on the axis) the run got past that moment, but it had such a spell too (9 K, at 0.33 to 0.45 s). It needs steps half as long, over an hour for the 4 s, so it was stopped at 0.99 s and is not shown as a result. The cause inside the solver is not known.
+**The first run with cut cells stopped at 0.93 s.** The temperature of the vapour in one cell fell out of the table of the refrigerant (325 K). That cell held next to no vapour (a share of 1e-9) and the liquid in it was a normal 350 K, so the number had no meaning, but the solver stopped all the same. The page now keeps pressure and both temperatures inside the table when this refrigerant is chosen (325 to 425 K, 22 to 32 bar), and the repeated run went through its 4 s. The solver does not print where or how often that limit acted, so it is not known how much of the run it touched. The snapped run was made before that and never needed it.
 
 ## Pictures
 
@@ -42,9 +43,17 @@ Cells near the body, snapped
 
 ![mesh snapped](mesh_snapped.png)
 
+Cells near the body, cut cells
+
+![mesh cut](mesh_cut.png)
+
 The flow, snapped
 
 ![flow snapped](flow_snapped.png)
+
+The flow, cut cells
+
+![flow cut](flow_cut.png)
 
 ## Set-up
 
