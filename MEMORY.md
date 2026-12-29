@@ -11,7 +11,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
 | fluid | 28 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
-| incompressibleFluid | 57 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
+| incompressibleFluid | 58 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 5 | 20002 | +0.009 | liquid_lens coarse cut | steady |
 | incompressibleVoF | 16 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
@@ -135,6 +135,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | taylor_green_2d h20 | cut | 1250 | 134.1 | 133.8 | 0.018 | steady |
 | incompressibleFluid | taylor_green_2d loops | snapped | 1250 | 133.7 | 133.9 | 0.073 | steady |
 | incompressibleFluid | taylor_green_2d loops | cut | 1237 | 133.7 | 134.5 | 0.039 | steady |
+| incompressibleFluid | tgv_re1600 WALE | cut | 1199 | 1587 | 1558 | -1.6 | steady |
 | incompressibleFluid | womersley_pipe long | snapped | 1193 | 530 | 520.7 | -0.85 | steady |
 | incompressibleFluid | womersley_pipe long | cut | 1200 | 538.3 | 541.1 | -0.14 | steady |
 | incompressibleFluid | womersley_pipe | snapped | 1197 | 328.6 | 328.8 | -0.017 | steady |
