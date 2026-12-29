@@ -1,0 +1,137 @@
+{
+ "case": "coalescence",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 06:46",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 139,
+  "maxSkewness": 2.6432168682513404,
+  "maxNonOrthogonality": 44.99999999999998,
+  "status": "PASS cells=139 maxSkew=2.6432168682513404 skewFaces=0 maxNonOrtho=44.999999999999979 severe70=0 qualityPasses=1 time=0:00.15 memKB=72808",
+  "seconds": 3.1
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "multiphaseEuler",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 400,
+  "seconds": 56.8,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "p_rgh": 0.78700188,
+   "f0.air": 1.0,
+   "f1.air": 0.99980691,
+   "f2.air": 0.0086789812,
+   "f3.air": 0.99997787,
+   "f4.air": 1.0,
+   "f5.air": 0.99983537,
+   "f6.air": 0.99999999,
+   "f7.air": 1.0,
+   "f8.air": 1.0,
+   "f9.air": 1.0,
+   "f10.air": 1.0,
+   "f11.air": 1.0,
+   "f12.air": 1.0,
+   "f13.air": 1.0,
+   "f14.air": 1.0,
+   "f15.air": 1.0,
+   "f16.air": 1.0,
+   "f17.air": 1.0,
+   "f18.air": 1.0,
+   "f19.air": 0.99999998,
+   "f20.air": 0.99999979,
+   "f21.air": 0.99999658,
+   "f22.air": 0.99991461,
+   "f23.air": 0.99668426,
+   "f24.air": 0.83589867
+  }
+ },
+ "memory": {
+  "startMB": 161.2,
+  "endMB": 161.2,
+  "peakMB": 161.2,
+  "slopeMBper100Steps": -0.0,
+  "verdict": "steady",
+  "steps": 399,
+  "growthPercent": 0.0
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "N/N0(20 s)",
+   "value": 0.5004334366328348,
+   "reference": 0.5,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.0008668732656695877,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "N": {
+   "x": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0,
+    16.0,
+    18.0,
+    20.0
+   ],
+   "y": [
+    1.0,
+    0.909288,
+    0.83365,
+    0.769619,
+    0.714715,
+    0.667117,
+    0.625459,
+    0.588694,
+    0.556009,
+    0.52676,
+    0.500433
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 139,
+ "peakDiskGB": 0.003,
+ "values": {
+  "N/N0(20 s)": 0.5004334366328348
+ },
+ "more": {
+  "bubbles per m3 at the start": "1e+09",
+  "volume of the bubbles at the end over the start": "1.000000"
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/coalescence/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/coalescence/cut/pictures/flow.png"
+ },
+ "minutes": 1.07
+}

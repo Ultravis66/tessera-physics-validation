@@ -9,11 +9,11 @@ During every run the resident memory of all solver processes is recorded togethe
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
 | fluid | 22 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
-| incompressibleFluid | 49 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
+| incompressibleFluid | 54 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
-| multicomponentFluid | 3 | 1945 | +0.041 | species_tube main cut | steady |
-| multiphaseEuler | 1 | 396 | -0 | coalescence main snapped | steady |
+| multicomponentFluid | 4 | 2473 | +0.041 | species_tube main cut | steady |
+| multiphaseEuler | 2 | 399 | -0 | coalescence main cut | steady |
 | shockFluid | 6 | 5398 | +0.237 | sod_tube main snapped | steady |
 | solidDisplacement | 5 | 13060 | +0 | lame_cylinder pressure snapped | steady |
 
@@ -23,6 +23,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 
 | Module | Case | Mesh | Steps | Start MB | End MB | Slope (MB per 100 steps) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| - | viscous_heating light | snapped | - | - | - | - | - |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
 | densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
 | dsmcFoam | dsmc_sphere | snapped | 1494 | 167.3 | 173.4 | 0.54 | steady |
@@ -59,6 +60,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | fluid | stefan_melting | cut | 9850 | 134.1 | 134.5 | 0 | steady |
 | fluid | viscous_heating | snapped | 14961 | 320.4 | 317.8 | -0.015 | steady |
 | fluid | viscous_heating | cut | 14933 | 320.6 | 315.4 | -0.011 | steady |
+| incompressibleFluid | abl_empty_fetch | snapped | 2973 | 315.2 | 314.2 | -0.069 | steady |
+| incompressibleFluid | abl_empty_fetch | cut | 2994 | 313.8 | 312.9 | 0.006 | steady |
 | incompressibleFluid | actuator_disk | snapped | 850 | 316.1 | 314.2 | -0.085 | steady |
 | incompressibleFluid | actuator_disk | cut | 2997 | 310.9 | 311.5 | 0.008 | steady |
 | incompressibleFluid | couette_annulus frame | snapped | 4000 | 137.3 | 137.3 | 0.004 | steady |
@@ -75,8 +78,9 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | oscillating_cylinder | cut | 1592 | 645.3 | 642 | -0.15 | steady |
 | incompressibleFluid | pipe_brinkman | snapped | 723 | 538.7 | 536.6 | -0.79 | steady |
 | incompressibleFluid | pipe_brinkman | cut | 941 | 539.8 | 536.5 | -1.8 | steady |
-| incompressibleFluid | pipe_power_law | snapped | - | - | - | - | too short |
-| incompressibleFluid | pipe_power_law | cut | - | - | - | - | too short |
+| incompressibleFluid | pipe_oldroyd | snapped | 7476 | 470.3 | 469.9 | 0.016 | steady |
+| incompressibleFluid | pipe_power_law | snapped | 3979 | 325.1 | 323.2 | 0.097 | steady |
+| incompressibleFluid | pipe_power_law | cut | 3972 | 325.1 | 325.2 | -0.018 | steady |
 | incompressibleFluid | pipe_scalar_age | snapped | 1499 | 328.8 | 328.9 | -0.23 | steady |
 | incompressibleFluid | pipe_scalar_age | cut | 1500 | 333.3 | 331.6 | -0.08 | steady |
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | snapped | 974 | 643.8 | 639.3 | -0.083 | steady |
@@ -130,11 +134,13 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | isothermalFilm | falling_film | cut | 24794 | 325.9 | 325.7 | 0.012 | steady |
 | mhdFoam | hartmann | snapped | 777 | 52.4 | 52.4 | - | too short |
 | mhdFoam | hartmann | cut | 735 | 52.3 | 52.3 | - | too short |
+| multicomponentFluid | droplet_evaporation | cut | 2473 | 153.5 | 153.5 | -0 | steady |
 | multicomponentFluid | reactor_0d | snapped | 1859 | - | 149.5 | - | too short |
 | multicomponentFluid | reactor_0d | cut | 1945 | 149 | 149 | -0 | steady |
 | multicomponentFluid | species_tube | snapped | 1199 | 525.3 | 523.6 | -0.06 | steady |
 | multicomponentFluid | species_tube | cut | 1200 | 537.9 | 524.9 | 0.041 | steady |
 | multiphaseEuler | coalescence | snapped | 396 | 160.8 | 160.8 | -0 | steady |
+| multiphaseEuler | coalescence | cut | 399 | 161.2 | 161.2 | -0 | steady |
 | shockFluid | prandtl_meyer | snapped | 5398 | 332.9 | 333.2 | -0.03 | steady |
 | shockFluid | prandtl_meyer | cut | 3139 | 333.9 | 334 | 0.009 | steady |
 | shockFluid | sod_tube | snapped | 547 | 518.7 | 516 | 0.24 | steady |
