@@ -1,0 +1,136 @@
+{
+ "case": "dsmc_sphere",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-29 05:08",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 6520,
+  "maxSkewness": 2.03874810637242,
+  "maxNonOrthogonality": 26.18792418928504,
+  "status": "PASS cells=6520 maxSkew=2.0387481063724202 skewFaces=0 maxNonOrtho=26.187924189285042 severe70=0 qualityPasses=1 time=0:00.51 memKB=90832",
+  "seconds": 3.3
+ },
+ "setup": {
+  "byHand": [
+   "the case files of dsmcFoam, written in the file editor (stand-alone solvers have no form)"
+  ],
+  "warnings": [],
+  "module": "dsmcFoam"
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 1500,
+  "seconds": 321.5,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED"
+ },
+ "memory": {
+  "startMB": 167.3,
+  "endMB": 173.4,
+  "peakMB": 173.4,
+  "slopeMBper100Steps": 0.543,
+  "verdict": "steady",
+  "steps": 1494,
+  "growthPercent": 2.24
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "Cd",
+   "value": 2.28122461353275,
+   "reference": 2.315527,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.014814073196835984,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "cd": {
+   "x": [
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0
+   ],
+   "y": [
+    2.26973,
+    2.28343,
+    2.29972,
+    2.29376,
+    2.28089,
+    2.2769,
+    2.27487,
+    2.27288,
+    2.27922,
+    2.27884,
+    2.27868,
+    2.27702,
+    2.27961,
+    2.27994,
+    2.28431,
+    2.27601,
+    2.27461,
+    2.27793,
+    2.27955,
+    2.28001,
+    2.2822,
+    2.28136,
+    2.27935,
+    2.28122
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 6520,
+ "peakDiskGB": 0.116,
+ "values": {
+  "Cd": 2.28122461353275
+ },
+ "more": {
+  "force across the stream over the drag": 0.0011769,
+  "change of the mean over the second half of the run (%)": 0.070633
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/dsmc_sphere/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/dsmc_sphere/snapped/pictures/flow.png"
+ },
+ "minutes": 5.46
+}
