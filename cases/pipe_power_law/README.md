@@ -54,7 +54,7 @@ The flow, cut cells
 | Solver module | incompressibleFluid |
 | Mesh | pipe of 20 mm diameter and 20 mm length, cells 0.8 mm (25 across), 3 wall layers with ratio 1.2 |
 | Fluid and model | power law n 0.5, k 1e-3 m2/s s^-0.5, nuMin 1e-8, nuMax 1 |
-| Boundaries | both ends: pressure outlet with backflow "Let it in", pressure difference 0.028 m2/s2 times the density; wall: no slip |
+| Boundaries | both ends: pressure outlet with backflow "Allow backflow", pressure difference 0.028 m2/s2 times the density; wall: no slip |
 | Start | at rest |
 | Numerics | transient until steady (3 s, step 2 ms), started at the mean speed, linearUpwind (GUI "balanced") |
 | End | steady |

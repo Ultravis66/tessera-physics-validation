@@ -23,7 +23,7 @@ Speed over the diameter in the middle of the pipe.
 
 ## What to know
 
-The porous zone is a box round the whole pipe ("Zone of cells (box)") with "Porous zone" in it: d 2.5e5 1/m2, f 0.
+The porous zone is a box round the whole pipe ("Cell zone (box)") with "Porous zone" in it: d 2.5e5 1/m2, f 0.
 
 ## Pictures
 

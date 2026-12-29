@@ -22,7 +22,7 @@ A case is cases/<case>/case.py:
         form       '3D' | 'flat' | 'round'; for the last two the slab's side plane becomes a mesh one cell thick
         flatten    {plane, thickness | angle, axis, axisPoint}
         setup      [(path, value), ...] in the order a person would set them; besides the inputs of the form:
-                   ('+particles.injectors', kind) a row more in a list, ('add', item) "More models and settings, Add...",
+                   ('+particles.injectors', kind) a row more in a list, ('add', item) "Additional models and settings, Add...",
                    ('press', 'film.make') a button of a section
         monitors   [{kind, name, field, ...}, ...]
         second     {'fromResult': True|False, 'setup': [...]}: afterwards another run on the same mesh with other settings, in a copy of the case

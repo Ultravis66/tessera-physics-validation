@@ -9,7 +9,7 @@ radius (Brinkman). Profile and flow rate are known exactly for a given pressure 
 VARIANTS = ['main']
 MESH_TEXT = '3D pipe of 20 mm, 20 mm long; cells 0.5 mm (40 across) and 3 wall layers, the first 0.1 mm, growth 1.2'
 BOUNDARIES = 'both ends: pressure outlet that lets flow in; inlet 0.778 Pa, outlet 0 Pa; wall'
-NOTES = '''The porous zone is a box round the whole pipe ("Zone of cells (box)") with "Porous zone" in it: d 2.5e5 1/m2, f 0.'''
+NOTES = '''The porous zone is a box round the whole pipe ("Cell zone (box)") with "Porous zone" in it: d 2.5e5 1/m2, f 0.'''
 FIGURE = 'Speed over the diameter in the middle of the pipe.'
 R, L, RHO, NU, D, K = 0.01, 0.02, 1000.0, 1e-5, 2.5e5, 0.03890162
 
