@@ -61,9 +61,9 @@ to the Reynolds number of the gas. Without gravity the flame is half as long aga
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cut | pass | 39188 | 2.4 | 18513 | 2.2e-07 s | 12 cores, 4502 s | steady (-0.018 MB per 100 steps) | -0.075 |
+| cut | info | 39188 | 2.4 | 18513 | 2.2e-07 s | 12 cores, 4502 s | steady (-0.018 MB per 100 steps) | -0.075 |
 
-- cut: stopped at the time limit of 75 minutes
+- cut: for information: a control that flickers and was stopped by its time limit of 75 minutes; its height is a single moment
 
 - cut, flame length (mm): 13.227
 
@@ -80,13 +80,15 @@ Mixture fraction along the axis. Where it falls to 0.055 the flame ends. Dotted:
 **What fits and what does not.** The burning is in balance: the heat released settles at 0.243 W in the wedge, exactly what the methane that flows in can give. The shapes are as expected: a wide bell without gravity, a slim flame with it, where the gas rises at up to 1.6 m/s.
 But in our runs the two flames are almost equally high, while the measured one is half as long again without gravity. So the flame without gravity comes out 16 % too short (within the limit of 20 %) and the one with gravity 23 % too long (a miss).
 
-**The finer mesh does not settle it; do not count its pass.** With cells half as big (cut cells, gravity) the flame does not come to rest: it flickers steadily, 37 times per second, until the end. At the three saved moments it was 14.5, 14.0 and 13.2 mm high (measured: 12.9; the coarser meshes: 15.9).
+**The finer mesh does not settle it; it is listed for information, not as a pass.** With cells half as big (cut cells, gravity) the flame does not come to rest: it flickers steadily, 37 times per second, until the end. At the three saved moments it was 14.5, 14.0 and 13.2 mm high (measured: 12.9; the coarser meshes: 15.9).
 That is closer, but these are single moments, all in the lower part of the beat, and not a mean. So the result depends on the cells, and we do not know whether the flicker is real or made by the calculation. A first try ended at 0.15 s with 14.0 mm; this run was stopped by its time limit at 0.31 s instead of 0.35 s.
 
 Two more things differ from the measurement and could matter; we did not test either. The experiment took the height from the light of the flame, and soot can make that longer; we take the point where there is just enough air. And our gas burns in one step, with heat and gases spreading equally fast.
 
 **The first runs were thrown away: my mistake in the set-up.** The open sides had the role "total pressure inlet". Without gravity that held the gas at 298 K at the opening even where hot gas left. Heat piled up there to 3500 K. The flame on cut cells also pulsed, and gave 0.024 instead of 0.192; that began before hot gas reached the opening, so the finer cells of that run may have had a part in it, as in the control above.
 The sides are now "pressure outlet, let it in". The runs also became longer (0.6 s instead of 0.3 s), with cells of 0.2 mm instead of 0.125 mm. The limits are as before. On snapped cells the Courant number is 0.8 instead of 0.4, because a few small cells at the lip of the tube halved the time step.
+
+**The mass balance of 0.66 without gravity is no error.** The heat of the flame stays in the domain there: 0.243 W warm the gas, it expands, and about 6e-7 kg/s more flow out than in, what one expects from heating air near room temperature at that rate. The flame height had settled (0.5 % change in the last third of the run), the warm region round it had not.
 
 With gravity: the pressure at the open sides falls with height as in still air ("Outside: still fluid", new in Tessera 1ce57e65). Before that the GUI gave the same pressure at every height, and the air outside fell through the domain.
 

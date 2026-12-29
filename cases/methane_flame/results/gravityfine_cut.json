@@ -6,8 +6,8 @@
  "tessera": "972f0f11",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
- "status": "PASS",
- "note": "stopped at the time limit of 75 minutes",
+ "status": "INFO",
+ "note": "for information: a control that flickers and was stopped by its time limit of 75 minutes; its height is a single moment",
  "mesh": {
   "surface": {
    "openEdges": 0,
