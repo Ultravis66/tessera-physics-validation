@@ -1,0 +1,66 @@
+{
+ "case": "tesla_valve",
+ "variant": "re500",
+ "kind": "cut",
+ "date": "2026-12-29 07:11",
+ "tessera": "ef4f8646",
+ "mesherBuild": "",
+ "openfoam": "14",
+ "status": "ERROR",
+ "note": "FAILED: the solver stopped with an error.",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 2
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 323209,
+  "maxSkewness": 3.4891698969539635,
+  "maxNonOrthogonality": 79.25135325192198,
+  "status": "PASS cells=323209 maxSkew=3.4891698969539635 skewFaces=0 maxNonOrtho=79.251353251921984 severe70=76 qualityPasses=1 time=0:07.10 memKB=972120 faceTets=13",
+  "seconds": 11.4
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [
+   "non-orthogonality up to 79 degrees: should this time-dependent run blow up in a few cells, take 5 or more outer correctors and a relaxation inside the time step of 0.7 for the velocity"
+  ],
+  "module": "incompressibleFluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 8,
+  "steps": 241,
+  "seconds": 116.6,
+  "smallestTimeStep": 0.00032743348,
+  "converged": false,
+  "end": "FAILED: the solver stopped with an error.",
+  "lastResiduals": {
+   "U": 0.0040533359,
+   "p": 0.002909157
+  }
+ },
+ "memory": {
+  "startMB": 1666.2,
+  "endMB": 1692.3,
+  "peakMB": 1699.2,
+  "slopeMBper100Steps": 4.787,
+  "verdict": "steady",
+  "steps": 238,
+  "growthPercent": 1.88
+ },
+ "conservation": {
+  "massError": 0.0
+ },
+ "comparison": [],
+ "curves": {},
+ "form": "3D",
+ "description": "",
+ "cells": 323209,
+ "peakDiskGB": 0.091,
+ "minutes": 2.18
+}
