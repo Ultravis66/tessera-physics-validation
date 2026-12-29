@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**130 runs of 52 cases: 107 passed, 21 missed the tolerance, 2 did not run through.**
+**130 runs of 52 cases: 108 passed, 20 missed the tolerance, 2 did not run through.**
 
 ## Results
 
@@ -46,7 +46,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | porous medium (Darcy with wall friction) | [Pipe filled with porous matter](cases/pipe_brinkman/README.md) | 61712 / 69597 | -0.18 % (u_max_over_u_mean) | -0.14 % (u_max_over_u_mean) | steady / steady | pass / pass |
 | forced convection, given heat flux | [Heat transfer in a laminar pipe, even heat flux](cases/pipe_heat_flux/README.md) | 14364 / 16589 | +0.68 % (Nu_developed) | -0.20 % (dT_bulk) | steady / steady | pass / pass |
 | forced convection | [Heat transfer in a laminar pipe, wall at a fixed temperature](cases/pipe_heat_wall_T/README.md) | 17964 / 20496 | +1.86 % (Nu_developed) | +1.83 % (Nu_developed) | steady / steady | pass, narrowly / pass, narrowly |
-| viscoelastic (Maxwell with solvent = Oldroyd-B) | [Elastic liquid set in motion in a pipe](cases/pipe_oldroyd/README.md) | 10560 / 12761 | +11.82 % (u_centre_steady) | -2.60 % (t_overshoot) | steady / steady | **miss** / pass |
+| viscoelastic (Maxwell with solvent = Oldroyd-B) | [Elastic liquid set in motion in a pipe](cases/pipe_oldroyd/README.md) | 10560 / 12761 | -3.09 % (t_overshoot) | -2.60 % (t_overshoot) | steady / steady | pass / pass |
 | non-Newtonian | [Shear-thinning liquid in a pipe](cases/pipe_power_law/README.md) | 17472 / 20193 | -0.95 % (u_max_over_u_mean) | -0.78 % (u_max_over_u_mean) | steady / steady | pass / pass |
 | passive scalar, residence time | [Dye and age of the water in a laminar pipe](cases/pipe_scalar_age/README.md) | 14364 / 16589 | -0.32 % (mean_age_outlet) | -0.32 % (mean_age_outlet) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kOmegaSST | 19980 / 24012 | -1.84 % (friction_factor) | -0.99 % (friction_factor) | steady / steady | pass / pass |
