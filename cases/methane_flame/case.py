@@ -28,14 +28,16 @@ def spec(variant, kind):
             'types': dict(M.SIDES, axis='symmetryPlane', fuel='patch', air='patch', top='patch', side='patch', tube='wall'),
             'mesh': {'maxCellSize': 0.001, 'objectRefinements': {'flame': box(0.000125, 0.028, 0.006), 'round': box(0.00025, 0.04, 0.010)}},
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
-            'setup': [('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 298.0), ('initial.p', 101325.0), ('initial.U', [0.05, 0, 0])] + grav + [
-                      (p + 'mix', 'air 1'), (p + 'chemistry', 'list'), (p + 'combustion', 'infinitelyFastChemistry'), ('numerics.outerCorrectors', 2),
+            'setup': [('physics.flow', 'compressible')] + [('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('role', 'totalPressureInlet'), ('direction', 'normal'))] + [('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 298.0), ('initial.p', 101325.0), ('initial.U', [0.05, 0, 0])] + grav + [
+                      (p + 'mix', 'air 1'), (p + 'chemistry', 'list'), (p + 'combustion', 'laminar'), ('numerics.outerCorrectors', 2),
                       ('run.endTime', END), ('run.deltaT', 2e-6), ('run.maxCo', 0.4), ('run.writeInterval', END / 3)],
             'requests': [('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'CO2'}), ('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'H2O'}),
                          ('solve/rows', {'module': 'species', 'list': 'reactions', 'action': 'add', 'kind': 'CH4'}),
                          s('boundaries.fuel.role', 'velocityInlet'), s('boundaries.fuel.speed', U), s('boundaries.fuel.T', 298.0), s('boundaries.fuel.mix', 'CH4 1'), s('boundaries.fuel.profile', 'laminar'),
                          s('boundaries.air.role', 'velocityInlet'), s('boundaries.air.speed', 0.05), s('boundaries.air.T', 298.0), s('boundaries.air.mix', 'air 1')] +
-                        [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('role', 'totalPressureInlet'), ('p0', 101325.0), ('T0', 298.0), ('mix', 'air 1'))],
+                        [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('p0', 101325.0), ('T0', 298.0), ('mix', 'air 1'))] + [
+                         ('solve/rows', {'module': 'species', 'list': 'zones', 'action': 'add', 'kind': 'zone'}),
+                         ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})],
             'view': {'field': 'T', 'origin': [0, 0, 0], 'cmap': 'inferno', 'whole': [-0.005, 0.045, 0, 0.012], 'detail': [-0.004, 0.003, 0, 0.004]}}
 
 

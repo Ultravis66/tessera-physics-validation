@@ -10,8 +10,8 @@ ABOUT = '''Three upright aluminium fins at 60 C stand in still air of 30 C. The 
 space: that is why heat sinks have the gaps they have. The heat of the gaps is known from measurements on rows of plates.'''
 VARIANTS = ['gap8', 'gap5']
 VARIANT_TEXT = {'gap8': 'gaps of 8 mm', 'gap5': 'gaps of 5 mm'}
-MESH_TEXT = 'slice through three fins 100 mm high and 2 mm thick with round ends, 80 mm of air below and beside, 150 mm above; cells 0.5 mm in and near the gaps, 4 mm far away; the metal is a mesh of its own, 0.8 mm deep under every surface'
-NOTES = '''The metal is a second mesh joined face to face with the air (Set-up tab, "Add a solid behind walls"). It is a skin of 0.8 mm under the surface of each fin, held at 60 C on its inner side.
+MESH_TEXT = 'slice through three fins 100 mm high and 2 mm thick with round ends, 80 mm of air below and beside, 150 mm above; cells 0.5 mm in and near the gaps, 4 mm far away; the metal is a mesh of its own, 0.2 mm deep under every surface'
+NOTES = '''The metal is a second mesh joined face to face with the air (Set-up tab, "Add a solid behind walls"). It is a skin of 0.2 mm under the surface of each fin, held at 60 C on its inner side.
 Only the four surfaces that face a gap are judged, because the law is for a long row of plates. No radiation.'''
 FIGURE = 'Heat transfer (Nusselt number on the gap) against the Elenbaas number. Black: law of Bar-Cohen and Rohsenow.'
 GAP = {'gap8': 0.008, 'gap5': 0.005}
@@ -44,8 +44,8 @@ def spec(variant, kind):
     return {'form': 'flat', 'run': air_and_metal, 'flatten': {'thickness': 0.001}, 'ops': [['add_outline', dict(rows=rows, thickness=0.016)]], 'types': dict(M.SIDES, open='patch', gap='wall', rest='wall'),
             'mesh': {'maxCellSize': 0.004, 'objectRefinements': {'fins': box(0.0005, wide - 0.075, -0.004, L + 0.004), 'plume': box(0.001, wide - 0.068, -0.012, L + 0.05)}},
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
-            'setup': [('physics.flow', 'buoyant'), ('physics.turbulence', 'laminar'), ('px.buoyant.gravity', [0, -G, 0]), ('physics.mu', MU), ('physics.Cp', CP), ('physics.Pr', PR), ('physics.molWeight', W),
-                      ('initial.T', TA), ('initial.p', P0), (p + 'role', 'totalPressureInlet'), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
+            'setup': [('physics.flow', 'compressible'), ('boundaries.open.role', 'totalPressureInlet'), ('boundaries.open.direction', 'normal'), ('physics.flow', 'buoyant'), ('physics.turbulence', 'laminar'), ('px.buoyant.gravity', [0, -G, 0]), ('physics.mu', MU), ('physics.Cp', CP), ('physics.Pr', PR), ('physics.molWeight', W),
+                      ('initial.T', TA), ('initial.p', P0), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
                       ('solids.metal.boundaries.gap_top.thermal', 'temperature'), ('solids.metal.boundaries.gap_top.T', TW), ('solids.metal.boundaries.rest_top.thermal', 'temperature'), ('solids.metal.boundaries.rest_top.T', TW),
                       ('run.iterations', 6000), ('run.writeEvery', 6000), ('run.steadyBand', 0.01)],
             'view': {'field': 'T', 'cmap': 'inferno', 'whole': [-0.06, 0.06, -0.03, 0.2], 'detail': [-0.013, 0.013, -0.004, 0.012]}}
@@ -54,7 +54,7 @@ def spec(variant, kind):
 def air_and_metal(gui, folder, spec, kind, res):
     import bench as PH
     case = PH.make_mesh(gui, folder, dict(spec, into='air'), kind, res)
-    r = gui.post('solve/add_solid', {'case': str(case), 'patches': ['gap', 'rest'], 'thickness': 0.0008, 'layers': 3, 'region': 'metal', 'material': 'aluminium', 'name': 'case', 'folder': str(folder)})
+    r = gui.post('solve/add_solid', {'case': str(case), 'patches': ['gap', 'rest'], 'thickness': 0.0002, 'layers': 2, 'region': 'metal', 'material': 'aluminium', 'name': 'case', 'folder': str(folder)})
     res['mesh'].update(solidCells=r['cells'], joinedFaceToFace=r['conformal'])
     if not r['meshOK']:
         res['mesh']['verdict'] = 'FAIL solid: ' + str(res['mesh']['verdict'])
