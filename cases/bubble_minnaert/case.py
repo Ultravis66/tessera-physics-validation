@@ -6,14 +6,35 @@ import more_shapes as M
 TITLE = 'Ringing gas bubble'
 ABOUT = '''An air bubble of 20 mm diameter sits in the middle of a ball of water. It starts with 5 % too much pressure, swells, overshoots and swings: the gas is the spring, the water round it the mass.
 Minnaert worked out the note in 1933. The reference includes that the water ends at 50 mm, where the pressure is held.'''
-VARIANTS = ['main']
+VARIANTS = ['main', 'refined']
 EXTRA = ['slice1', 'slice05', 'slice025']
-VARIANT_TEXT = {'main': 'whole ball, 1 mm cells round the bubble', 'slice1': 'round slice, 1 mm cells round the bubble', 'slice05': 'round slice, 0.5 mm', 'slice025': 'round slice, 0.25 mm'}
-MESH_TEXT = 'ball of water of 100 mm diameter, cells 2 mm, 1 mm inside a radius of 14 mm'
+VARIANT_TEXT = {'main': 'first attempt: whole ball, 1 mm cells round the bubble', 'refined': 'refined mesh: whole ball, 0.3 mm cells round the bubble', 'slice1': 'round slice, 1 mm cells round the bubble', 'slice05': 'round slice, 0.5 mm', 'slice025': 'round slice, 0.25 mm'}
+MESH_TEXT = 'ball of water of 100 mm diameter; first attempt: cells 2 mm, 1 mm inside a radius of 14 mm; refined: 0.6 mm, 0.3 mm inside a radius of 20 mm, four thin layers at the outside'
 BOUNDARIES = 'outside: pressure held at 1 atm, water can go in and out'
 NUMERICS = 'transient, step 0.01 ms, flow "Free surface, compressible", no surface tension, no gravity'
-NOTES = '''Both meshes miss: the bubble rings 5.5 % too low, the tolerance is 4 %. The kind of mesh is not the reason, the solver's way with mixed cells is, for the larger part.
-The reference takes the gas as adiabatic: pressed together, it warms up and gets stiffer. OpenFOAM holds one temperature per cell. In a cell that gas and water share, the water holds it at 293.15 K, so the gas there is softer (isothermal). The surface is smeared over two or three cells, and a quarter of the gas lies in such cells here.
+NOTES = '''**The first attempt missed, a finer mesh made it pass.** The tolerance of 4 % was fixed before any run and was not changed; physics, start and time step are the same in all runs of the whole ball.
+| mesh | cells round the bubble | cells in all | frequency | error | |
+|---|---|---|---|---|---|
+| first attempt, cut cells | 1 mm | 77,598 | 346.8 Hz | -5.5 % | **miss** |
+| first attempt, snapped | 1 mm | 69,744 | 346.8 Hz | -5.5 % | **miss** |
+| refined, cut cells | 0.5 mm | 815,014 | 354.0 Hz | -3.6 % | pass, two swings |
+| refined further, snapped | 0.3 mm | 3,955,736 | 357.0 Hz | -2.8 % | **pass** |
+
+![cells round the bubble, first attempt and refined](by_hand/mesh_compare.png)
+
+A quarter of the bubble in the same cut through both snapped meshes. Dashed: the surface of the bubble at the start.
+
+![refined mesh, a larger piece](mesh_refined_snapped.png)
+
+The refined mesh out to 20.5 mm: 0.3 mm cells inside a radius of 20 mm, 0.6 mm outside it.
+
+![pressure in the cut through the middle, refined run](by_hand/pressure.gif)
+
+Pressure in the refined run: the bubble starts with 5 % too much pressure, swells, overshoots and is pressed together again.
+
+**The refined run was made by hand in the GUI and stopped after 7.12 of 15 ms**, two and a half swings, because the number no longer moved: 357.0 Hz over one swing (pressure rising through 1 atm at 2.108 and 4.909 ms), 356.9 Hz over one and over two (falling at 0.690, 3.492 and 6.295 ms). On the first mesh, which ran to the end, the frequency from one to four swings changed by less than 0.1 %. How fast the swing dies away was not followed to the end.
+
+**Why the cell size matters.** The reference takes the gas as adiabatic: pressed together, it warms up and gets stiffer. OpenFOAM holds one temperature per cell. In a cell that gas and water share, the water holds it at 293.15 K, so the gas there is softer (isothermal). The surface is smeared over two or three cells, and a quarter of the gas lies in such cells here.
 Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 | cells | share of the gas in mixed cells | error expected from that alone | error of the run |
 |---|---|---|---|
@@ -21,28 +42,33 @@ Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 | 0.5 mm | 14 / 14 % | -2.7 / -2.6 % | -3.7 / -4.0 % |
 | 0.25 mm | 7 / 7 % | -1.4 / -1.4 % | -2.6 / -2.7 % |
 
-With 0.5 mm and finer the case would pass. About 1 % of the error stays in the finest slices; its reason is not known.
-The slices were run after the result of the whole ball was seen, to find the reason. The result that counts is the one of the whole ball.
-The whole ball was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.
+The whole ball confirms it: it passes from 0.5 mm on. About 1 % of the error stays in the finest slices; its reason is not known.
+The slices were run after the result of the whole ball was seen, to find the reason. The first attempt was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.
 
-**Whole ball with finer cells, meshed and run by hand in the GUI (2026-12-29).** Cut cells, 1 mm, 0.5 mm inside a radius of 15 mm, six layers at the outside, 815,014 cells, step 0.01 ms, 3 cores.
+**The step in between: cut cells, by hand in the GUI (2026-12-29).** 1 mm, 0.5 mm inside a radius of 15 mm, six layers at the outside, 815,014 cells, step 0.01 ms, 3 cores.
 The run was stopped at 6.95 of 15 ms, so only the first two swings count:
 | measured from | swings | f (Hz) | error |
 |---|---|---|---|
 | pressure rising through 1 atm (2.120, 4.945 ms) | 1 | 353.9 | -3.6 % |
 | pressure falling through 1 atm (0.693, 3.515, 6.343 ms) | 2 | 354.0 | -3.6 % |
 
-That is inside the tolerance of 4 % and agrees with the slice of 0.5 mm (-3.7 %). It does not replace the result above: the run is not complete, and its pressure curve was not kept, only these times. In the full run on the coarse snapped mesh, the first swings gave the final value within 0.5 %. Mesh settings: `by_hand/meshDict`.
-
-![pressure in a cut through the middle](by_hand/refined_cut_pressure.png)
-
-Pressure at 2.88 ms, near the end of the first swing: the bubble is pressed together again.'''
-FIGURE = 'Pressure in the middle of the bubble; black: a swing of 367.1 Hz from the same start without losses.'
+That is inside the tolerance of 4 % and agrees with the slice of 0.5 mm (-3.7 %). The pressure curve of this run was not kept, only these times. In the full run on the coarse snapped mesh, the first swings gave the final value within 0.5 %. Mesh settings: `by_hand/meshDict`.'''
+FIGURE = 'Pressure in the middle of the bubble, first attempt (whole run) and refined mesh (stopped at 7.12 ms); black: a swing of 367.1 Hz from the same start without losses.'
 R, S, P0, F = 0.01, 0.05, 101325.0, 367.0778
+
+
+def merge_refined(base):
+    """The mesh the user set in the GUI after the first attempt had missed."""
+    return {**base, 'cores': 16, 'threads': 32, 'limitMinutes': 240, 'mesh': {'maxCellSize': 0.0006, 'objectRefinements': {'region1': {'type': 'sphere', 'cellSize': 0.00034, 'centre': [0, 0, 0], 'radius': 0.02}},
+            'boundaryLayers': {'boundaryLayerArchitecture': 'constraintPlanner', 'patchBoundaryLayers': {'outer': {'nLayers': 4}}, 'thicknessRatio': 1.2, 'maxFirstLayerThickness': 0.0001, 'targetLayerThickness': 0.0008}},
+            'view': {**base['view'], 'field': 'p', 'factor': 1 / P0, 'label': 'pressure', 'unit': 'atm', 'range': None, 'detail': [0, 0.0205, 0, 0.0205]}}
 
 
 def spec(variant, kind):
     w, r = 'px.surface.regions.r1.', 'px.surface.regions.r2.'
+    if variant == 'refined':
+        base = spec('main', kind)
+        return merge_refined(base)
     h = {'slice05': 0.0005, 'slice025': 0.00025}.get(variant, 0.001)
     shape = {'form': '3D', 'ops': [G.ball(S, 'outer')], 'types': {'outer': 'patch'}, 'cores': 3, 'threads': 3} if variant == 'main' else \
         {'form': 'round', 'flatten': {'angle': 2.0}, 'ops': G.half_ball(S, 0.008, 'outer'), 'types': dict(M.SIDES, axis='symmetryPlane', outer='patch'), 'cores': 1, 'threads': 2}
@@ -73,6 +99,8 @@ def figure(ax, res):
     for (v, k), q in res.items():
         if v == 'main':
             RP.curve(ax, q, 'p', k, every=(0 if k == 'cut' else 20, 40))
+        elif v == 'refined':
+            ax.plot(q['curves']['p']['x'], q['curves']['p']['y'], color='#009E73', lw=2, label='refined, 0.3 mm')
     ax.set_xlabel('time (ms)'), ax.set_ylabel('pressure / 1 atm')
-    ax.set_ylim(0.94, 1.068)
-    ax.legend(frameon=False, loc='upper center', ncol=3)
+    ax.set_ylim(0.94, 1.08)
+    ax.legend(frameon=False, loc='upper center', ncol=2)

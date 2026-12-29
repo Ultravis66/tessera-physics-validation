@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**192 runs of 69 cases: 142 passed, 44 missed the tolerance, 1 did not run through, 5 for information.**
+**193 runs of 69 cases: 143 passed, 44 missed the tolerance, 1 did not run through, 5 for information.**
 
 **54 extra runs on top of that: 22 passed, 24 missed the tolerance, 1 on a mesh that fails its check, 7 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names each one, and the numbers are on the page of the case.
 
@@ -21,6 +21,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | buoyancy | [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md), Ra5e4 | 8844 / 8720 | -2.92 % (keq(Ra 5e4) inner) | -1.73 % (keq(Ra 5e4) inner) | steady / steady | pass, narrowly / pass |
 | gas-liquid Euler-Euler | [Even bubble flow in a column](cases/bubble_column_holdup/README.md) | 2496 / 4634 | +0.30 % (gas_holdup) | +1.88 % (gas_holdup) | steady / steady | pass / pass |
 | compressible two-phase | [Ringing gas bubble](cases/bubble_minnaert/README.md) | 69744 / 77598 | -5.51 % (f) | -5.53 % (f) | steady / steady | **miss** / **miss** |
+| compressible two-phase | [Ringing gas bubble](cases/bubble_minnaert/README.md), refined | 3955736 / - | -2.75 % (f) | - | - / - | pass / - |
 | surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -9.09 % (mean_height) | steady / steady | **miss** / **miss** |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e4 | 6084 / 6492 | +0.29 % (Nu(1e4)) | +0.18 % (Nu(1e4)) | steady / steady | pass / pass |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e5 | 6084 / 6492 | +0.86 % (Nu(1e5)) | +0.50 % (Nu(1e5)) | steady / steady | pass / pass |

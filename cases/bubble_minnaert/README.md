@@ -24,6 +24,22 @@ Minnaert worked out the note in 1933. The reference includes that the water ends
 
 - cut, height of the swing, first and last period (% of 1 atm): 4.10, 2.65
 
+**refined**: refined mesh: whole ball, 0.3 mm cells round the bubble
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| f | 367.08 | Hz | 357 | -2.75 % | - | - | 4 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | pass | 3955736 | 1.1 | 712 | - | 16 cores, 5800 s | - | -0.00054 (liquid) |
+
+- snapped: meshed and run by hand in the GUI, stopped at 7.12 of 15 ms after two and a half swings
+
+- snapped, whole swings counted: 1.0
+
+- snapped, height of the swing, first and last period (% of 1 atm): 4.48, 4.10
+
 **slice1**: round slice, 1 mm cells round the bubble
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
@@ -83,12 +99,33 @@ Minnaert worked out the note in 1933. The reference includes that the water ends
 
 ![results against the reference](figure.png)
 
-Pressure in the middle of the bubble; black: a swing of 367.1 Hz from the same start without losses.
+Pressure in the middle of the bubble, first attempt (whole run) and refined mesh (stopped at 7.12 ms); black: a swing of 367.1 Hz from the same start without losses.
 
 ## What to know
 
-Both meshes miss: the bubble rings 5.5 % too low, the tolerance is 4 %. The kind of mesh is not the reason, the solver's way with mixed cells is, for the larger part.
-The reference takes the gas as adiabatic: pressed together, it warms up and gets stiffer. OpenFOAM holds one temperature per cell. In a cell that gas and water share, the water holds it at 293.15 K, so the gas there is softer (isothermal). The surface is smeared over two or three cells, and a quarter of the gas lies in such cells here.
+**The first attempt missed, a finer mesh made it pass.** The tolerance of 4 % was fixed before any run and was not changed; physics, start and time step are the same in all runs of the whole ball.
+| mesh | cells round the bubble | cells in all | frequency | error | |
+|---|---|---|---|---|---|
+| first attempt, cut cells | 1 mm | 77,598 | 346.8 Hz | -5.5 % | **miss** |
+| first attempt, snapped | 1 mm | 69,744 | 346.8 Hz | -5.5 % | **miss** |
+| refined, cut cells | 0.5 mm | 815,014 | 354.0 Hz | -3.6 % | pass, two swings |
+| refined further, snapped | 0.3 mm | 3,955,736 | 357.0 Hz | -2.8 % | **pass** |
+
+![cells round the bubble, first attempt and refined](by_hand/mesh_compare.png)
+
+A quarter of the bubble in the same cut through both snapped meshes. Dashed: the surface of the bubble at the start.
+
+![refined mesh, a larger piece](mesh_refined_snapped.png)
+
+The refined mesh out to 20.5 mm: 0.3 mm cells inside a radius of 20 mm, 0.6 mm outside it.
+
+![pressure in the cut through the middle, refined run](by_hand/pressure.gif)
+
+Pressure in the refined run: the bubble starts with 5 % too much pressure, swells, overshoots and is pressed together again.
+
+**The refined run was made by hand in the GUI and stopped after 7.12 of 15 ms**, two and a half swings, because the number no longer moved: 357.0 Hz over one swing (pressure rising through 1 atm at 2.108 and 4.909 ms), 356.9 Hz over one and over two (falling at 0.690, 3.492 and 6.295 ms). On the first mesh, which ran to the end, the frequency from one to four swings changed by less than 0.1 %. How fast the swing dies away was not followed to the end.
+
+**Why the cell size matters.** The reference takes the gas as adiabatic: pressed together, it warms up and gets stiffer. OpenFOAM holds one temperature per cell. In a cell that gas and water share, the water holds it at 293.15 K, so the gas there is softer (isothermal). The surface is smeared over two or three cells, and a quarter of the gas lies in such cells here.
 Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 | cells | share of the gas in mixed cells | error expected from that alone | error of the run |
 |---|---|---|---|
@@ -96,22 +133,17 @@ Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 | 0.5 mm | 14 / 14 % | -2.7 / -2.6 % | -3.7 / -4.0 % |
 | 0.25 mm | 7 / 7 % | -1.4 / -1.4 % | -2.6 / -2.7 % |
 
-With 0.5 mm and finer the case would pass. About 1 % of the error stays in the finest slices; its reason is not known.
-The slices were run after the result of the whole ball was seen, to find the reason. The result that counts is the one of the whole ball.
-The whole ball was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.
+The whole ball confirms it: it passes from 0.5 mm on. About 1 % of the error stays in the finest slices; its reason is not known.
+The slices were run after the result of the whole ball was seen, to find the reason. The first attempt was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.
 
-**Whole ball with finer cells, meshed and run by hand in the GUI (2026-12-29).** Cut cells, 1 mm, 0.5 mm inside a radius of 15 mm, six layers at the outside, 815,014 cells, step 0.01 ms, 3 cores.
+**The step in between: cut cells, by hand in the GUI (2026-12-29).** 1 mm, 0.5 mm inside a radius of 15 mm, six layers at the outside, 815,014 cells, step 0.01 ms, 3 cores.
 The run was stopped at 6.95 of 15 ms, so only the first two swings count:
 | measured from | swings | f (Hz) | error |
 |---|---|---|---|
 | pressure rising through 1 atm (2.120, 4.945 ms) | 1 | 353.9 | -3.6 % |
 | pressure falling through 1 atm (0.693, 3.515, 6.343 ms) | 2 | 354.0 | -3.6 % |
 
-That is inside the tolerance of 4 % and agrees with the slice of 0.5 mm (-3.7 %). It does not replace the result above: the run is not complete, and its pressure curve was not kept, only these times. In the full run on the coarse snapped mesh, the first swings gave the final value within 0.5 %. Mesh settings: `by_hand/meshDict`.
-
-![pressure in a cut through the middle](by_hand/refined_cut_pressure.png)
-
-Pressure at 2.88 ms, near the end of the first swing: the bubble is pressed together again.
+That is inside the tolerance of 4 % and agrees with the slice of 0.5 mm (-3.7 %). The pressure curve of this run was not kept, only these times. In the full run on the coarse snapped mesh, the first swings gave the final value within 0.5 %. Mesh settings: `by_hand/meshDict`.
 
 ## Pictures
 
@@ -137,7 +169,7 @@ The flow, cut cells
 | --- | --- |
 | Physics | compressible two-phase |
 | Solver module | compressibleVoF |
-| Mesh | ball of water of 100 mm diameter, cells 2 mm, 1 mm inside a radius of 14 mm |
+| Mesh | ball of water of 100 mm diameter; first attempt: cells 2 mm, 1 mm inside a radius of 14 mm; refined: 0.6 mm, 0.3 mm inside a radius of 20 mm, four thin layers at the outside |
 | Fluid and model | air bubble 10 mm in water, no viscosity needed, sigma 0 |
 | Boundaries | outside: pressure held at 1 atm, water can go in and out |
 | Start | bubble with 5 % more pressure |
