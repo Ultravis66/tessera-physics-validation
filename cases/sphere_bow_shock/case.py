@@ -12,7 +12,11 @@ VARIANTS = ['m3', 'm2', 'm3fine']
 VARIANT_TEXT = {'m3': 'Mach 3', 'm2': 'Mach 2', 'm3fine': 'Mach 3, cells 0.05 mm in front of the nose and half the time step, cut cells only'}
 MESH_TEXT = 'wedge one cell thick around the line of flight, front side of the ball and a little more; ball radius 10 mm; cells 0.1 mm in front of the nose, 0.2 mm in the rest of the shock layer, 0.4 mm outside'
 FIGURE = 'Pressure on the line through the nose. Dotted: place of the shock by the fit to wind tunnel data.'
-NOTES = '''No viscosity, as in the computation it is compared with. The time step is fixed: with the automatic step OpenFOAM's shockFluid counts the two side faces of the wedge as if sound crossed them.'''
+NOTES = '''No viscosity, as in the computation it is compared with. The time step is fixed: with the automatic step OpenFOAM's shockFluid counts the two side faces of the wedge as if sound crossed them.
+
+**One miss, at Mach 3 with cut cells:** the pressure at the nose is 1.2 % too low, and 1 % is allowed. With cells half as big (m3fine) it is 0.3 % too low, so the cells were the reason. The first run stays the published one.
+
+The shock stands 5 to 8 % further out than the fit to the wind tunnel data. The other computation without viscosity named below found the same: 0.218 of the radius at Mach 3 and 0.354 at Mach 2, here 0.216 and 0.347.'''
 R, P1, T1, G, RG = 0.010, 1e4, 220.0, 1.4, 287.05
 MACH = {'m3': 3.0, 'm2': 2.0, 'm3fine': 3.0}
 END, DT = 2.0e-4, 1.5e-8
