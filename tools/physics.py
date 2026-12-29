@@ -697,6 +697,39 @@ def line(r):
         r['memory'].get('verdict'), r['memory'].get('slopeMBper100Steps'), r['solve'].get('steps'), r['solve'].get('seconds'), r['note'][:300])
 
 
+class Slots:
+    """CORES tokens shared by all runners on this machine (locked files): two runners together stay within the limit too."""
+
+    def __init__(self, n):
+        self.n, self.held = n, []
+
+    def __enter__(self):
+        d = RUNS / '.cores'
+        d.mkdir(parents=True, exist_ok=True)
+        while True:
+            with open(d / 'gate', 'w') as gate:                 # one at a time, all or nothing
+                fcntl.flock(gate, fcntl.LOCK_EX)
+                for i in range(CORES):
+                    f = open(d / str(i), 'w')
+                    try:
+                        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        self.held.append(f)
+                    except OSError:
+                        f.close()
+                    if len(self.held) == self.n:
+                        return self
+                self.release()
+            time.sleep(2)
+
+    def release(self):
+        for f in self.held:
+            f.close()
+        self.held = []
+
+    def __exit__(self, *_):
+        self.release()
+
+
 def run_all(todo, jobs, keep):
     """todo: [(case, variant, kind)]; together never more than CORES cores."""
     gui = Gui()
@@ -709,7 +742,8 @@ def run_all(todo, jobs, keep):
             cv.wait_for(lambda: free[0] >= w)
             free[0] -= w
         try:
-            r = one_run(gui, *t, keep=keep)
+            with Slots(w):
+                r = one_run(gui, *t, keep=keep)
             print(line(r), flush=True)
         except Exception:                           # noqa: BLE001
             traceback.print_exc()
