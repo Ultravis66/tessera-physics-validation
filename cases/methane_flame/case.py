@@ -19,6 +19,7 @@ END = 0.30
 
 
 def spec(variant, kind):
+    A.needed()
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                    # noqa: E731
     r, w, b, R, L = D / 2, 0.0003, -0.005, 0.030, 0.060
     rows = [dict(kind='start', x=b, y=0, patch='fuel'), line(L, 0, 'axis'), line(L, R, 'top'), line(b, R, 'side'), line(b, r + w, 'air'), line(0, r + w, 'tube'), line(0, r, 'tube'), line(b, r, 'tube'), line(b, 0, 'fuel')]
@@ -39,7 +40,7 @@ def spec(variant, kind):
                          s('boundaries.air.role', 'velocityInlet'), s('boundaries.air.speed', 0.05), s('boundaries.air.T', 298.0), s('boundaries.air.mix', 'air 1')] +
                         [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('p0', 101325.0), ('T0', 298.0), ('mix', 'air 1'))] + [
                          ('solve/rows', {'module': 'species', 'list': 'zones', 'action': 'add', 'kind': 'zone'}),
-                         ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})] + (A.still(['side', 'top'], L) if grav else []),
+                         ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})],
             'view': {'field': 'T', 'origin': [0, 0, 0], 'cmap': 'inferno', 'whole': [-0.005, 0.045, 0, 0.012], 'detail': [-0.004, 0.003, 0, 0.004]}}
 
 

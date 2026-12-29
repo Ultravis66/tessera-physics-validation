@@ -17,6 +17,8 @@ Only the two gaps are judged, because the law is for a long row of plates. No ra
 **The set-up and the evaluation were changed after the first results.** In the very first run the air fell down through the fins (Nusselt number 5.1), because of the pressure at the open sides; see below. With that mended, the
 first evaluation counted only the heat of the flat sides of a gap: 1.43 (cut cells) and 1.45 (snapped) at 8 mm, 0.37 (cut cells) and 0.38 (snapped) at 5 mm, all below the law by more than the 10 % allowed. That left out the heat of the round ends of the
 fins, which the air has already taken up when it enters between the flat sides, while the law is about all the heat a gap takes up. The result above is the heat the air carries through the upper end of the gaps, over the full height of the fins.
+With this evaluation the runs were done twice. First with a pressure for still air put together by hand (entrainmentPressure for p_rgh, heights counted from the top opening): 1.680 (cut cells) and 1.691 (snapped) at 8 mm, 0.494 and 0.501 at 5 mm.
+Then again, for the result above, with the choice Tessera has for it since.
 ''' + A.NOTE
 FIGURE = 'Heat transfer (Nusselt number on the gap) against the Elenbaas number. Black: law of Bar-Cohen and Rohsenow.'
 GAP = {'gap8': 0.008, 'gap5': 0.005, 'gap8fine': 0.008}
@@ -36,6 +38,7 @@ def law(el):
 
 
 def spec(variant, kind):
+    A.needed()
     s, r, k = GAP[variant], B / 2, 2 if variant == 'gap8fine' else 1
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                    # noqa: E731
     wide = B * 1.5 + s + 0.08
@@ -53,7 +56,6 @@ def spec(variant, kind):
                       ('initial.T', TA), ('initial.p', P0), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
                       ('solids.metal.boundaries.gap_top.thermal', 'temperature'), ('solids.metal.boundaries.gap_top.T', TW), ('solids.metal.boundaries.rest_top.thermal', 'temperature'), ('solids.metal.boundaries.rest_top.T', TW),
                       ('run.iterations', 6000), ('run.writeEvery', 6000), ('run.steadyBand', 0.01)],
-            'requests': A.still(['open'], L + 0.15),
             'view': {'field': 'T', 'cmap': 'inferno', 'whole': [-0.06, 0.06, -0.03, 0.2], 'detail': [-0.013, 0.013, -0.004, 0.012]}}
 
 
