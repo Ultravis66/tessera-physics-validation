@@ -10,7 +10,7 @@ VARIANTS = ['main']
 MESH_TEXT = 'wedge of 2 degrees, one cell thick, cells 0.5 mm (20 over the radius), no wall layers'
 BOUNDARIES = 'inlet: 0.001 m/s (parabola), dye 1; wall: dye 0; outlet: pressure'
 NUMERICS = 'steady SIMPLE, linearUpwind (GUI "balanced"); dye and age as function objects beside the flow'
-NOTES = '''Dye and age come from "More models and settings": the function objects scalarTransport and age. The wall value of the dye is set with "Any OpenFOAM condition..." because the GUI starts the dye
+NOTES = '''Dye and age come from "Additional models and settings": the function objects scalarTransport and age. The wall value of the dye is set with "Any OpenFOAM condition..." because the GUI starts the dye
 with a wall that lets nothing through. The Monitors do not offer the dye as a quantity, so both are read from the saved fields.
 
 **The age needs its switch "diffusion".** In a first run the age was left as the GUI adds it, without diffusion. Snapped cells gave 399.7 s, cut cells 66 s in place of 400 s: the equation solver for the age ran away

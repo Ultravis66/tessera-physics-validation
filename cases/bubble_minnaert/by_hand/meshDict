@@ -1,0 +1,53 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      meshDict;
+}
+
+surfaceFile     "constant/triSurface/case.fms";
+maxCellSize     0.001;
+renameBoundary
+{
+    newPatchNames
+    {
+        outer
+        {
+            newName                 outer;
+            type                    patch;
+        }
+    }
+}
+
+objectRefinements
+{
+    bubble
+    {
+        type                    sphere;
+        cellSize                0.0005;
+        centre                  ( 0 0 0 );
+        radius                  0.015;
+    }
+}
+
+cutCell
+{
+    enabled                 true;
+}
+boundaryLayers
+{
+    boundaryLayerArchitecture offsetLayers;
+    patchBoundaryLayers
+    {
+        outer
+        {
+            nLayers                 6;
+        }
+    }
+    thicknessRatio          1.2;
+    maxFirstLayerThickness  0.0001;
+    targetLayerThickness    0.002;
+}
+

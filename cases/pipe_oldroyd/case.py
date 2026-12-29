@@ -8,7 +8,7 @@ ABOUT = '''A liquid with elasticity (a thin solvent with dissolved polymer, rela
 so the liquid first shoots past its final speed by a factor of 2.5, swings back and then settles. The exact solution is a series.'''
 VARIANTS = ['main']
 MESH_TEXT = 'pipe of 20 mm diameter and 20 mm length, cells 0.8 mm (25 across), no wall layers'
-BOUNDARIES = 'both ends: pressure outlet with backflow "Let it in", pressure difference 0.016 m2/s2 times the density from time 0 on; wall: no slip'
+BOUNDARIES = 'both ends: pressure outlet with backflow "Allow backflow", pressure difference 0.016 m2/s2 times the density from time 0 on; wall: no slip'
 NUMERICS = 'transient, step 0.2 ms, second order in time (backward), laminar stress model "Maxwell" with the solvent as the ordinary viscosity'
 NOTES = '''The GUI has no field of its own for elastic liquids. The model comes from its list "Any OpenFOAM model" (Laminar stress model, Maxwell).
 **The stress at the open ends had to be set by hand in that list.** The first runs took the condition the solver set-up writes by itself (inletOutlet with the value 0): liquid that comes in then carries no stress and needs a while to build it up again.

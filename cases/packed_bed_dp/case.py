@@ -8,14 +8,14 @@ ABOUT = '''A bed of glass beads (0.5 mm, 0.1 m high) lies in a tube. Air comes u
 The pressure drop follows from the formula of Ergun (1952).'''
 VARIANTS = ['main']
 EXTRA = ['still']
-VARIANT_TEXT = {'main': 'beads free to move, held up by their friction', 'still': 'the beads "Held in place", a switch of the page'}
+VARIANT_TEXT = {'main': 'beads free to move, held up by their friction', 'still': 'the beads "Stationary (fixed bed)", a switch of the page'}
 MESH_TEXT = 'tube of 50 mm diameter and 300 mm height, cells 5 mm, no wall layers'
 BOUNDARIES = 'bottom: air at 0.1242 m/s (superficial), a plate holds the beads in; top: open; wall: no slip'
 NUMERICS = 'transient, flow "Several phases" (two fluids) from the page\'s start "Fluidised bed", beads 0.5 mm, share 0.58, drag "Gidaspow (Ergun, Wen-Yu)"'
 NOTES = '''Both meshes miss: the pressure drop is 14.9 % (cut cells) and 18.9 % (snapped) too small, the tolerance is 5 %. **The drag is right, the bed does not stay as it was set.**
 The page's start "Fluidised bed" lets the beads move and holds them up by the friction between them. That friction carries the weight of the bed at a share of 0.57 at the bottom and less above (0.53 near the top), so the bed set to 0.58 loosens within the first half second and stays so. The air then finds more room: Ergun's formula reacts strongly to it.
 Checked on the snapped mesh: Ergun's formula for the bed as it lies in the run gives 544 Pa over the measured height, the run gives 536 Pa (-1.5 %).
-Checked with a second set-up ("still"): with the beads "Held in place", a switch of the page, and nothing else changed, the errors are -0.9 % (cut cells) and -3.3 % (snapped), within the tolerance. The measuring line starts 2 mm above the bottom, which alone takes 2 % off.
+Checked with a second set-up ("still"): with the beads "Stationary (fixed bed)", a switch of the page, and nothing else changed, the errors are -0.9 % (cut cells) and -3.3 % (snapped), within the tolerance. The measuring line starts 2 mm above the bottom, which alone takes 2 % off.
 The second set-up was made after the first result was seen. The result that counts is the first one. For a bed that is known to rest, use the switch.'''
 FIGURE = 'Pressure along the axis of the tube at the end; black: Ergun.'
 R, H, BED, D, VOID, U = 0.025, 0.3, 0.1, 5e-4, 0.42, 0.2485 / 2

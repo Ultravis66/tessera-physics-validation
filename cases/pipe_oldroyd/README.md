@@ -56,7 +56,7 @@ The flow, cut cells
 | Solver module | incompressibleFluid |
 | Mesh | pipe of 20 mm diameter and 20 mm length, cells 0.8 mm (25 across), no wall layers |
 | Fluid and model | solvent nu 1e-4, nuM 9e-4, lambda 0.1 s |
-| Boundaries | both ends: pressure outlet with backflow "Let it in", pressure difference 0.016 m2/s2 times the density from time 0 on; wall: no slip |
+| Boundaries | both ends: pressure outlet with backflow "Allow backflow", pressure difference 0.016 m2/s2 times the density from time 0 on; wall: no slip |
 | Start | at rest, sigma 0 |
 | Numerics | transient, step 0.2 ms, second order in time (backward), laminar stress model "Maxwell" with the solvent as the ordinary viscosity |
 | End | 1.5 s |

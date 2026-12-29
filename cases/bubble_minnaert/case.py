@@ -23,7 +23,20 @@ Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 
 With 0.5 mm and finer the case would pass. About 1 % of the error stays in the finest slices; its reason is not known.
 The slices were run after the result of the whole ball was seen, to find the reason. The result that counts is the one of the whole ball.
-The whole ball was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.'''
+The whole ball was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.
+
+**Whole ball with finer cells, meshed and run by hand in the GUI (2026-12-29).** Cut cells, 1 mm, 0.5 mm inside a radius of 15 mm, six layers at the outside, 815,014 cells, step 0.01 ms, 3 cores.
+The run was stopped at 6.95 of 15 ms, so only the first two swings count:
+| measured from | swings | f (Hz) | error |
+|---|---|---|---|
+| pressure rising through 1 atm (2.120, 4.945 ms) | 1 | 353.9 | -3.6 % |
+| pressure falling through 1 atm (0.693, 3.515, 6.343 ms) | 2 | 354.0 | -3.6 % |
+
+That is inside the tolerance of 4 % and agrees with the slice of 0.5 mm (-3.7 %). It does not replace the result above: the run is not complete, and its pressure curve was not kept, only these times. In the full run on the coarse snapped mesh, the first swings gave the final value within 0.5 %. Mesh settings: `by_hand/meshDict`.
+
+![pressure in a cut through the middle](by_hand/refined_cut_pressure.png)
+
+Pressure at 2.88 ms, near the end of the first swing: the bubble is pressed together again.'''
 FIGURE = 'Pressure in the middle of the bubble; black: a swing of 367.1 Hz from the same start without losses.'
 R, S, P0, F = 0.01, 0.05, 101325.0, 367.0778
 

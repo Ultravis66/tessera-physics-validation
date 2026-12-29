@@ -8,7 +8,7 @@ ABOUT = '''A liquid that gets thinner the faster it is sheared (power law with e
 Its profile is flatter than that of water, and the flow grows with the square of the pressure difference, so an error in the viscosity shows up doubled.'''
 VARIANTS = ['main']
 MESH_TEXT = 'pipe of 20 mm diameter and 20 mm length, cells 0.8 mm (25 across), 3 wall layers with ratio 1.2'
-BOUNDARIES = 'both ends: pressure outlet with backflow "Let it in", pressure difference 0.028 m2/s2 times the density; wall: no slip'
+BOUNDARIES = 'both ends: pressure outlet with backflow "Allow backflow", pressure difference 0.028 m2/s2 times the density; wall: no slip'
 NUMERICS = 'transient until steady (3 s, step 2 ms), started at the mean speed, linearUpwind (GUI "balanced")'
 NOTES = '''The GUI version used here has no field of its own for a viscosity that depends on the shear. The law comes from its list "Any OpenFOAM model": the stress model generalisedNewtonian and the viscosity powerLaw. The second alone is not enough: the run then stops at once.
 **The largest viscosity (nuMax) must not be set far above what the flow needs.** On the axis nothing is sheared, so the law gives an endless viscosity there and nuMax decides. With 1 m2/s, 10 000 times the value near the wall, the run blew up within the first 0.2 s in both meshes. With 0.01 m2/s and nothing else changed it is the result above. The cap then acts only within 1.4 % of the radius from the axis.

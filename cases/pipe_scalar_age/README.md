@@ -23,7 +23,7 @@ Mixed mean of the dye along the pipe (log scale), and the mean age of the water 
 
 ## What to know
 
-Dye and age come from "More models and settings": the function objects scalarTransport and age. The wall value of the dye is set with "Any OpenFOAM condition..." because the GUI starts the dye
+Dye and age come from "Additional models and settings": the function objects scalarTransport and age. The wall value of the dye is set with "Any OpenFOAM condition..." because the GUI starts the dye
 with a wall that lets nothing through. The Monitors do not offer the dye as a quantity, so both are read from the saved fields.
 
 **The age needs its switch "diffusion".** In a first run the age was left as the GUI adds it, without diffusion. Snapped cells gave 399.7 s, cut cells 66 s in place of 400 s: the equation solver for the age ran away
