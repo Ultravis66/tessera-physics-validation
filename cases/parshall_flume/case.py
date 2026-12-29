@@ -8,8 +8,13 @@ ABOUT = '''A channel gets narrower, its floor drops and rises again. The water h
 of it gives the flow rate. Thousands of canals are measured this way, with a formula of a standard (ISO 9826).'''
 VARIANTS = ['q1', 'q2']
 VARIANT_TEXT = {'q1': 'flow rate 1.0 m3/s', 'q2': 'flow rate 2.0 m3/s'}
-MESH_TEXT = 'half of the flume (symmetry in the middle), 15.9 m long, throat 2.4 m wide; cells 100 mm in the water, 50 mm in the narrow part, 200 mm in the air'
-NOTES = '''The mesh is coarse: only 7 to 10 cells over the depth of water in the narrow part. With cells half this size one run would have taken more than 6 hours; it was stopped after 9 minutes, before it gave a result.'''
+MESH_TEXT = 'half of the flume (symmetry in the middle), 15.9 m long, throat 2.4 m wide; cells 100 mm in the water, 50 mm in the narrow part, 25 mm at the water line of the inlet, 200 mm in the air'
+NOTES = '''The mesh is coarse: only 7 to 10 cells over the depth of water in the narrow part. With cells half this size one run would have taken more than 6 hours; it was stopped after 9 minutes, before it gave a result.
+
+**The first pair at 1.0 m3/s let in too little water.** The formula gave 0.907 (cut cells) and 0.878 (snapped) of the flow set, but only 98 and 93 % of that water had come in. At this kind of inlet OpenFOAM spreads the flow over the faces by their share of water;
+where the water line runs through coarse cells, part of the flow is air. The cells at the water line of the inlet are now 25 mm instead of 100 mm, and 98 to 100 % comes in. The limit and the way the number is taken are as before. The table shows the second pair.
+
+**The misses at 1.0 m3/s stay.** The water stands 12 to 18 mm too low at the gauge, a fraction of one cell (100 mm there, 50 mm in the narrow part). At 2.0 m3/s, where the water is half as deep again, both meshes pass. All four runs stand too low, never too high; a finer mesh, which would show whether that goes away, was not run.'''
 FIGURE = 'Water surface along the middle of the flume, with the floor. Black diamonds: level that belongs to the flow rate by the formula of the standard.'
 Q, CREST, GAUGE = {'q1': 1.0, 'q2': 2.0}, 0.072, 6.44
 YS = (0.1, 0.5, 0.9, 1.3)
@@ -31,7 +36,7 @@ def spec(variant, kind):
     return {'ops': [['add_outline', dict(rows=plan, thickness=3.0, plane='xy', place=-1.0)], ['rename_patch', dict(patch='back', name='b1')], ['rename_patch', dict(patch='front', name='b2')], ['add_outline', dict(rows=side, thickness=4.0, plane='xz', place=-0.5)], ['rename_patch', dict(patch='back', name='b3')], ['rename_patch', dict(patch='front', name='b4')],
                     ['boolean', dict(operation='intersection', a=['middle', 'outlet', 'walls', 'inlet', 'b1', 'b2'], b=['floor', 'air', 'e1', 'e2', 'b3', 'b4'])]],
             'types': {'middle': 'symmetryPlane', 'walls': 'wall', 'floor': 'wall', 'inlet': 'patch', 'outlet': 'patch', 'air': 'patch'},
-            'mesh': {'maxCellSize': 0.2, 'objectRefinements': {'water': box(0.1, -1, 17, -0.3, h + 0.12), 'narrow': box(0.05, 5.6, 8.8, -0.3, h + 0.06)}},
+            'mesh': {'maxCellSize': 0.2, 'objectRefinements': {'water': box(0.1, -1, 17, -0.3, h + 0.12), 'narrow': box(0.05, 5.6, 8.8, -0.3, h + 0.06), 'inlet': box(0.025, -1, 0.3, h - 0.2, h + 0.12)}},
             'cores': 14, 'threads': 14, 'limitMinutes': 75, 'featureAngle': 5,
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.0, [0, 0, -9.81]) + [('physics.turbulence', 'kOmegaSST'), ('initial.fill', 'none')] + V.region(1, 'box', 'phase1', min=[-1, -1, -1], max=[7.5, 9, h]) +
                      [('boundaries.inlet.role', 'channelInlet'), ('boundaries.inlet.flow', q / 2), ('boundaries.inlet.levelGiven', 'free'), ('boundaries.outlet.role', 'channelOutlet'), ('boundaries.outlet.outlet', 'fall'),
@@ -56,7 +61,9 @@ def post(ctx):
     h = [np.mean([surface(ctx.at_time(t), np.array([GAUGE]), y)[0] for y in YS]) - CREST for t in late]
     x = np.arange(0.05, 15.8, 0.05)
     flow = 6.004 * h[-1] ** 1.605
-    return {'values': {'flow_by_formula_over_true': flow / q}, 'more': {'level at the gauge (m)': float(h[-1]), 'change of the level over the last 10 s (mm)': 1000 * float(h[-1] - h[-2])},
+    w = ctx.dat('flow_inlet')
+    came = float(-w[w[:, 0] > float(ctx.times[-1]) - 10, 1].mean() / 998.2 / (q / 2))
+    return {'values': {'flow_by_formula_over_true': flow / q}, 'more': {'water that really came in, over the flow set (last 10 s)': came, 'level at the gauge (m)': float(h[-1]), 'change of the level over the last 10 s (mm)': 1000 * float(h[-1] - h[-2])},
             'curves': {'z': {'x': x, 'y': surface(ctx, x, 0.03)}}}
 
 

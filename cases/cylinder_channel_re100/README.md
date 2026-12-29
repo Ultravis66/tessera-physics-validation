@@ -27,7 +27,13 @@ Lift coefficient over the last second, shifted so that the runs start with the s
 An earlier run with cut cells and no wall layers gave drag +0.3 %, lift -1.0 % and frequency -0.2 %: the layers are not what makes the case work.
 A first look at a run that had been stopped after 3.6 s showed the lift 10 % too low; the vortices need about 4 s to reach their full strength, so the runs go to 7 s and the last 3 s count.
 
+The film comes from an extra run with the same mesh settings and set-up, with recording on. It gave the same drag, lift and frequency to five digits; the results on this page are those of the first run.
+
 ## Pictures
+
+In motion, cut cells: speed over one beat of the vortices (a third of a second), about six times slower than real.
+
+![movie](movie_cut.gif)
 
 Cells near the body, snapped
 
