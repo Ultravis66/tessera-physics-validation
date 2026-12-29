@@ -12,9 +12,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+os.environ.setdefault('TESSERA', '/root/tessera')       # (some cases ask what the version can do)
 import bench as B  # noqa: E402
-
-os.environ.setdefault('TESSERA', str(B.TESSERA))      # (some cases ask what the version can do)
 
 
 def number(row, key='value'):
