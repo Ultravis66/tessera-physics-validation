@@ -1,15 +1,15 @@
 # Memory check
 
-During every run the resident memory of all solver processes is recorded together with the step number. The slope is a straight line through the second half of the run. LEAK? means: more than 1 MB per 100 steps, more than 5 % growth over that part, and still growing in its last quarter. Runs under 200 steps get no verdict.
+During every run the resident memory of all solver processes is recorded together with the step number. The slope is a straight line through the second half of the run. LEAK? means: more than 1 MB per 100 steps, more than 5 % growth over that part, and still growing in its last quarter. Runs under 200 steps get no verdict. A run with LEAK? is repeated with more steps; both stay in the table.
 
 ## Per solver module
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
-| fluid | 4 | 1823 | +0.595 | pipe_heat_wall_T main cut | steady |
-| incompressibleFluid | 28 | 13989 | +0.845 | pipe_turbulent_models kEpsilon snapped | steady |
-| incompressibleVoF | 8 | 81005 | +0.851 | droplet_pressure main snapped | steady |
+| fluid | 6 | 2491 | +0.595 | pipe_heat_wall_T main cut | steady |
+| incompressibleFluid | 31 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
+| incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | shockFluid | 4 | 5398 | +0.023 | wedge_mach5 central cut | steady |
 
 ## Every run
@@ -20,6 +20,8 @@ During every run the resident memory of all solver processes is recorded togethe
 | densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
 | fluid | cht_pipe | snapped | 1722 | 941.5 | 932.3 | -0.31 | steady |
 | fluid | cht_pipe | cut | 1823 | 960.8 | 967.2 | -0.21 | steady |
+| fluid | pipe_heat_wall_T long | snapped | 2491 | 336.1 | 335.9 | 0.023 | steady |
+| fluid | pipe_heat_wall_T long | cut | 2487 | 337.9 | 341 | 0.45 | steady |
 | fluid | pipe_heat_wall_T | snapped | 1175 | 334.3 | 337.1 | 0.26 | steady |
 | fluid | pipe_heat_wall_T | cut | 1220 | 340.7 | 347.2 | 0.59 | steady |
 | incompressibleFluid | couette_annulus frame | snapped | 4000 | 137.3 | 137.3 | 0.004 | steady |
@@ -32,24 +34,29 @@ During every run the resident memory of all solver processes is recorded togethe
 | incompressibleFluid | cylinder_channel_re100 | cut | 13985 | 626.6 | 622.4 | -0.003 | steady |
 | incompressibleFluid | cylinder_channel_re20 | snapped | 1198 | 651.2 | 648.8 | 0.046 | steady |
 | incompressibleFluid | cylinder_channel_re20 | cut | 1206 | 652.3 | 648.5 | 0.17 | steady |
-| incompressibleFluid | oscillating_cylinder | snapped | 1598 | 336.4 | 334.3 | -0.037 | steady |
-| incompressibleFluid | oscillating_cylinder | cut | 1585 | 641.4 | 636.4 | -0.17 | steady |
-| incompressibleFluid | pipe_turbulent_models RNGkEpsilon | snapped | 998 | 640.7 | 638.3 | -0.062 | steady |
-| incompressibleFluid | pipe_turbulent_models RNGkEpsilon | cut | 1026 | 646.7 | 653.2 | 0.79 | steady |
-| incompressibleFluid | pipe_turbulent_models SpalartAllmaras | snapped | 903 | 646.6 | 625.6 | -1.7 | steady |
-| incompressibleFluid | pipe_turbulent_models SpalartAllmaras | cut | 937 | 645.7 | 645.4 | -0.3 | steady |
+| incompressibleFluid | oscillating_cylinder | snapped | 1595 | 643.1 | 640.3 | 0.031 | steady |
+| incompressibleFluid | oscillating_cylinder | cut | 1592 | 645.3 | 642 | -0.15 | steady |
+| incompressibleFluid | pipe_turbulent_models RNGkEpsilon | snapped | 974 | 643.8 | 639.3 | -0.083 | steady |
+| incompressibleFluid | pipe_turbulent_models RNGkEpsilon | cut | 959 | 658.3 | 659.3 | 0.42 | steady |
+| incompressibleFluid | pipe_turbulent_models SpalartAllmaras | snapped | 845 | 641.5 | 642.4 | -0.48 | steady |
+| incompressibleFluid | pipe_turbulent_models SpalartAllmaras | cut | 855 | 649 | 656.9 | 0.75 | steady |
+| incompressibleFluid | pipe_turbulent_models SpalartAllmarasFine | snapped | 1420 | 768.7 | 767.9 | -0.94 | steady |
+| incompressibleFluid | pipe_turbulent_models SpalartAllmarasFine | cut | 1415 | 787.1 | 814.8 | 1.4 | LEAK? |
+| incompressibleFluid | pipe_turbulent_models SpalartAllmarasFineLong | cut | 3985 | 806.3 | 764.6 | -0.52 | steady |
 | incompressibleFluid | pipe_turbulent_models kEpsilon | snapped | 993 | 642.1 | 642 | 0.84 | steady |
-| incompressibleFluid | pipe_turbulent_models kEpsilon | cut | 1066 | 650.1 | 152.1 | -21 | steady |
+| incompressibleFluid | pipe_turbulent_models kEpsilon | cut | 1056 | 650.1 | 651 | -0.47 | steady |
 | incompressibleFluid | pipe_turbulent_models kOmegaSST | snapped | 927 | 643.4 | 638.6 | 0.52 | steady |
 | incompressibleFluid | pipe_turbulent_models kOmegaSST | cut | 962 | 656.2 | 662.6 | 0.32 | steady |
-| incompressibleFluid | pipe_turbulent_models realizableKE | snapped | 1147 | 640.5 | 637.4 | -1.1 | steady |
-| incompressibleFluid | pipe_turbulent_models realizableKE | cut | 1124 | 651.6 | 644.8 | 0.55 | steady |
+| incompressibleFluid | pipe_turbulent_models realizableKE | snapped | 1095 | 641.9 | 645.7 | -0.21 | steady |
+| incompressibleFluid | pipe_turbulent_models realizableKE | cut | 1043 | 652.3 | 650.9 | -0.71 | steady |
 | incompressibleFluid | spring_cylinder | snapped | 1599 | 627 | 624 | -0.093 | steady |
 | incompressibleFluid | spring_cylinder | cut | 1594 | 630 | 625.8 | -0.2 | steady |
 | incompressibleFluid | t3a_plate kOmegaSSTLM | snapped | 2943 | 642.3 | 638.5 | -0.07 | steady |
 | incompressibleFluid | t3a_plate kOmegaSSTLM | cut | 2944 | 637.4 | 635.5 | -0.078 | steady |
 | incompressibleFluid | t3a_plate kkLOmega | snapped | 2983 | 639.9 | 638.7 | -0.008 | steady |
 | incompressibleFluid | t3a_plate kkLOmega | cut | 2990 | 638.6 | 635.3 | -0.019 | steady |
+| incompressibleVoF | capillary_rise fine | snapped | 39989 | 158.7 | 156.3 | -0.003 | steady |
+| incompressibleVoF | capillary_rise fine | cut | 40060 | 159.7 | 163.3 | -0.006 | steady |
 | incompressibleVoF | capillary_rise | snapped | 29893 | 146 | 147.4 | 0.001 | steady |
 | incompressibleVoF | capillary_rise | cut | 81005 | 146 | 146.3 | 0.002 | steady |
 | incompressibleVoF | droplet_pressure | snapped | 316 | 727 | 729.6 | 0.85 | steady |

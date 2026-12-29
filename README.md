@@ -10,7 +10,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 
 | Physics | Case | Cells | Error snapped | Error cut cells | Memory | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -8.91 % (mean_height) | steady / steady | **miss** / **miss** |
+| surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -9.09 % (mean_height) | steady / steady | **miss** / **miss** |
 | conjugate heat transfer | [Heat through a pipe wall into the flow](cases/cht_pipe/README.md) | 192632 / 208502 | -0.50 % (dT_outer_minus_bulk) | +0.07 % (heat_balance) | steady / steady | pass / pass |
 | laminar, rotating wall; the same again with MRF and with a sliding mesh | [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md), wall | 3664 / 3752 | +0.0037 m/s (u_theta_rms) | +0.0039 m/s (u_theta_rms) | steady / steady | pass / pass |
 | laminar, rotating wall; the same again with MRF and with a sliding mesh | [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md), frame | 3664 / 3752 | +0.0036 m/s (u_theta_rms) | +0.0039 m/s (u_theta_rms) | steady / steady | pass / pass |
@@ -53,13 +53,6 @@ Needs OpenFOAM Foundation 14, Python 3 with numpy, scipy, matplotlib and vtk.
 - `cases/<case>/results/*.json`: everything measured in a run; `setup/*.zip`: the case without its mesh
 - `references/`: the programs and data the references come from
 - [MEMORY.md](MEMORY.md): does the solver's memory grow?
-
-## Done by hand
-
-Everything else in these cases was done with requests of the GUI. These steps have no field or button yet:
-
-- one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI (oscillating_cylinder)
-- one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI (pipe_turbulent_models)
 
 ## Planned, not run yet
 
