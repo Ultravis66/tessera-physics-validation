@@ -33,7 +33,7 @@ The lower end of a tube of 2 mm stands in water. Surface tension with a contact 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | info | 7164 | 0.333 | 40008 | 1.2e-06 s | 1 core, 2438 s | steady (-0.003 MB per 100 steps) | 0.2 (liquid) |
-| cut | info | 8290 | 3 | 40085 | 1.2e-06 s | 1 core, 2773 s | steady (-0.006 MB per 100 steps) | -1 |
+| cut | info | 8290 | 3 | 40085 | 1.2e-06 s | 1 core, 2773 s | steady (-0.006 MB per 100 steps) | 0.17 (liquid) |
 
 - snapped, taken from: the last three turning points
 

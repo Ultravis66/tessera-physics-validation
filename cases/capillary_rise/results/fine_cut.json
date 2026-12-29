@@ -104,7 +104,6 @@
   "growthPercent": 1.43
  },
  "conservation": {
-  "massError": -1.0,
   "liquidChange": 0.166
  },
  "comparison": [
