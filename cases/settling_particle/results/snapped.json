@@ -1,0 +1,164 @@
+{
+ "case": "settling_particle",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-29 04:42",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 1248,
+  "maxSkewness": 1.1135599544893229,
+  "maxNonOrthogonality": 14.625242782656946,
+  "status": "PASS cells=1248 maxSkew=1.1135599544893229 skewFaces=0 maxNonOrtho=14.625242782656946 severe70=0 qualityPasses=1 time=0:00.36 memKB=83588",
+  "seconds": 4.1
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [
+   "nothing drives the flow: no inlet, far field, moving wall or rotation",
+   "no boundary fixes the pressure level; the solver will pin it in one cell"
+  ],
+  "module": "incompressibleFluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 3000,
+  "seconds": 12.3,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "U": 0.0,
+   "p": 0.0
+  }
+ },
+ "memory": {
+  "startMB": 144.2,
+  "endMB": 144.1,
+  "peakMB": 144.4,
+  "slopeMBper100Steps": 0.011,
+  "verdict": "steady",
+  "steps": 2915,
+  "growthPercent": 0.21
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "u_terminal",
+   "value": 0.00720566650852561,
+   "reference": 0.007205667,
+   "unit": "m/s",
+   "tolerance": 0.01,
+   "errorAs": "relative",
+   "error": -6.820664760545694e-08,
+   "pass": true
+  },
+  {
+   "name": "u_terminal_SN",
+   "value": 0.00720566650852561,
+   "reference": 0.007290587,
+   "unit": "m/s",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.011647963528093185,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "w": {
+   "x": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0
+   ],
+   "y": [
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567,
+    7.20567
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 1248,
+ "peakDiskGB": 0.006,
+ "values": {
+  "u_terminal": 0.00720566650852561,
+  "u_terminal_SN": 0.00720566650852561
+ },
+ "more": {
+  "the way over the time from 1 s to 3 s (m/s)": 0.0072057
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/settling_particle/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/settling_particle/snapped/pictures/flow.png"
+ },
+ "minutes": 1.26
+}
