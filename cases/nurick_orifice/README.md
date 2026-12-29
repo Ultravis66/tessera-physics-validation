@@ -94,4 +94,4 @@ W. H. Nurick, J. Fluids Eng. 98 (1976) 681: Cd = 0.62 sqrt((P1-Pv)/(P1-P2)); siz
 
 Why this tolerance: the correlation scatters about 5 %
 
-Run with Tessera ef4f8646, mesher , OpenFOAM 14. Repeat: `tools/physics.py run nurick_orifice`. Set-ups without the mesh: `setup/`.
+Run with Tessera ef4f8646, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run nurick_orifice`. Set-ups without the mesh: `setup/`.
