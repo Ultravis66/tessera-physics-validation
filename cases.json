@@ -6500,7 +6500,7 @@
     "note": ""
    },
    "setup": "air as a perfect gas, gamma 1.4, no viscosity",
-   "boundaries": "nozzle mouth: sonic flow, total pressure 10 (6) times the outer pressure of 1 bar, total temperature 300 K; outer sides open at 1 bar",
+   "boundaries": "nozzle mouth: sonic flow, total pressure 10 (6) times the outer pressure of 1 bar, total temperature 300 K; a flange 5 mm behind the mouth; outer side: air drawn in at a total pressure of 1 bar; far end: 1 bar",
    "start": "air at rest, 1 bar, 300 K",
    "schemes": "transient, central-upwind (Kurganov), van Leer",
    "end": "mean over the second half of the run",
@@ -6618,6 +6618,183 @@
    "toleranceReason": "the period follows from stiffness and added water mass; the decay depends on waves only a few cells high",
    "risks": "",
    "kind": "3D"
+  },
+  {
+   "id": "hydrofoil_waves",
+   "title": "Waves behind an underwater wing",
+   "physics": "free surface and turbulent flow round a wing",
+   "module": "incompressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "water and air, k-omega SST; speed 0.80 m/s (Froude number on the chord 0.567, Reynolds number 1.6e5); middle of the wing 1.034 chords under the calm surface",
+   "boundaries": "water and air come in at 0.80 m/s with the calm level; floor moves along; beach (damping zone) before the outlet; open to the air above",
+   "start": "uniform stream, level surface",
+   "schemes": "transient, k-omega SST with wall functions",
+   "end": "12 s, mean over the last 3 s",
+   "quantities": [
+    {
+     "name": "wave_length_over_chord",
+     "reference": 2.0,
+     "unit": "-",
+     "tolerance": 0.07,
+     "measuredBy": "distance from the first to the second crest and from the first to the second trough behind the wing, mean of the two",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "J. H. Duncan, Journal of Fluid Mechanics 126, 507-520 (1983): the article itself is behind a pay wall and was not read. Its wave length for this depth (2.0 chords) is taken from Table 4.16 of a master thesis (J. Sprong, TU Delft 2019, https://resolver.tudelft.nl/uuid:58d1eaa7-f37f-40d2-980f-cd98b6905795). Second, independent check: exact theory of low waves on deep water, 2 pi U2 / g = 2.02 chords.",
+   "toleranceReason": "measured value given to two figures, theory 1 % beside it; waves only a few cells high",
+   "risks": "",
+   "kind": "flat"
+  },
+  {
+   "id": "shocked_helium_bubble",
+   "title": "Shock wave hits a helium bubble",
+   "physics": "two gases with shocks",
+   "module": "compressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "air (gamma 1.4, R 287 J/(kg K)) and helium with 28 % air by mass (gamma 1.648, R 1578 J/(kg K)), both perfect gases at 1 bar and 293 K; shock of Mach 1.22; bubble 50 mm wide in a tube 89 mm high",
+   "boundaries": "air behind the shock comes in with its exact speed and temperature; far end 1 bar; walls without friction; symmetry on the axis",
+   "start": "shock 15 mm before the bubble, air at rest",
+   "schemes": "transient, pressure-based, van Leer",
+   "end": "0.29 ms",
+   "quantities": [
+    {
+     "name": "incident_shock",
+     "reference": 410,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "straight line through the place of half the pressure rise near the tube wall, up to 90 microseconds after the hit",
+     "errorAs": "relative"
+    },
+    {
+     "name": "refracted_shock",
+     "reference": 900,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "foremost pressure rise on the axis inside the helium",
+     "errorAs": "relative"
+    },
+    {
+     "name": "transmitted_shock",
+     "reference": 393,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "foremost pressure rise on the axis, 5 to 30 mm behind the bubble",
+     "errorAs": "relative"
+    },
+    {
+     "name": "upstream_edge",
+     "reference": 170,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "back edge of the helium on the axis, 10 to 100 microseconds after the hit",
+     "errorAs": "relative"
+    },
+    {
+     "name": "downstream_edge",
+     "reference": 145,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "front edge of the helium on the axis, 100 to 240 microseconds after the hit",
+     "errorAs": "relative"
+    },
+    {
+     "name": "air_jet",
+     "reference": 230,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "back edge of the helium on the axis, 120 to 200 microseconds after the hit",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Haas and Sturtevant, Journal of Fluid Mechanics 181, 41-76 (1987), as Table 3 in J. J. Quirk and S. Karni, On the dynamics of a shock-bubble interaction, NASA ICASE report 94-75 (1994), https://ntrs.nasa.gov/citations/19950015908 (read: sizes in Figure 6, gases in Table 1, speeds in Table 3, uncertainty in section 4).",
+   "toleranceReason": "the uncertainty of the measured speeds, 11 % (read in the same report); a pressure-based solver smears shocks over several cells",
+   "risks": "",
+   "kind": "flat"
+  },
+  {
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "dataFile": null,
+   "risks": "",
+   "id": "helium_plume",
+   "title": "Puffing helium plume",
+   "physics": "two gases that mix, driven by their weight",
+   "module": "multicomponentFluid",
+   "kind": "flat",
+   "setup": "helium into still air, 293 K, 1 atm, laminar; diffusion coefficient of helium in air 6.9e-5 m2/s; slot 20 mm wide, 0.20 m/s; Richardson number (1 - rho_he/rho_air) g W / V2 = 4.23",
+   "boundaries": "helium at an even speed 10 mm down in the slot; sides and top open to still air; floor a wall",
+   "start": "still air",
+   "schemes": "transient, 2nd order in space",
+   "end": "4 s, the first 1.5 s not used",
+   "quantities": [
+    {
+     "name": "puffs_per_second",
+     "reference": 10.522,
+     "unit": "1/s",
+     "tolerance": 0.15,
+     "measuredBy": "highest peak in the spectrum of the upward speed one slot width above the slot",
+     "errorAs": "relative"
+    }
+   ],
+   "source": "Cetegen, Dong, Soteriou, Physics of Fluids 10, 1658 (1998): Strouhal number f W / V = 0.55 Ri^0.45 for long slots. The article itself was not read; the law is quoted in Wimer et al. 2019, https://arxiv.org/abs/1904.01580 (read).",
+   "toleranceReason": "a power law fitted to measurements that scatter; the experiment had a slot of limited length, this is a slice"
+  },
+  {
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "dataFile": null,
+   "risks": "",
+   "id": "methane_flame",
+   "title": "Height of a small gas flame",
+   "physics": "fire: fuel and air burn where they meet",
+   "module": "multicomponentFluid",
+   "kind": "round",
+   "quantities": [],
+   "quantitiesOf": {
+    "nogravity": [
+     {
+      "name": "length_over_dRe",
+      "reference": 0.192,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "height where the mixture fraction on the axis falls to 0.055 (just enough air to burn all), over tube width and Reynolds number",
+      "errorAs": "relative"
+     }
+    ],
+    "gravity": [
+     {
+      "name": "length_over_dRe",
+      "reference": 0.129,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "height where the mixture fraction on the axis falls to 0.055 (just enough air to burn all), over tube width and Reynolds number",
+      "errorAs": "relative"
+     }
+    ]
+   },
+   "setup": "methane from a tube 2 mm wide into air at 298 K and 1 atm; Reynolds number of the cold gas 50 (0.425 m/s); laminar; one-step reaction, burnt as soon as mixed; no radiation, species spread as fast as heat (Lewis number 1)",
+   "boundaries": "methane with a laminar profile 5 mm down in the tube; slow air (0.05 m/s) beside it; side and top open",
+   "start": "air moving up at 0.05 m/s",
+   "schemes": "transient, laminar",
+   "end": "0.3 s",
+   "source": "P. B. Sunderland, B. J. Mendelson, Z.-G. Yuan, D. L. Urban, Combustion and Flame 116, 376-386 (1999), Table 2 (read): length / (tube width x Reynolds number) 0.192 +- 0.018 without gravity, 0.129 +- 0.006 with gravity.",
+   "toleranceReason": "scatter of the measured fit 9 % (no gravity); the one-step reaction and equal spreading of heat and species are rough"
   }
  ],
  "existing": [

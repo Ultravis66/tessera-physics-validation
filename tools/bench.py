@@ -280,7 +280,14 @@ def solver_set(gui, case, spec, res):
         for k, v in m.items():
             if k != 'kind':
                 gui.post('solve/set', dict(c, path='monitors.items.%s.%s' % (mid, k), value=v))
-    for route, body in spec.get('requests', []):             # lists and additions of the form: the start by a formula, species, recorded views, ...
+    for q in spec.get('requests', []):                       # lists and additions of the form: the start by a formula, species, recorded views, ...
+        if q[0] == 'NEWEST':                                 # (module, list, values): the values of the row added last
+            rows = json.loads((case / 'system/solverSetup.json').read_text())['px'][q[1]][q[2]]
+            row = max((k for k, v in rows.items() if v), key=lambda k: int(re.sub(r'\D', '', k) or 0))
+            for k, v in q[3].items():
+                gui.post('solve/set', dict(c, path='px.%s.%s.%s.%s' % (q[1], q[2], row, k), value=v))
+            continue
+        route, body = q
         gui.post(route, dict(c, **body))
     gui.post('solve/write', c)
     for name, edit, why in spec.get('hand', []):

@@ -12,6 +12,10 @@ VARIANTS = ['npr10', 'npr6']
 VARIANT_TEXT = {'npr10': 'total pressure 10 times the outer pressure', 'npr6': 'total pressure 6 times the outer pressure'}
 MESH_TEXT = 'wedge one cell thick; nozzle radius 5 mm; cells 0.2 mm in the jet up to 35 mm from the mouth, 0.8 mm outside'
 FIGURE = 'Mean pressure along the axis of the jet. Dotted: place of the Mach disk by the measured law.'
+NOTES = '''The time step is fixed (0.05 microseconds, Courant number about 0.3 in the jet). The automatic step of the solver came out 20 to 60 times shorter: OpenFOAM's shockFluid counts
+the two side faces of the wedge as if sound crossed them, and at the axis these are a few micrometres apart.
+A first set-up had the plane beside the nozzle open at a fixed pressure. The jet draws air in there, and with a fixed static pressure this inflow ran away after 0.3 ms (cut cells). The plane is now a wall
+(a flange, 5 mm behind the mouth), and the outer side lets still air in at its total pressure.'''
 DE, PA, T0, G, R = 0.01, 1e5, 300.0, 1.4, 287.05
 NPR = {'npr10': 10.0, 'npr6': 6.0}
 END = 1.6e-3
@@ -21,14 +25,14 @@ def spec(variant, kind):
     p, T = 0.528282 * NPR[variant] * PA, T0 / 1.2
     u = math.sqrt(G * R * T)
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                            # noqa: E731
-    rows = [dict(kind='start', x=-0.005, y=0, patch='axis'), line(0.08, 0, 'axis'), line(0.08, 0.04, 'outlet'), line(-0.005, 0.04, 'side'), line(-0.005, 0.007, 'side'),
+    rows = [dict(kind='start', x=-0.005, y=0, patch='axis'), line(0.08, 0, 'axis'), line(0.08, 0.04, 'outlet'), line(-0.005, 0.04, 'side'), line(-0.005, 0.007, 'flange'),
             line(0, 0.007, 'nozzle'), line(0, 0.005, 'nozzle'), line(-0.005, 0.005, 'nozzle'), line(-0.005, 0, 'inlet')]
-    return {'form': 'round', 'flatten': {'angle': 2.0}, 'ops': [['add_outline', dict(rows=rows, thickness=0.0032)]], 'types': dict(M.SIDES, axis='symmetryPlane', nozzle='wall', inlet='patch', outlet='patch', side='patch'),
+    return {'form': 'round', 'flatten': {'angle': 2.0}, 'ops': [['add_outline', dict(rows=rows, thickness=0.0032)]], 'types': dict(M.SIDES, axis='symmetryPlane', nozzle='wall', flange='wall', inlet='patch', outlet='patch', side='patch'),
             'mesh': {'maxCellSize': 0.0008, 'objectRefinements': {'jet': {'type': 'box', 'cellSize': 0.0002, 'centre': [0.015, 0.01, 0.0016], 'lengthX': 0.042, 'lengthY': 0.024, 'lengthZ': 0.02}}},
             'cores': 4, 'threads': 4, 'limitMinutes': 40,
             'setup': [('physics.flow', 'supersonic'), ('physics.time', 'transient'), ('physics.inviscid', True), ('physics.fluid', 'air'), ('boundaries.inlet.role', 'supersonicInlet'), ('boundaries.inlet.velocity', [u, 0, 0]),
-                      ('boundaries.inlet.p', p), ('boundaries.inlet.T', T), ('boundaries.outlet.role', 'pressureOutlet'), ('boundaries.outlet.p', PA), ('boundaries.side.role', 'pressureOutlet'), ('boundaries.side.p', PA),
-                      ('initial.U', [0, 0, 0]), ('initial.p', PA), ('initial.T', T0), ('run.endTime', END), ('run.deltaT', 2e-8), ('run.maxCo', 0.3), ('run.writeInterval', END / 32)],
+                      ('boundaries.inlet.p', p), ('boundaries.inlet.T', T), ('boundaries.outlet.role', 'pressureOutlet'), ('boundaries.outlet.p', PA), ('boundaries.side.role', 'totalPressureInlet'), ('boundaries.side.p0', PA), ('boundaries.side.T0', T0), ('boundaries.outlet.T', T0),
+                      ('initial.U', [0, 0, 0]), ('initial.p', PA), ('initial.T', T0), ('run.endTime', END), ('run.deltaT', 5e-8), ('run.adjustTimeStep', False), ('run.writeInterval', END / 32)],
             'view': {'field': 'Ma', 'whole': [-0.005, 0.045, 0, 0.02], 'detail': [-0.003, 0.007, 0, 0.009]}}
 
 
