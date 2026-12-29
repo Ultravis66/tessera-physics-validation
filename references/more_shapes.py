@@ -18,3 +18,4 @@ def layers(kind, patch, n, ratio, first):
     if first:
         b['maxFirstLayerThickness'] = first
     return {'boundaryLayers': {'boundaryLayerArchitecture': 'offsetLayers' if kind == 'cut' else 'constraintPlanner', 'patchBoundaryLayers': {patch: b}}}
+

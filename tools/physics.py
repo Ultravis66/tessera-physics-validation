@@ -64,6 +64,7 @@ PORT = int(os.environ.get('PHYSICS_PORT', '8821'))
 HEAVY_LOCK = Path('/root/test_box/.heavy.lock')
 SKEW_LIMIT = 3.8
 CORES = 16                      # all runs of this program together
+MOST = int(os.environ.get('PHYSICS_MOST', CORES))       # one run never takes more than this
 for sub in ('solver', 'post', 'schema', 'validation', 'summary'):
     sys.path.insert(0, str(TESSERA / 'tools' / sub))
 sys.path.insert(0, str(ROOT / 'references'))
@@ -555,7 +556,9 @@ def clean(folder):
 
 def commit_of(folder):
     r = subprocess.run(['git', '-C', str(folder), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True)
-    return r.stdout.strip()
+    changed = subprocess.run(['git', '-C', str(folder), 'status', '--porcelain', '-uno'], capture_output=True, text=True).stdout
+    names = sorted(Path(x[3:]).name for x in changed.splitlines())
+    return r.stdout.strip() + (' with changes in ' + ', '.join(names) if names else '')
 
 
 def load_case(name):
@@ -637,6 +640,7 @@ def one_run(gui, name, variant, kind, keep=False):
     try:
         space()
         spec = mod.spec(variant, kind)
+        spec.update(cores=min(spec.get('cores', 1), MOST), threads=min(spec.get('threads', 4), MOST))
         res['form'] = spec.get('form', '3D')
         res['description'] = spec.get('description', '')
         case = spec['run'](gui, folder, spec, kind, res) if spec.get('run') else make_mesh(gui, folder, spec, kind, res)
@@ -737,7 +741,7 @@ def run_all(todo, jobs, keep):
 
     def work(t):
         s = load_case(t[0]).spec(t[1], t[2])
-        w = min(CORES, max(s.get('cores', 1), s.get('threads', 4)))
+        w = min(CORES, MOST, max(s.get('cores', 1), s.get('threads', 4)))
         with cv:
             cv.wait_for(lambda: free[0] >= w)
             free[0] -= w

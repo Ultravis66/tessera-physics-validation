@@ -22,7 +22,9 @@ def results(name):
         for k in ('snapped', 'cut'):
             f = ROOT / 'cases' / name / 'results' / (PH.run_name(v, k) + '.json')
             if f.is_file():
-                out[(v, k)] = json.loads(f.read_text())
+                out[(v, k)] = r = json.loads(f.read_text())
+                if r['status'] == 'ERROR':          # a run that broke off has nothing to compare
+                    r['comparison'], r['curves'] = [], {}
     return out
 
 
@@ -47,6 +49,7 @@ def curve(ax, r, name, kind, every=None, label=None, **kw):
 
 def figure(name):
     mod, res = PH.load_case(name), results(name)
+    res = {k: r for k, r in res.items() if r['curves']}
     if not res or not hasattr(mod, 'figure'):
         return
     n = getattr(mod, 'PANELS', 1)
@@ -106,7 +109,7 @@ def case_page(name):
             a = next((x for x in (s or {}).get('comparison', []) if x['name'] == q), None)
             b = next((x for x in (c or {}).get('comparison', []) if x['name'] == q), None)
             w = a or b
-            ref = num(w['reference'], 5) if isinstance(w['reference'], (int, float)) else str(w['reference'])
+            ref = num(w['reference'], 5) if isinstance(w['reference'], (int, float)) else str(w['reference'] or '-')
             rows.append([q.replace('|', '/'), ref, w['unit'] or '-'] + sum([[num(x['value']), flagged(x)] if x else ['-', '-'] for x in (a, b)], []) + [tol(w)])
         if rows:
             L += table(['Quantity', 'Reference', 'Unit', 'Snapped', 'Error', 'Cut cells', 'Error', 'Tolerance'], rows)
@@ -153,8 +156,10 @@ def case_page(name):
     (here / 'README.md').write_text('\n'.join(L).rstrip() + '\n')
 
 
-def worst(rows):
-    q = [x for x in rows if x.get('error') is not None and x['pass'] is not None]
+def worst(r):
+    if r['status'] == 'ERROR':
+        return 'broke off'
+    q = [x for x in r['comparison'] if x.get('error') is not None and x['pass'] is not None]
     if not q:
         return '-'
     w = max(q, key=lambda x: abs(x['error']) / (x['tolerance'] or 1e-9))
@@ -182,7 +187,7 @@ def summary():
             text = getattr(mod, 'VARIANT_TEXT', {}).get(v, '')
             rows.append([getattr(mod, 'PHYSICS', plan['physics']), '[%s](cases/%s/README.md)%s' % (mod.TITLE, name, '' if v == 'main' else ', ' + v),
                          '%s / %s' % (cell(s, lambda r: r.get('cells') or '-'), cell(c, lambda r: r.get('cells') or '-')),
-                         cell(s, lambda r: worst(r['comparison'])), cell(c, lambda r: worst(r['comparison'])),
+                         cell(s, worst), cell(c, worst),
                          '%s / %s' % (cell(s, lambda r: r['memory'].get('verdict', '-')), cell(c, lambda r: r['memory'].get('verdict', '-'))),
                          '%s / %s' % (cell(s, lambda r: SIGN[r['status']]), cell(c, lambda r: SIGN[r['status']]))])
     total = sum(count.values())
@@ -203,6 +208,14 @@ def summary():
           '## What is where', '', '- `cases/<case>/README.md`: the problem, both runs against the reference, figure, pictures, source',
           '- `cases/<case>/results/*.json`: everything measured in a run; `setup/*.zip`: the case without its mesh', '- `references/`: the programs and data the references come from',
           '- [MEMORY.md](MEMORY.md): does the solver\'s memory grow?', '']
+    hands = {}
+    for name in PH.available():
+        for r in results(name).values():
+            for h in r['setup'].get('byHand', []):
+                hands.setdefault(h, []).append(name)
+    if hands:
+        L += ['## Done by hand', '', 'Everything else in these cases was done with requests of the GUI. These steps have no field or button yet:', '']
+        L += ['- %s (%s)' % (h, ', '.join(sorted(set(n))) if len(set(n)) < 6 else '%d cases' % len(set(n))) for h, n in hands.items()] + ['']
     if missing:
         L += ['## Planned, not run yet', '', ', '.join('%s (%s)' % (p['title'], p['physics'].split(':')[0].split(';')[0]) for p in missing) + '.', '']
     (ROOT / 'README.md').write_text('\n'.join(L).rstrip() + '\n')

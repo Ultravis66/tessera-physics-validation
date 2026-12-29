@@ -85,7 +85,10 @@ def make(ctx, folder, spec):
     fig, a = plt.subplots(figsize=shape(whole, lo=1.6), constrained_layout=True)
     pc = a.tripcolor(Triangulation(P @ u, P @ v, T), val, shading='gouraud', cmap=view.get('cmap', 'viridis'), vmin=lo, vmax=hi, rasterized=True)
     if view.get('contour') is not None:
-        a.tricontour(Triangulation(P @ u, P @ v, T), val, levels=[view['contour']], colors='white', linewidths=1)
+        level, line = view['contour'], val
+        if isinstance(level, str):                                           # the name of a phase: its surface is where it takes half of the cell
+            level, line = 0.5, np.asarray(sub.values(cd, level), float)
+        a.tricontour(Triangulation(P @ u, P @ v, T), line, levels=[level], colors='white', linewidths=1)
     a.set_xlim(whole[0], whole[1]), a.set_ylim(whole[2], whole[3]), a.set_aspect('equal' if not view.get('stretch') else 'auto')
     a.set_xlabel(ax_names[0]), a.set_ylabel(ax_names[1])
     fig.colorbar(pc, ax=a, orientation='horizontal' if whole[1] - whole[0] > 1.6 * (whole[3] - whole[2]) else 'vertical', shrink=0.8, aspect=40,
