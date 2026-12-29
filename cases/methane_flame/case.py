@@ -39,7 +39,7 @@ def spec(variant, kind):
                          s('boundaries.air.role', 'velocityInlet'), s('boundaries.air.speed', 0.05), s('boundaries.air.T', 298.0), s('boundaries.air.mix', 'air 1')] +
                         [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('p0', 101325.0), ('T0', 298.0), ('mix', 'air 1'))] + [
                          ('solve/rows', {'module': 'species', 'list': 'zones', 'action': 'add', 'kind': 'zone'}),
-                         ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})] + ([('solve/extra', {'action': 'add', 'item': {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': n, 'values': {'p0': '0'}}}) for n in ('side', 'top')] if grav else []),
+                         ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})] + ([('solve/extra', {'action': 'add', 'item': {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': n, 'values': {'p0': 'uniform 0'}}}) for n in ('side', 'top')] if grav else []),
             'view': {'field': 'T', 'origin': [0, 0, 0], 'cmap': 'inferno', 'whole': [-0.005, 0.045, 0, 0.012], 'detail': [-0.004, 0.003, 0, 0.004]}}
 
 

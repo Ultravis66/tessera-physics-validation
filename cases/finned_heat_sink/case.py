@@ -48,7 +48,7 @@ def spec(variant, kind):
             'setup': [('physics.flow', 'compressible'), ('boundaries.open.role', 'totalPressureInlet'), ('boundaries.open.direction', 'normal'), ('physics.flow', 'buoyant'), ('physics.turbulence', 'laminar'), ('px.buoyant.gravity', [0, -G, 0]), ('physics.mu', MU), ('physics.Cp', CP), ('physics.Pr', PR), ('physics.molWeight', W),
                       ('initial.T', TA), ('initial.p', P0), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
                       ('solids.metal.boundaries.gap_top.thermal', 'temperature'), ('solids.metal.boundaries.gap_top.T', TW), ('solids.metal.boundaries.rest_top.thermal', 'temperature'), ('solids.metal.boundaries.rest_top.T', TW),
-                      ('add', {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': 'open', 'values': {'p0': '0'}}),
+                      ('add', {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': 'open', 'values': {'p0': 'uniform 0'}}),
                       ('run.iterations', 6000), ('run.writeEvery', 6000), ('run.steadyBand', 0.01)],
             'view': {'field': 'T', 'cmap': 'inferno', 'whole': [-0.06, 0.06, -0.03, 0.2], 'detail': [-0.013, 0.013, -0.004, 0.012]}}
 
