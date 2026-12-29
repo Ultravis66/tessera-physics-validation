@@ -12,7 +12,8 @@ VARIANTS = ['gap8', 'gap5']
 VARIANT_TEXT = {'gap8': 'gaps of 8 mm', 'gap5': 'gaps of 5 mm'}
 MESH_TEXT = 'slice through three fins 100 mm high and 2 mm thick with round ends, 80 mm of air below and beside, 150 mm above; cells 0.5 mm in and near the gaps, 4 mm far away; the metal is a mesh of its own, 0.2 mm deep under every surface'
 NOTES = '''The metal is a second mesh joined face to face with the air (Set-up tab, "Add a solid behind walls"). It is a skin of 0.2 mm under the surface of each fin, held at 60 C on its inner side.
-Only the four surfaces that face a gap are judged, because the law is for a long row of plates. No radiation.'''
+Only the four surfaces that face a gap are judged, because the law is for a long row of plates. No radiation. The pressure at the open sides falls with height as in still air: OpenFOAM's entrainmentPressure for p_rgh, added with "More models and settings";
+with the GUI's total pressure alone, which is the same at every height, the outside air falls through the domain.'''
 FIGURE = 'Heat transfer (Nusselt number on the gap) against the Elenbaas number. Black: law of Bar-Cohen and Rohsenow.'
 GAP = {'gap8': 0.008, 'gap5': 0.005}
 L, B, TA, TW, G = 0.100, 0.002, 303.15, 333.15, 9.81
@@ -47,6 +48,7 @@ def spec(variant, kind):
             'setup': [('physics.flow', 'compressible'), ('boundaries.open.role', 'totalPressureInlet'), ('boundaries.open.direction', 'normal'), ('physics.flow', 'buoyant'), ('physics.turbulence', 'laminar'), ('px.buoyant.gravity', [0, -G, 0]), ('physics.mu', MU), ('physics.Cp', CP), ('physics.Pr', PR), ('physics.molWeight', W),
                       ('initial.T', TA), ('initial.p', P0), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
                       ('solids.metal.boundaries.gap_top.thermal', 'temperature'), ('solids.metal.boundaries.gap_top.T', TW), ('solids.metal.boundaries.rest_top.thermal', 'temperature'), ('solids.metal.boundaries.rest_top.T', TW),
+                      ('add', {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': 'open', 'values': {'p0': '0'}}),
                       ('run.iterations', 6000), ('run.writeEvery', 6000), ('run.steadyBand', 0.01)],
             'view': {'field': 'T', 'cmap': 'inferno', 'whole': [-0.06, 0.06, -0.03, 0.2], 'detail': [-0.013, 0.013, -0.004, 0.012]}}
 
