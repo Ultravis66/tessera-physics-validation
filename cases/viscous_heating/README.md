@@ -1,0 +1,127 @@
+# Oil film warmed by its own shear
+
+Thick oil (1 Pa s) fills the 2 mm gap between a shaft that turns at 200 rad/s and a fixed bush. Both walls are kept at 300 K. The friction inside the oil turns the whole shaft power into heat,
+which leaves through the two walls; the temperature in the gap has a closed solution.
+
+[All cases](../../README.md)
+
+## Result
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dT_max | 3.9706 | K | 2.986 | -24.79 % **miss** | 3.669 | -7.59 % **miss** | 3 % |
+| heat_out | 164.51 | W/m | 167.2 | +1.64 % | 165.5 | +0.58 % | 2 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | **miss** | 13440 | 0.889 | 15000 | - | 2 cores, 367 s | steady (-0.015 MB per 100 steps) | - |
+| cut | **miss** | 13760 | 2.51 | 15000 | - | 2 cores, 397 s | steady (-0.011 MB per 100 steps) | - |
+
+- snapped, share of the heat that leaves through the shaft: 0.5275
+
+- snapped, change of the heat over the last 200 steps (%): -0.010
+
+- cut, share of the heat that leaves through the shaft: 0.5061
+
+- cut, change of the heat over the last 200 steps (%): -0.008
+
+**unlimited**: the same with the gradient limiter switched off
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dT_max | 3.9706 | K | 3.411 | -14.10 % **miss** | 4.21 | +6.04 % **miss** | 3 % |
+| heat_out | 164.51 | W/m | 167.4 | +1.76 % | 165.5 | +0.59 % | 2 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | **miss** | 13440 | 0.889 | 5639 | - | 2 cores, 96 s | steady (-0 MB per 100 steps) | - |
+| cut | **miss** | 13760 | 2.51 | 6482 | - | 2 cores, 157 s | steady (-0.031 MB per 100 steps) | - |
+
+- snapped, share of the heat that leaves through the shaft: 0.5387
+
+- snapped, change of the heat over the last 200 steps (%): -0.002
+
+- cut, share of the heat that leaves through the shaft: 0.5016
+
+- cut, change of the heat over the last 200 steps (%): -0.003
+
+**light**: heat capacity 300 J/(kg K) (the smallest the GUI takes), Prandtl number 1950; the exact answer is the same
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dT_max | 3.9706 | K | 3.546 | -10.70 % **miss** | 3.918 | -1.32 % | 3 % |
+| heat_out | 164.51 | W/m | 167.2 | +1.64 % | 165.3 | +0.49 % | 2 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | **miss** | 13440 | 0.889 | 1810 | - | 2 cores, 68 s | steady (-0.082 MB per 100 steps) | - |
+| cut | pass | 13760 | 2.51 | 1462 | - | 2 cores, 74 s | steady (+0.039 MB per 100 steps) | - |
+
+- snapped, share of the heat that leaves through the shaft: 0.5503
+
+- snapped, change of the heat over the last 200 steps (%): -0.000
+
+- cut, share of the heat that leaves through the shaft: 0.5256
+
+- cut, change of the heat over the last 200 steps (%): -0.001
+
+![results against the reference](figure.png)
+
+Temperature above that of the walls across the gap; every point is a cell.
+
+## What to know
+
+**The heat is right, the temperature is not.** The oil gives off the right heat, but its highest temperature is 7.6 % (cut cells) and 24.8 % (snapped) too low: a miss in both.
+What was looked at:
+- Had the run come to rest? Yes: the heat through the walls no longer changes over the last 2500 iterations, and the two runs with the gradient limiter off went down to residuals of 1e-7. They miss as well (+6.0 and -14.1 %).
+- Are the cells at the wall too large? No: there are 20 cells across the gap, and the same meshes do much better with the lighter liquid below.
+- The likely reason: the exact flow only goes round. On a mesh of squares a small false flow across the gap is left, 4 to 5 mm/s against 2 m/s of the shaft. This oil flows fast and conducts badly (Prandtl number 13 000): even that false flow carries heat about 100 times better across the gap than conduction does, and it evens out the temperature.
+- The test of it: a liquid with a smaller heat capacity (Prandtl number 1950) has the same exact answer and the same false flow, but the flow carries 6.7 times less heat. The errors fall to -1.3 % (cut cells) and -10.7 % (snapped).
+
+So the reason holds for cut cells. For the snapped mesh it explains a part only: with the lighter liquid it still misses, though its false flow is no stronger. Why is not known.
+Oil films like this one need a mesh whose lines follow the film, or finer cells; do not trust the temperature of a thick oil on such a mesh because the heat is right.
+**Relaxation of the energy.** With the usual 0.7 the run was far from its end after 6000 iterations: 1.42 K (snapped) and 1.37 K (cut) instead of 3.97 K, although the residuals were small and the heat through the walls changed by less than 0.1 % in 200 iterations.
+One iteration then stands for about 0.1 ms, and the heat needs seconds to cross the gap. With 0.99, used here, one iteration stands for some 30 times as much.
+
+## Pictures
+
+Cells near the body, snapped
+
+![mesh snapped](mesh_snapped.png)
+
+Cells near the body, cut cells
+
+![mesh cut](mesh_cut.png)
+
+The flow, snapped
+
+![flow snapped](flow_snapped.png)
+
+The flow, cut cells
+
+![flow cut](flow_cut.png)
+
+## Set-up
+
+|  |  |
+| --- | --- |
+| Physics | viscous heating |
+| Solver module | fluid |
+| Mesh | slab one cell thick, cells 0.1 mm (20 across the gap), no wall layers |
+| Fluid and model | mu 1 Pa s, kappa 0.15, constant density |
+| Boundaries | inner cylinder: wall turning at 200 rad/s, 300 K; outer cylinder: wall at rest, 300 K |
+| Start | 300 K |
+| Numerics | flow "Compressible gas (with energy)" with the density set to constant, laminar, heat of friction switched on; steady SIMPLE, linearUpwind (GUI "balanced"), relaxation of the energy 0.99 |
+| End | steady |
+
+Not possible in the GUI, done by hand: nothing.
+
+## Reference
+
+own calculation, refs/references.py
+
+Why this tolerance: 20 cells across the gap
+
+Data: [viscous_heating.csv](../../references/data/viscous_heating.csv)
+
+Run with Tessera ef4f8646, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run viscous_heating`. Set-ups without the mesh: `setup/`.

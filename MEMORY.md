@@ -9,7 +9,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | compressibleVoF | 8 | 5999 | +0.02 | bubble_minnaert slice025 cut | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
-| fluid | 26 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
+| fluid | 28 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleFluid | 57 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 2 | 20002 | -0.007 | liquid_lens main cut | steady |
 | incompressibleVoF | 11 | 81005 | +0.851 | droplet_pressure main snapped | steady |
@@ -25,8 +25,6 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 
 | Module | Case | Mesh | Steps | Start MB | End MB | Slope (MB per 100 steps) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| - | viscous_heating light | snapped | - | - | - | - | - |
-| - | viscous_heating light | cut | - | - | - | - | - |
 | compressibleVoF | bubble_minnaert | snapped | 1498 | 633.2 | 631 | -0.099 | steady |
 | compressibleVoF | bubble_minnaert | cut | 1500 | 640.4 | 640.7 | -0.69 | steady |
 | compressibleVoF | bubble_minnaert slice025 | snapped | 5987 | 165.4 | 165.7 | -0.018 | steady |
@@ -69,6 +67,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | fluid | radiation_cylinders spheres | cut | - | - | - | - | too short |
 | fluid | stefan_melting | snapped | 9858 | 134 | 134.1 | -0.003 | steady |
 | fluid | stefan_melting | cut | 9850 | 134.1 | 134.5 | 0 | steady |
+| fluid | viscous_heating light | snapped | 1720 | 320.8 | 321 | -0.082 | steady |
+| fluid | viscous_heating light | cut | 1445 | 321.5 | 320.7 | 0.039 | steady |
 | fluid | viscous_heating | snapped | 14961 | 320.4 | 317.8 | -0.015 | steady |
 | fluid | viscous_heating | cut | 14933 | 320.6 | 315.4 | -0.011 | steady |
 | fluid | viscous_heating unlimited | snapped | 5590 | 323.5 | 321.8 | -0 | steady |
