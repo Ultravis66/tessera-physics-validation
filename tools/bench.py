@@ -469,14 +469,31 @@ def dat(case, func, file=None):
 _CELLS = {}
 
 
+def centroids(m):
+    """The centres of the cells as OpenFOAM works them out, from pyramids over the faces. (cCentre of the mesh reader is only
+    the mean of the face centres: in a cut cell that lies up to a fifth of the cell beside it. The reader must be asked for
+    area_centres, else its face centres are the mean of the corners and the cell centres are up to a tenth of a cell off.)"""
+    fc, fa, own, nei = np.asarray(m.fCentre, float), np.asarray(m.fArea, float), np.asarray(m.own), np.asarray(m.nei)
+    n, ni = m.nCells, len(nei)
+    count = np.bincount(own, minlength=n) + np.bincount(nei, minlength=n)
+    mid = np.stack([(np.bincount(own, fc[:, k], n) + np.bincount(nei, fc[:ni, k], n)) / count for k in range(3)], 1)
+    vol, out = np.zeros(n), np.zeros((n, 3))
+    for c, f, s in ((own, slice(None), 1.0), (nei, slice(0, ni), -1.0)):
+        p = s * (fa[f] * (fc[f] - mid[c])).sum(1)                    # three times the volume of the pyramid
+        vol += np.bincount(c, p, n)
+        q = p[:, None] * (0.75 * fc[f] + 0.25 * mid[c])
+        out += np.stack([np.bincount(c, q[:, k], n) for k in range(3)], 1)
+    return out / np.where(vol > 0, vol, 1.0)[:, None]
+
+
 def cells(case):
     """(centres, volumes) of the cells of the mesh as it was made."""
     key = str(case)
     if key not in _CELLS:
         from layer_report import Mesh
-        m = Mesh(key)
+        m = Mesh(key, area_centres=True)
         v = np.asarray(m.cVol if hasattr(m, 'cVol') else m.cVolume, float)
-        _CELLS[key] = np.asarray(m.cCentre, float), v
+        _CELLS[key] = centroids(m), v
     return _CELLS[key]
 
 
