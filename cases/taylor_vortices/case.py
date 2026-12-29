@@ -8,6 +8,9 @@ ABOUT = '''Liquid between two cylinders, the inner one turning. Up to a certain 
 doughnuts. The speed at which this starts, and how fast the rings grow or die away beside it, are known from exact theory.'''
 VARIANTS = ['main']
 MESH_TEXT = 'full ring, radii 10 and 20 mm, 20 mm high; cells 0.5 mm (20 across the gap), no wall layers'
+NOTES = '''The rates are slopes of a straight line through the logarithm of the ring motion (Re 80: 2 to 8 s; Re 60: 11 to 18 s). On cut cells the growth settles at 4.35 and stays there. On the
+snapped mesh it never settles: it falls from 5.6 to 4.4 during the growth, and from 3.1 to 2.4 during the decay, so its mean passes but is no clean measurement of the rate.
+The likely reason, not proven: its layers of cells bend near the walls and push a little ring motion of their own, on top of the one that grows and dies.'''
 FIGURE = 'Size of the ring motion over time; black: slopes of the exact theory. The inner cylinder turns at Re 80 for 8 s, then at Re 60.'
 RI, RO, H, NU = 0.01, 0.02, 0.02, 1e-5
 D = RO - RI

@@ -6,30 +6,31 @@ import tesla_outline as T
 TITLE = "Tesla's valve: a pipe without moving parts that likes one direction"
 ABOUT = '''A channel with eleven loops, patented by Nikola Tesla in 1920. One way the water runs through almost straight; the other way every loop turns part of it round
 and throws it against the rest, and the channel needs about twice the pressure for the same flow. At slow flow both ways cost the same.'''
-VARIANTS = ['re500', 're100']
-VARIANT_TEXT = {'re500': 'Reynolds number 500, unsteady', 're100': 'Reynolds number 100, steady'}
-MESH_TEXT = 'channel 300 mm long, half of its depth of 19 mm; cells 0.7 mm (4 to 5 across the narrow loops), no wall layers'
+VARIANTS = ['re500', 're500fine', 're100']
+VARIANT_TEXT = {'re500': 'Reynolds number 500, unsteady', 're500fine': 'Reynolds number 500, finer mesh, 4 s per direction, snapped only', 're100': 'Reynolds number 100, steady'}
+MESH_TEXT = 'channel 300 mm long, half of its depth of 19 mm; cells 0.7 mm (4 to 5 across the narrow loops), 0.5 mm in the finer mesh, no wall layers'
 NOTES = '''The outline is read off the picture of the channel in the paper (references/tesla_outline.py). Hydraulic diameter 7.9 mm (paper: 8 mm), mean width 10.2 mm (paper: 9 mm).
 The flow rate is the one of the paper's Reynolds number, so the flow in the slightly wider drawing is the same in litres per second.'''
 FIGURE = 'Pressure needed to push the flow through, the easy way and backward (Reynolds number 500), each started from rest.'
 RHO, NU, W, D, DH = 1000.0, 0.89e-6, 0.009, 0.019, 0.008
-TIME = 10.0
+TIME = {'re500': 10.0, 're500fine': 4.0}             # the pressure is steady from 2 s on (seen in the first runs)
 
 
 def spec(variant, kind):
-    re = 500 if variant == 're500' else 100
+    re = 500 if variant in TIME else 100
     u = re * NU / DH                                      # mean speed of the paper, over its width of 9 mm
     n = T.numbers()
     left, right = u * W / n['inlet'], u * W / n['outlet']
     s = {'ops': [['add_outline', dict(rows=T.rows(), thickness=D / 2)]], 'types': {'back': 'wall', 'front': 'symmetryPlane', 'walls': 'wall', 'islands': 'wall', 'left': 'patch', 'right': 'patch'},
-         'mesh': {'maxCellSize': 0.0007}, 'cores': 14, 'threads': 14, 'limitMinutes': 45,
+         'mesh': {'maxCellSize': 0.0005 if variant == 're500fine' else 0.0007}, 'cores': 14, 'threads': 14, 'limitMinutes': 75,
          'monitors': [{'kind': 'surface', 'name': 'pleft', 'patches': ['left'], 'field': 'p', 'operation': 'areaAverage'}, {'kind': 'surface', 'name': 'pright', 'patches': ['right'], 'field': 'p', 'operation': 'areaAverage'}]}
     setup = [('physics.turbulence', 'laminar'), ('physics.rho', RHO), ('physics.mu', RHO * NU), ('boundaries.left.role', 'velocityInlet'), ('boundaries.left.speed', left), ('boundaries.right.role', 'pressureOutlet')]
     turn = [('boundaries.left.role', 'pressureOutlet'), ('boundaries.right.role', 'velocityInlet'), ('boundaries.right.speed', right)]
     view = {'field': 'U', 'origin': [0.15, 0, 0.0094], 'detail': [0.03, 0.09, -0.012, 0.0105]}
-    if variant == 're500':
-        return dict(s, setup=setup + [('physics.time', 'transient'), ('numerics.timeScheme', 'backward'), ('run.endTime', TIME), ('run.deltaT', 1e-3), ('run.maxCo', 2), ('run.writeInterval', TIME)],
-                    second={'setup': turn}, view=dict(view, times=[('%g' % TIME, 'the easy way, left to right'), ('%g' % TIME, 'backward, right to left', 'second')], whole=[0.0, 0.3, -0.0125, 0.0105]))
+    if variant in TIME:
+        end = TIME[variant]
+        return dict(s, setup=setup + [('physics.time', 'transient'), ('numerics.timeScheme', 'backward'), ('run.endTime', end), ('run.deltaT', 1e-3), ('run.maxCo', 2), ('run.writeInterval', end)],
+                    second={'setup': turn}, view=dict(view, times=[('%g' % end, 'the easy way, left to right'), ('%g' % end, 'backward, right to left', 'second')], whole=[0.0, 0.3, -0.0125, 0.0105]))
     return dict(s, setup=setup + [('numerics.residualTarget', 1e-6), ('run.iterations', 1500), ('run.writeEvery', 1500)], second={'setup': turn},
                 view=dict(view, whole=[0.0, 0.3, -0.0125, 0.0105]))
 
@@ -41,14 +42,14 @@ def drop(ctx, speed, first):
 
 
 def post(ctx):
-    u, n = (500 if ctx.variant == 're500' else 100) * NU / DH, T.numbers()
+    u, n = (500 if ctx.variant in TIME else 100) * NU / DH, T.numbers()
     out, curves = [], {}
     for name, c, end, sign in (('easy', ctx, 'inlet', 1), ('back', ctx.second, 'outlet', -1)):
         t, d = drop(c, u * W / n[end], sign)
         flow = np.abs(c.dat('flow_left')[-1, 1]) / (u * W * D / 2)
         if abs(flow - 1) > 0.01 or np.sign(c.dat('flow_left')[-1, 1]) != -sign:
             raise ValueError('the flow %s is not the one asked for' % name)
-        w = t > TIME / 2 if ctx.variant == 're500' else t >= t[-1]
+        w = t > TIME[ctx.variant] / 2 if ctx.variant in TIME else t >= t[-1]
         out.append(np.trapz(d[w], t[w]) / (t[w][-1] - t[w][0]) if w.sum() > 1 else d[-1])
         k = np.unique(np.linspace(0, len(t) - 1, 300).astype(int))
         curves[name] = {'x': t[k], 'y': d[k]}

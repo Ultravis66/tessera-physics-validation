@@ -9,6 +9,8 @@ to the Reynolds number of the gas. Without gravity the flame is half as long aga
 VARIANTS = ['nogravity', 'gravity']
 VARIANT_TEXT = {'nogravity': 'no gravity', 'gravity': 'normal gravity, flame upwards'}
 MESH_TEXT = 'wedge one cell thick; tube 2 mm wide inside, 0.3 mm wall, sticking up 5 mm; domain 30 mm in radius, 60 mm above the tube; cells 0.125 mm around the flame, 1 mm far away'
+NOTES = '''With gravity: the pressure at the open sides falls with height as in still air: OpenFOAM's entrainmentPressure for p_rgh, added with "More models and settings";
+with the GUI's total pressure alone, which is the same at every height, the outside air falls through the domain.'''
 FIGURE = 'Mixture fraction along the axis. Where it falls to 0.055 the flame ends. Dotted: measured lengths.'
 D, RE, NU, ZST = 0.002, 50.0, 1.70e-5, 0.055
 U = RE * NU / D
@@ -37,7 +39,7 @@ def spec(variant, kind):
                          s('boundaries.air.role', 'velocityInlet'), s('boundaries.air.speed', 0.05), s('boundaries.air.T', 298.0), s('boundaries.air.mix', 'air 1')] +
                         [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('p0', 101325.0), ('T0', 298.0), ('mix', 'air 1'))] + [
                          ('solve/rows', {'module': 'species', 'list': 'zones', 'action': 'add', 'kind': 'zone'}),
-                         ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})],
+                         ('NEWEST', 'species', 'zones', {'min': [0, -1, -1], 'max': [0.006, 0.004, 1], 'mix': 'air 1', 'T': 2000.0})] + ([('solve/extra', {'action': 'add', 'item': {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': n, 'values': {'p0': 'uniform 0'}}}) for n in ('side', 'top')] if grav else []),
             'view': {'field': 'T', 'origin': [0, 0, 0], 'cmap': 'inferno', 'whole': [-0.005, 0.045, 0, 0.012], 'detail': [-0.004, 0.003, 0, 0.004]}}
 
 

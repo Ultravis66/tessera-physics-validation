@@ -1,4 +1,5 @@
 """A floating ball let go 30 mm above its rest place."""
+import re
 import numpy as np
 
 import shapes as G
@@ -21,7 +22,7 @@ def spec(variant, kind):
             'types': {'symx': 'symmetryPlane', 'symy': 'symmetryPlane', 'far': 'wall', 'floor': 'wall', 'air': 'patch', 'ball': 'wall'},
             'mesh': {'maxCellSize': 0.04, 'localRefinement': {'ball': {'cellSize': 0.005, 'refinementThickness': 0.02}},
                      'objectRefinements': {'near': box(0.005, 0.3, -0.04, 0.04), 'line': box(0.01, 0.9, -0.05, 0.05)}},
-            'cores': 14, 'threads': 14, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 110,
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.07, [0, 0, -9.82]) + [('boundaries.air.role', 'atmosphere'), ('initial.fill', 'level'), ('initial.fillLevel', 0.0),
                      ('px.bodies.on', True), ('numerics.outerCorrectors', 3),
                      ('run.endTime', 2.0), ('run.deltaT', 0.001), ('run.maxCo', 0.5), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.002), ('run.writeInterval', 1.0)],
@@ -33,10 +34,23 @@ def spec(variant, kind):
             'view': {'field': 'U', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0.0005, 0], 'whole': [0, 0.8, -0.3, 0.2], 'detail': [0.08, 0.24, -0.06, 0.06], 'contour': 'alpha.water'}}
 
 
+def height(case):
+    """(times, height over the rest place) from the mover's report in the solver log, the last one of each time step."""
+    out, t = {}, None
+    with open(case / 'log.foamRun', errors='replace') as f:
+        for line in f:
+            m = re.match(r'Time = ([0-9.eE+-]+)s?$', line.strip())
+            if m:
+                t = float(m.group(1))
+            m = re.match(r'\s*Centre of rotation: \((\S+) (\S+) (\S+)\)', line)
+            if m and t:
+                out[t] = float(m.group(3))
+    t = np.array(sorted(out))
+    return t, np.array([out[q] for q in t]) + LOW          # it counts from the rest place of the ball's middle, minus LOW
+
+
 def post(ctx):
-    import run as RUN
-    s = RUN.body_log_states(ctx.case)
-    t, z = np.array([q[0] for q in s]), np.array([q[1][2] for q in s]) + LOW
+    t, z = height(ctx.case)
     i = np.where(z[:-1] * z[1:] < 0)[0]
     cross = t[i] - z[i] * (t[i + 1] - t[i]) / (z[i + 1] - z[i])
     turns = [(0.0, DROP)] + [(t[j], z[j]) for a, b in zip(i[:-1], i[1:]) for j in [a + np.argmax(np.abs(z[a:b + 1]))]]

@@ -6450,7 +6450,7 @@
    "boundaries": "flow rate in at one end, pressure at the other, and the other way round in a second run; symmetry at half depth; walls",
    "start": "at rest",
    "schemes": "Re 100: steady; Re 500: transient, 2nd order in time; the two directions are two runs on the same mesh",
-   "end": "Re 500: 10 s per direction, about two flow-through times, mean over the second half",
+   "end": "Re 500: 10 s per direction, about two flow-through times, mean over the second half; finer mesh: 4 s per direction, mean over the last 2 s (the pressure is steady from 2 s on)",
    "quantities": [
     {
      "name": "diodicity",
@@ -6485,6 +6485,16 @@
       "tolerance": 0.25,
       "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
       "errorAs": "absolute"
+     }
+    ],
+    "re500fine": [
+     {
+      "name": "diodicity",
+      "reference": 2.0,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "relative"
      }
     ]
    }
@@ -6547,7 +6557,7 @@
    "boundaries": "inner wall turning, outer wall at rest, top and bottom symmetry planes",
    "start": "exact flow without vortices plus an up and down velocity of a thousandth of the wall speed",
    "schemes": "transient, 2nd order in time and space",
-   "end": "Re 80 first (vortices grow), then Re 60 (they die away), in one run",
+   "end": "Re 80 first for 8 s (vortices grow); a second run starts from its result and goes on at Re 60 for 10 s (they die away)",
    "quantities": [
     {
      "name": "critical_Re",
@@ -6788,9 +6798,9 @@
      }
     ]
    },
-   "setup": "methane from a tube 2 mm wide into air at 298 K and 1 atm; Reynolds number of the cold gas 50 (0.425 m/s); laminar; one-step reaction, burnt as soon as mixed; no radiation, species spread as fast as heat (Lewis number 1)",
+   "setup": "methane from a tube 2 mm wide into air at 298 K and 1 atm; Reynolds number of the cold gas 50 (0.425 m/s); laminar; one-step reaction with its finite rate; no radiation, species spread as fast as heat (Lewis number 1)",
    "boundaries": "methane with a laminar profile 5 mm down in the tube; slow air (0.05 m/s) beside it; side and top open",
-   "start": "air moving up at 0.05 m/s",
+   "start": "air moving up at 0.05 m/s, a hot spot of 2000 K just above the tube lights the gas",
    "schemes": "transient, laminar",
    "end": "0.3 s",
    "source": "P. B. Sunderland, B. J. Mendelson, Z.-G. Yuan, D. L. Urban, Combustion and Flame 116, 376-386 (1999), Table 2 (read): length / (tube width x Reynolds number) 0.192 +- 0.018 without gravity, 0.129 +- 0.006 with gravity.",
@@ -6918,6 +6928,16 @@
       "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
       "errorAs": "relative"
      }
+    ],
+    "gap8fine": [
+     {
+      "name": "nusselt",
+      "reference": 1.6279,
+      "unit": "-",
+      "tolerance": 0.1,
+      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "errorAs": "relative"
+     }
     ]
    },
    "dataFile": null,
@@ -6955,6 +6975,121 @@
    "source": "Measured value 4.99: Gimbun et al., AIChE Journal 58(10) (2012), not read; quoted at https://www.simscale.com/projects/slainedemo/rushton_tank_validation_-gimbun_2012-_re_29-000-_1122357132/ (read), a page that calls itself a synthetic validation case. So this case is for information only.",
    "toleranceReason": "published calculations of the same tank run from 4.5 to 5.1",
    "risks": ""
+  },
+  {
+   "id": "sphere_bow_shock",
+   "title": "Bow shock in front of a ball",
+   "physics": "supersonic flow, detached shock",
+   "module": "shockFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "air as a perfect gas, gamma 1.4, no viscosity; Mach 2 and 3",
+   "boundaries": "supersonic inflow (0.1 bar, 220 K) ahead and at the outer side, supersonic outflow behind, slip on the ball",
+   "start": "the inflow everywhere",
+   "schemes": "transient to a steady state, central-upwind (Kurganov), van Leer",
+   "end": "0.2 ms, that is 12 to 18 times the flight past one ball diameter; mean of the last four saved moments",
+   "quantities": [],
+   "dataFile": null,
+   "source": "Stand-off: fit of F. S. Billig (1967) to wind tunnel data, 0.143 exp(3.24 / M^2), as quoted in L. J. Prust and L. Bildsten, arXiv 2310.20315 (read there; the 1967 paper was not read). Their own computation without viscosity gives 0.354 at Mach 2 and 0.218 at Mach 3, 10 % and 6 % above the fit. Pressure at the nose: exact formula of Rayleigh.",
+   "toleranceReason": "stand-off: the distance between the two published numbers (10 % and 6 %) plus 2 % for the cells, that is 12 % at Mach 2 and 8 % at Mach 3; nose pressure exact, 1 % for the cells",
+   "risks": "",
+   "kind": "3D",
+   "quantitiesOf": {
+    "m3": [
+     {
+      "name": "standoff_over_R",
+      "reference": 0.20496610628212866,
+      "unit": "-",
+      "tolerance": 0.08,
+      "measuredBy": "where the pressure on the axis is half way up the jump of a normal shock",
+      "errorAs": "relative"
+     },
+     {
+      "name": "nose_pressure",
+      "reference": 12.060964701266624,
+      "unit": "-",
+      "tolerance": 0.01,
+      "measuredBy": "highest pressure on the axis at the nose over the pressure ahead",
+      "errorAs": "relative"
+     }
+    ],
+    "m2": [
+     {
+      "name": "standoff_over_R",
+      "reference": 0.32145084209473546,
+      "unit": "-",
+      "tolerance": 0.12,
+      "measuredBy": "where the pressure on the axis is half way up the jump of a normal shock",
+      "errorAs": "relative"
+     },
+     {
+      "name": "nose_pressure",
+      "reference": 5.640440812823317,
+      "unit": "-",
+      "tolerance": 0.01,
+      "measuredBy": "highest pressure on the axis at the nose over the pressure ahead",
+      "errorAs": "relative"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dam_break_wall",
+   "title": "Dam break against a wall",
+   "physics": "free surface that hits a wall",
+   "module": "incompressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "water 997 kg/m3, 8.9e-7 m2/s, and air; surface tension 0.072 N/m; laminar equations, 2D",
+   "boundaries": "walls without slip; open at the top",
+   "start": "water at rest, 600 mm long and 300 mm high, let go at time 0",
+   "schemes": "transient, MULES with compression",
+   "end": "0.9 s; the front arrives after about 0.5 s",
+   "quantities": [
+    {
+     "name": "front_speed",
+     "reference": 1.56,
+     "unit": "(g H)^0.5",
+     "tolerance": 0.1,
+     "measuredBy": "slope of the furthest water over time, from (H/g)^0.5 on until the wall",
+     "errorAs": "relative"
+    },
+    {
+     "name": "peak_s2",
+     "reference": 57.49,
+     "unit": "mbar",
+     "tolerance": 0.15,
+     "measuredBy": "highest pressure 1 mm in front of the wall, 15 mm over the floor",
+     "errorAs": "relative"
+    },
+    {
+     "name": "peak_s3",
+     "reference": 43.76,
+     "unit": "mbar",
+     "tolerance": 0.15,
+     "measuredBy": "the same, 30 mm",
+     "errorAs": "relative"
+    },
+    {
+     "name": "peak_s4",
+     "reference": 30.15,
+     "unit": "mbar",
+     "tolerance": 0.2,
+     "measuredBy": "the same, 80 mm",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "L. Lobovsky, E. Botia-Vera, F. Castellana, J. Mas-Soler, A. Souto-Iglesias, Experimental investigation of dynamic pressure loads during dam break, arXiv 1308.0115 (read): median and 95 % band of the peak pressure in 100 repeats, water height 300 mm; front speed.",
+   "toleranceReason": "The 95 % band of the 100 repeats is -7 to +10 % at 15 mm, -9 to +13 % at 30 mm and -20 to +20 % at 80 mm. Allowed: 15 %, 15 % and 20 %, a little more than the band for the two lower ones, because the gate and the third direction are left out. Front speed: 10 %.",
+   "risks": "",
+   "kind": "3D"
   }
  ],
  "existing": [

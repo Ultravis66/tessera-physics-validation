@@ -20,7 +20,7 @@ N = RPM / 60
 def spec(variant, kind):
     z, th = T / 3, 0.002
     ops = [['add_box', dict(min=[D / 4, -th / 2, z - D / 10], max=[D / 2, th / 2, z + D / 10], name='turbine')], ['pattern', dict(patches=['turbine'], count=6, axis='z')],
-           G.cyl([0, 0, z - th / 2], [0, 0, z + th / 2], 0.036, 'disc', None, 96), G.uni(['turbine'], ['disc']),
+           ['add_outline', dict(rows=[dict(kind='circle', x=0, y=0, r=0.036, patch='rim')], thickness=th, segments=96, plane='xy', place=z - th / 2)], ['merge_patches', dict(patches=['rim', 'back', 'front'], name='disc')], G.uni(['turbine'], ['disc']),
            ['rotate', dict(axis='z', angle=15, origin=[0, 0, 0])],
            ['add_box', dict(min=[T / 2 - T / 10, -0.0015, -0.02], max=[T / 2 + 0.02, 0.0015, T + 0.02], name='baffles')], ['pattern', dict(patches=['baffles'], count=4, axis='z')],
            G.cyl([0, 0, 0], [0, 0, T], T / 2, 'tank', ['bottom', 'surface'], 192), G.sub(['tank', 'bottom', 'surface'], ['baffles'])]
