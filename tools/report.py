@@ -189,6 +189,7 @@ def worst(r):
 
 def summary():
     rows, count = [], {}
+    more, moreCount = [], {}                                # the EXTRA runs: not in the first count, but said and listed
     memory, missing = [], []
     for name, plan in PH.PLAN.items():
         if not (ROOT / 'cases' / name / 'case.py').is_file():
@@ -198,6 +199,10 @@ def summary():
         plan = PH.PLAN[getattr(mod, 'PLAN_ID', name)]
         for v in getattr(mod, 'EXTRA', []):                 # not judged against the reference, but their memory counts
             memory += [(r['setup'].get('module') or '-', name, v, r) for r in (res.get((v, 'snapped')), res.get((v, 'cut'))) if r]
+            for r in (res.get((v, 'snapped')), res.get((v, 'cut'))):
+                if r:
+                    moreCount[r['status']] = moreCount.get(r['status'], 0) + 1
+                    more.append(['[%s](cases/%s/README.md), %s' % (mod.TITLE, name, v), getattr(mod, 'VARIANT_TEXT', {}).get(v, '') or '-', {'cut': 'cut cells'}.get(r['kind'], r['kind']), r.get('cells') or '-', worst(r), status(r)])
         for v in mod.VARIANTS:
             s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
             for r in (s, c):
@@ -222,9 +227,13 @@ def summary():
          'its tolerance or more.', '',
          'The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.', '',
          '**%d runs of %d cases: %s.**' % (total, len({r[1].split(']')[0] for r in rows}), ', '.join('%d %s' % (count[k], w) for k, w in words.items() if count.get(k))), '',
+         *(['**%d extra runs on top of that: %s.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names each one, and the numbers are on the page of the case.' % (
+             sum(moreCount.values()), ', '.join('%d %s' % (moreCount[k], w) for k, w in words.items() if moreCount.get(k))), ''] if more else []),
          '## Results', '',
          'The error shown is the one closest to (or furthest over) its tolerance; every compared number is on the page of the case. Two values: snapped / cut cells.', '']
     L += table(['Physics', 'Case', 'Cells', 'Error snapped', 'Error cut cells', 'Memory', 'Status'], rows)
+    if more:
+        L += ['## Extra runs', ''] + table(['Case and run', 'What is different', 'Mesh', 'Cells', 'Error', 'Status'], more)
     L += ['## Pictures', ''] + gallery()
     L += ['## How to repeat', '', '```', 'export TESSERA=/path/to/tessera        # a checkout with its build (build-of14)',
           'export PHYSICS_RUNS=/path/for/the/runs  # about 1 GB while running, a few MB afterwards',

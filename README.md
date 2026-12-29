@@ -6,6 +6,8 @@ The page of each case names the commit of Tessera it was run with: a development
 
 **164 runs of 61 cases: 130 passed, 29 missed the tolerance, 1 did not run through, 4 for information.**
 
+**54 extra runs on top of that: 22 passed, 24 missed the tolerance, 1 on a mesh that fails its check, 7 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names each one, and the numbers are on the page of the case.
+
 ## Results
 
 The error shown is the one closest to (or furthest over) its tolerance; every compared number is on the page of the case. Two values: snapped / cut cells.
@@ -95,6 +97,65 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), central | 20653 / 21224 | -0.19 % (M2) | -0.46 % (M2) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), ausm | 20653 / 21224 | -0.22 % (M2) | -0.51 % (M2) | steady / steady | pass / pass |
 | laminar, unsteady, time-varying boundary | [Pulsating pipe flow](cases/womersley_pipe/README.md) | 17472 / 20193 | -1.92 % (u_centre_amplitude) | -4.60 % (u_centre_amplitude) | steady / steady | pass, narrowly / **miss** |
+
+## Extra runs
+
+| Case and run | What is different | Mesh | Cells | Error | Status |
+| --- | --- | --- | --- | --- | --- |
+| [Wind profile over open ground](cases/abl_empty_fetch/README.md), capped | as the GUI sets it up: nutMaxCoeff at OpenFOAM's own value, 1e5 | snapped | 10196 | -29.33 % (k(10 m) at the outlet) | **miss** |
+| [Wind profile over open ground](cases/abl_empty_fetch/README.md), capped | as the GUI sets it up: nutMaxCoeff at OpenFOAM's own value, 1e5 | cut cells | 10148 | -32.97 % (k(10 m) at the outlet) | **miss** |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice1 | round slice, 1 mm cells round the bubble | snapped | 1288 | -5.57 % (f) | **miss** |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice1 | round slice, 1 mm cells round the bubble | cut cells | 1310 | -5.22 % (f) | **miss** |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice05 | round slice, 0.5 mm | snapped | 2554 | -3.96 % (f) | pass, narrowly |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice05 | round slice, 0.5 mm | cut cells | 2487 | -3.69 % (f) | pass, narrowly |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice025 | round slice, 0.25 mm | snapped | 6984 | -2.65 % (f) | pass |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice025 | round slice, 0.25 mm | cut cells | 6715 | -2.59 % (f) | pass |
+| [Water climbing in a narrow tube](cases/capillary_rise/README.md), fine | cells half as large (0.05 mm), for information | snapped | 7164 | -8.25 % (mean_height) | info |
+| [Water climbing in a narrow tube](cases/capillary_rise/README.md), fine | cells half as large (0.05 mm), for information | cut cells | 8290 | -8.70 % (mean_height) | info |
+| [Water film running down a rod](cases/falling_film/README.md), coarse | cells of 4 mm on the rod | snapped | 2368 | -0.00 % (thickness) | pass |
+| [Water film running down a rod](cases/falling_film/README.md), coarse | cells of 4 mm on the rod | cut cells | 2697 | +0.00 % (thickness) | **bad mesh** |
+| [Thick pipe under pressure; the same with a hot inside](cases/lame_cylinder/README.md), pressureFine | 100 bar inside, cells 2.5 mm: how the error shrinks with the cells | snapped | 3635 | -0.27 % (sigma_theta_inner) | pass |
+| [Thick pipe under pressure; the same with a hot inside](cases/lame_cylinder/README.md), pressureFine | 100 bar inside, cells 2.5 mm: how the error shrinks with the cells | cut cells | 3790 | -1.64 % (sigma_theta_inner) | pass |
+| [Thick pipe under pressure; the same with a hot inside](cases/lame_cylinder/README.md), thermalFine | the hot inside, cells 2.5 mm | snapped | 3635 | +0.49 % (sigma_theta_inner_thermal) | pass |
+| [Thick pipe under pressure; the same with a hot inside](cases/lame_cylinder/README.md), thermalFine | the hot inside, cells 2.5 mm | cut cells | 3790 | +1.95 % (sigma_theta_inner_thermal) | pass |
+| [Drop of one liquid between two others](cases/liquid_lens/README.md), aligned | cells 10 mm, cut cells only: start shapes moved by 3.33 mm in x and y, so that the boundary of the two liquids lies on cell faces | cut cells | 7095 | -5.40 % (lens_length) | **miss** |
+| [Drop of one liquid between two others](cases/liquid_lens/README.md), unshifted | cells 10 mm, cut cells only: "Grid shift" 0 instead of 0.333 in the mesh settings, so that the same boundary lies on cell faces | cut cells | 7000 | -5.46 % (lens_length) | **miss** |
+| [Drop of one liquid between two others](cases/liquid_lens/README.md), coarse | cells 20 mm | snapped | 1632 | -6.39 % (lens_length) | **miss** |
+| [Drop of one liquid between two others](cases/liquid_lens/README.md), coarse | cells 20 mm | cut cells | 1760 | -10.56 % (lens_length) | **miss** |
+| [Air through a resting bed of beads](cases/packed_bed_dp/README.md), still | the beads "Held in place", a switch of the page | snapped | 3016 | -3.34 % (dp_half) | pass |
+| [Air through a resting bed of beads](cases/packed_bed_dp/README.md), still | the beads "Held in place", a switch of the page | cut cells | 5549 | -0.90 % (dp_half) | pass |
+| [Heat transfer in a laminar pipe, wall at a fixed temperature](cases/pipe_heat_wall_T/README.md), long | run on to 2,500 steps to check the memory | snapped | 17964 | +1.86 % (Nu_developed) | info |
+| [Heat transfer in a laminar pipe, wall at a fixed temperature](cases/pipe_heat_wall_T/README.md), long | run on to 2,500 steps to check the memory | cut cells | 20496 | +1.83 % (Nu_developed) | info |
+| [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), SpalartAllmarasFine | Spalart-Allmaras, cells half as large (first cell as before), for information | snapped | 75962 | +4.70 % (friction_factor) | info |
+| [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), SpalartAllmarasFine | Spalart-Allmaras, cells half as large (first cell as before), for information | cut cells | 84021 | +5.68 % (friction_factor) | info |
+| [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), SpalartAllmarasFineLong | as the one before, run on to 4,000 steps to check the memory | cut cells | 84021 | +5.59 % (friction_factor) | info |
+| [Ideal flow round a cylinder](cases/potential_cylinder/README.md), fine | cells of 0.0125 m at the cylinder: how the error shrinks | snapped | 26830 | +0.037  (Cp_rms) | pass |
+| [Ideal flow round a cylinder](cases/potential_cylinder/README.md), fine | cells of 0.0125 m at the cylinder: how the error shrinks | cut cells | 28216 | -2.58 % (Cp_min) | pass |
+| [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), loops | as h20, with 3 outer loops in each time step in place of the 1 the GUI starts with | snapped | 2436 | -0.32 % (E_end_over_E_start) | pass |
+| [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), loops | as h20, with 3 outer loops in each time step in place of the 1 the GUI starts with | cut cells | 2559 | +0.26 % (E_end_over_E_start) | pass |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE_linear | WALE, 64 cells each way, plain linear scheme for the velocity (cut cells only) | cut cells | 274480 | -4.18 % (t_peak) | pass |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE_32 | the LES model WALE, 32 cells each way | snapped | 32768 | -39.21 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE_32 | the LES model WALE, 32 cells each way | cut cells | 35863 | -38.53 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), Smagorinsky_32 | the LES model of Smagorinsky, 32 cells each way | snapped | 32768 | -38.08 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), Smagorinsky_32 | the LES model of Smagorinsky, 32 cells each way | cut cells | 35863 | -37.85 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), kEqn_32 | the LES model with an equation for the energy of the small eddies, 32 cells each way | snapped | 32768 | -38.53 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), kEqn_32 | the LES model with an equation for the energy of the small eddies, 32 cells each way | cut cells | 35863 | -37.85 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), laminar_32 | no model, 32 cells each way: what the cells and the scheme do alone | snapped | 32768 | -40.11 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), laminar_32 | no model, 32 cells each way: what the cells and the scheme do alone | cut cells | 35863 | -39.44 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE_32_linear | WALE, 32 cells each way, plain linear scheme | snapped | 32768 | -36.50 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE_32_linear | WALE, 32 cells each way, plain linear scheme | cut cells | 35863 | -37.40 % (t_peak) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), laminar_32_linear | no model, 32 cells each way, plain linear scheme | snapped | 32768 | -24.20 % (peak_dissipation) | **miss** |
+| [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), laminar_32_linear | no model, 32 cells each way, plain linear scheme | cut cells | 35863 | -20.72 % (peak_dissipation) | **miss** |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), unlimited | the same with the gradient limiter switched off | snapped | 13440 | -14.10 % (dT_max) | **miss** |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), unlimited | the same with the gradient limiter switched off | cut cells | 13760 | +6.04 % (dT_max) | **miss** |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), light | heat capacity 300 J/(kg K) (the smallest the GUI takes), Prandtl number 1950; the exact answer is the same | snapped | 13440 | -10.70 % (dT_max) | **miss** |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), light | heat capacity 300 J/(kg K) (the smallest the GUI takes), Prandtl number 1950; the exact answer is the same | cut cells | 13760 | -1.32 % (dT_max) | pass |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), fine | the first run with cells of half the size (40 across the gap) | snapped | 54548 | -8.29 % (dT_max) | **miss** |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), fine | the first run with cells of half the size (40 across the gap) | cut cells | 55193 | +1.05 % (heat_out) | pass |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), lightFine | the lighter liquid with cells of half the size | snapped | 54548 | -2.84 % (dT_max) | pass, narrowly |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), lightFine | the lighter liquid with cells of half the size | cut cells | 55193 | +0.73 % (heat_out) | pass |
+| [Pulsating pipe flow](cases/womersley_pipe/README.md), long | the same with a pipe three times as long, everything read in the middle of it (a check of what the open ends do, not part of the judged case) | snapped | 53872 | -0.83 % (u_centre_amplitude) | pass |
+| [Pulsating pipe flow](cases/womersley_pipe/README.md), long | the same with a pipe three times as long, everything read in the middle of it (a check of what the open ends do, not part of the judged case) | cut cells | 59193 | -1.50 % (u_centre_amplitude) | pass |
 
 ## Pictures
 
