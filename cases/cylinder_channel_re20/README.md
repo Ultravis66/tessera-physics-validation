@@ -10,13 +10,13 @@ laminar and steady. Drag, the very small lift and the pressure difference betwee
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cd | 5.5795 | - | 5.563 | -0.30 % | 5.569 | -0.19 % | 2 % |
-| Cl | 0.010619 | - | 0.01068 | +0.60 % | 0.01089 | +2.60 % | 20 % |
-| dp_front_rear | 0.11752 | Pa | 0.1167 | -0.73 % | 0.117 | -0.45 % | 2 % |
+| Cl | 0.010619 | - | 0.01068 | +0.60 % | 0.01088 | +2.49 % | 20 % |
+| dp_front_rear | 0.11752 | Pa | 0.1167 | -0.73 % | 0.117 | -0.44 % | 2 % |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 38422 | 0.559 | 1200 | - | 4 cores, 39 s | steady (+0.046 MB per 100 steps) | 0 |
-| cut | pass | 37919 | 2.4 | 1133 | - | 4 cores, 34 s | steady (+0.34 MB per 100 steps) | 0 |
+| cut | pass | 37919 | 2.4 | 1148 | - | 4 cores, 83 s | steady (+0.12 MB per 100 steps) | 0 |
 
 ![results against the reference](figure.png)
 
@@ -27,7 +27,7 @@ Pressure along the cylinder, from the front (0 degrees) over the top (90) to the
 The lift is only 0.2 % of the drag: it comes from the cylinder standing 5 mm off the middle.
 The first result with cut cells was Cd -0.17 %, pressure difference -0.42 % and lift +18.15 % (0.01255; inside the tolerance of 20 %, but only just). The cause was the tool that makes the flat mesh: it had joined 31 small cells above the layers
 into uneven ones, and the pressure on the wall jumped by up to 0.021 Pa (of 0.146 Pa in all) between neighbouring faces near 45 degrees. That tool was mended afterwards. The numbers on this page are from a second run with the same settings and
-tolerances: one joined cell, largest jump 0.008 Pa, lift +2.60 %. The snapped mesh had no joined cells; its result is the first one.
+tolerances: one joined cell, largest jump 0.008 Pa, lift +2.49 %. The snapped mesh had no joined cells; its result is the first one.
 With 1.6 mm cells on the cylinder (half as fine), before the tool was mended, the cut mesh gave Cd 5.576 (-0.1 %), pressure difference -0.4 % and lift 0.0135 (+27 %, a miss); the snapped mesh Cd +0.1 %, pressure difference -0.9 %, lift +7 %.
 
 ## Pictures

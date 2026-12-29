@@ -276,6 +276,10 @@ def solver_set(gui, case, spec, res):
             module, name = path[1:].split('.')
             gui.post('solve/rows', dict(c, module=module, list=name, action='add', kind=value))
             continue
+        if path[0] == '-':                              # (a row the page begins with, or one added before)
+            module, name = path[1:].split('.')
+            gui.post('solve/rows', dict(c, module=module, list=name, action='remove', row=value))
+            continue
         if path == 'add':
             gui.post('solve/extra', dict(c, action='add', item=value))
             continue

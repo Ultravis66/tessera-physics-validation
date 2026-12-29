@@ -11,7 +11,7 @@ MESH_TEXT = 'one cell thick; cells 12.5 mm, 3.1 mm near the cylinder, 0.8 mm on 
 NOTES = '''The lift is only 0.2 % of the drag: it comes from the cylinder standing 5 mm off the middle.
 The first result with cut cells was Cd -0.17 %, pressure difference -0.42 % and lift +18.15 % (0.01255; inside the tolerance of 20 %, but only just). The cause was the tool that makes the flat mesh: it had joined 31 small cells above the layers
 into uneven ones, and the pressure on the wall jumped by up to 0.021 Pa (of 0.146 Pa in all) between neighbouring faces near 45 degrees. That tool was mended afterwards. The numbers on this page are from a second run with the same settings and
-tolerances: one joined cell, largest jump 0.008 Pa, lift +2.60 %. The snapped mesh had no joined cells; its result is the first one.
+tolerances: one joined cell, largest jump 0.008 Pa, lift +2.49 %. The snapped mesh had no joined cells; its result is the first one.
 With 1.6 mm cells on the cylinder (half as fine), before the tool was mended, the cut mesh gave Cd 5.576 (-0.1 %), pressure difference -0.4 % and lift 0.0135 (+27 %, a miss); the snapped mesh Cd +0.1 %, pressure difference -0.9 %, lift +7 %.'''
 FIGURE = 'Pressure along the cylinder, from the front (0 degrees) over the top (90) to the back (180) and round the lower side; black: the reference pressure difference between front and back, drawn from the value at the front of the snapped run.'
 UMEAN = 0.2

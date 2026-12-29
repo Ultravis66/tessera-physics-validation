@@ -8,7 +8,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | --- | --- | --- | --- | --- | --- |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
-| fluid | 10 | 6614 | +0.595 | pipe_heat_wall_T main cut | steady |
+| fluid | 13 | 7938 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleFluid | 49 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
@@ -25,7 +25,6 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | - | cavity_convection Ra1e4 | cut | - | - | - | - | - |
 | - | cavity_convection Ra1e5 | snapped | - | - | - | - | - |
 | - | cavity_convection Ra1e5 | cut | - | - | - | - | - |
-| - | cavity_convection turned | snapped | - | - | - | - | - |
 | - | cavity_convection turned | cut | - | - | - | - | - |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
 | densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
@@ -35,6 +34,9 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | electrostaticFoam | coax_field | cut | - | - | - | - | too short |
 | fluid | acoustic_cavity | snapped | 6614 | 300 | 301.9 | 0.021 | steady |
 | fluid | acoustic_cavity | cut | 6570 | 301.3 | 302.4 | 0.016 | steady |
+| fluid | annulus_convection Ra1e4 | snapped | 5795 | 301.5 | 300.9 | -0.044 | steady |
+| fluid | annulus_convection Ra1e4 | cut | 4378 | 302.6 | 301.3 | -0.023 | steady |
+| fluid | cavity_convection turned | snapped | 7938 | 298.8 | 296.9 | -0.011 | steady |
 | fluid | cht_pipe | snapped | 1722 | 941.5 | 932.3 | -0.31 | steady |
 | fluid | cht_pipe | cut | 1823 | 960.8 | 967.2 | -0.21 | steady |
 | fluid | comfort_index | snapped | - | - | - | - | too short |
@@ -56,7 +58,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | cylinder_channel_re100 | snapped | 13989 | 626.7 | 621.9 | 0.002 | steady |
 | incompressibleFluid | cylinder_channel_re100 | cut | 13985 | 626.6 | 622.4 | -0.003 | steady |
 | incompressibleFluid | cylinder_channel_re20 | snapped | 1198 | 651.2 | 648.8 | 0.046 | steady |
-| incompressibleFluid | cylinder_channel_re20 | cut | 1119 | 649.3 | 648.5 | 0.34 | steady |
+| incompressibleFluid | cylinder_channel_re20 | cut | 1140 | 646 | 646.9 | 0.12 | steady |
 | incompressibleFluid | oscillating_cylinder | snapped | 1595 | 643.1 | 640.3 | 0.031 | steady |
 | incompressibleFluid | oscillating_cylinder | cut | 1592 | 645.3 | 642 | -0.15 | steady |
 | incompressibleFluid | pipe_brinkman | snapped | 723 | 538.7 | 536.6 | -0.79 | steady |
