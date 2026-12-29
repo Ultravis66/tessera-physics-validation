@@ -8,21 +8,30 @@ ABOUT = '''Water flows at 1 m/s through a smooth pipe of 0.1 m. The pressure dro
 friction factor 0.0180). The same meshes are run with five turbulence models, all with wall functions. The speed on the axis is reported without a verdict.'''
 VARIANTS = ['kOmegaSST', 'kEpsilon', 'realizableKE', 'RNGkEpsilon', 'SpalartAllmaras']
 VARIANT_TEXT = {'kOmegaSST': 'k-omega SST', 'kEpsilon': 'standard k-epsilon', 'realizableKE': 'realizable k-epsilon', 'RNGkEpsilon': 'RNG k-epsilon', 'SpalartAllmaras': 'Spalart-Allmaras'}
-EXTRA = ['SpalartAllmarasFine']
+EXTRA = ['SpalartAllmarasFine', 'SpalartAllmarasFineLong']
 VARIANT_TEXT['SpalartAllmarasFine'] = 'Spalart-Allmaras, cells half as large (first cell as before), for information'
+VARIANT_TEXT['SpalartAllmarasFineLong'] = 'as the one before, run on to 4,000 steps to check the memory'
 MESH_TEXT = 'wedge of 2 degrees, one cell thick, 10 m long; cells 5 mm (10 over the radius) with 2 wall layers, first cell 1.7 mm (centre at y+ 40)'
-NOTES = '''The section of the pipe is a rectangle in the wedge, so the wall runs along the grid: the cut mesh differs from the snapped one only by the layers (offset layers against the planner) and by sliced cells at the axis.'''
+NOTES = '''The section of the pipe is a rectangle in the wedge, so the wall runs along the grid: the cut mesh differs from the snapped one only by the layers (offset layers against the planner) and by sliced cells at the axis.
+
+Spalart-Allmaras misses by 6 % on both meshes. With cells half as large and the same height of the first cell it gives +5.7 % (cut) and +4.7 % (snapped), so the mesh is a small part of it.
+An earlier run with small cells and a lower first cell gave +4.4 % (cut) and +9.9 % (snapped): with wall functions this model depends on the height of the first cell. The miss stays.
+
+Memory: the run of Spalart-Allmaras with small cut cells was marked LEAK? (1.4 MB per 100 steps over 1,424 steps). The raw readings jump between 762 and 815 MB, but the lowest level does not rise.
+The same case run on to 4,000 steps is steady (-0.5 MB per 100 steps; lowest reading 763 MB near step 1,000 and 762 MB at the end). So this was a false alarm of the test, not a leak.'''
+MEMORY_NOTE = 'pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps. Run on to 4,000 steps (SpalartAllmarasFineLong) it is steady, and its lowest reading does not rise: a false alarm.'
 FIGURE = 'Friction factor of each model against the friction law (black) with the tolerance of 5 % (grey).'
 D, U, RHO, MU, F = 0.1, 1.002, 998.2, 1.002e-3, 0.018
 
 
 def spec(variant, kind):
     b = 'boundaries.inlet.'
+    long, variant = variant.endswith('Long'), variant.replace('Long', '')
     fine, variant = variant.endswith('Fine'), variant.replace('Fine', '')
     return {'info': fine, 'form': 'round', 'flatten': {'angle': 2.0}, 'ops': G.half_pipe(0.05, 10.0, 0.01 if fine else 0.02), 'types': dict(M.SIDES, axis='symmetryPlane', wall='wall', inlet='patch', outlet='patch'),
-            'mesh': dict({'maxCellSize': 0.0025 if fine else 0.005}, **M.layers(kind, 'wall', 2, 1.2, 0.0017)), 'cores': 4, 'limitMinutes': 30, 'threads': 8,
+            'mesh': dict({'maxCellSize': 0.0025 if fine else 0.005}, **M.layers(kind, 'wall', 1 if fine else 2, 1.2, 0.0017)), 'cores': 4, 'limitMinutes': 30, 'threads': 4,
             'setup': [('physics.turbulence', variant), ('physics.fluid', 'water'), (b + 'role', 'velocityInlet'), (b + 'speed', U), (b + 'intensity', 0.05), (b + 'lengthScale', 0.007),
-                      ('boundaries.outlet.role', 'pressureOutlet'), ('initial.U', [U, 0, 0]), ('numerics.residualTarget', 1e-6), ('run.iterations', 5000), ('run.writeEvery', 5000)],
+                      ('boundaries.outlet.role', 'pressureOutlet'), ('initial.U', [U, 0, 0]), ('numerics.residualTarget', 1e-6), ('run.iterations', 4000 if long else 5000), ('run.writeEvery', 4000 if long else 5000)] + ([('run.steadyStop', False), ('numerics.residualTarget', 1e-12)] if long else []),
             'monitors': [{'kind': 'surface', 'name': 'pin', 'patches': ['inlet'], 'field': 'p', 'operation': 'areaAverage'}],
             'view': {'field': 'U', 'whole': [0, 10, 0, 0.05], 'detail': [5, 5.06, 0, 0.0505], 'stretch': True}}
 

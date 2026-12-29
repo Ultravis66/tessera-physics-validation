@@ -14,8 +14,8 @@ step with the acceleration (added mass) and a part in step with the speed (dampi
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 14852 | 0.889 | 1600 | - | 2 cores, 545 s | steady (-0.037 MB per 100 steps) | - |
-| cut | pass | 15041 | 2.53 | 1600 | - | 4 cores, 289 s | steady (-0.17 MB per 100 steps) | - |
+| snapped | pass | 14852 | 0.889 | 1600 | - | 4 cores, 187 s | steady (+0.031 MB per 100 steps) | - |
+| cut | pass | 15041 | 2.53 | 1600 | - | 4 cores, 185 s | steady (-0.15 MB per 100 steps) | - |
 
 ![results against the reference](figure.png)
 
@@ -58,7 +58,7 @@ The flow, cut cells
 | Numerics | transient, backward in time, linear (GUI "accurate"), Courant number at most 0.5; 400 steps a period |
 | End | 4 periods, judged on the last |
 
-Not possible in the GUI, done by hand: one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI
+Not possible in the GUI, done by hand: nothing.
 
 ## Reference
 
@@ -66,4 +66,4 @@ own calculation, refs/references.py (linearised Navier-Stokes in the annulus; li
 
 Why this tolerance: amplitude 4 % of the radius: nonlinear part about 1 %
 
-Run with Tessera 66e8578e, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run oscillating_cylinder`. Set-ups without the mesh: `setup/`.
+Run with Tessera 7dd1d240, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run oscillating_cylinder`. Set-ups without the mesh: `setup/`.

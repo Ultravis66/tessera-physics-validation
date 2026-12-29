@@ -9,17 +9,17 @@ phase fraction, so the solver also makes small false currents; their speed is re
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| dp | 70 | Pa | 58.76 | -16.05 % **miss** | 59.19 | -15.45 % **miss** | 5 % |
-| spurious_speed | 0 | m/s | 0.2707 | +0.27 m/s **miss** | 0.6601 | +0.66 m/s **miss** | 0.1 m/s |
+| dp | 70 | Pa | 58.74 | -16.09 % **miss** | 59.2 | -15.43 % **miss** | 5 % |
+| spurious_speed | 0 | m/s | 0.2466 | +0.25 m/s **miss** | 0.6063 | +0.61 m/s **miss** | 0.1 m/s |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 54872 | 0.128 | 1000 | - | 4 cores, 183 s | steady (+0.27 MB per 100 steps) | 1.6e-06 (liquid) |
-| cut | **miss** | 68828 | 2.25 | 1000 | - | 4 cores, 207 s | steady (-1.2 MB per 100 steps) | 1.8e-08 (liquid) |
+| snapped | **miss** | 54872 | 0.128 | 317 | 1.2e-06 s | 4 cores, 54 s | steady (+0.85 MB per 100 steps) | 1.5e-07 (liquid) |
+| cut | **miss** | 68828 | 2.25 | 542 | 1.2e-06 s | 4 cores, 118 s | steady (-3.4 MB per 100 steps) | 5.4e-08 (liquid) |
 
-- snapped, pressure jump at the saved times (Pa): [58.98, 58.71, 58.6]
+- snapped, pressure jump at the saved times (Pa): [58.76, 58.82, 58.64]
 
-- cut, pressure jump at the saved times (Pa): [59.33, 59.08, 59.14]
+- cut, pressure jump at the saved times (Pa): [59.31, 59.13, 59.15]
 
 ![results against the reference](figure.png)
 
@@ -31,7 +31,8 @@ Both runs miss by about the same amount, 15 to 16 % too low, so the kind of mesh
 cubes made with OpenFOAM's own blockMesh gives the same (59.0 Pa with 0.25 mm cells; a side calculation, not part of the results). Tried there as well:
 finer cells: 57.9 Pa with 0.5 mm, 59.0 with 0.25 mm, 61.2 with 0.17 mm, 61.5 with 0.125 mm (16 cells over the radius), still 12 % low, with false currents of about 0.27 m/s;
 other schemes for the surface at 0.25 mm: PLIC 58.4, MPLIC 58.5, less compression (0.25 instead of 1) 62.3 Pa. None of them comes within the tolerance of 5 %.
-The time step is not the reason: steps left to the Courant number gave 59.3 Pa on the cut mesh, the fixed 0.02 ms used here 59.2 Pa. What is left is the way the solver gets the curvature from the phase fraction.
+The time step is not the reason: steps left to the Courant number, a fixed 0.02 ms and the GUI's own limit for surface tension (used here) all give 59 Pa. The place where the pressure is taken is not
+the reason either: the figure shows it even inside and outside the drop, and this is a full ball in 3D, so 2 sigma / R holds. The cause is not proved. What is left, and likely, is the way the solver gets the curvature from the phase fraction.
 For a small drop like this one, count on a pressure that is 10 to 15 % too low.
 
 ## Pictures
@@ -73,4 +74,4 @@ own calculation, refs/references.py (Young-Laplace)
 
 Why this tolerance: interFoam-type curvature is known to give the jump some percent low; spurious currents are expected
 
-Run with Tessera 66e8578e with changes in flatten.py, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run droplet_pressure`. Set-ups without the mesh: `setup/`.
+Run with Tessera 7dd1d240, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run droplet_pressure`. Set-ups without the mesh: `setup/`.

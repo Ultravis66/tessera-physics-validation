@@ -1,0 +1,187 @@
+{
+ "case": "cht_pipe",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 04:15",
+ "tessera": "7dd1d240",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "verdict": "PASS",
+  "cells": 208502,
+  "maxSkewness": 2.5923846767668985,
+  "maxNonOrthogonality": 53.67883449135773,
+  "status": "PASS cells=208502 maxSkew=2.5923846767668985 skewFaces=0 maxNonOrtho=53.678834491357733 severe70=0 qualityPasses=1 time=0:03.15 memKB=345996",
+  "solidCells": 144360,
+  "joinedFaceToFace": true
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+ },
+ "solve": {
+  "cores": 4,
+  "steps": 1827,
+  "seconds": 575.2,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: Tout (average temperature on outlet), 0.000978 %; iteration 1825)",
+  "lastResiduals": {
+   "U": 1.2217732e-07,
+   "e": 4.521579e-10,
+   "e (solid)": 6.7166481e-10,
+   "p": 1.572329e-08
+  }
+ },
+ "memory": {
+  "startMB": 960.8,
+  "endMB": 967.2,
+  "peakMB": 1007.8,
+  "slopeMBper100Steps": -0.209,
+  "verdict": "steady",
+  "steps": 1823,
+  "growthPercent": 0.97
+ },
+ "conservation": {
+  "massError": 0.0
+ },
+ "comparison": [
+  {
+   "name": "dT_outer_minus_bulk",
+   "value": 14.673194995545913,
+   "reference": 14.67573,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.00017273447072730494,
+   "pass": true
+  },
+  {
+   "name": "heat_balance",
+   "value": 1.000696922731839,
+   "reference": 1.0,
+   "unit": "-",
+   "tolerance": 0.01,
+   "errorAs": "relative",
+   "error": 0.000696922731838967,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "bulk": {
+   "x": [
+    0.0203,
+    0.0403,
+    0.0603,
+    0.0803,
+    0.1003,
+    0.1203,
+    0.1403,
+    0.1603,
+    0.1803,
+    0.2003,
+    0.2203,
+    0.2403,
+    0.2603,
+    0.2803,
+    0.3003,
+    0.3203,
+    0.3403,
+    0.3603,
+    0.3803
+   ],
+   "y": [
+    1.5243,
+    3.00893,
+    4.5069,
+    6.00856,
+    7.5118,
+    9.01586,
+    10.5204,
+    12.0252,
+    13.5302,
+    15.0354,
+    16.5405,
+    18.0457,
+    19.551,
+    21.0562,
+    22.5615,
+    24.0667,
+    25.572,
+    27.0772,
+    28.5819
+   ]
+  },
+  "outer": {
+   "x": [
+    0.0203,
+    0.0403,
+    0.0603,
+    0.0803,
+    0.1003,
+    0.1203,
+    0.1403,
+    0.1603,
+    0.1803,
+    0.2003,
+    0.2203,
+    0.2403,
+    0.2603,
+    0.2803,
+    0.3003,
+    0.3203,
+    0.3403,
+    0.3603,
+    0.3803
+   ],
+   "y": [
+    13.4452,
+    16.2185,
+    18.3342,
+    20.1819,
+    21.8893,
+    23.5158,
+    25.0942,
+    26.6437,
+    28.1757,
+    29.6972,
+    31.2123,
+    32.7235,
+    34.2324,
+    35.7398,
+    37.2464,
+    38.7525,
+    40.2582,
+    41.7634,
+    43.2564
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 208502,
+ "peakDiskGB": 0.149,
+ "values": {
+  "dT_outer_minus_bulk": 14.673194995545913,
+  "heat_balance": 1.000696922731839
+ },
+ "more": {
+  "rise of the bulk temperature (K/m)": 75.253
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs/cht_pipe/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs/cht_pipe/cut/pictures/flow.png"
+ },
+ "minutes": 9.92
+}

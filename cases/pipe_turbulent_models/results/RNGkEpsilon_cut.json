@@ -2,8 +2,8 @@
  "case": "pipe_turbulent_models",
  "variant": "RNGkEpsilon",
  "kind": "cut",
- "date": "2026-12-29 02:07",
- "tessera": "66e8578e",
+ "date": "2026-12-29 04:40",
+ "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "PASS",
@@ -21,7 +21,7 @@
   "cells": 24012,
   "maxSkewness": 0.33292721801273384,
   "maxNonOrthogonality": 0.6886716097009504,
-  "status": "PASS cells=24012 maxSkew=0.33292721801273384 maxNonOrtho=0.68867160970095043",
+  "status": "PASS cells=24012 maxSkew=0.33292721801273384 skewFaces=0 maxNonOrtho=0.6886716097009504 severe70=0 time=4.2",
   "slab": {
    "verdict": "PASS",
    "cells": 120060,
@@ -29,57 +29,79 @@
    "maxNonOrthogonality": 18.142540376279587
   },
   "flatten": {
-   "kind": "round",
-   "cells": 24012,
-   "faces": 96060,
-   "points": 50050,
-   "removedPoints": 0,
-   "joinedCells": 0,
-   "splitCells": 0,
-   "patches": {
-    "inlet": 12,
-    "outlet": 12,
-    "wall": 2001,
-    "front": 24012,
-    "back": 24012
-   },
-   "droppedPatches": [
-    "axis"
-   ],
-   "angle": 2.0
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/RNGkEpsilon_cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "round",
+      "thickness": 0.1,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 24012,
+      "patches": {
+       "inlet": 12,
+       "outlet": 12,
+       "wall": 2001,
+       "front": 24012,
+       "back": 24012
+      },
+      "droppedPatches": [
+       "axis"
+      ],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": [
+      "left out, as they have no faces in the 2D mesh: axis"
+     ]
+    }
+   ]
   },
-  "seconds": 14.5
+  "seconds": 16.4
  },
  "setup": {
-  "byHand": [
-   "one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI"
-  ],
+  "byHand": [],
   "warnings": [],
   "module": "incompressibleFluid",
-  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+  "meshWarning": null
  },
  "solve": {
   "cores": 4,
-  "steps": 1034,
-  "seconds": 53.7,
+  "steps": 964,
+  "seconds": 54.2,
   "smallestTimeStep": null,
   "converged": true,
-  "end": "CONVERGED: the monitored values changed by less than 0.05 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: pin (average pressure on inlet), 0.00824 %; iteration 1032)",
+  "end": "CONVERGED: the monitored values changed by less than 0.05 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: pin (average pressure on inlet), 0.0379 %; iteration 962)",
   "lastResiduals": {
-   "U": 0.0035059998,
-   "p": 6.678434e-07,
-   "epsilon": 6.3009047e-08,
-   "k": 1.0790016e-06
+   "U": 0.0034867477,
+   "p": 7.3319941e-07,
+   "epsilon": 1.5974282e-07,
+   "k": 2.1946674e-06
   }
  },
  "memory": {
-  "startMB": 646.7,
-  "endMB": 653.2,
-  "peakMB": 661.9,
-  "slopeMBper100Steps": 0.792,
+  "startMB": 658.3,
+  "endMB": 659.3,
+  "peakMB": 664.3,
+  "slopeMBper100Steps": 0.421,
   "verdict": "steady",
-  "steps": 1026,
-  "growthPercent": 0.54
+  "steps": 959,
+  "growthPercent": -0.24
  },
  "conservation": {
   "massError": 0.0
@@ -87,17 +109,17 @@
  "comparison": [
   {
    "name": "friction_factor",
-   "value": 0.017319217022913922,
+   "value": 0.017319215581059855,
    "reference": 0.018,
    "unit": "-",
    "tolerance": 0.05,
    "errorAs": "relative",
-   "error": -0.037821276504782037,
+   "error": -0.03782135660778574,
    "pass": true
   },
   {
    "name": "u_centre_over_bulk",
-   "value": 1.1799940647320675,
+   "value": 1.1799933112468708,
    "reference": null,
    "unit": "-",
    "tolerance": 0.05,
@@ -292,43 +314,43 @@
     9.5
    ],
    "y": [
-    825.219,
-    800.805,
-    777.901,
-    755.331,
-    733.179,
-    711.372,
-    689.851,
-    668.56,
-    647.443,
-    626.447,
-    605.51,
-    584.566,
-    563.543,
-    542.378,
-    521.034,
-    499.513,
-    477.849,
-    456.089,
-    434.278,
-    412.449,
-    390.626,
-    368.824,
-    347.048,
-    325.299,
-    303.574,
-    281.87,
-    260.18,
-    238.5,
-    216.824,
-    195.15,
-    173.475,
-    151.797,
-    130.116,
-    108.431,
-    86.7432,
-    65.0527,
-    43.3606
+    825.21,
+    800.796,
+    777.892,
+    755.321,
+    733.17,
+    711.363,
+    689.842,
+    668.551,
+    647.434,
+    626.437,
+    605.501,
+    584.557,
+    563.534,
+    542.369,
+    521.024,
+    499.504,
+    477.84,
+    456.08,
+    434.268,
+    412.439,
+    390.617,
+    368.815,
+    347.039,
+    325.29,
+    303.565,
+    281.861,
+    260.171,
+    238.491,
+    216.815,
+    195.141,
+    173.466,
+    151.788,
+    130.107,
+    108.422,
+    86.7345,
+    65.0451,
+    43.3548
    ]
   }
  },
@@ -337,12 +359,13 @@
  "cells": 24012,
  "peakDiskGB": 0.016,
  "values": {
-  "friction_factor": 0.017319217022913922,
-  "u_centre_over_bulk": 1.1799940647320675
+  "friction_factor": 0.017319215581059855,
+  "u_centre_over_bulk": 1.1799933112468708
  },
+ "more": {},
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/RNGkEpsilon_cut/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/RNGkEpsilon_cut/pictures/flow.png"
  },
- "minutes": 1.19
+ "minutes": 1.24
 }

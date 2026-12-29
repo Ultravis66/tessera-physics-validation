@@ -156,6 +156,24 @@ def case_page(name):
     (here / 'README.md').write_text('\n'.join(L).rstrip() + '\n')
 
 
+def status(r):
+    """The verdict in words; a number that uses up nine tenths of its tolerance or more is said to pass narrowly."""
+    q = [x for x in r['comparison'] if x.get('error') is not None and x['pass'] is not None and x['tolerance']]
+    near = r['status'] == 'PASS' and any(abs(x['error']) >= 0.9 * x['tolerance'] for x in q)
+    return SIGN[r['status']] + (', narrowly' if near else '')
+
+
+def gallery():
+    """One picture of the flow per case, three in a row."""
+    cells = []
+    for name in PH.available():
+        pics = sorted((ROOT / 'cases' / name).glob('flow_*.png'))
+        if pics:
+            cells.append('<td align="center"><a href="cases/%s/README.md"><img src="cases/%s/%s" width="260"><br>%s</a></td>' % (
+                name, name, pics[0].name, PH.load_case(name).TITLE))
+    return ['<table>'] + ['<tr>%s</tr>' % ''.join(cells[k:k + 3]) for k in range(0, len(cells), 3)] + ['</table>', '']
+
+
 def worst(r):
     if r['status'] == 'ERROR':
         return 'broke off'
@@ -175,6 +193,8 @@ def summary():
     for name in PH.available():
         mod, res = PH.load_case(name), results(name)
         plan = PH.PLAN[getattr(mod, 'PLAN_ID', name)]
+        for v in getattr(mod, 'EXTRA', []):                 # not judged against the reference, but their memory counts
+            memory += [(r['setup'].get('module') or '-', name, v, r) for r in (res.get((v, 'snapped')), res.get((v, 'cut'))) if r]
         for v in mod.VARIANTS:
             s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
             for r in (s, c):
@@ -189,17 +209,20 @@ def summary():
                          '%s / %s' % (cell(s, lambda r: r.get('cells') or '-'), cell(c, lambda r: r.get('cells') or '-')),
                          cell(s, worst), cell(c, worst),
                          '%s / %s' % (cell(s, lambda r: r['memory'].get('verdict', '-')), cell(c, lambda r: r['memory'].get('verdict', '-'))),
-                         '%s / %s' % (cell(s, lambda r: SIGN[r['status']]), cell(c, lambda r: SIGN[r['status']]))])
+                         '%s / %s' % (cell(s, status), cell(c, status))])
     total = sum(count.values())
     words = {'PASS': 'passed', 'MISS': 'missed the tolerance', 'BADMESH': 'on a mesh that fails its check', 'ERROR': 'did not run through', 'INFO': 'for information'}
     L = ['# Physics validation of Tessera', '',
          'Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with '
          'snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera\'s own GUI, and OpenFOAM Foundation 14 solves them. '
-         'The tolerances in [cases.json](cases.json) were fixed before the first run. A miss stays in the table and the page of the case says why.', '',
+         'The tolerances in [cases.json](cases.json) were fixed before the first run. A miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of '
+         'its tolerance or more.', '',
+         'The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.', '',
          '**%d runs of %d cases: %s.**' % (total, len({r[1].split(']')[0] for r in rows}), ', '.join('%d %s' % (count[k], w) for k, w in words.items() if count.get(k))), '',
          '## Results', '',
          'The error shown is the one closest to (or furthest over) its tolerance; every compared number is on the page of the case. Two values: snapped / cut cells.', '']
     L += table(['Physics', 'Case', 'Cells', 'Error snapped', 'Error cut cells', 'Memory', 'Status'], rows)
+    L += ['## Pictures', ''] + gallery()
     L += ['## How to repeat', '', '```', 'export TESSERA=/path/to/tessera        # a checkout with its build (build-of14)',
           'export PHYSICS_RUNS=/path/for/the/runs  # about 1 GB while running, a few MB afterwards',
           'python3 tools/physics.py run couette_annulus            # one case, both meshes', 'python3 tools/physics.py run couette_annulus wall --kind cut',
@@ -225,14 +248,15 @@ def summary():
 def memory_page(rows):
     L = ['# Memory check', '', 'During every run the resident memory of all solver processes is recorded together with the step number. The slope is a straight line '
          'through the second half of the run. LEAK? means: more than 1 MB per 100 steps, more than 5 % growth over that part, and still growing in its last quarter. '
-         'Runs under 200 steps get no verdict.', '', '## Per solver module', '']
+         'Runs under 200 steps get no verdict. A run with LEAK? is repeated with more steps; both stay in the table.', '', '## Per solver module', '']
     groups = {}
     for module, name, v, r in rows:
         if r['memory'].get('slopeMBper100Steps') is not None:
             groups.setdefault(module, []).append((r['memory']['slopeMBper100Steps'], r['memory']['steps'], name, v, r['kind'], r['memory']['verdict']))
     L += table(['Module', 'Runs with a verdict', 'Longest run (steps)', 'Largest slope (MB per 100 steps)', 'in', 'Verdict'],
                [[m, len(g), max(x[1] for x in g), '%+.3g' % max(g)[0], '%s %s %s' % tuple(max(g)[2:5]), 'LEAK?' if any(x[5] != 'steady' for x in g) else 'steady'] for m, g in sorted(groups.items())])
-    L += ['## Every run', '']
+    notes = [getattr(PH.load_case(n), 'MEMORY_NOTE', None) for n in PH.available()]
+    L += [x for n in notes if n for x in (n, '')] + ['## Every run', '']
     L += table(['Module', 'Case', 'Mesh', 'Steps', 'Start MB', 'End MB', 'Slope (MB per 100 steps)', 'Verdict'],
                [[m, name + ('' if v == 'main' else ' ' + v), r['kind'], r['memory'].get('steps', '-'), num(r['memory'].get('startMB')), num(r['memory'].get('endMB')),
                  num(r['memory'].get('slopeMBper100Steps'), 2), r['memory'].get('verdict', '-')] for m, name, v, r in sorted(rows, key=lambda x: x[:3])])

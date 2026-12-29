@@ -2,8 +2,8 @@
  "case": "pipe_turbulent_models",
  "variant": "kOmegaSST",
  "kind": "snapped",
- "date": "2026-12-29 02:06",
- "tessera": "66e8578e",
+ "date": "2026-12-29 04:38",
+ "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "PASS",
@@ -21,7 +21,7 @@
   "cells": 19980,
   "maxSkewness": 0.3329272168303345,
   "maxNonOrthogonality": 4.853795271620133,
-  "status": "PASS cells=19980 maxSkew=0.33292721683033449 maxNonOrtho=4.8537952716201334",
+  "status": "PASS cells=19980 maxSkew=0.3329272168303345 skewFaces=0 maxNonOrtho=4.853795271620133 severe70=0 time=3.1",
   "slab": {
    "verdict": "PASS",
    "cells": 39960,
@@ -29,57 +29,79 @@
    "maxNonOrthogonality": 3.221873995218017
   },
   "flatten": {
-   "kind": "round",
-   "cells": 19980,
-   "faces": 79930,
-   "points": 41979,
-   "removedPoints": 0,
-   "joinedCells": 0,
-   "splitCells": 0,
-   "patches": {
-    "inlet": 10,
-    "outlet": 10,
-    "wall": 1998,
-    "front": 19980,
-    "back": 19980
-   },
-   "droppedPatches": [
-    "axis"
-   ],
-   "angle": 2.0
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/kOmegaSST_snapped/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "round",
+      "thickness": 0.1,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 19980,
+      "patches": {
+       "inlet": 10,
+       "outlet": 10,
+       "wall": 1998,
+       "front": 19980,
+       "back": 19980
+      },
+      "droppedPatches": [
+       "axis"
+      ],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": [
+      "left out, as they have no faces in the 2D mesh: axis"
+     ]
+    }
+   ]
   },
-  "seconds": 19.4
+  "seconds": 15.3
  },
  "setup": {
-  "byHand": [
-   "one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI"
-  ],
+  "byHand": [],
   "warnings": [],
   "module": "incompressibleFluid",
-  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+  "meshWarning": null
  },
  "solve": {
   "cores": 4,
-  "steps": 912,
-  "seconds": 42.5,
+  "steps": 934,
+  "seconds": 43.4,
   "smallestTimeStep": null,
   "converged": true,
-  "end": "CONVERGED: the monitored values changed by less than 0.05 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: pin (average pressure on inlet), 0.0123 %; iteration 910)",
+  "end": "CONVERGED: the monitored values changed by less than 0.05 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: pin (average pressure on inlet), 0.0124 %; iteration 932)",
   "lastResiduals": {
-   "U": 0.075641901,
-   "p": 6.0675618e-08,
-   "omega": 4.5125467e-08,
-   "k": 1.0646138e-06
+   "U": 0.07488467,
+   "p": 4.1361288e-08,
+   "omega": 3.1405612e-08,
+   "k": 8.1887372e-07
   }
  },
  "memory": {
-  "startMB": 637.8,
-  "endMB": 638.4,
+  "startMB": 643.4,
+  "endMB": 638.6,
   "peakMB": 649.4,
-  "slopeMBper100Steps": -0.099,
+  "slopeMBper100Steps": 0.515,
   "verdict": "steady",
-  "steps": 909,
-  "growthPercent": -0.11
+  "steps": 927,
+  "growthPercent": -1.39
  },
  "conservation": {
   "massError": 0.0
@@ -87,17 +109,17 @@
  "comparison": [
   {
    "name": "friction_factor",
-   "value": 0.017669197824091522,
+   "value": 0.017669195699555208,
    "reference": 0.018,
    "unit": "-",
    "tolerance": 0.05,
    "errorAs": "relative",
-   "error": -0.01837789866158205,
+   "error": -0.018378016691377286,
    "pass": true
   },
   {
    "name": "u_centre_over_bulk",
-   "value": 1.1436769507047104,
+   "value": 1.1436773472758666,
    "reference": null,
    "unit": "-",
    "tolerance": 0.05,
@@ -168,7 +190,7 @@
     0.05
    ],
    "y": [
-    1.14539,
+    1.1454,
     1.14282,
     1.14282,
     1.14282,
@@ -210,12 +232,12 @@
     0.965885,
     0.965885,
     0.965885,
-    0.882143,
-    0.882143,
-    0.882143,
-    0.882143,
-    0.882143,
-    0.882143,
+    0.882144,
+    0.882144,
+    0.882144,
+    0.882144,
+    0.882144,
+    0.882144,
     0.754921,
     0.754921,
     0.754921,
@@ -268,43 +290,43 @@
     9.5
    ],
    "y": [
-    844.219,
-    819.587,
-    795.648,
-    772.383,
-    749.738,
-    727.509,
-    705.559,
-    683.793,
-    662.126,
-    640.489,
-    618.827,
-    597.1,
-    575.291,
-    553.403,
-    531.443,
-    509.424,
-    487.364,
-    465.273,
-    443.161,
-    421.037,
-    398.906,
-    376.77,
-    354.634,
-    332.497,
-    310.361,
-    288.225,
-    266.091,
-    243.955,
-    221.821,
-    199.687,
-    177.554,
-    155.422,
-    133.287,
-    111.154,
-    89.0219,
-    66.8864,
-    44.7528
+    844.217,
+    819.585,
+    795.646,
+    772.381,
+    749.736,
+    727.507,
+    705.557,
+    683.791,
+    662.124,
+    640.487,
+    618.825,
+    597.098,
+    575.289,
+    553.401,
+    531.441,
+    509.422,
+    487.362,
+    465.271,
+    443.159,
+    421.035,
+    398.904,
+    376.768,
+    354.632,
+    332.495,
+    310.359,
+    288.223,
+    266.089,
+    243.953,
+    221.819,
+    199.685,
+    177.552,
+    155.42,
+    133.285,
+    111.153,
+    89.0205,
+    66.8855,
+    44.7522
    ]
   }
  },
@@ -313,12 +335,13 @@
  "cells": 19980,
  "peakDiskGB": 0.013,
  "values": {
-  "friction_factor": 0.017669197824091522,
-  "u_centre_over_bulk": 1.1436769507047104
+  "friction_factor": 0.017669195699555208,
+  "u_centre_over_bulk": 1.1436773472758666
  },
+ "more": {},
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/kOmegaSST_snapped/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/kOmegaSST_snapped/pictures/flow.png"
  },
- "minutes": 1.07
+ "minutes": 1.04
 }

@@ -16,8 +16,8 @@ Air with 3 % turbulence flows along a plate at 5.4 m/s. The boundary layer start
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 23840 | 2.08 | 3000 | - | 2 cores, 181 s | steady (-0.23 MB per 100 steps) | 0 |
-| cut | pass | 21445 | 1.15 | 3000 | - | 2 cores, 173 s | steady (-0.029 MB per 100 steps) | 0 |
+| snapped | pass | 23840 | 2.08 | 3000 | - | 4 cores, 102 s | steady (-0.07 MB per 100 steps) | 0 |
+| cut | pass | 21445 | 1.15 | 3000 | - | 4 cores, 88 s | steady (-0.078 MB per 100 steps) | 0 |
 
 **kkLOmega**: k-kL-omega
 
@@ -28,8 +28,8 @@ Air with 3 % turbulence flows along a plate at 5.4 m/s. The boundary layer start
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 23840 | 2.08 | 3000 | - | 2 cores, 163 s | steady (+0.033 MB per 100 steps) | 0 |
-| cut | pass | 21445 | 1.15 | 3000 | - | 2 cores, 133 s | steady (-0.16 MB per 100 steps) | 0 |
+| snapped | pass | 23840 | 2.08 | 3000 | - | 4 cores, 78 s | steady (-0.008 MB per 100 steps) | 0 |
+| cut | pass | 21445 | 1.15 | 3000 | - | 4 cores, 74 s | steady (-0.019 MB per 100 steps) | 0 |
 
 ![results against the reference](figure.png)
 
@@ -73,7 +73,7 @@ The flow, cut cells
 | Numerics | steady SIMPLE, linearUpwind (GUI "balanced"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6 |
 | End | steady |
 
-Not possible in the GUI, done by hand: one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI
+Not possible in the GUI, done by hand: nothing.
 
 ## Reference
 
@@ -83,4 +83,4 @@ Why this tolerance: measured at Tu 3 %; the onset hangs on how the turbulence de
 
 Data: [t3a_expt.csv](../../references/data/t3a_expt.csv)
 
-Run with Tessera 66e8578e, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run t3a_plate`. Set-ups without the mesh: `setup/`.
+Run with Tessera 7dd1d240, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run t3a_plate`. Set-ups without the mesh: `setup/`.

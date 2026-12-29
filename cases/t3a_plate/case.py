@@ -22,7 +22,7 @@ def spec(variant, kind):
     b = 'boundaries.inlet.'
     mesh = dict({'maxCellSize': 0.02, 'localRefinement': {'ramp': {'cellSize': 0.0025, 'refinementThickness': 0.01}},
                  'objectRefinements': {'edge': {'type': 'box', 'cellSize': 0.00065, 'centre': [0.01, 0, 0.04], 'lengthX': 0.06, 'lengthY': 0.012, 'lengthZ': 0.2}}}, **M.layers(kind, 'ramp', 18, 1.15, 5e-5))
-    return {'form': 'flat', 'flatten': {'thickness': 0.02}, 'ops': G.two_sides(G.ramp(0.04, 1.7, 0.4, 0.08, 0.05)), 'mesh': mesh, 'cores': 4, 'threads': 8, 'limitMinutes': 40, 'featureAngle': 0.02,
+    return {'form': 'flat', 'flatten': {'thickness': 0.02}, 'ops': G.two_sides(G.ramp(0.04, 1.7, 0.4, 0.08, 0.05)), 'mesh': mesh, 'cores': 4, 'threads': 4, 'limitMinutes': 40, 'featureAngle': 0.02,
             'types': dict(M.SIDES, inlet='patch', outlet='patch', bottom='symmetryPlane', top='symmetryPlane', ramp='wall'),
             'setup': [('physics.turbulence', variant), ('physics.holdTurbulence', False), ('physics.rho', RHO), ('physics.mu', MU), (b + 'role', 'velocityInlet'), (b + 'speed', U), (b + 'intensity', 0.033),
                       (b + 'turbulenceGiven', 'viscosityRatio'), (b + 'viscosityRatio', 12.0), ('boundaries.outlet.role', 'pressureOutlet'), ('initial.U', [U, 0, 0]),
@@ -44,7 +44,7 @@ def post(ctx):
 
 
 def figure(ax, res):
-    import physics as PH
+    import bench as PH
     import report as RP
     d = PH.csv(PH.ROOT / 'references/data/t3a_expt.csv')
     RP.reference(ax, d['x_mm'] / 1000, d['Cf'] * 1000, points=True, label='measured')
