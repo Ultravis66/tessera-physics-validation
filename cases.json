@@ -6880,6 +6880,50 @@
    "source": "Shape and formula of flume 13 of ISO 9826:1992 as given in OpenFOAM's tutorial incompressibleVoF/parshallFlume (read; the standard itself was not read). Accuracy: USBR Water Measurement Manual, chapter 8 section 10, https://www.usbr.gov/tsc/techreferences/mands/wmm/chap08_10.html (read). Its formula for the nearest US size, 8 ft (2.44 m), Q = 32 h^1.61 in feet, gives 1.01 to 1.02 times the flow of the ISO formula at these levels.",
    "toleranceReason": "a flume built to the standard is good to 3 to 5 % (USBR manual)",
    "risks": ""
+  },
+  {
+   "id": "finned_heat_sink",
+   "title": "Cooling fins: warm air rising between plates",
+   "physics": "heat in metal and air together, air moved by its warmth",
+   "module": "fluid and solid (multi-region)",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "flat",
+   "setup": "air as a perfect gas with the viscosity, conductivity and heat capacity of 45 C; fins of aluminium held at 60 C inside; laminar",
+   "boundaries": "all sides open to still air of 30 C",
+   "start": "still air",
+   "schemes": "steady (pseudo-time)",
+   "end": "until the heat stands still",
+   "quantities": [],
+   "quantitiesOf": {
+    "gap8": [
+     {
+      "name": "nusselt",
+      "reference": 1.6279,
+      "unit": "-",
+      "tolerance": 0.1,
+      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "errorAs": "relative"
+     }
+    ],
+    "gap5": [
+     {
+      "name": "nusselt",
+      "reference": 0.5056,
+      "unit": "-",
+      "tolerance": 0.1,
+      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "errorAs": "relative"
+     }
+    ]
+   },
+   "dataFile": null,
+   "source": "A. Bar-Cohen and W. M. Rohsenow, Journal of Heat Transfer 106, 116-123 (1984): Nu = (576/El^2 + 2.87/El^0.5)^-0.5, El = g beta dT S^4 / (nu alpha L). The article was not read. The formula with these constants was found only as an extract of a preprint in a web search (https://www.preprints.org/manuscript/202410.0390), not in the paper itself; its limit for narrow gaps, Nu = El/24, is exact.",
+   "toleranceReason": "a law fitted between two limits for an endless row of plates; here two gaps with open air beside them",
+   "risks": ""
   }
  ],
  "existing": [

@@ -245,7 +245,7 @@ def make_mesh(gui, folder, spec, kind, res):
     case = slab
     if form != '3D':
         res['mesh']['slab'] = read_status(status)
-        case = folder / 'case'
+        case = folder / spec.get('into', 'case')
         shutil.rmtree(case, ignore_errors=True)
         f = dict(spec.get('flatten') or {})
         values = {q['path']: q['value'] for q in gui.get('mesh/form', case=str(slab), step='flatten')['fields']}     # what the form shows, then what this case gives
