@@ -35,7 +35,7 @@ def spec(variant, kind):
     return {'form': 'flat', 'flatten': {'thickness': 0.01}, 'ops': [['add_outline', dict(rows=rows, thickness=0.04)]], 'types': dict(M.SIDES, floor='wall', wing='wall', inlet='patch', outlet='patch', air='patch'),
             'mesh': {'maxCellSize': 0.01, 'localRefinement': {'wing': {'cellSize': 0.00125, 'refinementThickness': 0.006}},
                      'objectRefinements': {'line': box(0.0025, -0.3, 2.0, -0.03, 0.03), 'line2': box(0.005, -1.1, 3.5, -0.04, 0.04), 'wing': box(0.005, -0.1, 0.5, -0.32, 0.0)}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': V.base(1000.0, 1.0e-3, 1.2, 1.8e-5, 0.07, [0, -9.81, 0]) + [('physics.turbulence', 'kOmegaSST'), ('initial.fill', 'level'), ('initial.fillLevel', LEVEL), ('initial.U', [U, 0, 0]), ('initial.intensity', 0.01),
                      ('px.waves.on', True), ('px.waves.current', [U, 0, 0]), ('px.waves.end', 'damping'), ('px.waves.endLength', 1.2),
                      ('boundaries.inlet.role', 'waveInlet'), ('boundaries.outlet.role', 'channelOutlet'), ('boundaries.outlet.outlet', 'mean'), ('boundaries.outlet.speed', U), ('boundaries.air.role', 'atmosphere'),

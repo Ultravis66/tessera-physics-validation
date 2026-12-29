@@ -43,7 +43,7 @@ def spec(variant, kind):
     p = 'boundaries.open.'
     return {'form': 'flat', 'run': air_and_metal, 'flatten': {'thickness': 0.001}, 'ops': [['add_outline', dict(rows=rows, thickness=0.016)]], 'types': dict(M.SIDES, open='patch', gap='wall', rest='wall'),
             'mesh': {'maxCellSize': 0.004, 'objectRefinements': {'fins': box(0.0005, wide - 0.075, -0.004, L + 0.004), 'plume': box(0.001, wide - 0.068, -0.012, L + 0.05)}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'buoyant'), ('physics.turbulence', 'laminar'), ('px.buoyant.gravity', [0, -G, 0]), ('physics.mu', MU), ('physics.Cp', CP), ('physics.Pr', PR), ('physics.molWeight', W),
                       ('initial.T', TA), ('initial.p', P0), (p + 'role', 'totalPressureInlet'), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
                       ('solids.metal.boundaries.gap_top.thermal', 'temperature'), ('solids.metal.boundaries.gap_top.T', TW), ('solids.metal.boundaries.rest_top.thermal', 'temperature'), ('solids.metal.boundaries.rest_top.T', TW),

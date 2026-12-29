@@ -81,7 +81,7 @@ def make(ctx, folder, spec):
     plt.close(fig)
 
     fid = view.get('field', 'U')
-    panels = [(ctx.at_time(t), text) for t, text in view['times']] if view.get('times') else [(sub, None)]         # several times one below the other, on one colour scale
+    panels = [((ctx.second if len(q) > 2 else ctx).at_time(q[0]), q[1]) for q in view['times']] if view.get('times') else [(sub, None)]         # several times one below the other, on one colour scale
     planes = []
     for c, text in panels:
         P, T, cd = c.plane(o, n, cells=False)

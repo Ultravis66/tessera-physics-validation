@@ -22,6 +22,7 @@ A case is cases/<case>/case.py:
         flatten    {plane, thickness | angle, axis, axisPoint}
         setup      [(path, value), ...] in the order a person would set them
         monitors   [{kind, name, field, ...}, ...]
+        second     {'fromResult': True|False, 'setup': [...]}: afterwards another run on the same mesh with other settings, in a copy of the case
         requests   [(route, body), ...]: further requests of the GUI after the settings (a start by a formula, a list's rows)
         hand       [(file, function(text) -> text, why), ...]: written in the GUI's file editor, a gap of the GUI
         cores, limitMinutes, threads, view
@@ -373,8 +374,31 @@ def leak_verdict(rows):
     return out
 
 
-def solve(gui, case, spec, res):
+def second_run(gui, case, spec, res):
+    """Another flow on the same mesh after the first run: a copy of the case beside it ("Copy this case"), other settings, a fresh start, from the first
+    one's result if so asked. (Not by "Continue": there the saved fields keep their boundary conditions, as the GUI says when one presses it.)"""
+    q = spec['second']
+    gui.post('solve/copy', {'case': str(case), 'name': 'second', 'startFrom': bool(q.get('fromResult'))})
+    other = case.parent / 'second'
+    for path, value in q['setup']:
+        gui.post('solve/set', {'case': str(other), 'path': path, 'value': value})
+    gui.post('solve/write', {'case': str(other)})
+    one = res['solve'], res['memory']
+    try:
+        solve(gui, other, {k: v for k, v in spec.items() if k not in ('then', 'second')}, res, 'memory_second.csv')
+    finally:
+        if res['solve'] is not one[0]:
+            a, b = one[0], res['solve']
+            res['solve'] = dict(b, steps=a['steps'] + b['steps'], seconds=round(a['seconds'] + b['seconds'], 1), smallestTimeStep=min([x for x in (a['smallestTimeStep'], b['smallestTimeStep']) if x] or [0]) or None,
+                                first=a, second=b)
+            res['memoryOfBoth'] = [one[1], res['memory']]
+            res['memory'] = max(res['memoryOfBoth'], key=lambda m: (m.get('verdict') == 'LEAK?', m.get('slopeMBper100Steps') or 0))
+
+
+def solve(gui, case, spec, res, memory='memory.csv'):
     import run as RUN
+    if any(path.startswith('boundaries.') for phase in spec.get('then', []) for path, _ in phase):
+        raise StepError('ERROR', 'a change of a boundary needs a fresh start: use "second", not "then"')
     cores, limit = spec.get('cores', 1), 60.0 * spec.get('limitMinutes', 10)
     lock = None
     if cores > 4 and HEAVY_LOCK.parent.is_dir():
@@ -415,7 +439,7 @@ def solve(gui, case, spec, res):
     finally:
         if lock:
             lock.close()
-    (logs / 'memory.csv').write_text('seconds,step,MB\n' + ''.join('%s,%s,%s\n' % r for r in rows))
+    (logs / memory).write_text('seconds,step,MB\n' + ''.join('%s,%s,%s\n' % r for r in rows))
     text = (case / '.solver/STATUS').read_text().strip()
     p = RUN.progress(case, max_points=100000)
     dt = [x for x in p['deltaT'] if x]
@@ -616,6 +640,7 @@ def judge(mod, plan, case, folder, spec, res, failed=None):
     """Values, curves and pictures of a finished run, and the verdict, into res."""
     bad = (res['mesh'].get('maxSkewness') or 0) > SKEW_LIMIT or not str(res['mesh'].get('verdict', '')).startswith('PASS')
     ctx = Ctx(case, spec, res['variant'], res['kind'])
+    ctx.second = Ctx(folder / 'second', spec, res['variant'], res['kind']) if spec.get('second') and (folder / 'second/system').is_dir() else None
     try:
         got = mod.post(ctx)
     except Exception as e:                      # noqa: BLE001  (a run that broke off may have nothing to compare)
@@ -691,6 +716,8 @@ def one_run(gui, name, variant, kind, keep=False):
         failed = None
         try:
             solve(gui, case, spec, res)
+            if spec.get('second'):
+                second_run(gui, case, spec, res)
         except StepError as e:
             failed = e
         res['peakDiskGB'] = round(size(folder) / 1e9, 3)
@@ -730,7 +757,7 @@ def keep_results(name, variant, kind, folder, res):
             parts = rel.parts
             if not f.is_file() or 'polyMesh' in parts or f.stat().st_size > 3e6 or f.name.endswith('.bak') or '.solver' in parts:
                 continue
-            if len(parts) > 2 and parts[1] in ('0', 'constant', 'system') and parts[0] in ('case', 'slab') and 'meshes' not in parts:
+            if len(parts) > 2 and parts[1] in ('0', 'constant', 'system') and parts[0] in ('case', 'second', 'slab') and 'meshes' not in parts:
                 z.write(f, str(rel))
 
 

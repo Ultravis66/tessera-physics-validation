@@ -20,7 +20,7 @@ def spec(variant, kind):
             'types': {'symx': 'symmetryPlane', 'symy': 'symmetryPlane', 'far': 'wall', 'floor': 'wall', 'air': 'patch', 'ball': 'wall'},
             'mesh': {'maxCellSize': 0.04, 'localRefinement': {'ball': {'cellSize': 0.005, 'refinementThickness': 0.02}},
                      'objectRefinements': {'near': box(0.005, 0.45, -0.04, 0.04), 'line': box(0.01, 0.9, -0.05, 0.05)}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.07, [0, 0, -9.82]) + [('boundaries.air.role', 'atmosphere'), ('initial.fill', 'level'), ('initial.fillLevel', 0.0),
                      ('physics.bodyMotion', True), ('physics.bodyKind', 'walls'), ('physics.bodyPatches', ['ball']), ('physics.bodyMass', MASS / 4), ('physics.bodyCentre', [0, 0, DROP - LOW]),
                      ('physics.bodyInertia', [0.02, 0.02, 0.02]), ('physics.bodyFreeX', False), ('physics.bodyFreeY', False), ('physics.bodyFreeZ', True), ('physics.bodyTurnX', False), ('physics.bodyTurnY', False),

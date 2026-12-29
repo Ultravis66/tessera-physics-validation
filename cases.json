@@ -6447,10 +6447,10 @@
     "note": ""
    },
    "setup": "water-like liquid, laminar equations, kinematic viscosity 0.89e-6 m2/s; Re = U D / nu on the mean speed U = Q / (w d) with D 8 mm, w 9 mm, d 19 mm as in the paper",
-   "boundaries": "flow rate in at one end, pressure at the other, then turned round on the same mesh; symmetry at half depth; walls",
+   "boundaries": "flow rate in at one end, pressure at the other, and the other way round in a second run; symmetry at half depth; walls",
    "start": "at rest",
-   "schemes": "Re 100: steady; Re 500: transient, 2nd order in time, both directions one after the other in one run",
-   "end": "Re 500: about two flow-through times per direction, mean over the second one",
+   "schemes": "Re 100: steady; Re 500: transient, 2nd order in time; the two directions are two runs on the same mesh",
+   "end": "Re 500: 10 s per direction, about two flow-through times, mean over the second half",
    "quantities": [
     {
      "name": "diodicity",

@@ -29,7 +29,7 @@ def spec(variant, kind):
     s = lambda path, value: ('solve/set', {'path': path, 'value': value})                  # noqa: E731
     return {'form': 'flat', 'flatten': {'thickness': 0.002}, 'ops': [['add_outline', dict(rows=rows, thickness=0.032)]], 'types': dict(M.SIDES, floor='wall', slot='patch', open='patch'),
             'mesh': {'maxCellSize': 0.008, 'objectRefinements': {'plume': box(0.001, 0.03, -0.02, 0.2), 'round': box(0.002, 0.07, -0.02, 0.45)}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 293.15), ('initial.p', 101325.0), (p + 'gravityOn', True), (p + 'gravity', [0, -G, 0]),
                       (p + 'mix', 'air 1'), (p + 'diffusion', 'fickian'), ('numerics.outerCorrectors', 2), ('run.endTime', END), ('run.deltaT', 1e-4), ('run.maxCo', 0.5), ('run.writeInterval', END)],
             'requests': [('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'remove', 'row': 'r3'}), ('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'HE'}),

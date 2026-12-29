@@ -28,7 +28,7 @@ def spec(variant, kind):
     return {'ops': ops, 'run': with_zone, 'info': True, 'types': {'turbine': 'wall', 'disc': 'wall', 'shaft': 'wall', 'baffles': 'wall', 'tank': 'wall', 'bottom': 'wall', 'surface': 'symmetryPlane'},
             'mesh': {'maxCellSize': 0.005, 'localRefinement': {'turbine': {'cellSize': 0.00125, 'refinementThickness': 0.003}, 'disc': {'cellSize': 0.00125, 'refinementThickness': 0.003}, 'baffles': {'cellSize': 0.0025, 'refinementThickness': 0.004}},
                      'objectRefinements': {'jet': {'type': 'box', 'cellSize': 0.0025, 'centre': [0, 0, z], 'lengthX': 0.15, 'lengthY': 0.15, 'lengthZ': 0.05}}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.turbulence', 'kOmegaSST'), ('physics.rho', RHO), ('physics.mu', MU), (p, True), (p + 'Zone', 'drum'), (p + 'Axis', [0, 0, 1]), (p + 'Origin', [0, 0, 0]), (p + 'Rpm', RPM)] +
                      [('boundaries.%s.motion' % w, 'frame') for w in ('turbine', 'disc')] + [('boundaries.shaft.motion', 'rotating'), ('boundaries.shaft.axis', [0, 0, 1]), ('boundaries.shaft.rpm', RPM)] +
                      [('monitors.forcePatches', ['turbine', 'disc', 'shaft']), ('run.iterations', 2500), ('run.writeEvery', 2500), ('run.steadyStop', False)],

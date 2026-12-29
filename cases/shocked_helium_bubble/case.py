@@ -27,7 +27,7 @@ def spec(variant, kind):
     gas = lambda i, W, cp: [('px.compressible_vof.f%d.%s' % (i, k), v) for k, v in (('law', 'gas'), ('W', W), ('Cp', cp), ('mu', 1.8e-5), ('Pr', 0.7))]            # noqa: E731
     return {'form': 'flat', 'flatten': {'thickness': 0.001}, 'ops': [['add_outline', dict(rows=rows, thickness=0.004)]], 'types': dict(M.SIDES, axis='symmetryPlane', top='symmetryPlane', inlet='patch', outlet='patch'),
             'mesh': {'maxCellSize': 0.001, 'objectRefinements': {'bubble': {'type': 'box', 'cellSize': 0.00025, 'centre': [0.008, 0.022, 0.002], 'lengthX': 0.115, 'lengthY': 0.05, 'lengthZ': 0.02}}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'compressible_vof'), ('physics.phase1', 'helium'), ('physics.phase2', 'air')] + gas(1, 8314.46 / 1578, 1578 * 1.648 / 0.648) + gas(2, 8314.46 / R, R * 3.5) + [
                 ('physics.turbulence', 'laminar'), ('physics.sigma', 0.0), ('physics.gravity', [0, 0, 0]), ('initial.fill', 'none'), ('initial.p', P1), ('initial.T', T1)] +
             V.region(1, 'cylinder', 'phase1', point1=[0, 0, -1], point2=[0, 0, 1], radius=0.025) + [

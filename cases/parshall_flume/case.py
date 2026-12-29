@@ -31,7 +31,7 @@ def spec(variant, kind):
                     ['boolean', dict(operation='intersection', a=['middle', 'outlet', 'walls', 'inlet', 'b1', 'b2'], b=['floor', 'air', 'e1', 'e2', 'b3', 'b4'])]],
             'types': {'middle': 'symmetryPlane', 'walls': 'wall', 'floor': 'wall', 'inlet': 'patch', 'outlet': 'patch', 'air': 'patch'},
             'mesh': {'maxCellSize': 0.1, 'objectRefinements': {'water': box(0.05, -1, 17, -0.3, h + 0.12), 'narrow': box(0.025, 5.6, 8.8, -0.3, h + 0.06)}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 70, 'featureAngle': 5,
+            'cores': 14, 'threads': 14, 'limitMinutes': 70, 'featureAngle': 5,
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.0, [0, 0, -9.81]) + [('physics.turbulence', 'kOmegaSST'), ('initial.fill', 'none')] + V.region(1, 'box', 'phase1', min=[-1, -1, -1], max=[7.5, 9, h]) +
                      [('boundaries.inlet.role', 'channelInlet'), ('boundaries.inlet.flow', q / 2), ('boundaries.inlet.levelGiven', 'free'), ('boundaries.outlet.role', 'channelOutlet'), ('boundaries.outlet.outlet', 'fall'),
                       ('boundaries.air.role', 'atmosphere'), ('run.endTime', END), ('run.deltaT', 0.002), ('run.maxCo', 1.0), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.02), ('run.writeInterval', 10.0)],

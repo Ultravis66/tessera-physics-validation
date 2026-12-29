@@ -27,7 +27,7 @@ def spec(variant, kind):
     return {'form': 'round', 'flatten': {'angle': 2.0}, 'ops': [['add_outline', dict(rows=rows, thickness=0.004)]],
             'types': dict(M.SIDES, axis='symmetryPlane', fuel='patch', air='patch', top='patch', side='patch', tube='wall'),
             'mesh': {'maxCellSize': 0.001, 'objectRefinements': {'flame': box(0.000125, 0.028, 0.006), 'round': box(0.00025, 0.04, 0.010)}},
-            'cores': 8, 'threads': 8, 'limitMinutes': 60,
+            'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 298.0), ('initial.p', 101325.0), ('initial.U', [0.05, 0, 0])] + grav + [
                       (p + 'mix', 'air 1'), (p + 'chemistry', 'list'), (p + 'combustion', 'infinitelyFastChemistry'), ('numerics.outerCorrectors', 2),
                       ('run.endTime', END), ('run.deltaT', 2e-6), ('run.maxCo', 0.4), ('run.writeInterval', END / 3)],
