@@ -31,7 +31,7 @@ def spec(variant, kind):
             'setup': [('physics.flow', 'compressible_vof'), ('physics.phase1', 'helium'), ('physics.phase2', 'air')] + gas(1, 8314.46 / 1578, 1578 * 1.648 / 0.648) + gas(2, 8314.46 / R, R * 3.5) + [
                 ('physics.turbulence', 'laminar'), ('physics.sigma', 0.0), ('physics.gravity', [0, 0, 0]), ('initial.fill', 'none'), ('initial.p', P1), ('initial.T', T1)] +
             V.region(1, 'cylinder', 'phase1', point1=[0, 0, -1], point2=[0, 0, 1], radius=0.025) + [
-                ('boundaries.inlet.role', 'velocityInlet'), ('boundaries.inlet.speed', U2), ('boundaries.inlet.T', T2), ('boundaries.inlet.fluid', 'phase2'), ('boundaries.outlet.role', 'pressureOutlet'), ('boundaries.outlet.p', P1),
+                ('boundaries.inlet.role', 'velocityInlet'), ('boundaries.inlet.speed', U2), ('boundaries.inlet.T', T2), ('boundaries.inlet.fluid', 'phase2'), ('boundaries.outlet.role', 'pressureOutlet'), ('boundaries.outlet.p', P1), ('initial.U', [0, 0, 0]),
                 ('run.endTime', END), ('run.deltaT', 5e-8), ('run.maxCo', 0.25), ('run.maxAlphaCo', 0.25), ('run.surfaceStep', 'free'), ('run.writeInterval', STEP)],
             'requests': [('solve/extra', {'action': 'add', 'item': {'start': 'shape', 'shape': {'type': 'box', 'min': [-1, -1, -1], 'max': [START, 1, 1]}, 'set': {'p_rgh': str(P2), 'p': str(P2), 'T': str(T2), 'U': '(%g 0 0)' % U2}}})],
             'view': {'field': 'rho', 'whole': [-0.03, 0.075, 0, 0.0445], 'detail': [-0.03, -0.01, 0, 0.015], 'cmap': 'gray', 'times': [('%g' % t, '%.0f microseconds after the shock reached the bubble' % (1e6 * t - 36)) for t in (8.5e-5, 1.4e-4, 2.4e-4)]}}
