@@ -1,0 +1,177 @@
+{
+ "case": "lame_cylinder",
+ "variant": "thermalFine",
+ "kind": "cut",
+ "date": "2026-12-29 04:43",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 3790,
+  "maxSkewness": 3.0462233069866924,
+  "maxNonOrthogonality": 67.74962224263594,
+  "status": "PASS cells=3790 maxSkew=3.0462233069866924 skewFaces=0 maxNonOrtho=67.74962224263594 severe70=0 time=0.7",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 34753,
+   "maxSkewness": 3.4479756751747184,
+   "maxNonOrthogonality": 70.27397754054232
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/lame_cylinder/thermalFine_cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.005,
+      "axisPoint": [
+       0.0,
+       0.0,
+       -2.6154225475172247e-18
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 3790,
+      "patches": {
+       "cutx": 34,
+       "cuty": 34,
+       "inner": 59,
+       "outer": 108,
+       "front": 3790,
+       "back": 3790
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 89
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 10.4
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "solidDisplacement",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 971,
+  "seconds": 7.9,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the first residuals are below their target (D 1e-07, e 1e-07) at iteration 967",
+  "lastResiduals": {
+   "e": 2.1673049e-13,
+   "Dx": 9.2472248e-13,
+   "Dy": 7.8336947e-13
+  }
+ },
+ "memory": {
+  "startMB": 141.1,
+  "endMB": 141.3,
+  "peakMB": 141.5,
+  "slopeMBper100Steps": null,
+  "verdict": "too short",
+  "steps": 901
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "sigma_theta_inner_thermal",
+   "value": -205726361.50308228,
+   "reference": -209823700.0,
+   "unit": "Pa",
+   "tolerance": 0.05,
+   "errorAs": "relative",
+   "error": 0.01952752952558612,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "hoop": {
+   "x": [
+    0.1025,
+    0.1075,
+    0.1125,
+    0.1175,
+    0.1225,
+    0.1275,
+    0.1325,
+    0.1375,
+    0.1425,
+    0.1475,
+    0.1525,
+    0.1575,
+    0.1625,
+    0.1675,
+    0.1725,
+    0.1775,
+    0.1825,
+    0.1875,
+    0.1925,
+    0.1975
+   ],
+   "y": [
+    -191.526,
+    -160.906,
+    -132.266,
+    -106.509,
+    -83.1895,
+    -61.3942,
+    -41.3608,
+    -23.0279,
+    -5.99014,
+    10.1742,
+    25.1425,
+    39.0495,
+    52.4085,
+    64.9501,
+    76.8229,
+    88.2987,
+    99.0259,
+    109.199,
+    119.097,
+    128.227
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 3790,
+ "peakDiskGB": 0.005,
+ "values": {
+  "sigma_theta_inner_thermal": -205726361.50308228
+ },
+ "more": {
+  "largest difference of a cell from the formula (MPa)": 6.676
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/lame_cylinder/thermalFine_cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/lame_cylinder/thermalFine_cut/pictures/flow.png"
+ },
+ "minutes": 0.38
+}

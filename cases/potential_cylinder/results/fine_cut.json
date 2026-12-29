@@ -1,0 +1,218 @@
+{
+ "case": "potential_cylinder",
+ "variant": "fine",
+ "kind": "cut",
+ "date": "2026-12-29 06:02",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 28216,
+  "maxSkewness": 2.982278514447329,
+  "maxNonOrthogonality": 61.18904774148941,
+  "status": "PASS cells=28216 maxSkew=2.982278514447329 skewFaces=0 maxNonOrtho=61.18904774148941 severe70=0 time=7.3",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 2700070,
+   "maxSkewness": 3.3234875110543323,
+   "maxNonOrthogonality": 71.5650511770776
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/potential_cylinder/fine_cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.4,
+      "axisPoint": [
+       0.0,
+       0.0,
+       -1.19209289107e-08
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 28216,
+      "patches": {
+       "bottom": 44,
+       "cylinder": 248,
+       "inlet": 39,
+       "outlet": 49,
+       "top": 50,
+       "front": 28216,
+       "back": 28216
+      },
+      "droppedPatches": [],
+      "joinedCells": 1,
+      "removedPoints": 94
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 112.1
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "incompressibleFluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 1,
+  "seconds": 2.3,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED"
+ },
+ "memory": {
+  "startMB": null,
+  "endMB": null,
+  "peakMB": null,
+  "slopeMBper100Steps": null,
+  "verdict": "too short"
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "Cp_min",
+   "value": -3.077377761179045,
+   "reference": -3.0,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.025792587059681644,
+   "pass": true
+  },
+  {
+   "name": "Cp_rms",
+   "value": 0.0334888403564,
+   "reference": 0.0,
+   "unit": "-",
+   "tolerance": 0.05,
+   "errorAs": "absolute difference",
+   "error": 0.0334888403564,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "cp": {
+   "x": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0,
+    55.0,
+    60.0,
+    65.0,
+    70.0,
+    75.0,
+    80.0,
+    85.0,
+    90.0,
+    95.0,
+    100.0,
+    105.0,
+    110.0,
+    115.0,
+    120.0,
+    125.0,
+    130.0,
+    135.0,
+    140.0,
+    145.0,
+    150.0,
+    155.0,
+    160.0,
+    165.0,
+    170.0,
+    175.0,
+    180.0
+   ],
+   "y": [
+    1.00029,
+    0.967018,
+    0.873158,
+    0.720235,
+    0.52007,
+    0.272607,
+    -0.00876095,
+    -0.316909,
+    -0.640067,
+    -0.97338,
+    -1.31451,
+    -1.64852,
+    -1.97453,
+    -2.27026,
+    -2.47113,
+    -2.6715,
+    -2.83802,
+    -3.06811,
+    -3.07738,
+    -3.00256,
+    -2.7996,
+    -2.74212,
+    -2.53793,
+    -2.2598,
+    -1.97183,
+    -1.64949,
+    -1.31761,
+    -0.978725,
+    -0.644833,
+    -0.31797,
+    -0.00879728,
+    0.271035,
+    0.522173,
+    0.731554,
+    0.876835,
+    0.965559,
+    1.00058
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 28216,
+ "peakDiskGB": 0.008,
+ "values": {
+  "Cp_min": -3.077377761179045,
+  "Cp_rms": 0.0334888403564
+ },
+ "more": {
+  "Cp_rms of the exact speed put through the same evaluation": 0.0009395,
+  "pressure coefficient at the side from the pressure file of the program (-writep)": 0.74985
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/potential_cylinder/fine_cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/potential_cylinder/fine_cut/pictures/flow.png"
+ },
+ "minutes": 2.01
+}

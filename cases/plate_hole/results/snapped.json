@@ -1,0 +1,211 @@
+{
+ "case": "plate_hole",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-29 04:37",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 5514,
+  "maxSkewness": 1.0023357105619883,
+  "maxNonOrthogonality": 44.66042602110655,
+  "status": "PASS cells=5514 maxSkew=1.0023357105619883 skewFaces=0 maxNonOrtho=44.66042602110655 severe70=0 time=0.8",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 95432,
+   "maxSkewness": 1.396680056046673,
+   "maxNonOrthogonality": 40.359543576956256
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/plate_hole/snapped/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.1,
+      "axisPoint": [
+       0.0,
+       0.0,
+       -2.98023222767e-09
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 5514,
+      "patches": {
+       "bottom": 75,
+       "hole": 78,
+       "left": 75,
+       "right": 48,
+       "top": 48,
+       "front": 5514,
+       "back": 5514
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 14.4
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "solidDisplacement",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 2068,
+  "seconds": 7.2,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the first residuals are below their target (D 1e-06) at iteration 2051",
+  "lastResiduals": {
+   "Dx": 9.9190091e-13,
+   "Dy": 7.7796304e-13
+  }
+ },
+ "memory": {
+  "startMB": 136.8,
+  "endMB": 136.4,
+  "peakMB": 136.8,
+  "slopeMBper100Steps": null,
+  "verdict": "too short",
+  "steps": 1951
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "sigma_xx_max/load",
+   "value": 3.062958027768056,
+   "reference": 3.032222,
+   "unit": "-",
+   "tolerance": 0.05,
+   "errorAs": "relative",
+   "error": 0.010136470142376102,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "s": {
+   "x": [
+    0.506026,
+    0.518528,
+    0.531065,
+    0.543611,
+    0.556155,
+    0.56869,
+    0.581215,
+    0.593731,
+    0.606241,
+    0.618746,
+    0.631248,
+    0.643749,
+    0.65625,
+    0.66875,
+    0.68125,
+    0.69375,
+    0.706249,
+    0.718749,
+    0.731247,
+    0.743743,
+    0.756235,
+    0.768717,
+    0.781133,
+    0.793487,
+    0.805758,
+    0.818017,
+    0.819177,
+    0.830686,
+    0.832936,
+    0.840862,
+    0.850345,
+    0.850563,
+    0.868709,
+    0.889168,
+    0.904663,
+    0.971643,
+    0.998466
+   ],
+   "y": [
+    3.0275,
+    2.84176,
+    2.69378,
+    2.56416,
+    2.4483,
+    2.34407,
+    2.25002,
+    2.16492,
+    2.08774,
+    2.01759,
+    1.95368,
+    1.89535,
+    1.842,
+    1.79311,
+    1.74823,
+    1.70696,
+    1.66894,
+    1.63386,
+    1.60145,
+    1.57145,
+    1.54367,
+    1.51792,
+    1.49416,
+    1.47219,
+    1.45187,
+    1.43275,
+    1.42999,
+    1.41383,
+    1.40999,
+    1.39557,
+    1.38241,
+    1.37856,
+    1.3603,
+    1.32808,
+    1.31537,
+    1.25219,
+    1.24081
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 5514,
+ "peakDiskGB": 0.002,
+ "minutes": 0.4,
+ "values": {
+  "sigma_xx_max/load": 3.062958027768056
+ },
+ "more": {
+  "largest value in a cell / load": 3.0275
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/plate_hole/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/plate_hole/snapped/pictures/flow.png"
+ }
+}

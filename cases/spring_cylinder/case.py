@@ -18,6 +18,7 @@ NOTES = '''The liquid pushes back on every correction of the cylinder's accelera
 (factor 0.71 here). Earlier runs with the usual 0.9 gave the same on cut cells (frequency +0.1 %, decrement +0.4 %), and with 0.5 set by hand on the snapped mesh (-0.1 %, +1.1 %).'''
 FIGURE = 'Place of the cylinder over time; black: decay and frequency of the theory, drawn through the second peak of the snapped run.'
 MASS, K, FD, DEC = 15.707963, 1395.3, 0.990043, 0.9678624
+NUMERICS = 'transient, backward in time, Courant number at most 0.5; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
 
 
 def spec(variant, kind):

@@ -1,0 +1,263 @@
+{
+ "case": "cavity_convection",
+ "variant": "Ra1e4",
+ "kind": "cut",
+ "date": "2026-12-29 06:23",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 6492,
+  "maxSkewness": 1.5434872663281014,
+  "maxNonOrthogonality": 36.86989764579038,
+  "status": "PASS cells=6492 maxSkew=1.5434872663281014 skewFaces=0 maxNonOrtho=36.86989764579038 severe70=0 time=1.3",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 32678,
+   "maxSkewness": 2.250000000000013,
+   "maxNonOrthogonality": 66.03751102542181
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/cavity_convection/Ra1e4_cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.05,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 6492,
+      "patches": {
+       "bottom": 70,
+       "cold": 79,
+       "hot": 62,
+       "top": 80,
+       "front": 6492,
+       "back": 6492
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 51
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 12.2
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 2,
+  "steps": 1491,
+  "seconds": 43.7,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the monitored values changed by less than 0.005 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: Temperature of the walls (mean over each wall), 0.00264 %; iteration -1)",
+  "lastResiduals": {
+   "rho": 0.0,
+   "e": 8.7587035e-09,
+   "p_rgh": 2.5579609e-08
+  }
+ },
+ "memory": {
+  "startMB": 314.9,
+  "endMB": 314.7,
+  "peakMB": 315.4,
+  "slopeMBper100Steps": -0.116,
+  "verdict": "steady",
+  "steps": 1491,
+  "growthPercent": -0.03
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "Nu(1e4)",
+   "value": 2.2470252521004657,
+   "reference": 2.243,
+   "unit": "-",
+   "tolerance": 0.02,
+   "errorAs": "relative",
+   "error": 0.0017945840840239776,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "Nu": {
+   "x": [
+    0.00833333,
+    0.0229167,
+    0.0354167,
+    0.0479167,
+    0.0604167,
+    0.0791667,
+    0.0979167,
+    0.110417,
+    0.122917,
+    0.141667,
+    0.160417,
+    0.172917,
+    0.185417,
+    0.197917,
+    0.210417,
+    0.222917,
+    0.241667,
+    0.260417,
+    0.279167,
+    0.297917,
+    0.316667,
+    0.335417,
+    0.354167,
+    0.372917,
+    0.385417,
+    0.397917,
+    0.416667,
+    0.435417,
+    0.447917,
+    0.460417,
+    0.479167,
+    0.497917,
+    0.516667,
+    0.535417,
+    0.547917,
+    0.560417,
+    0.572917,
+    0.585417,
+    0.597917,
+    0.610417,
+    0.622917,
+    0.635417,
+    0.647917,
+    0.666667,
+    0.685417,
+    0.704167,
+    0.722917,
+    0.735417,
+    0.747917,
+    0.766667,
+    0.785417,
+    0.804167,
+    0.822917,
+    0.835417,
+    0.854167,
+    0.879167,
+    0.897917,
+    0.910417,
+    0.929167,
+    0.954167,
+    0.979167,
+    0.995833
+   ],
+   "y": [
+    3.38569,
+    3.39997,
+    3.41766,
+    3.43692,
+    3.4533,
+    3.5119,
+    3.51151,
+    3.53,
+    3.55004,
+    3.54855,
+    3.51235,
+    3.523,
+    3.51622,
+    3.50238,
+    3.48259,
+    3.45511,
+    3.44726,
+    3.38379,
+    3.32898,
+    3.23814,
+    3.19865,
+    3.13864,
+    3.07141,
+    2.99886,
+    2.94957,
+    2.88774,
+    2.82634,
+    2.71599,
+    2.66148,
+    2.60913,
+    2.51117,
+    2.3806,
+    2.32679,
+    2.24225,
+    2.16558,
+    2.10239,
+    2.03708,
+    1.97371,
+    1.9095,
+    1.84514,
+    1.7808,
+    1.71663,
+    1.65279,
+    1.55572,
+    1.45543,
+    1.3765,
+    1.29093,
+    1.22851,
+    1.17388,
+    1.08819,
+    0.997459,
+    0.932022,
+    0.866236,
+    0.829949,
+    0.76977,
+    0.704995,
+    0.672403,
+    0.651748,
+    0.623617,
+    0.592457,
+    0.588941,
+    0.590695
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 6492,
+ "peakDiskGB": 0.006,
+ "values": {
+  "Nu(1e4)": 2.2470252521004657
+ },
+ "more": {
+  "Nusselt number at the cold side": "2.2470",
+  "highest speed (m/s)": "0.0422"
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/cavity_convection/Ra1e4_cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/cavity_convection/Ra1e4_cut/pictures/flow.png"
+ },
+ "minutes": 1.02
+}

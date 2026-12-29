@@ -17,6 +17,7 @@ NOTES = '''An earlier run with cut cells and no wall layers gave drag +0.3 %, li
 A first look at a run that had been stopped after 3.6 s showed the lift 10 % too low; the vortices need about 4 s to reach their full strength, so the runs go to 7 s and the last 3 s count.'''
 FIGURE = 'Lift coefficient over the last second, shifted so that the runs start with the same phase; black: the largest value and the period of the reference.'
 U = 1.0
+NUMERICS = 'transient, backward in time, Courant number at most 0.5; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
 
 
 def spec(variant, kind):

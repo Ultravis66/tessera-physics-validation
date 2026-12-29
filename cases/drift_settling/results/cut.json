@@ -1,0 +1,110 @@
+{
+ "case": "drift_settling",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 07:34",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 13726,
+  "maxSkewness": 2.897486154872077,
+  "maxNonOrthogonality": 69.39833777504163,
+  "status": "PASS cells=13726 maxSkew=2.8974861548720772 skewFaces=0 maxNonOrtho=69.398337775041625 severe70=0 qualityPasses=1 time=0:01.81 memKB=87944",
+  "seconds": 6.1
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "incompressibleDriftFlux",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 3,
+  "steps": 762,
+  "seconds": 51.3,
+  "smallestTimeStep": 0.001199904,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "alpha.solids": 0.0010907629,
+   "p_rgh": 0.012277515
+  }
+ },
+ "memory": {
+  "startMB": 481.0,
+  "endMB": 478.0,
+  "peakMB": 484.4,
+  "slopeMBper100Steps": -0.23,
+  "verdict": "steady",
+  "steps": 756,
+  "growthPercent": 0.04
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "interface_speed",
+   "value": 0.0005749330628347448,
+   "reference": 0.0005735976,
+   "unit": "m/s",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.002328222493861202,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "front": {
+   "x": [
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    70.0,
+    80.0,
+    90.0,
+    100.0
+   ],
+   "y": [
+    193.98,
+    188.082,
+    182.437,
+    176.828,
+    171.172,
+    165.508,
+    159.572,
+    153.617,
+    147.875,
+    142.269
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 13726,
+ "peakDiskGB": 0.041,
+ "values": {
+  "interface_speed": 0.0005749330628347448
+ },
+ "more": {
+  "solids at the end over the start": "1.00000"
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/drift_settling/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/drift_settling/cut/pictures/flow.png"
+ },
+ "minutes": 1.03
+}

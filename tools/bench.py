@@ -9,6 +9,7 @@
 
 TESSERA        a Tessera checkout (default /root/tessera_val)
 MESHER_BUILD   the mesher build (default: <TESSERA>/build-of14, else /root/tessera/build-of14)
+MESHER_COMMIT  the commit of that build, for the record (default: asked from git; needed where the build is a copy without its history)
 PHYSICS_RUNS   where the runs go (default /root/test_box/validation_20261229/runs)
 
 A case is cases/<case>/case.py:
@@ -20,13 +21,17 @@ A case is cases/<case>/case.py:
         types      patch types {patch: type}
         form       '3D' | 'flat' | 'round'; for the last two the slab's side plane becomes a mesh one cell thick
         flatten    {plane, thickness | angle, axis, axisPoint}
-        setup      [(path, value), ...] in the order a person would set them
+        setup      [(path, value), ...] in the order a person would set them; besides the inputs of the form:
+                   ('+particles.injectors', kind) a row more in a list, ('add', item) "More models and settings, Add...",
+                   ('press', 'film.make') a button of a section
         monitors   [{kind, name, field, ...}, ...]
         second     {'fromResult': True|False, 'setup': [...]}: afterwards another run on the same mesh with other settings, in a copy of the case
         requests   [(route, body), ...]: further requests of the GUI after the settings (a start by a formula, a list's rows)
         hand       [(file, function(text) -> text, why), ...]: written in the GUI's file editor, a gap of the GUI
         cores, limitMinutes, threads, view
         run        function(gui, folder, spec): a case that needs more than one mesh does its own meshing
+        files      {name: text}: case files written in the GUI's file editor, for a stand-alone solver without a form
+        programs   [(name, values), ...]: "Run a program..." in place of the Simulation tab; the last one is the solver
     post(ctx)                 -> {'values': {quantity: number}, 'curves': {name: {'x': [...], 'y': [...]}}},
                               and 'more': {text: number} for what is told without a verdict
     figure(ax, results)       draws the figure of the case from the saved results
@@ -270,6 +275,21 @@ def solver_set(gui, case, spec, res):
     given = [p[:-5].split('.')[1] for p, _ in spec['setup'] if p.startswith('boundaries.') and p.endswith('.role')]
     walls = [('boundaries.%s.role' % n, 'wall') for n, t in names.items() if t == 'wall' and n not in given and (model['boundaries'].get(n) or {}).get('role') != 'wall']
     for path, value in [('run.cores', spec.get('cores', 1))] + walls + list(spec['setup']):
+        if path[0] == '+':
+            module, name = path[1:].split('.')
+            gui.post('solve/rows', dict(c, module=module, list=name, action='add', kind=value))
+            continue
+        if path[0] == '-':                              # (a row the page begins with, or one added before)
+            module, name = path[1:].split('.')
+            gui.post('solve/rows', dict(c, module=module, list=name, action='remove', row=value))
+            continue
+        if path == 'add':
+            gui.post('solve/extra', dict(c, action='add', item=value))
+            continue
+        if path == 'press':
+            module, name = value.split('.')
+            gui.post('solve/physics', dict(c, module=module, action=name))
+            continue
         q = path.split('.')
         if q[0] == 'boundaries' and (q[1] not in names or names[q[1]] in ('empty', 'wedge')):
             continue
@@ -300,6 +320,44 @@ def solver_set(gui, case, spec, res):
     res['setup']['warnings'] = [p['message'] for p in st.get('problems', [])]
     res['setup']['module'] = SETUP().Ctx(case, SETUP().load(case)).solver
     res['setup']['meshWarning'] = (review.get('meshWarning') or {}).get('text') if isinstance(review.get('meshWarning'), dict) else review.get('meshWarning')
+
+
+def files_set(gui, case, spec, res):
+    """A stand-alone solver has no form: its files are typed into the GUI's file editor."""
+    for name, text in spec['files'].items():
+        gui.post('solve/savefile', {'case': str(case), 'name': name, 'text': text, 'new': not (case / name).exists()})
+    res['setup']['byHand'].append('the case files of %s, written in the file editor (stand-alone solvers have no form)' % spec['programs'][-1][0])
+    res['setup']['module'] = spec['programs'][-1][0]
+
+
+def run_programs(gui, case, spec, res):
+    """Mesh tab, "Run a program...": one after the other, the last one is the solver."""
+    limit, out = 60.0 * spec.get('limitMinutes', 10), {}
+    logs = case.parent / 'logs'
+    logs.mkdir(exist_ok=True)
+    for name, values in spec['programs']:
+        rows, steps, t0, why = [], StepCount(case / 'log.program'), time.time(), None
+        gui.post('mesh/program_run', {'case': str(case), 'name': name, 'values': values, 'keep': False})
+        while True:
+            st = gui.get('mesh/program_state', case=str(case))
+            if not st['running']:
+                break
+            mb, n = solver_memory(case)
+            if n:
+                rows.append((round(time.time() - t0, 1), steps(), round(mb, 1)))
+            if (mb > 20000 or time.time() - t0 > limit) and not why:
+                why = 'stopped at the time limit of %g minutes' % (limit / 60) if mb <= 20000 else 'stopped at 20 GB of memory'
+                gui.post('mesh/program_stop', {'case': str(case)})
+            time.sleep(0.2 if time.time() - t0 < 10 else 2)
+        last = st['last'] or {}
+        shutil.copy2(case / 'log.program', logs / ('log.' + name))
+        out = {'cores': 1, 'steps': steps() or 1, 'seconds': last.get('seconds'), 'smallestTimeStep': None, 'converged': False,
+               'end': why or ('FAILED: ' + str(last['error']) if last.get('error') else 'FINISHED')}
+        res['solve'] = out
+        if last.get('error') and not why:
+            raise StepError('ERROR', '%s: %s' % (name, last['error']))
+    (logs / 'memory.csv').write_text('seconds,step,MB\n' + ''.join('%s,%s,%s\n' % r for r in rows))
+    res['memory'] = leak_verdict(rows)
 
 
 def SETUP():
@@ -469,6 +527,9 @@ class Ctx:
         ctx.progress = lambda: RUN.progress(case, max_points=1000000)
         ctx.cells = lambda: cells(case)
         ctx.field = lambda t, name: field(case, t, name)
+        ctx.wall_gradient = lambda name, patch, value: wall_gradient(case, ctx.time, name, patch, value)
+        ctx.particles = lambda t: particles(case, t)
+        ctx.wall_heat = lambda: wall_heat(case)
         ctx.data_file = lambda name: csv(ROOT / 'references/data' / name)
         return ctx
 
@@ -526,11 +587,11 @@ def field(case, t, name):
     raw = (Path(case) / str(t) / name).read_bytes()
     n = len(cells(case)[1])
     at = raw.index(b'internalField') + 13
-    m = re.match(rb'\s*(uniform|nonuniform)\s+(?:List<(scalar|vector)>\s*(\d+)\s*)?', raw[at:at + 200])
+    m = re.match(rb'\s*(uniform|nonuniform)\s+(?:List<(scalar|vector|symmTensor)>\s*(\d+)\s*)?', raw[at:at + 200])
     if m.group(1) == b'uniform':
         v = [float(x) for x in re.findall(rb'[-+\d.eE]+', raw[at + m.end():raw.index(b';', at)])]
-        return np.tile(v, (n, 1)) if len(v) == 3 else np.full(n, v[0])
-    k = 3 if m.group(2) == b'vector' else 1
+        return np.tile(v, (n, 1)) if len(v) > 1 else np.full(n, v[0])
+    k = {b'vector': 3, b'symmTensor': 6}.get(m.group(2), 1)            # (xx xy xz yy yz zz)
     count, start = int(m.group(3)), at + m.end()
     if raw[start:start + 1] == b'{':
         return np.full(count, float(raw[start + 1:raw.index(b'}', start)]))
@@ -539,7 +600,40 @@ def field(case, t, name):
         v = np.frombuffer(raw, '<f8', count * k, start)
     else:
         v = np.array(re.sub(rb'[()]', b' ', raw[start:raw.index(b'boundaryField')].rsplit(b')', 1)[0]).split(), float)[:count * k]
-    return v.reshape(-1, 3) if k == 3 else v
+    return v.reshape(-1, k) if k > 1 else v
+
+
+def particles(case, t):
+    """The particles at a saved time: P (places), U, d, ... as the Results tab reads them; None where none are saved."""
+    import parcels
+    return parcels.points(case, t, 'cloud', BASHRC) if (Path(case) / str(t) / 'lagrangian/cloud/positions').is_file() else None
+
+
+def wall_gradient(case, t, name, patch, value):
+    """The gradient of a field towards a patch where it has a fixed value: (face centres, face areas, (value - cell value) over
+    the distance), as the solver takes it for the flux."""
+    from layer_report import Mesh
+    m = Mesh(str(case), area_centres=True)
+    q = next(x for x in m.patches if x['name'] == patch)
+    f = np.arange(q['start'], q['start'] + q['n'])
+    own, area = np.asarray(m.own)[f], np.asarray(m.fMag, float)[f]
+    n = np.asarray(m.fArea, float)[f] / area[:, None]
+    d = ((np.asarray(m.fCentre, float)[f] - cells(case)[0][own]) * n).sum(1)
+    return np.asarray(m.fCentre, float)[f], area, (value - field(case, t, name)[own]) / d
+
+
+def wall_heat(case):
+    """The heat through the walls as the GUI records it: {wall: array of (time, heat flow in W, heat flux in W/m2)}, positive into the fluid."""
+    rows = {}
+    base = Path(case) / 'postProcessing' / 'wallHeatFlux'
+    if not base.is_dir():
+        raise StepError('ERROR', 'no heat through the walls recorded')
+    for d in sorted((x for x in base.iterdir() if x.is_dir()), key=lambda x: float(x.name)):
+        for line in (d / 'wallHeatFlux.dat').read_text().split('\n'):
+            p = line.split()
+            if len(p) >= 6 and not line.startswith('#'):
+                rows.setdefault(p[1], {})[float(p[0])] = (float(p[0]), float(p[4]), float(p[5]))
+    return {w: np.array([r[t] for t in sorted(r)]) for w, r in rows.items()}
 
 
 def csv(path):
@@ -703,7 +797,7 @@ def one_run(gui, name, variant, kind, keep=False):
     shutil.rmtree(folder, ignore_errors=True)
     (folder / 'logs').mkdir(parents=True)
     res = {'case': name, 'variant': variant, 'kind': kind, 'date': time.strftime('%Y-%m-%d %H:%M'), 'tessera': commit_of(TESSERA),
-           'mesherBuild': commit_of(BUILD.parent), 'openfoam': os.environ['MESHER_OPENFOAM_VERSION'], 'status': 'ERROR', 'note': '',
+           'mesherBuild': os.environ.get('MESHER_COMMIT') or commit_of(BUILD.parent), 'openfoam': os.environ['MESHER_OPENFOAM_VERSION'], 'status': 'ERROR', 'note': '',
            'mesh': {}, 'setup': {'byHand': [], 'warnings': []}, 'solve': {}, 'memory': {}, 'conservation': {}, 'comparison': [], 'curves': {}}
     t0 = time.time()
     try:
@@ -714,10 +808,10 @@ def one_run(gui, name, variant, kind, keep=False):
         res['description'] = spec.get('description', '')
         case = spec['run'](gui, folder, spec, kind, res) if spec.get('run') else make_mesh(gui, folder, spec, kind, res)
         res['cells'] = res['mesh'].get('cells')
-        solver_set(gui, case, spec, res)
+        (files_set if spec.get('files') else solver_set)(gui, case, spec, res)
         failed = None
         try:
-            solve(gui, case, spec, res)
+            (run_programs if spec.get('programs') else solve)(gui, case, spec, res)
             if spec.get('second'):
                 second_run(gui, case, spec, res)
         except StepError as e:

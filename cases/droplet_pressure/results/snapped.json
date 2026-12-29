@@ -2,8 +2,8 @@
  "case": "droplet_pressure",
  "variant": "main",
  "kind": "snapped",
- "date": "2026-12-29 04:29",
- "tessera": "7dd1d240",
+ "date": "2026-12-29 08:27",
+ "tessera": "ef4f8646",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "MISS",
@@ -21,7 +21,7 @@
   "cells": 54872,
   "maxSkewness": 0.12788302541271712,
   "maxNonOrthogonality": 8.135605507427343,
-  "status": "PASS cells=54872 maxSkew=0.12788302541271712 skewFaces=0 maxNonOrtho=8.1356055074273428 severe70=0 qualityPasses=1 time=0:01.68 memKB=139536",
+  "status": "PASS cells=54872 maxSkew=0.12788302541271712 skewFaces=0 maxNonOrtho=8.1356055074273428 severe70=0 qualityPasses=1 time=0:01.76 memKB=139760",
   "seconds": 5.1
  },
  "setup": {
@@ -35,7 +35,7 @@
  "solve": {
   "cores": 4,
   "steps": 317,
-  "seconds": 53.5,
+  "seconds": 51.7,
   "smallestTimeStep": 1.199904e-06,
   "converged": false,
   "end": "FINISHED",
@@ -45,13 +45,13 @@
   }
  },
  "memory": {
-  "startMB": 727.0,
-  "endMB": 729.6,
-  "peakMB": 730.5,
-  "slopeMBper100Steps": 0.851,
+  "startMB": 708.0,
+  "endMB": 711.4,
+  "peakMB": 718.3,
+  "slopeMBper100Steps": -1.882,
   "verdict": "steady",
-  "steps": 316,
-  "growthPercent": 0.07
+  "steps": 315,
+  "growthPercent": 0.59
  },
  "conservation": {
   "liquidChange": 1.53e-07
@@ -192,8 +192,8 @@
   ]
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/droplet_pressure/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/droplet_pressure/snapped/pictures/flow.png"
+  "mesh": "/root/test_box/validation_20261229/runs2/droplet_pressure/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/droplet_pressure/snapped/pictures/flow.png"
  },
- "minutes": 1.03
+ "minutes": 1.01
 }

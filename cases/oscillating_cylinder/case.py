@@ -25,6 +25,7 @@ def fluid(t=T):
 
 BASE = [('physics.time', 'transient'), ('physics.turbulence', 'laminar'), ('physics.rho', RHO), ('physics.mu', RHO * NU), ('monitors.forcePatches', ['inner']), ('numerics.timeScheme', 'backward'),
         ('numerics.accuracy', 'accurate')]
+NUMERICS = 'transient, backward in time, Courant number at most 0.5, 400 steps a period; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
 
 
 def spec(variant, kind):

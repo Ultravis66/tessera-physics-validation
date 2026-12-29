@@ -1,0 +1,118 @@
+{
+ "case": "wall_boiling",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 07:08",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "ERROR",
+ "note": "evaluation: IndexError: list index out of range",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 14530,
+  "maxSkewness": 1.998707312651279,
+  "maxNonOrthogonality": 35.11611748482021,
+  "status": "PASS cells=14530 maxSkew=1.998707312651279 skewFaces=0 maxNonOrtho=35.11611748482021 severe70=0 time=2.6",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 75170,
+   "maxSkewness": 2.9999999999990985,
+   "maxNonOrthogonality": 71.56505117706968
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/wall_boiling/cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "round",
+      "thickness": 0.035,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 14530,
+      "patches": {
+       "inlet": 6,
+       "outlet": 5,
+       "wall": 2188,
+       "front": 14530,
+       "back": 14530
+      },
+      "droppedPatches": [
+       "axis"
+      ],
+      "joinedCells": 0,
+      "removedPoints": 722
+     },
+     "notes": [
+      "left out, as they have no faces in the 2D mesh: axis"
+     ]
+    }
+   ]
+  },
+  "seconds": 12.2
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "multiphaseEuler",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 4,
+  "steps": 6326,
+  "seconds": 588.7,
+  "smallestTimeStep": 0.0001199904,
+  "converged": false,
+  "end": "FAILED: the solver stopped with an error. [2] y 324.68324 out of range 325 to 425     of table hs [2]",
+  "lastResiduals": {
+   "kappai.gas": 0.00026762904,
+   "h.gas": 6.3024111e-05,
+   "h.liquid": 0.00013006389,
+   "p_rgh": null,
+   "omega.gas": null,
+   "k.gas": null,
+   "omega.liquid": null,
+   "k.liquid": null
+  }
+ },
+ "memory": {
+  "startMB": 786.8,
+  "endMB": 787.1,
+  "peakMB": 788.9,
+  "slopeMBper100Steps": 0.002,
+  "verdict": "steady",
+  "steps": 6306,
+  "growthPercent": 0.04
+ },
+ "conservation": {},
+ "comparison": [],
+ "curves": {},
+ "form": "round",
+ "description": "",
+ "cells": 14530,
+ "peakDiskGB": 0.033,
+ "minutes": 10.09
+}

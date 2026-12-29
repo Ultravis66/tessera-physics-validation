@@ -2,8 +2,8 @@
  "case": "rising_bubble",
  "variant": "main",
  "kind": "snapped",
- "date": "2026-12-29 04:18",
- "tessera": "7dd1d240",
+ "date": "2026-12-29 08:19",
+ "tessera": "ef4f8646",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "MISS",
@@ -21,7 +21,7 @@
   "cells": 50244,
   "maxSkewness": 0.035083674167978716,
   "maxNonOrthogonality": 2.095282051854628,
-  "status": "PASS cells=50244 maxSkew=0.035083674167978716 skewFaces=0 maxNonOrtho=2.095282051854628 severe70=0 time=6.1",
+  "status": "PASS cells=50244 maxSkew=0.035083674167978716 skewFaces=0 maxNonOrtho=2.095282051854628 severe70=0 time=8.4",
   "slab": {
    "verdict": "PASS",
    "cells": 200976,
@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/rising_bubble/snapped/slab",
+   "from": "/root/test_box/validation_20261229/runs2/rising_bubble/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -69,7 +69,7 @@
     }
    ]
   },
-  "seconds": 28.4
+  "seconds": 43.7
  },
  "setup": {
   "byHand": [],
@@ -80,7 +80,7 @@
  "solve": {
   "cores": 4,
   "steps": 6484,
-  "seconds": 706.9,
+  "seconds": 741.8,
   "smallestTimeStep": 0.00011961722,
   "converged": false,
   "end": "FINISHED",
@@ -90,13 +90,13 @@
   }
  },
  "memory": {
-  "startMB": 695.4,
-  "endMB": 689.9,
-  "peakMB": 697.2,
-  "slopeMBper100Steps": -0.074,
+  "startMB": 673.7,
+  "endMB": 669.9,
+  "peakMB": 682.6,
+  "slopeMBper100Steps": 0.078,
   "verdict": "steady",
-  "steps": 6480,
-  "growthPercent": -0.14
+  "steps": 6469,
+  "growthPercent": 0.34
  },
  "conservation": {
   "liquidChange": 2.84e-07
@@ -114,22 +114,22 @@
   },
   {
    "name": "y_c(3 s)",
-   "value": 1.063152407336585,
+   "value": 1.0631524073377672,
    "reference": 1.0813,
    "unit": "m",
    "tolerance": 0.01,
    "errorAs": "relative",
-   "error": -0.016783124630921045,
+   "error": -0.016783124629827763,
    "pass": false
   },
   {
    "name": "circularity_min",
-   "value": 0.8965101446867825,
+   "value": 0.8965101444857428,
    "reference": 0.9013,
    "unit": "-",
    "tolerance": 0.02,
    "errorAs": "relative",
-   "error": -0.005314385125061042,
+   "error": -0.005314385348116217,
    "pass": true
   }
  ],
@@ -879,15 +879,15 @@
  "peakDiskGB": 1.11,
  "values": {
   "v_max": 0.2331740563680658,
-  "y_c(3 s)": 1.063152407336585,
-  "circularity_min": 0.8965101446867825
+  "y_c(3 s)": 1.0631524073377672,
+  "circularity_min": 0.8965101444857428
  },
  "more": {
   "time of the largest speed (s), reference 0.92": 0.95
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/rising_bubble/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/rising_bubble/snapped/pictures/flow.png"
+  "mesh": "/root/test_box/validation_20261229/runs2/rising_bubble/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/rising_bubble/snapped/pictures/flow.png"
  },
- "minutes": 13.48
+ "minutes": 13.35
 }

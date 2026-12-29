@@ -1,0 +1,161 @@
+{
+ "case": "stefan_melting",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-29 06:29",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 1152,
+  "maxSkewness": 0.8053195217877908,
+  "maxNonOrthogonality": 37.207517079116705,
+  "status": "PASS cells=1152 maxSkew=0.8053195217877908 skewFaces=0 maxNonOrtho=37.207517079116705 severe70=0 time=0.2",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 2208,
+   "maxSkewness": 1.415229452864975,
+   "maxNonOrthogonality": 26.590583066054357
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/stefan_melting/snapped/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.001,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 1152,
+      "patches": {
+       "cold": 23,
+       "hot": 23,
+       "side1": 75,
+       "side2": 75,
+       "front": 1152,
+       "back": 1152
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 7.4
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [
+   "side1 and side2 look like the two periodic sides of a sector: if they are, choose \"Periodic side (rotational)\" for them and join them (Rotation, \"Periodic sides\")",
+   "nothing drives the flow: no inlet, far field, moving wall or rotation"
+  ],
+  "module": "fluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 10000,
+  "seconds": 23.4,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "rho": 0.0,
+   "e": 1.7130566e-05,
+   "p": 0.0
+  }
+ },
+ "memory": {
+  "startMB": 134.0,
+  "endMB": 134.1,
+  "peakMB": 134.4,
+  "slopeMBper100Steps": -0.003,
+  "verdict": "steady",
+  "steps": 9858,
+  "growthPercent": 0.07
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "front(1000 s)",
+   "value": 0.011115899133533504,
+   "reference": 0.01111051,
+   "unit": "m",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.0004850482591261283,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "front": {
+   "x": [
+    100.0,
+    200.0,
+    300.0,
+    400.0,
+    500.0,
+    600.0,
+    700.0,
+    800.0,
+    900.0,
+    1000.0
+   ],
+   "y": [
+    3.5114,
+    4.97107,
+    6.08925,
+    7.03091,
+    7.86065,
+    8.61092,
+    9.30134,
+    9.94352,
+    10.5468,
+    11.1159
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 1152,
+ "peakDiskGB": 0.012,
+ "values": {
+  "front(1000 s)": 0.011115899133533504
+ },
+ "more": {
+  "largest difference from the exact front at the saved times (mm)": "0.006"
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/stefan_melting/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/stefan_melting/snapped/pictures/flow.png"
+ },
+ "minutes": 0.55
+}

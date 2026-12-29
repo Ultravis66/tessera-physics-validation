@@ -1,0 +1,218 @@
+{
+ "case": "potential_cylinder",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-29 06:02",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "MISS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 8520,
+  "maxSkewness": 0.9138432208883509,
+  "maxNonOrthogonality": 36.82864010818206,
+  "status": "PASS cells=8520 maxSkew=0.9138432208883509 skewFaces=0 maxNonOrtho=36.82864010818206 severe70=0 time=1.3",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 312048,
+   "maxSkewness": 1.4574893682335044,
+   "maxNonOrthogonality": 21.376781088929484
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/potential_cylinder/snapped/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.4,
+      "axisPoint": [
+       0.0,
+       0.0,
+       -1.19209289107e-08
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 8520,
+      "patches": {
+       "bottom": 48,
+       "cylinder": 168,
+       "inlet": 48,
+       "outlet": 48,
+       "top": 48,
+       "front": 8520,
+       "back": 8520
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 24.8
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "incompressibleFluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 1,
+  "seconds": 1.9,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED"
+ },
+ "memory": {
+  "startMB": null,
+  "endMB": null,
+  "peakMB": null,
+  "slopeMBper100Steps": null,
+  "verdict": "too short"
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "Cp_min",
+   "value": -3.0654231395883027,
+   "reference": -3.0,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.021807713196100902,
+   "pass": true
+  },
+  {
+   "name": "Cp_rms",
+   "value": 0.06321935989213229,
+   "reference": 0.0,
+   "unit": "-",
+   "tolerance": 0.05,
+   "errorAs": "absolute difference",
+   "error": 0.06321935989213229,
+   "pass": false
+  }
+ ],
+ "curves": {
+  "cp": {
+   "x": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0,
+    55.0,
+    60.0,
+    65.0,
+    70.0,
+    75.0,
+    80.0,
+    85.0,
+    90.0,
+    95.0,
+    100.0,
+    105.0,
+    110.0,
+    115.0,
+    120.0,
+    125.0,
+    130.0,
+    135.0,
+    140.0,
+    145.0,
+    150.0,
+    155.0,
+    160.0,
+    165.0,
+    170.0,
+    175.0,
+    180.0
+   ],
+   "y": [
+    0.93115,
+    0.957611,
+    0.870332,
+    0.723988,
+    0.492311,
+    0.260843,
+    -0.0194316,
+    -0.316733,
+    -0.622934,
+    -0.916026,
+    -1.25558,
+    -1.5876,
+    -1.86475,
+    -2.17771,
+    -2.44893,
+    -2.71702,
+    -2.85182,
+    -2.94562,
+    -3.06542,
+    -2.94558,
+    -2.85173,
+    -2.71687,
+    -2.44881,
+    -2.17755,
+    -1.86458,
+    -1.5874,
+    -1.25536,
+    -0.915813,
+    -0.622711,
+    -0.316516,
+    -0.0192423,
+    0.260992,
+    0.492424,
+    0.724057,
+    0.870362,
+    0.957619,
+    0.930686
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 8520,
+ "peakDiskGB": 0.003,
+ "values": {
+  "Cp_min": -3.0654231395883027,
+  "Cp_rms": 0.06321935989213229
+ },
+ "more": {
+  "Cp_rms of the exact speed put through the same evaluation": 0.0045328,
+  "pressure coefficient at the side from the pressure file of the program (-writep)": -1.1879
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/potential_cylinder/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/potential_cylinder/snapped/pictures/flow.png"
+ },
+ "minutes": 0.51
+}

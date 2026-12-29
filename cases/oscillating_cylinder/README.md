@@ -55,7 +55,7 @@ The flow, cut cells
 | Fluid and model | laminar, rho 1000, nu 4e-4 |
 | Boundaries | vessel: wall; cylinder: "a body given by its walls", travel to and fro 2 mm along x, 1 Hz |
 | Start | at rest |
-| Numerics | transient, backward in time, linear (GUI "accurate"), Courant number at most 0.5; 400 steps a period |
+| Numerics | transient, backward in time, Courant number at most 0.5, 400 steps a period; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 4 periods, judged on the last |
 
 Not possible in the GUI, done by hand: nothing.
