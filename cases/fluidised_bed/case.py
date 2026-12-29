@@ -30,7 +30,7 @@ def spec(variant, kind):
             'mesh': {'maxCellSize': 0.005}, 'cores': 2, 'threads': 2, 'limitMinutes': 90,
             'setup': [('physics.flow', 'euler'), ('physics.time', 'transient')],
             'requests': [('solve/physics', {'module': 'euler', 'action': 'preset_bed'}), s(e + 'gravity', [0, -9.81, 0]), s(e + 'level', HEAP), s(p1 + 'd', DB), s(p1 + 'rho', RHOB), s(p1 + 'alpha', FILL), s(p1 + 'e', 0.97),
-                         s(e + 'phases.r2.turbulence', 'laminar'), s(e + 'phases.r2.mu', 1.8e-5), s('initial.p', 101325.0), s('initial.T', 293.15),
+                         s(e + 'phases.r2.turbulence', 'laminar'), s(e + 'phases.r2.mu', 1.8e-5), s('initial.p', 101325.0), s(p1 + 'T', 293.15), s(e + 'phases.r2.T', 293.15),
                          s('boundaries.plate.role', 'sparger'), s('boundaries.plate.by', 'superficial'), s('boundaries.plate.superficial', u), s('boundaries.top.role', 'phaseOutlet'), s('boundaries.top.p', 101325.0),
                          s('boundaries.wall.restitution', 0.97), s('run.endTime', END), s('run.deltaT', 1e-4), s('run.maxCo', 0.5), s(e + 'maxDeltaT', 5e-4), s('run.writeInterval', 0.05)],
             'view': {'field': 'alpha.particles', 'label': 'share of the volume taken by beads', 'unit': '-', 'cmap': 'magma', 'range': [0, 0.6], 'whole': [0, 0.15, 0, 0.35], 'detail': [0, 0.15, 0, 0.15],
