@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import more_shapes as M
+import open_air as A
 
 TITLE = 'Puffing helium plume'
 ABOUT = '''Helium flows slowly out of a long slot in the floor and rises through still air. It does not rise evenly: at a steady beat a swirl rolls up at both sides, pinches the stream and
@@ -11,8 +12,7 @@ runs up with it, just like the flicker of a camp fire.'''
 VARIANTS = ['main']
 MESH_TEXT = 'slice 0.4 m wide, 0.6 m high; slot 20 mm wide with rounded edges; cells 0.5 mm at the mouth, 1 mm in the plume, 2 mm around it, 8 mm far away'
 MOVIE = 'share of helium in the slice, the last 0.75 seconds, eight times slower than real.'
-NOTES = '''The pressure at the open sides falls with height as in still air: OpenFOAM's entrainmentPressure for p_rgh, added with "More models and settings";
-with the GUI's total pressure alone, which is the same at every height, the outside air falls through the domain.'''
+NOTES = A.NOTE
 FIGURE = 'Speed upwards 20 mm above the middle of the slot.'
 W, V, G = 0.020, 0.20, 9.81
 RHO = 4.0026 / 28.96
@@ -22,6 +22,7 @@ END, FROM = 4.0, 1.5
 
 
 def spec(variant, kind):
+    A.needed()
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                    # noqa: E731
     r, h = 0.003, 0.010
     arc = lambda cx, a0, a1: [line(cx + r * math.cos(a), -r + r * math.sin(a), 'floor') for a in np.linspace(a0, a1, 9)[1:]]      # noqa: E731
@@ -37,7 +38,7 @@ def spec(variant, kind):
                       (p + 'mix', 'air 1'), (p + 'diffusion', 'fickian'), ('numerics.outerCorrectors', 2), ('run.endTime', END), ('run.deltaT', 1e-4), ('run.maxCo', 0.5), ('run.writeInterval', END)],
             'requests': [('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'remove', 'row': 'r3'}), ('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'HE'}),
                          ('NEWEST', 'species', 'gases', {'D': 6.9e-5}), s('boundaries.slot.role', 'velocityInlet'), s('boundaries.slot.speed', V), s('boundaries.slot.T', 293.15), s('boundaries.slot.mix', 'HE 1'),
-                         s('boundaries.open.p0', 101325.0), s('boundaries.open.T0', 293.15), s('boundaries.open.mix', 'air 1'), ('solve/extra', {'action': 'add', 'item': {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': 'open', 'values': {'p0': 'uniform 0'}}}),
+                         s('boundaries.open.p0', 101325.0), s('boundaries.open.T0', 293.15), s('boundaries.open.mix', 'air 1'),
                          ('results/scene', {'name': 'puffs', 'scene': {'record': True, 'every': 'time', 'interval': 0.0125, 'layers': [{'kind': 'slice', 'field': 'HE', 'origin': [0, 0, 0.001], 'normal': [0, 0, 1], 'name': 'helium'}],
                                                                        'view': {'camera': {'preset': 'side', 'normal': [0, 0, 1]}, 'cmap': 'inferno', 'ranges': {'HE': {'mode': 'fixed', 'min': 0, 'max': 0.6}}}}})],
             'movie': {'scene': 'puffs', 'fps': 10, 'width': 420, 'size': '600x700', 'flat': True, 'last': 60},

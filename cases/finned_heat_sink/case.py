@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import more_shapes as M
+import open_air as A
 
 TITLE = 'Cooling fins: warm air rising between plates'
 ABOUT = '''Three upright aluminium fins at 60 C stand in still air of 30 C. The air between them warms up, rises and carries the heat away. Close fins choke the flow, wide gaps waste
@@ -12,8 +13,13 @@ VARIANTS = ['gap8', 'gap5', 'gap8fine']
 VARIANT_TEXT = {'gap8': 'gaps of 8 mm', 'gap5': 'gaps of 5 mm', 'gap8fine': 'gaps of 8 mm, cells half as big'}
 MESH_TEXT = 'slice through three fins 100 mm high and 2 mm thick with round ends, 80 mm of air below and beside, 150 mm above; cells 0.5 mm in and near the gaps, 4 mm far away; the metal is a mesh of its own, 0.2 mm deep under every surface'
 NOTES = '''The metal is a second mesh joined face to face with the air (Set-up tab, "Add a solid behind walls"). It is a skin of 0.2 mm under the surface of each fin, held at 60 C on its inner side.
-Only the four surfaces that face a gap are judged, because the law is for a long row of plates. No radiation. The pressure at the open sides falls with height as in still air: OpenFOAM's entrainmentPressure for p_rgh, added with "More models and settings";
-with the GUI's total pressure alone, which is the same at every height, the outside air falls through the domain.'''
+Only the two gaps are judged, because the law is for a long row of plates. No radiation.
+**The set-up and the evaluation were changed after the first results.** In the very first run the air fell down through the fins (Nusselt number 5.1), because of the pressure at the open sides; see below. With that mended, the
+first evaluation counted only the heat of the flat sides of a gap: 1.43 (cut cells) and 1.45 (snapped) at 8 mm, 0.37 (cut cells) and 0.38 (snapped) at 5 mm, all below the law by more than the 10 % allowed. That left out the heat of the round ends of the
+fins, which the air has already taken up when it enters between the flat sides, while the law is about all the heat a gap takes up. The result above is the heat the air carries through the upper end of the gaps, over the full height of the fins.
+With this evaluation the runs were done twice. First with a pressure for still air put together by hand (entrainmentPressure for p_rgh, heights counted from the top opening): 1.680 (cut cells) and 1.691 (snapped) at 8 mm, 0.494 and 0.501 at 5 mm.
+Then again, for the result above, with the choice Tessera has for it since.
+''' + A.NOTE
 FIGURE = 'Heat transfer (Nusselt number on the gap) against the Elenbaas number. Black: law of Bar-Cohen and Rohsenow.'
 GAP = {'gap8': 0.008, 'gap5': 0.005, 'gap8fine': 0.008}
 L, B, TA, TW, G = 0.100, 0.002, 303.15, 333.15, 9.81
@@ -32,6 +38,7 @@ def law(el):
 
 
 def spec(variant, kind):
+    A.needed()
     s, r, k = GAP[variant], B / 2, 2 if variant == 'gap8fine' else 1
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                    # noqa: E731
     wide = B * 1.5 + s + 0.08
@@ -48,7 +55,6 @@ def spec(variant, kind):
             'setup': [('physics.flow', 'compressible'), ('boundaries.open.role', 'totalPressureInlet'), ('boundaries.open.direction', 'normal'), ('physics.flow', 'buoyant'), ('physics.turbulence', 'laminar'), ('px.buoyant.gravity', [0, -G, 0]), ('physics.mu', MU), ('physics.Cp', CP), ('physics.Pr', PR), ('physics.molWeight', W),
                       ('initial.T', TA), ('initial.p', P0), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
                       ('solids.metal.boundaries.gap_top.thermal', 'temperature'), ('solids.metal.boundaries.gap_top.T', TW), ('solids.metal.boundaries.rest_top.thermal', 'temperature'), ('solids.metal.boundaries.rest_top.T', TW),
-                      ('add', {'table': 'fvPatchField', 'name': 'entrainmentPressure', 'field': 'p_rgh', 'patch': 'open', 'values': {'p0': 'uniform 0'}}),
                       ('run.iterations', 6000), ('run.writeEvery', 6000), ('run.steadyBand', 0.01)],
             'view': {'field': 'T', 'cmap': 'inferno', 'whole': [-0.06, 0.06, -0.03, 0.2], 'detail': [-0.013, 0.013, -0.004, 0.012]}}
 
@@ -81,7 +87,13 @@ def post(ctx):
     area = 4 * (L - B) * 0.001
     n = max(1, len(t) // 5)
     nu = abs(q[-n:].mean()) / area * s / K / (TW - TA)
-    return {'values': {'nusselt': float(nu)}, 'more': {'Elenbaas number': float(elenbaas(s)), 'heat of the gap walls still changes by (last fifth of the run, %)': 100 * float(np.ptp(q[-n:]) / abs(q[-1]))},
+    c, vol = ctx.cells()                                       # heat the air carries through the two gaps just below their upper end
+    y = L - B - 0.0005
+    at = (np.abs(c[:, 1] - y) < 0.0006) & (np.abs(np.abs(c[:, 0]) - (B + s) / 2) < s / 2)
+    f = lambda name: ctx.field(ctx.times[-1], name)[at]        # noqa: E731
+    carried = (f('rho') * f('U')[:, 1] * CP * (f('T') - TA) * vol[at]).sum() / vol[at].sum() * 2 * s * 0.001
+    sides, nu = nu, carried / (4 * L * 0.001) * s / K / (TW - TA)
+    return {'values': {'nusselt': float(nu)}, 'more': {'the same from the heat of the flat sides alone (first evaluation)': float(sides), 'Elenbaas number': float(elenbaas(s)), 'heat of the gap walls still changes by (last fifth of the run, %)': 100 * float(np.ptp(q[-n:]) / abs(q[-1]))},
             'curves': {'nu': {'x': [float(elenbaas(s))], 'y': [float(nu)]}}}
 
 

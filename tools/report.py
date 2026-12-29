@@ -243,7 +243,7 @@ def summary():
         L += ['## Done by hand', '', 'Everything else in these cases was done with requests of the GUI. These steps have no field or button yet:', '']
         L += ['- %s (%s)' % (h, ', '.join(sorted(set(n))) if len(set(n)) < 6 else '%d cases' % len(set(n))) for h, n in hands.items()] + ['']
     if missing:
-        L += ['## Planned, not run yet', '', ', '.join('%s (%s)' % (p['title'], p['physics'].split(':')[0].split(';')[0]) for p in missing) + '.', '']
+        L += ['## Planned, not run', ''] + ['- %s (%s)%s' % (p['title'], p['physics'].split(':')[0].split(';')[0], ': ' + p['notRun'] if p.get('notRun') else '') for p in missing] + ['']
     (ROOT / 'README.md').write_text('\n'.join(L).rstrip() + '\n')
     memory_page(memory)
 

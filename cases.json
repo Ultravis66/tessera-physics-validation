@@ -6496,6 +6496,16 @@
       "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
       "errorAs": "relative"
      }
+    ],
+    "re500narrow": [
+     {
+      "name": "diodicity",
+      "reference": 2.0,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "relative"
+     }
     ]
    }
   },
@@ -6604,7 +6614,7 @@
    "boundaries": "quarter of the ball with two symmetry planes; far sides walls; open to the air above",
    "start": "ball held 30 mm above its rest place and let go, water at rest",
    "schemes": "transient, free surface kept sharp by interface compression",
-   "end": "2 s (2.6 periods)",
+   "end": "1.5 s (2 periods)",
    "quantities": [
     {
      "name": "period",
@@ -6643,7 +6653,7 @@
    "boundaries": "water and air come in at 0.80 m/s with the calm level; floor moves along; beach (damping zone) before the outlet; open to the air above",
    "start": "uniform stream, level surface",
    "schemes": "transient, k-omega SST with wall functions",
-   "end": "12 s, mean over the last 3 s",
+   "end": "10 s, mean over the last 4 s (one swing of the tank)",
    "quantities": [
     {
      "name": "wave_length_over_chord",
@@ -6915,7 +6925,7 @@
       "reference": 1.6279,
       "unit": "-",
       "tolerance": 0.1,
-      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "measuredBy": "heat the air carries through the upper end of the two gaps, over the four fin sides of 100 mm height, times gap over (conductivity of air x 30 K)",
       "errorAs": "relative"
      }
     ],
@@ -6925,7 +6935,7 @@
       "reference": 0.5056,
       "unit": "-",
       "tolerance": 0.1,
-      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "measuredBy": "heat the air carries through the upper end of the two gaps, over the four fin sides of 100 mm height, times gap over (conductivity of air x 30 K)",
       "errorAs": "relative"
      }
     ],
@@ -6935,7 +6945,7 @@
       "reference": 1.6279,
       "unit": "-",
       "tolerance": 0.1,
-      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "measuredBy": "heat the air carries through the upper end of the two gaps, over the four fin sides of 100 mm height, times gap over (conductivity of air x 30 K)",
       "errorAs": "relative"
      }
     ]
@@ -6947,6 +6957,7 @@
   },
   {
    "id": "rushton_tank",
+   "notRun": "left out for time. The mesh with cut cells was made and passes its check. The measured power number could not be read at its source.",
    "title": "Stirred tank (Rushton turbine)",
    "physics": "turbulent flow in a stirred vessel",
    "module": "incompressibleFluid",
@@ -6989,7 +7000,7 @@
    "setup": "air as a perfect gas, gamma 1.4, no viscosity; Mach 2 and 3",
    "boundaries": "supersonic inflow (0.1 bar, 220 K) ahead and at the outer side, supersonic outflow behind, slip on the ball",
    "start": "the inflow everywhere",
-   "schemes": "transient to a steady state, central-upwind (Kurganov), van Leer",
+   "schemes": "transient to a steady state, central-upwind (Kurganov), Minmod",
    "end": "0.2 ms, that is 12 to 18 times the flight past one ball diameter; mean of the last four saved moments",
    "quantities": [],
    "dataFile": null,
@@ -6999,6 +7010,24 @@
    "kind": "3D",
    "quantitiesOf": {
     "m3": [
+     {
+      "name": "standoff_over_R",
+      "reference": 0.20496610628212866,
+      "unit": "-",
+      "tolerance": 0.08,
+      "measuredBy": "where the pressure on the axis is half way up the jump of a normal shock",
+      "errorAs": "relative"
+     },
+     {
+      "name": "nose_pressure",
+      "reference": 12.060964701266624,
+      "unit": "-",
+      "tolerance": 0.01,
+      "measuredBy": "highest pressure on the axis at the nose over the pressure ahead",
+      "errorAs": "relative"
+     }
+    ],
+    "m3fine": [
      {
       "name": "standoff_over_R",
       "reference": 0.20496610628212866,

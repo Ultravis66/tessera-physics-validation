@@ -8,7 +8,8 @@ ABOUT = '''A channel gets narrower, its floor drops and rises again. The water h
 of it gives the flow rate. Thousands of canals are measured this way, with a formula of a standard (ISO 9826).'''
 VARIANTS = ['q1', 'q2']
 VARIANT_TEXT = {'q1': 'flow rate 1.0 m3/s', 'q2': 'flow rate 2.0 m3/s'}
-MESH_TEXT = 'half of the flume (symmetry in the middle), 15.9 m long, throat 2.4 m wide; cells 50 mm in the water, 25 mm in the narrow part, 100 mm in the air'
+MESH_TEXT = 'half of the flume (symmetry in the middle), 15.9 m long, throat 2.4 m wide; cells 100 mm in the water, 50 mm in the narrow part, 200 mm in the air'
+NOTES = '''The mesh is coarse: only 7 to 10 cells over the depth of water in the narrow part. With cells half this size one run would have taken more than 6 hours; it was stopped after 9 minutes, before it gave a result.'''
 FIGURE = 'Water surface along the middle of the flume, with the floor. Black diamonds: level that belongs to the flow rate by the formula of the standard.'
 Q, CREST, GAUGE = {'q1': 1.0, 'q2': 2.0}, 0.072, 6.44
 YS = (0.1, 0.5, 0.9, 1.3)
@@ -30,11 +31,11 @@ def spec(variant, kind):
     return {'ops': [['add_outline', dict(rows=plan, thickness=3.0, plane='xy', place=-1.0)], ['rename_patch', dict(patch='back', name='b1')], ['rename_patch', dict(patch='front', name='b2')], ['add_outline', dict(rows=side, thickness=4.0, plane='xz', place=-0.5)], ['rename_patch', dict(patch='back', name='b3')], ['rename_patch', dict(patch='front', name='b4')],
                     ['boolean', dict(operation='intersection', a=['middle', 'outlet', 'walls', 'inlet', 'b1', 'b2'], b=['floor', 'air', 'e1', 'e2', 'b3', 'b4'])]],
             'types': {'middle': 'symmetryPlane', 'walls': 'wall', 'floor': 'wall', 'inlet': 'patch', 'outlet': 'patch', 'air': 'patch'},
-            'mesh': {'maxCellSize': 0.1, 'objectRefinements': {'water': box(0.05, -1, 17, -0.3, h + 0.12), 'narrow': box(0.025, 5.6, 8.8, -0.3, h + 0.06)}},
-            'cores': 14, 'threads': 14, 'limitMinutes': 70, 'featureAngle': 5,
+            'mesh': {'maxCellSize': 0.2, 'objectRefinements': {'water': box(0.1, -1, 17, -0.3, h + 0.12), 'narrow': box(0.05, 5.6, 8.8, -0.3, h + 0.06)}},
+            'cores': 14, 'threads': 14, 'limitMinutes': 75, 'featureAngle': 5,
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.0, [0, 0, -9.81]) + [('physics.turbulence', 'kOmegaSST'), ('initial.fill', 'none')] + V.region(1, 'box', 'phase1', min=[-1, -1, -1], max=[7.5, 9, h]) +
                      [('boundaries.inlet.role', 'channelInlet'), ('boundaries.inlet.flow', q / 2), ('boundaries.inlet.levelGiven', 'free'), ('boundaries.outlet.role', 'channelOutlet'), ('boundaries.outlet.outlet', 'fall'),
-                      ('boundaries.air.role', 'atmosphere'), ('run.endTime', END), ('run.deltaT', 0.002), ('run.maxCo', 1.0), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.02), ('run.writeInterval', 10.0)],
+                      ('boundaries.air.role', 'atmosphere'), ('run.endTime', END), ('run.deltaT', 0.002), ('run.maxCo', 1.0), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.04), ('run.writeInterval', 10.0)],
             'view': {'field': 'U', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0.03, 0], 'whole': [0, 15.86, -0.2, 0.8], 'detail': [7, 10, -0.2, 0.8], 'contour': 'alpha.water', 'stretch': True, 'range': [0, 4]}}
 
 
@@ -55,7 +56,7 @@ def post(ctx):
     h = [np.mean([surface(ctx.at_time(t), np.array([GAUGE]), y)[0] for y in YS]) - CREST for t in late]
     x = np.arange(0.05, 15.8, 0.05)
     flow = 6.004 * h[-1] ** 1.605
-    return {'values': {'flow_by_formula_over_true': flow / q}, 'more': {'level at the gauge (m)': float(h[-1]), 'change of the level over the last 20 s (mm)': 1000 * float(h[-1] - h[0])},
+    return {'values': {'flow_by_formula_over_true': flow / q}, 'more': {'level at the gauge (m)': float(h[-1]), 'change of the level over the last 10 s (mm)': 1000 * float(h[-1] - h[-2])},
             'curves': {'z': {'x': x, 'y': surface(ctx, x, 0.03)}}}
 
 
