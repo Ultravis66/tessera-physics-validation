@@ -1,0 +1,259 @@
+{
+ "case": "liquid_lens",
+ "variant": "aligned",
+ "kind": "cut",
+ "date": "2026-12-29 07:14",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "MISS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 7095,
+  "maxSkewness": 2.250000000092264,
+  "maxNonOrthogonality": 36.86989764735673,
+  "status": "PASS cells=7095 maxSkew=2.250000000092264 skewFaces=0 maxNonOrtho=36.86989764735673 severe70=0 time=1.1",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 35731,
+   "maxSkewness": 2.2499999999999605,
+   "maxNonOrthogonality": 66.03751102542167
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/liquid_lens/aligned_cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.01,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 7095,
+      "patches": {
+       "wall": 296,
+       "front": 7095,
+       "back": 7095
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 63
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 9.1
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [
+   "no gravity: nothing pulls the heavier fluid down; the fill level and the reference height are then measured along z"
+  ],
+  "module": "incompressibleMultiphaseVoF",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 2,
+  "steps": 20004,
+  "seconds": 436.5,
+  "smallestTimeStep": 0.00014997001,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "p_rgh": 2.5289209e-05
+  }
+ },
+ "memory": {
+  "startMB": 312.1,
+  "endMB": 312.5,
+  "peakMB": 313.1,
+  "slopeMBper100Steps": -0.003,
+  "verdict": "steady",
+  "steps": 19919,
+  "growthPercent": 0.13
+ },
+ "conservation": {
+  "liquidChange": 0.0
+ },
+ "comparison": [
+  {
+   "name": "lens_length",
+   "value": 0.3930732398279323,
+   "reference": 0.4154916,
+   "unit": "m",
+   "tolerance": 0.05,
+   "errorAs": "relative",
+   "error": -0.05395622961346925,
+   "pass": false
+  }
+ ],
+ "curves": {
+  "edge": {
+   "x": [
+    0.196538,
+    0.188401,
+    0.1769,
+    0.164449,
+    0.150815,
+    0.136646,
+    0.122419,
+    0.108034,
+    0.0940213,
+    0.0800632,
+    0.0662921,
+    0.0526372,
+    0.0393449,
+    0.0261159,
+    0.0130223,
+    7.61043e-18,
+    -0.0130223,
+    -0.0261159,
+    -0.0393449,
+    -0.0526371,
+    -0.066292,
+    -0.0800629,
+    -0.0940209,
+    -0.108033,
+    -0.122418,
+    -0.136645,
+    -0.150814,
+    -0.164447,
+    -0.176898,
+    -0.188398,
+    -0.196535,
+    -0.188305,
+    -0.176695,
+    -0.164147,
+    -0.150376,
+    -0.136123,
+    -0.12183,
+    -0.107503,
+    -0.0935926,
+    -0.0796082,
+    -0.0659912,
+    -0.0523872,
+    -0.0391329,
+    -0.0259856,
+    -0.0129563,
+    -2.27141e-17,
+    0.0129563,
+    0.0259859,
+    0.0391336,
+    0.0523883,
+    0.0659929,
+    0.0796113,
+    0.093596,
+    0.107507,
+    0.121835,
+    0.136128,
+    0.150381,
+    0.164152,
+    0.1767,
+    0.188309
+   ],
+   "y": [
+    0.0,
+    0.0198017,
+    0.0376012,
+    0.0534326,
+    0.0671471,
+    0.0788927,
+    0.0889423,
+    0.0972739,
+    0.104421,
+    0.110198,
+    0.114821,
+    0.118225,
+    0.121091,
+    0.122866,
+    0.123899,
+    0.124288,
+    0.123899,
+    0.122866,
+    0.121091,
+    0.118225,
+    0.114821,
+    0.110197,
+    0.104421,
+    0.0972734,
+    0.0889419,
+    0.0788922,
+    0.0671466,
+    0.0534321,
+    0.0376008,
+    0.0198015,
+    2.40686e-17,
+    -0.0197917,
+    -0.0375577,
+    -0.0533346,
+    -0.0669516,
+    -0.0785905,
+    -0.0885147,
+    -0.0967962,
+    -0.103945,
+    -0.109571,
+    -0.1143,
+    -0.117664,
+    -0.120439,
+    -0.122253,
+    -0.123271,
+    -0.12365,
+    -0.123271,
+    -0.122254,
+    -0.120441,
+    -0.117666,
+    -0.114303,
+    -0.109576,
+    -0.103949,
+    -0.0967998,
+    -0.0885181,
+    -0.0785934,
+    -0.066954,
+    -0.0533361,
+    -0.0375587,
+    -0.0197921
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 7095,
+ "peakDiskGB": 0.051,
+ "values": {
+  "lens_length": 0.3930732398279323
+ },
+ "more": {
+  "highest speed at the end, exact 0 (m/s)": "0.052",
+  "length at the last six saved times (m)": "0.3926, 0.3927, 0.3928, 0.3929, 0.3930, 0.3931",
+  "thickness in the middle (m), exact 0.2399": "0.2479"
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/liquid_lens/aligned_cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/liquid_lens/aligned_cut/pictures/flow.png"
+ },
+ "minutes": 7.55
+}
