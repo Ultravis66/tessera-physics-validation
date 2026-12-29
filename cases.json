@@ -6614,7 +6614,7 @@
    "boundaries": "quarter of the ball with two symmetry planes; far sides walls; open to the air above",
    "start": "ball held 30 mm above its rest place and let go, water at rest",
    "schemes": "transient, free surface kept sharp by interface compression",
-   "end": "2 s (2.6 periods)",
+   "end": "1.5 s (2 periods)",
    "quantities": [
     {
      "name": "period",
