@@ -9,6 +9,7 @@
 
 TESSERA        a Tessera checkout (default /root/tessera_val)
 MESHER_BUILD   the mesher build (default: <TESSERA>/build-of14, else /root/tessera/build-of14)
+MESHER_COMMIT  the commit of that build, for the record (default: asked from git; needed where the build is a copy without its history)
 PHYSICS_RUNS   where the runs go (default /root/test_box/validation_20261229/runs)
 
 A case is cases/<case>/case.py:
@@ -749,7 +750,7 @@ def one_run(gui, name, variant, kind, keep=False):
     shutil.rmtree(folder, ignore_errors=True)
     (folder / 'logs').mkdir(parents=True)
     res = {'case': name, 'variant': variant, 'kind': kind, 'date': time.strftime('%Y-%m-%d %H:%M'), 'tessera': commit_of(TESSERA),
-           'mesherBuild': commit_of(BUILD.parent), 'openfoam': os.environ['MESHER_OPENFOAM_VERSION'], 'status': 'ERROR', 'note': '',
+           'mesherBuild': os.environ.get('MESHER_COMMIT') or commit_of(BUILD.parent), 'openfoam': os.environ['MESHER_OPENFOAM_VERSION'], 'status': 'ERROR', 'note': '',
            'mesh': {}, 'setup': {'byHand': [], 'warnings': []}, 'solve': {}, 'memory': {}, 'conservation': {}, 'comparison': [], 'curves': {}}
     t0 = time.time()
     try:
