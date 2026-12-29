@@ -7000,7 +7000,7 @@
    "setup": "air as a perfect gas, gamma 1.4, no viscosity; Mach 2 and 3",
    "boundaries": "supersonic inflow (0.1 bar, 220 K) ahead and at the outer side, supersonic outflow behind, slip on the ball",
    "start": "the inflow everywhere",
-   "schemes": "transient to a steady state, central-upwind (Kurganov), van Leer",
+   "schemes": "transient to a steady state, central-upwind (Kurganov), Minmod",
    "end": "0.2 ms, that is 12 to 18 times the flight past one ball diameter; mean of the last four saved moments",
    "quantities": [],
    "dataFile": null,
@@ -7010,6 +7010,24 @@
    "kind": "3D",
    "quantitiesOf": {
     "m3": [
+     {
+      "name": "standoff_over_R",
+      "reference": 0.20496610628212866,
+      "unit": "-",
+      "tolerance": 0.08,
+      "measuredBy": "where the pressure on the axis is half way up the jump of a normal shock",
+      "errorAs": "relative"
+     },
+     {
+      "name": "nose_pressure",
+      "reference": 12.060964701266624,
+      "unit": "-",
+      "tolerance": 0.01,
+      "measuredBy": "highest pressure on the axis at the nose over the pressure ahead",
+      "errorAs": "relative"
+     }
+    ],
+    "m3fine": [
      {
       "name": "standoff_over_R",
       "reference": 0.20496610628212866,
