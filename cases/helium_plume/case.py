@@ -12,9 +12,17 @@ runs up with it, just like the flicker of a camp fire.'''
 VARIANTS = ['main', 'half']
 VARIANT_TEXT = {'main': 'the runs that are judged', 'half': 'a control: the right half only, with a mirror plane in the middle, so that both sides must roll up together'}
 MESH_TEXT = 'slice 0.4 m wide, 0.6 m high; slot 20 mm wide with rounded edges; cells 0.5 mm at the mouth, 1 mm in the plume, 2 mm around it, 8 mm far away'
-MOVIE = 'share of helium in the slice, the last 0.75 seconds, eight times slower than real.'
-NOTES = A.NOTE
-FIGURE = 'Speed upwards 20 mm above the middle of the slot.'
+NOTES = '''**This case misses, and the misses stay.** The law was measured on plumes that puff evenly: both sides roll up together. Ours does that only for the first second, at 8.7 puffs per second (18 % below the law). Then it leans against one lip of the slot and snakes from side to side.
+It no longer passes the point where the speed is taken, and what is left there is an uneven beat of 5.6 to 6 per second. This happens on both meshes.
+
+**The control** (half the slot with a mirror plane in the middle; planned after the first result, limit unchanged) cannot lean. It puffs cleanly at 8.65 (cut cells) and 8.70 (snapped) per second, but its beat dies away slowly: at 4 s the speed swings by only 1 % (cut cells) and 3 % (snapped). So in our slice the even puffing has a beat 18 % too slow, and does not keep itself going.
+
+What we did not find out: whether finer cells, a slice with depth, or the limited length of the real slot closes the gap of 18 %. Nor could we read the article of the measurements itself, so how well this slot (20 mm, 0.2 m/s) lies inside its range is not known.
+
+The "mass balance" of 1.4 in the table is a momentary value: the box breathes much more air in and out than the little helium that comes from the slot, which is what the difference is divided by.
+
+''' + A.NOTE
+FIGURE = 'Speed upwards 20 mm above the middle of the slot. Half: the control with a mirror plane.'
 W, V, G = 0.020, 0.20, 9.81
 RHO = 4.0026 / 28.96
 RI = (1 - RHO) * G * W / V ** 2
@@ -45,7 +53,6 @@ def spec(variant, kind):
                          s('boundaries.open.p0', 101325.0), s('boundaries.open.T0', 293.15), s('boundaries.open.mix', 'air 1'),
                          ('results/scene', {'name': 'puffs', 'scene': {'record': True, 'every': 'time', 'interval': 0.0125, 'layers': [{'kind': 'slice', 'field': 'HE', 'origin': [0, 0, 0.001], 'normal': [0, 0, 1], 'name': 'helium'}],
                                                                        'view': {'camera': {'preset': 'side', 'normal': [0, 0, 1]}, 'cmap': 'inferno', 'ranges': {'HE': {'mode': 'fixed', 'min': 0, 'max': 0.6}}}}})],
-            'movie': {'scene': 'puffs', 'fps': 10, 'width': 420, 'size': '600x700', 'flat': True, 'last': 60},
             'monitors': [{'kind': 'probe', 'name': 'above', 'point': [0.0003, W, 0.001], 'field': 'U'}],
             'view': {'field': 'HE', 'label': 'share of helium by mass', 'unit': '-', 'cmap': 'inferno', 'whole': [0 if variant == 'half' else -0.1, 0.1, -0.01, 0.4], 'detail': [0 if variant == 'half' else -0.02, 0.02, -0.01, 0.02]}}
 
@@ -68,5 +75,5 @@ def figure(ax, res):
     import report as RP
     for (v, k), q in res.items():
         RP.curve(ax, q, 'v', k, every=(0, 10 ** 6), marker=None, label=('cut cells' if k == 'cut' else 'snapped') + (', half' if v == 'half' else ''), alpha=1 if v == 'main' else 0.5)
-    ax.set_xlim(2.0, 3.5), ax.set_xlabel('time (s)'), ax.set_ylabel('speed upwards (m/s)')
+    ax.set_xlim(0, 4), ax.set_xlabel('time (s)'), ax.set_ylabel('speed upwards (m/s)')
     ax.legend(frameon=False)
