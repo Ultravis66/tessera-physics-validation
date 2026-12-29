@@ -16,7 +16,8 @@ other schemes for the surface at 0.25 mm: PLIC 58.4, MPLIC 58.5, less compressio
 The time step is not the reason: steps left to the Courant number, a fixed 0.02 ms and the GUI's own limit for surface tension (used here) all give 59 Pa. The place where the pressure is taken is not
 the reason either: the figure shows it even inside and outside the drop, and this is a full ball in 3D, so 2 sigma / R holds. The cause is not proved. What is left, and likely, is the way the solver gets the curvature from the phase fraction.
 For a small drop like this one, count on a pressure that is 10 to 15 % too low.
-The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.03 mm off in 74 cells of the cut mesh, less in the snapped one). Both runs were made again; no number moved.'''
+A smoother start does not help either: Tessera now gives the cells that the drop cuts at the start their true share of water, instead of all or nothing. The pressure went from 58.7 to 59.2 Pa (snapped) and from 59.2 to 59.1 Pa (cut cells). The runs shown have the new start.
+The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.03 mm off in 74 cells of the cut mesh, less in the snapped one). No number moved by that.'''
 FIGURE = 'Pressure against the distance from the middle of the drop.'
 R = 0.002
 

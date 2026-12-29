@@ -12,8 +12,8 @@ During every run the resident memory of all solver processes is recorded togethe
 | fluid | 32 | 14987 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
 | incompressibleFluid | 74 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
-| incompressibleMultiphaseVoF | 5 | 20002 | +0.009 | liquid_lens coarse cut | steady |
-| incompressibleVoF | 16 | 81005 | +0.078 | rising_bubble main snapped | steady |
+| incompressibleMultiphaseVoF | 6 | 19949 | +0.009 | liquid_lens coarse cut | steady |
+| incompressibleVoF | 16 | 81005 | +0.803 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 5 | 2473 | +0.041 | species_tube main cut | steady |
 | multiphaseEuler | 10 | 14408 | +0.067 | packed_bed_dp still cut | steady |
@@ -28,8 +28,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | XiFluid | closed_flame | snapped | 179 | - | 681.7 | - | too short |
 | XiFluid | closed_flame | cut | 174 | - | 688.5 | - | too short |
-| compressibleVoF | bubble_minnaert | snapped | 1498 | 633.2 | 631 | -0.099 | steady |
-| compressibleVoF | bubble_minnaert | cut | 1500 | 640.4 | 640.7 | -0.69 | steady |
+| compressibleVoF | bubble_minnaert | snapped | 1497 | 635.6 | 634.4 | -0.13 | steady |
+| compressibleVoF | bubble_minnaert | cut | 1500 | 652.2 | 643.5 | -0.15 | steady |
 | compressibleVoF | bubble_minnaert slice025 | snapped | 5987 | 165.4 | 165.7 | -0.018 | steady |
 | compressibleVoF | bubble_minnaert slice025 | cut | 5999 | 165.4 | 164.1 | 0.02 | steady |
 | compressibleVoF | bubble_minnaert slice05 | snapped | 2945 | 151.4 | 150.9 | -0.022 | steady |
@@ -163,24 +163,25 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleMultiphaseVoF | liquid_lens aligned | cut | 19919 | 312.1 | 312.5 | -0.003 | steady |
 | incompressibleMultiphaseVoF | liquid_lens coarse | snapped | 5323 | 304.5 | 304.5 | 0 | steady |
 | incompressibleMultiphaseVoF | liquid_lens coarse | cut | 7139 | 305 | 305.2 | 0.009 | steady |
-| incompressibleMultiphaseVoF | liquid_lens | snapped | 14887 | 312.6 | 310 | -0.019 | steady |
-| incompressibleMultiphaseVoF | liquid_lens | cut | 20002 | 311.8 | 310.1 | -0.007 | steady |
+| incompressibleMultiphaseVoF | liquid_lens | snapped | 14991 | 314.1 | 312.3 | -0.002 | steady |
+| incompressibleMultiphaseVoF | liquid_lens | cut | 19949 | 315.6 | 311.8 | -0.021 | steady |
+| incompressibleMultiphaseVoF | liquid_lens unshifted | cut | 14994 | 314.6 | 314.1 | -0.003 | steady |
 | incompressibleVoF | capillary_rise fine | snapped | 39989 | 158.7 | 156.3 | -0.003 | steady |
 | incompressibleVoF | capillary_rise fine | cut | 40060 | 159.7 | 163.3 | -0.006 | steady |
 | incompressibleVoF | capillary_rise | snapped | 29893 | 146 | 147.4 | 0.001 | steady |
 | incompressibleVoF | capillary_rise | cut | 81005 | 146 | 146.3 | 0.002 | steady |
-| incompressibleVoF | droplet_pressure | snapped | 315 | 708 | 711.4 | -1.9 | steady |
-| incompressibleVoF | droplet_pressure | cut | 532 | 745.5 | 746 | -0.76 | steady |
+| incompressibleVoF | droplet_pressure | snapped | 315 | 728.8 | 725.5 | 0.8 | steady |
+| incompressibleVoF | droplet_pressure | cut | 537 | 754.7 | 750.8 | -2.8 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | snapped | 13617 | 478.1 | 476.3 | -0.034 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | cut | 10028 | 481.5 | 481 | -0.005 | steady |
 | incompressibleVoF | nurick_orifice p5 | snapped | 14148 | 478.4 | 479.2 | 0.019 | steady |
 | incompressibleVoF | nurick_orifice p5 | cut | 10268 | 479.6 | 480.2 | 0.009 | steady |
-| incompressibleVoF | rising_bubble | snapped | 6469 | 673.7 | 669.9 | 0.078 | steady |
-| incompressibleVoF | rising_bubble | cut | 6484 | 685.8 | 676 | -0.42 | steady |
+| incompressibleVoF | rising_bubble | snapped | 6476 | 689.9 | 684.8 | -0.073 | steady |
+| incompressibleVoF | rising_bubble | cut | 6477 | 691.7 | 684 | -0.017 | steady |
 | incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
 | incompressibleVoF | sloshing_cylinder | cut | 1162 | 715.5 | 710.2 | -0.36 | steady |
-| incompressibleVoF | wave_channel | snapped | 1652 | 566.9 | 563.4 | -0.25 | steady |
-| incompressibleVoF | wave_channel | cut | 1478 | 563.1 | 559.8 | -0.44 | steady |
+| incompressibleVoF | wave_channel | snapped | 1649 | 574.1 | 570 | -0.35 | steady |
+| incompressibleVoF | wave_channel | cut | 1528 | 560.1 | 559.6 | -0.14 | steady |
 | isothermalFilm | falling_film coarse | snapped | 426 | - | 307.7 | - | too short |
 | isothermalFilm | falling_film coarse | cut | 2078 | 309.5 | 310.4 | 0.093 | steady |
 | isothermalFilm | falling_film | snapped | 889 | 325.4 | 325.9 | 0.064 | steady |

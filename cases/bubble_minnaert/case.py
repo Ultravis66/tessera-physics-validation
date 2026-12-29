@@ -12,7 +12,7 @@ VARIANT_TEXT = {'main': 'whole ball, 1 mm cells round the bubble', 'slice1': 'ro
 MESH_TEXT = 'ball of water of 100 mm diameter, cells 2 mm, 1 mm inside a radius of 14 mm'
 BOUNDARIES = 'outside: pressure held at 1 atm, water can go in and out'
 NUMERICS = 'transient, step 0.01 ms, flow "Free surface, compressible", no surface tension, no gravity'
-NOTES = '''Both meshes miss: the bubble rings 5.5 and 5.8 % too low, the tolerance is 4 %. The kind of mesh is not the reason, the solver's way with mixed cells is, for the larger part.
+NOTES = '''Both meshes miss: the bubble rings 5.5 % too low, the tolerance is 4 %. The kind of mesh is not the reason, the solver's way with mixed cells is, for the larger part.
 The reference takes the gas as adiabatic: pressed together, it warms up and gets stiffer. OpenFOAM holds one temperature per cell. In a cell that gas and water share, the water holds it at 293.15 K, so the gas there is softer (isothermal). The surface is smeared over two or three cells, and a quarter of the gas lies in such cells here.
 Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 | cells | share of the gas in mixed cells | error expected from that alone | error of the run |
@@ -22,7 +22,8 @@ Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 | 0.25 mm | 7 / 7 % | -1.4 / -1.4 % | -2.6 / -2.7 % |
 
 With 0.5 mm and finer the case would pass. About 1 % of the error stays in the finest slices; its reason is not known.
-The slices were run after the result of the whole ball was seen, to find the reason. The result that counts is the one of the whole ball.'''
+The slices were run after the result of the whole ball was seen, to find the reason. The result that counts is the one of the whole ball.
+The whole ball was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.'''
 FIGURE = 'Pressure in the middle of the bubble; black: a swing of 367.1 Hz from the same start without losses.'
 R, S, P0, F = 0.01, 0.05, 101325.0, 367.0778
 

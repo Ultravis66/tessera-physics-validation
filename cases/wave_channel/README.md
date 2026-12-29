@@ -9,19 +9,19 @@ Six gauges between 3 and 5 m measure both.
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| wavelength | 1.9362 | m | 1.947 | +0.53 % | 1.951 | +0.74 % | 2 % |
-| height_at_4m | 0.04 | m | 0.03913 | -2.17 % | 0.0385 | -3.74 % | 10 % |
+| wavelength | 1.9362 | m | 1.947 | +0.53 % | 1.949 | +0.64 % | 2 % |
+| height_at_4m | 0.04 | m | 0.03913 | -2.17 % | 0.03874 | -3.16 % | 10 % |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 37672 | 0.809 | 1652 | 0.0012 s | 3 cores, 132 s | steady (-0.25 MB per 100 steps) | 0.0046 (liquid) |
-| cut | pass | 33832 | 1.12 | 1483 | 0.0012 s | 3 cores, 125 s | steady (-0.44 MB per 100 steps) | 0.0047 (liquid) |
+| snapped | pass | 37672 | 0.809 | 1652 | 0.0012 s | 3 cores, 187 s | steady (-0.35 MB per 100 steps) | 0.0046 (liquid) |
+| cut | pass | 33832 | 1.12 | 1529 | 0.0012 s | 3 cores, 166 s | steady (-0.14 MB per 100 steps) | 0.0047 (liquid) |
 
 - snapped, height at the gauges from 3 to 4.8 m (mm): 39.0, 37.9, 38.3, 39.1, 37.8, 38.7
 
 - snapped, fitted over (s): 8.4 to 12.0
 
-- cut, height at the gauges from 3 to 4.8 m (mm): 38.4, 37.4, 37.7, 38.5, 37.3, 38.1
+- cut, height at the gauges from 3 to 4.8 m (mm): 38.6, 37.6, 37.8, 38.7, 37.5, 38.2
 
 - cut, fitted over (s): 8.4 to 12.0
 
@@ -32,10 +32,10 @@ Height of the surface over still water at the gauge 4 m from the inlet; black: l
 ## What to know
 
 The length comes from the phase between six gauges from 3 to 4.8 m, fitted over the last three periods (8.4 to 12 s), and the height from the gauge at 4 m over the same time.
-There are only 6.4 cells over the height of the wave; the GUI warns of it and asks for 10 or more. The wave is 2 to 4 % lower than it was sent in. From gauge to gauge the height goes up and down by 1 to 1.4 mm; a weak wave thrown back by the beach would do that, but it was not measured apart.
-The length is 0.5 to 0.7 % longer than linear theory. A wave of this height is a little longer than linear theory says, so not all of that is an error of the run; how much was not worked out.
-**The water stands higher than the still level in the figure.** Two things add up. Waves carry a little water with them, and this channel is closed at the far end: theory (g a^2 / 2c) gives a rise of 1.8 mm in 12 s, the runs give 1.9 (cut cells) and 1.8 mm (snapped).
-And on the cut mesh the water starts 2.1 mm too high: the start level is filled in whole cells, and there the level of 0.4 m runs through a row of cells. On the snapped mesh it lies on cell faces. Length and height of the wave are measured without the mean level, so they are not touched by it.
+There are only 6.4 cells over the height of the wave; the GUI warns of it and asks for 10 or more. The wave is 2 to 3 % lower than it was sent in. From gauge to gauge the height goes up and down by 1 to 1.4 mm; a weak wave thrown back by the beach would do that, but it was not measured apart.
+The length is 0.5 to 0.6 % longer than linear theory. A wave of this height is a little longer than linear theory says, so not all of that is an error of the run; how much was not worked out.
+**The water stands higher than the still level in the figure.** Waves carry a little water with them, and this channel is closed at the far end: theory (g a^2 / 2c) gives a rise of 1.8 mm in 12 s, the runs give 1.9 (cut cells) and 1.8 mm (snapped).
+**A fault of Tessera that this case brought up, mended since.** In the first run with cut cells the water started 2.1 mm too high: the start level was filled in whole cells, and there the level of 0.4 m runs through a row of cells. Now a cell that the level cuts takes its share of the water, and both meshes start at 0.4000 m. The runs shown are the repeated ones; the wave with cut cells changed a little (height -3.2 % instead of -3.7 %, length +0.6 % instead of +0.7 %).
 
 ## Pictures
 
@@ -76,4 +76,4 @@ own calculation, refs/references.py (linear dispersion)
 
 Why this tolerance: height decays numerically
 
-Run with Tessera ef4f8646, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run wave_channel`. Set-ups without the mesh: `setup/`.
+Run with Tessera 84262684, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run wave_channel`. Set-ups without the mesh: `setup/`.

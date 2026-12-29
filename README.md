@@ -18,7 +18,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | buoyancy | [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md), Ra1e4 | 8844 / 8720 | -2.02 % (keq(Ra 1e4)) | -1.24 % (keq(Ra 1e4)) | steady / steady | pass / pass |
 | buoyancy | [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md), Ra5e4 | 8844 / 8720 | -2.92 % (keq(Ra 5e4) inner) | -1.73 % (keq(Ra 5e4) inner) | steady / steady | pass, narrowly / pass |
 | gas-liquid Euler-Euler | [Even bubble flow in a column](cases/bubble_column_holdup/README.md) | 2496 / 4634 | +0.30 % (gas_holdup) | +1.88 % (gas_holdup) | steady / steady | pass / pass |
-| compressible two-phase | [Ringing gas bubble](cases/bubble_minnaert/README.md) | 69744 / 77598 | -5.80 % (f) | -5.48 % (f) | steady / steady | **miss** / **miss** |
+| compressible two-phase | [Ringing gas bubble](cases/bubble_minnaert/README.md) | 69744 / 77598 | -5.51 % (f) | -5.53 % (f) | steady / steady | **miss** / **miss** |
 | surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -9.09 % (mean_height) | steady / steady | **miss** / **miss** |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e4 | 6084 / 6492 | +0.29 % (Nu(1e4)) | +0.18 % (Nu(1e4)) | steady / steady | pass / pass |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e5 | 6084 / 6492 | +0.86 % (Nu(1e5)) | +0.50 % (Nu(1e5)) | steady / steady | pass / pass |
@@ -35,14 +35,14 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | laminar, steady | [Cylinder in a channel, Re 20](cases/cylinder_channel_re20/README.md) | 38422 / 37919 | -0.73 % (dp_front_rear) | -0.44 % (dp_front_rear) | steady / steady | pass / pass |
 | drift flux | [Settling suspension](cases/drift_settling/README.md) | 10184 / 13726 | -1.11 % (interface_speed) | +0.23 % (interface_speed) | steady / steady | pass / pass |
 | evaporating particles (spray physics) | [Water drop drying in warm air](cases/droplet_evaporation/README.md) | 304 / 604 | -0.28 % (T_drop) | -0.28 % (T_drop) | steady / steady | pass / pass |
-| surface tension | [Drop at rest: the pressure inside](cases/droplet_pressure/README.md) | 54872 / 68828 | -16.09 % (dp) | +0.61 m/s (spurious_speed) | steady / steady | **miss** / **miss** |
+| surface tension | [Drop at rest: the pressure inside](cases/droplet_pressure/README.md) | 54872 / 68828 | -15.39 % (dp) | +0.47 m/s (spurious_speed) | steady / steady | **miss** / **miss** |
 | molecular gas (DSMC) | [Ball in a very thin gas](cases/dsmc_sphere/README.md) | 6520 / 10046 | -1.48 % (Cd) | -1.65 % (Cd) | steady / steady | pass / pass |
 | liquid film | [Water film running down a rod](cases/falling_film/README.md) | 10656 / 9966 | +0.00 % (thickness) | broke off | steady / steady | pass / **failed** |
 | magnetohydrodynamics | [Liquid metal in a magnetic field](cases/hartmann/README.md) | 5544 / 5829 | -0.91 % (u_centre/u_mean) | -0.92 % (u_centre/u_mean) | too short / too short | pass / pass |
 | electric conduction with heating | [Wire warmed by a current](cases/joule_wire/README.md) | 12864 / 17076 | -0.88 % (dT_axis) | -0.14 % (current) | too short / too short | pass / pass |
 | elastic stress, thermal stress | [Thick pipe under pressure; the same with a hot inside](cases/lame_cylinder/README.md), pressure | 878 / 947 | -0.02 % (u_r_inner) | -3.29 % (sigma_theta_inner) | steady / steady | pass / **miss** |
 | elastic stress, thermal stress | [Thick pipe under pressure; the same with a hot inside](cases/lame_cylinder/README.md), thermal | 878 / 947 | +0.67 % (sigma_theta_inner_thermal) | +4.04 % (sigma_theta_inner_thermal) | steady / steady | pass / pass |
-| three fluids | [Drop of one liquid between two others](cases/liquid_lens/README.md) | 6664 / 7095 | -5.51 % (lens_length) | -15.63 % (lens_length) | steady / steady | **miss** / **miss** |
+| three fluids | [Drop of one liquid between two others](cases/liquid_lens/README.md) | 6664 / 7095 | -5.47 % (lens_length) | -15.52 % (lens_length) | steady / steady | **miss** / **miss** |
 | supersonic free jet with shocks | [Shock diamonds: the Mach disk of a jet](cases/mach_disk_jet/README.md), npr10 | 27196 / 27597 | +2.07 % (x_disk_over_D) | +2.33 % (x_disk_over_D) | steady / steady | pass / pass |
 | supersonic free jet with shocks | [Shock diamonds: the Mach disk of a jet](cases/mach_disk_jet/README.md), npr6 | 27196 / 27597 | -3.49 % (x_disk_over_D) | -2.83 % (x_disk_over_D) | steady / steady | pass / pass |
 | cavitation | [Cavitating orifice](cases/nurick_orifice/README.md), p2.5 | 7381 / 8214 | +0.39 % (Cd(2.5 bar)) | +1.79 % (Cd(2.5 bar)) | steady / steady | pass / pass |
@@ -66,7 +66,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | radiation (discrete ordinates; view factors) | [Radiation between two round walls](cases/radiation_cylinders/README.md), cylinders | 1820 / 1877 | -0.25 % (q_rad_cylinders) | -0.37 % (q_rad_cylinders) | too short / too short | pass / pass |
 | radiation (discrete ordinates; view factors) | [Radiation between two round walls](cases/radiation_cylinders/README.md), spheres | 7704 / 10076 | -0.65 % (q_rad_spheres) | -0.88 % (q_rad_spheres) | too short / too short | pass / pass |
 | chemistry | [Self-ignition in a closed ball](cases/reactor_0d/README.md) | 32 / 59 | +0.33 % (ignition_delay) | +0.33 % (ignition_delay) | too short / steady | pass / pass |
-| two fluids: surface tension and buoyancy | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | 50244 / 51678 | -1.68 % (y_c(3 s)) | -1.74 % (y_c(3 s)) | steady / steady | **miss** / **miss** |
+| two fluids: surface tension and buoyancy | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | 50244 / 51678 | -1.66 % (y_c(3 s)) | -1.74 % (y_c(3 s)) | steady / steady | **miss** / **miss** |
 | Lagrangian particles | [Small glass ball sinking in water](cases/settling_particle/README.md) | 1248 / 2292 | -1.16 % (u_terminal_SN) | -1.16 % (u_terminal_SN) | steady / steady | pass / pass |
 | two fluids with a free surface: gravity waves | [Sloshing in a round tank](cases/sloshing_cylinder/README.md) | 44384 / 53178 | -0.08 % (period) | +1.9e-06  (volume_change) | steady / steady | pass / pass |
 | compressible, unsteady: shock, contact, expansion | [Shock tube in a round pipe](cases/sod_tube/README.md) | 53064 / 67406 | +0.0038 kg/m3 (rho_L1_error) | +0.0041 kg/m3 (rho_L1_error) | steady / steady | pass / pass |
@@ -82,7 +82,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | LES (WALE, Smagorinsky, k equation; no model as a control) | [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE | 262144 / 274480 | -5.08 % (t_peak) | -5.08 % (t_peak) | steady / steady | pass / pass |
 | viscous heating | [Oil film warmed by its own shear](cases/viscous_heating/README.md) | 13440 / 13760 | -24.79 % (dT_max) | -7.59 % (dT_max) | steady / steady | **miss** / **miss** |
 | wall boiling | [Boiling refrigerant in a heated pipe](cases/wall_boiling/README.md) | 8744 / 14530 | +0.1  (void_profile_rms) | broke off | steady / steady | **miss** / **failed** |
-| water waves | [Regular wave in a channel](cases/wave_channel/README.md) | 37672 / 33832 | +0.53 % (wavelength) | -3.74 % (height_at_4m) | steady / steady | pass / pass |
+| water waves | [Regular wave in a channel](cases/wave_channel/README.md) | 37672 / 33832 | +0.53 % (wavelength) | +0.64 % (wavelength) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), central | 20653 / 21224 | -0.19 % (M2) | -0.46 % (M2) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), ausm | 20653 / 21224 | -0.22 % (M2) | -0.51 % (M2) | steady / steady | pass / pass |
 | laminar, unsteady, time-varying boundary | [Pulsating pipe flow](cases/womersley_pipe/README.md) | 17472 / 20193 | -1.92 % (u_centre_amplitude) | -4.60 % (u_centre_amplitude) | steady / steady | pass, narrowly / **miss** |

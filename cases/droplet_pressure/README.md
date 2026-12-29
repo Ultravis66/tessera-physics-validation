@@ -9,17 +9,17 @@ phase fraction, so the solver also makes small false currents; their speed is re
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| dp | 70 | Pa | 58.74 | -16.09 % **miss** | 59.2 | -15.43 % **miss** | 5 % |
-| spurious_speed | 0 | m/s | 0.2466 | +0.25 m/s **miss** | 0.6063 | +0.61 m/s **miss** | 0.1 m/s |
+| dp | 70 | Pa | 59.23 | -15.39 % **miss** | 59.07 | -15.61 % **miss** | 5 % |
+| spurious_speed | 0 | m/s | 0.2442 | +0.24 m/s **miss** | 0.4722 | +0.47 m/s **miss** | 0.1 m/s |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 54872 | 0.128 | 317 | 1.2e-06 s | 4 cores, 52 s | steady (-1.9 MB per 100 steps) | 1.5e-07 (liquid) |
-| cut | **miss** | 68828 | 2.25 | 542 | 1.2e-06 s | 4 cores, 108 s | steady (-0.76 MB per 100 steps) | 5.4e-08 (liquid) |
+| snapped | **miss** | 54872 | 0.128 | 317 | 1.2e-06 s | 4 cores, 76 s | steady (+0.8 MB per 100 steps) | 3e-09 (liquid) |
+| cut | **miss** | 68828 | 2.25 | 542 | 1.2e-06 s | 4 cores, 137 s | steady (-2.8 MB per 100 steps) | 9e-09 (liquid) |
 
-- snapped, pressure jump at the saved times (Pa): [58.76, 58.82, 58.64]
+- snapped, pressure jump at the saved times (Pa): [59.6, 58.96, 59.12]
 
-- cut, pressure jump at the saved times (Pa): [59.31, 59.13, 59.15]
+- cut, pressure jump at the saved times (Pa): [59.26, 58.81, 59.15]
 
 ![results against the reference](figure.png)
 
@@ -34,7 +34,8 @@ other schemes for the surface at 0.25 mm: PLIC 58.4, MPLIC 58.5, less compressio
 The time step is not the reason: steps left to the Courant number, a fixed 0.02 ms and the GUI's own limit for surface tension (used here) all give 59 Pa. The place where the pressure is taken is not
 the reason either: the figure shows it even inside and outside the drop, and this is a full ball in 3D, so 2 sigma / R holds. The cause is not proved. What is left, and likely, is the way the solver gets the curvature from the phase fraction.
 For a small drop like this one, count on a pressure that is 10 to 15 % too low.
-The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.03 mm off in 74 cells of the cut mesh, less in the snapped one). Both runs were made again; no number moved.
+A smoother start does not help either: Tessera now gives the cells that the drop cuts at the start their true share of water, instead of all or nothing. The pressure went from 58.7 to 59.2 Pa (snapped) and from 59.2 to 59.1 Pa (cut cells). The runs shown have the new start.
+The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.03 mm off in 74 cells of the cut mesh, less in the snapped one). No number moved by that.
 
 ## Pictures
 
@@ -75,4 +76,4 @@ own calculation, refs/references.py (Young-Laplace)
 
 Why this tolerance: interFoam-type curvature is known to give the jump some percent low; spurious currents are expected
 
-Run with Tessera ef4f8646, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run droplet_pressure`. Set-ups without the mesh: `setup/`.
+Run with Tessera 84262684, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run droplet_pressure`. Set-ups without the mesh: `setup/`.

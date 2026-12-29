@@ -20,7 +20,8 @@ Earlier steps: with the time step left to the Courant number (steps of 5 ms) the
 the step by itself. With 12.5 mm cells the speed was within 3 % (-2.1 % cut, -1.9 % snapped) and the place was not (-1.3 and -1.4 %).
 The evaluation of the shape was changed after the first results: the 0.5 line was drawn through triangles, which makes it zigzag. On a perfect circle that gave 0.977 instead of 1; drawn through squares it
 gives 0.998. This moved the shape from -2.2 to -0.4 % (cut) and from -2.1 to -0.5 % (snapped), from a miss to a pass.
-The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.5 mm off in 3 cells of the cut mesh, less in the snapped one). Both runs were made again; no number moved.'''
+The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.5 mm off in 3 cells of the cut mesh, less in the snapped one). No number moved by that.
+Both runs were made again with a newer Tessera that gives the cells the bubble cuts at the start their true share, instead of all or nothing: speed and place moved by less than 0.1 %.'''
 FIGURE = 'Rise speed of the bubble over time; black: the largest speed of the reference and its time.'
 
 

@@ -9,14 +9,14 @@ agree on speed, place and shape to better than 0.5 %.
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| v_max | 0.2417 | m/s | 0.2332 | -3.53 % **miss** | 0.2328 | -3.67 % **miss** | 3 % |
-| y_c(3 s) | 1.0813 | m | 1.063 | -1.68 % **miss** | 1.062 | -1.74 % **miss** | 1 % |
-| circularity_min | 0.9013 | - | 0.8965 | -0.53 % | 0.8973 | -0.44 % | 2 % |
+| v_max | 0.2417 | m/s | 0.2333 | -3.49 % **miss** | 0.2329 | -3.63 % **miss** | 3 % |
+| y_c(3 s) | 1.0813 | m | 1.063 | -1.66 % **miss** | 1.062 | -1.74 % **miss** | 1 % |
+| circularity_min | 0.9013 | - | 0.8965 | -0.53 % | 0.8972 | -0.45 % | 2 % |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 50244 | 0.0351 | 6484 | 0.00012 s | 4 cores, 742 s | steady (+0.078 MB per 100 steps) | 2.8e-07 (liquid) |
-| cut | **miss** | 51678 | 2.25 | 6484 | 0.00012 s | 4 cores, 723 s | steady (-0.42 MB per 100 steps) | 7.1e-07 (liquid) |
+| snapped | **miss** | 50244 | 0.0351 | 6484 | 0.00012 s | 4 cores, 742 s | steady (-0.073 MB per 100 steps) | 2.8e-07 (liquid) |
+| cut | **miss** | 51678 | 2.25 | 6484 | 0.00012 s | 4 cores, 730 s | steady (-0.017 MB per 100 steps) | 7e-07 (liquid) |
 
 - snapped, time of the largest speed (s), reference 0.92: 0.95
 
@@ -38,7 +38,8 @@ Earlier steps: with the time step left to the Courant number (steps of 5 ms) the
 the step by itself. With 12.5 mm cells the speed was within 3 % (-2.1 % cut, -1.9 % snapped) and the place was not (-1.3 and -1.4 %).
 The evaluation of the shape was changed after the first results: the 0.5 line was drawn through triangles, which makes it zigzag. On a perfect circle that gave 0.977 instead of 1; drawn through squares it
 gives 0.998. This moved the shape from -2.2 to -0.4 % (cut) and from -2.1 to -0.5 % (snapped), from a miss to a pass.
-The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.5 mm off in 3 cells of the cut mesh, less in the snapped one). Both runs were made again; no number moved.
+The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.5 mm off in 3 cells of the cut mesh, less in the snapped one). No number moved by that.
+Both runs were made again with a newer Tessera that gives the cells the bubble cuts at the start their true share, instead of all or nothing: speed and place moved by less than 0.1 %.
 
 ## Pictures
 
@@ -81,4 +82,4 @@ Why this tolerance: the three codes agree to 0.2 to 0.5 %; algebraic VOF smears 
 
 Data: [hysing_case1.csv](../../references/data/hysing_case1.csv)
 
-Run with Tessera ef4f8646, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run rising_bubble`. Set-ups without the mesh: `setup/`.
+Run with Tessera 84262684, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run rising_bubble`. Set-ups without the mesh: `setup/`.
