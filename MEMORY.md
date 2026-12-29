@@ -12,11 +12,11 @@ During every run the resident memory of all solver processes is recorded togethe
 | fluid | 28 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
 | incompressibleFluid | 57 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
-| incompressibleMultiphaseVoF | 3 | 20002 | -0.003 | liquid_lens aligned cut | steady |
-| incompressibleVoF | 14 | 81005 | +0.851 | droplet_pressure main snapped | steady |
+| incompressibleMultiphaseVoF | 4 | 20002 | +0 | liquid_lens coarse snapped | steady |
+| incompressibleVoF | 16 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 5 | 2473 | +0.041 | species_tube main cut | steady |
-| multiphaseEuler | 7 | 14408 | +0.002 | wall_boiling main cut | steady |
+| multiphaseEuler | 10 | 14408 | +0.067 | packed_bed_dp still cut | steady |
 | shockFluid | 6 | 5398 | +0.237 | sod_tube main snapped | steady |
 | solidDisplacement | 5 | 13060 | +0 | lame_cylinder pressure snapped | steady |
 
@@ -140,6 +140,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | womersley_pipe | snapped | 1197 | 328.6 | 328.8 | -0.017 | steady |
 | incompressibleFluid | womersley_pipe | cut | 1196 | 333.4 | 332.5 | -0.093 | steady |
 | incompressibleMultiphaseVoF | liquid_lens aligned | cut | 19919 | 312.1 | 312.5 | -0.003 | steady |
+| incompressibleMultiphaseVoF | liquid_lens coarse | snapped | 5323 | 304.5 | 304.5 | 0 | steady |
 | incompressibleMultiphaseVoF | liquid_lens | snapped | 14887 | 312.6 | 310 | -0.019 | steady |
 | incompressibleMultiphaseVoF | liquid_lens | cut | 20002 | 311.8 | 310.1 | -0.007 | steady |
 | incompressibleVoF | capillary_rise fine | snapped | 39989 | 158.7 | 156.3 | -0.003 | steady |
@@ -150,6 +151,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleVoF | droplet_pressure | cut | 537 | 751.6 | 751 | -3.4 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | snapped | 13617 | 478.1 | 476.3 | -0.034 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | cut | 10028 | 481.5 | 481 | -0.005 | steady |
+| incompressibleVoF | nurick_orifice p5 | snapped | 14148 | 478.4 | 479.2 | 0.019 | steady |
+| incompressibleVoF | nurick_orifice p5 | cut | 10268 | 479.6 | 480.2 | 0.009 | steady |
 | incompressibleVoF | rising_bubble | snapped | 6480 | 695.4 | 689.9 | -0.074 | steady |
 | incompressibleVoF | rising_bubble | cut | 6474 | 692 | 684.5 | -0.071 | steady |
 | incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
@@ -173,6 +176,9 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | multiphaseEuler | coalescence | snapped | 396 | 160.8 | 160.8 | -0 | steady |
 | multiphaseEuler | coalescence | cut | 399 | 161.2 | 161.2 | -0 | steady |
 | multiphaseEuler | packed_bed_dp | snapped | 407 | 695.7 | 695.7 | -0.087 | steady |
+| multiphaseEuler | packed_bed_dp | cut | 3879 | 693.8 | 692.7 | -0.076 | steady |
+| multiphaseEuler | packed_bed_dp still | snapped | 377 | 693.9 | 693.9 | 0 | steady |
+| multiphaseEuler | packed_bed_dp still | cut | 1100 | 698.4 | 697.4 | 0.067 | steady |
 | multiphaseEuler | wall_boiling | snapped | 14408 | 750.2 | 755.8 | -0.011 | steady |
 | multiphaseEuler | wall_boiling | cut | 6306 | 786.8 | 787.1 | 0.002 | steady |
 | shockFluid | prandtl_meyer | snapped | 5398 | 332.9 | 333.2 | -0.03 | steady |
