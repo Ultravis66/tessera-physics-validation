@@ -1,4 +1,7 @@
 """Shock wave through air onto a helium cylinder."""
+import os
+from pathlib import Path
+
 import numpy as np
 
 import more_shapes as M
@@ -10,7 +13,8 @@ of air shoots through it. The speeds of six features were measured from photogra
 VARIANTS = ['main']
 MESH_TEXT = 'half of a tube 89 mm high, 200 mm long; cells 0.25 mm around the bubble and its path, 1 mm at the far ends'
 NOTES = '''The bubble holds helium with 28 % of air by mass (from leaks through its skin in the experiment), as in the calculation of Quirk and Karni. No viscosity to speak of, no surface tension, no skin.
-The domain is a plain box, so cut cells and snapped cells give nearly the same mesh.'''
+The domain is a plain box, so cut cells and snapped cells give nearly the same mesh.
+A first run was thrown away: the gas ahead of the shock had started at the speed of the inlet (114.5 m/s) instead of at rest, because the start speed was left at its default. It gave no result.'''
 FIGURE = 'Way of the shock and of the bubble along the axis over time. Black: measured speeds.'
 G, R, T1, P1, MS = 1.4, 287.05, 293.15, 1.0e5, 1.22
 P2 = P1 * (1 + 2 * G / (G + 1) * (MS ** 2 - 1))
@@ -22,6 +26,8 @@ LAW = {'x0': -0.025}
 
 
 def spec(variant, kind):
+    if not (Path(os.environ['TESSERA']) / 'tools/solver/fillshare.py').exists():                # both meshes with the same version
+        raise RuntimeError('this case needs Tessera 972f0f11 or later (cells cut by the edge of the bubble are filled by their share)')
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                    # noqa: E731
     rows = [dict(kind='start', x=-0.09, y=0, patch='axis'), line(0.11, 0, 'axis'), line(0.11, 0.0445, 'outlet'), line(-0.09, 0.0445, 'top'), line(-0.09, 0, 'inlet')]
     gas = lambda i, W, cp: [('px.compressible_vof.f%d.%s' % (i, k), v) for k, v in (('law', 'gas'), ('W', W), ('Cp', cp), ('mu', 1.8e-5), ('Pr', 0.7))]            # noqa: E731
