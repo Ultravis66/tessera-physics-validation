@@ -8,7 +8,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | --- | --- | --- | --- | --- | --- |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | fluid | 4 | 1823 | +0.595 | pipe_heat_wall_T main cut | steady |
-| incompressibleFluid | 28 | 13989 | +0.792 | pipe_turbulent_models RNGkEpsilon cut | steady |
+| incompressibleFluid | 28 | 13989 | +0.845 | pipe_turbulent_models kEpsilon snapped | steady |
 | incompressibleVoF | 8 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | shockFluid | 4 | 5398 | +0.023 | wedge_mach5 central cut | steady |
 
@@ -38,18 +38,18 @@ During every run the resident memory of all solver processes is recorded togethe
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | cut | 1026 | 646.7 | 653.2 | 0.79 | steady |
 | incompressibleFluid | pipe_turbulent_models SpalartAllmaras | snapped | 903 | 646.6 | 625.6 | -1.7 | steady |
 | incompressibleFluid | pipe_turbulent_models SpalartAllmaras | cut | 937 | 645.7 | 645.4 | -0.3 | steady |
-| incompressibleFluid | pipe_turbulent_models kEpsilon | snapped | 1012 | 643 | 639.8 | 0.3 | steady |
-| incompressibleFluid | pipe_turbulent_models kEpsilon | cut | 965 | 648.8 | 653.2 | 0.75 | steady |
-| incompressibleFluid | pipe_turbulent_models kOmegaSST | snapped | 909 | 637.8 | 638.4 | -0.099 | steady |
-| incompressibleFluid | pipe_turbulent_models kOmegaSST | cut | 872 | 644.6 | 642.9 | -0.25 | steady |
+| incompressibleFluid | pipe_turbulent_models kEpsilon | snapped | 993 | 642.1 | 642 | 0.84 | steady |
+| incompressibleFluid | pipe_turbulent_models kEpsilon | cut | 1066 | 650.1 | 152.1 | -21 | steady |
+| incompressibleFluid | pipe_turbulent_models kOmegaSST | snapped | 927 | 643.4 | 638.6 | 0.52 | steady |
+| incompressibleFluid | pipe_turbulent_models kOmegaSST | cut | 962 | 656.2 | 662.6 | 0.32 | steady |
 | incompressibleFluid | pipe_turbulent_models realizableKE | snapped | 1147 | 640.5 | 637.4 | -1.1 | steady |
 | incompressibleFluid | pipe_turbulent_models realizableKE | cut | 1124 | 651.6 | 644.8 | 0.55 | steady |
 | incompressibleFluid | spring_cylinder | snapped | 1599 | 627 | 624 | -0.093 | steady |
 | incompressibleFluid | spring_cylinder | cut | 1594 | 630 | 625.8 | -0.2 | steady |
-| incompressibleFluid | t3a_plate kOmegaSSTLM | snapped | 2992 | 331.8 | 326 | -0.23 | steady |
-| incompressibleFluid | t3a_plate kOmegaSSTLM | cut | 2998 | 325.1 | 326 | -0.029 | steady |
-| incompressibleFluid | t3a_plate kkLOmega | snapped | 2991 | 333.8 | 331.2 | 0.033 | steady |
-| incompressibleFluid | t3a_plate kkLOmega | cut | 2966 | 332.9 | 327.9 | -0.16 | steady |
+| incompressibleFluid | t3a_plate kOmegaSSTLM | snapped | 2943 | 642.3 | 638.5 | -0.07 | steady |
+| incompressibleFluid | t3a_plate kOmegaSSTLM | cut | 2944 | 637.4 | 635.5 | -0.078 | steady |
+| incompressibleFluid | t3a_plate kkLOmega | snapped | 2983 | 639.9 | 638.7 | -0.008 | steady |
+| incompressibleFluid | t3a_plate kkLOmega | cut | 2990 | 638.6 | 635.3 | -0.019 | steady |
 | incompressibleVoF | capillary_rise | snapped | 29893 | 146 | 147.4 | 0.001 | steady |
 | incompressibleVoF | capillary_rise | cut | 81005 | 146 | 146.3 | 0.002 | steady |
 | incompressibleVoF | droplet_pressure | snapped | 316 | 727 | 729.6 | 0.85 | steady |

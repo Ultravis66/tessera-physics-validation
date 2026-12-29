@@ -58,7 +58,7 @@ Needs OpenFOAM Foundation 14, Python 3 with numpy, scipy, matplotlib and vtk.
 
 Everything else in these cases was done with requests of the GUI. These steps have no field or button yet:
 
-- one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI (oscillating_cylinder, t3a_plate)
+- one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI (oscillating_cylinder)
 - one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI (pipe_turbulent_models)
 
 ## Planned, not run yet
