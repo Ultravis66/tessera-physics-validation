@@ -13,7 +13,9 @@ MESH_TEXT = 'quarter of the ball, water 1.5 x 1.5 m and 0.9 m deep, 0.6 m of air
 MOVIE = 'water and air in a cut through the ball, two seconds, about half as fast as real.'
 NOTES = '''**A first pair of runs was thrown away.** The start fills whole cells with water, and far from the ball a row of 40 mm cells lay across the water line: the water there began 10 mm too high (snapped) or up to 25 mm too low (cut cells). The wave
 from this trough reached the ball after 0.2 s and pushed it to and fro around a place 18 mm too low. Now a plane of the grid lies at the water line everywhere.
-The runs cover 1.5 s, two periods, and not the 2 s first planned, because 2 s would have taken more than 90 minutes on this mesh.'''
+The runs cover 1.5 s, two periods, and not the 2 s first planned, because 2 s would have taken more than 90 minutes on this mesh.
+On the snapped mesh a wind of up to 4 m/s builds up in the air just above the water, which is an artefact of the calculation (the ball never moves faster than 0.3 m/s). With the limit first set for the time step (Courant number 0.5) the step had shrunk to a fifth
+at 0.5 s, so that run was stopped and started again with a limit of 2. The limit for the water line itself is separate (1) and was not changed. The run with cut cells was started with the limit of 0.5, but never came above 0.35. Up to 0.5 s the ball's height on the two meshes differed by less than 0.5 mm.'''
 FIGURE = 'Height of the ball over its rest place. Black: linear theory of the paper (period 0.76 s, decay rate 0.695 1/s).'
 R, MASS, DROP, LOW = 0.15, 7.056, 0.03, 0.0348
 
@@ -29,7 +31,7 @@ def spec(variant, kind):
             'cores': 14, 'threads': 14, 'limitMinutes': 90,
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.07, [0, 0, -9.82]) + [('boundaries.air.role', 'atmosphere'), ('initial.fill', 'level'), ('initial.fillLevel', 0.0),
                      ('px.bodies.on', True), ('numerics.outerCorrectors', 3),
-                     ('run.endTime', 1.5), ('run.deltaT', 0.001), ('run.maxCo', 0.5), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.002), ('run.writeInterval', 0.5)],
+                     ('run.endTime', 1.5), ('run.deltaT', 0.001), ('run.maxCo', 2), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.002), ('run.writeInterval', 0.5)],
             'requests': [('solve/rows', {'module': 'bodies', 'list': 'bodies', 'action': 'add', 'kind': 'slide'}),
                          ('NEWEST', 'bodies', 'bodies', {'name': 'ball', 'patches': ['ball'], 'axis': [0, 0, 1], 'mass': MASS / 4, 'centre': [0, 0, DROP - LOW], 'inertia': [0.02, 0.02, 0.02], 'inner': 0.02, 'outer': 0.4}),
                          ('results/scene', {'name': 'bobbing', 'scene': {'record': True, 'every': 'time', 'interval': 0.04, 'layers': [cut], 'view': {'camera': {'preset': 'side', 'normal': [0, 1, 0]}, 'cmap': 'Blues',
