@@ -9,7 +9,12 @@ of it gives the flow rate. Thousands of canals are measured this way, with a for
 VARIANTS = ['q1', 'q2']
 VARIANT_TEXT = {'q1': 'flow rate 1.0 m3/s', 'q2': 'flow rate 2.0 m3/s'}
 MESH_TEXT = 'half of the flume (symmetry in the middle), 15.9 m long, throat 2.4 m wide; cells 100 mm in the water, 50 mm in the narrow part, 25 mm at the water line of the inlet, 200 mm in the air'
-NOTES = '''The mesh is coarse: only 7 to 10 cells over the depth of water in the narrow part. With cells half this size one run would have taken more than 6 hours; it was stopped after 9 minutes, before it gave a result.'''
+NOTES = '''The mesh is coarse: only 7 to 10 cells over the depth of water in the narrow part. With cells half this size one run would have taken more than 6 hours; it was stopped after 9 minutes, before it gave a result.
+
+**The first pair at 1.0 m3/s let in too little water.** The formula gave 0.907 (cut cells) and 0.878 (snapped) of the flow set, but only 98 and 93 % of that water had come in. At this kind of inlet OpenFOAM spreads the flow over the faces by their share of water;
+where the water line runs through coarse cells, part of the flow is air. The cells at the water line of the inlet are now 25 mm instead of 100 mm, and 98 to 100 % comes in. The limit and the way the number is taken are as before. The table shows the second pair.
+
+**The misses at 1.0 m3/s stay.** The water stands 12 to 18 mm too low at the gauge, a fraction of one cell (100 mm there, 50 mm in the narrow part). At 2.0 m3/s, where the water is half as deep again, both meshes pass. All four runs stand too low, never too high; a finer mesh, which would show whether that goes away, was not run.'''
 FIGURE = 'Water surface along the middle of the flume, with the floor. Black diamonds: level that belongs to the flow rate by the formula of the standard.'
 Q, CREST, GAUGE = {'q1': 1.0, 'q2': 2.0}, 0.072, 6.44
 YS = (0.1, 0.5, 0.9, 1.3)
