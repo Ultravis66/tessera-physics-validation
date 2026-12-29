@@ -6957,6 +6957,7 @@
   },
   {
    "id": "rushton_tank",
+   "notRun": "left out for time. The mesh with cut cells was made and passes its check. The measured power number could not be read at its source.",
    "title": "Stirred tank (Rushton turbine)",
    "physics": "turbulent flow in a stirred vessel",
    "module": "incompressibleFluid",
