@@ -6806,6 +6806,15 @@
       "measuredBy": "height where the mixture fraction on the axis falls to 0.055 (just enough air to burn all), over tube width and Reynolds number",
       "errorAs": "relative"
      }
+    ], "gravityfine": [
+     {
+      "name": "length_over_dRe",
+      "reference": 0.129,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "height where the mixture fraction on the axis falls to 0.055 (just enough air to burn all), over tube width and Reynolds number",
+      "errorAs": "relative"
+     }
     ]
    },
    "setup": "methane from a tube 2 mm wide into air at 298 K and 1 atm; Reynolds number of the cold gas 50 (0.425 m/s); laminar; one-step reaction with its finite rate; no radiation, species spread as fast as heat (Lewis number 1)",
