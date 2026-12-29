@@ -115,7 +115,7 @@
    "value": 0.39,
    "reference": 0.4,
    "unit": "m",
-   "tolerance": 0.3,
+   "tolerance": 0.25,
    "errorAs": "relative",
    "error": -0.025000000000000022,
    "pass": true

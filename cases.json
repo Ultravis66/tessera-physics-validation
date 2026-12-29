@@ -2025,7 +2025,7 @@
      "name": "x_onset",
      "reference": 0.4,
      "unit": "m",
-     "tolerance": 0.3,
+     "tolerance": 0.25,
      "measuredBy": "smallest Cf along the plate",
      "errorAs": "relative"
     },
@@ -2040,7 +2040,7 @@
    ],
    "dataFile": "t3a_expt.csv",
    "source": "ERCOFTAC test case T3A (experiment of Rolls-Royce, J. Coupland); numbers as shipped with OpenFOAM 14 in tutorials/incompressibleFluid/T3A/validation/exptData; A. M. Savill 1993, 1996",
-   "toleranceReason": "measured at Tu 3 %; the onset hangs on how the turbulence decays; models scatter 25 %",
+   "toleranceReason": "onset: the lowest friction was measured at 395 mm, with the next positions at 295 and 495 mm, so the measurement places it only within 0.1 m, which is 25 %. (Before the runs 30 % had been set, for the scatter between models, without a source for that number; it was replaced on 29 December after the runs, which turned one pass into a miss.) Friction at 1.095 m: 10 %, set before the runs",
    "expected": "",
    "minutesPerRun": 40,
    "savedTimes": 1,
@@ -6937,7 +6937,7 @@
    },
    "kind": "3D",
    "setup": "water, 188.4 rpm, Reynolds number N D2 / nu 28,900, k-omega SST",
-   "boundaries": "turbine and disc turn with a rotating frame in a drum of 144 mm width and 44 mm height; shaft turns; baffles and tank at rest; flat surface without friction",
+   "boundaries": "turbine and disc turn with a rotating frame in a drum of 144 mm width and 44 mm height; baffles and tank at rest; flat surface without friction",
    "start": "at rest",
    "schemes": "steady (SIMPLE)",
    "end": "2500 iterations, mean over the last 500",
@@ -6947,7 +6947,7 @@
      "reference": 4.99,
      "unit": "-",
      "tolerance": 0.12,
-     "measuredBy": "torque on turbine, disc and shaft times angular speed, over rho N3 D5",
+     "measuredBy": "torque on turbine and disc times angular speed, over rho N3 D5",
      "errorAs": "relative"
     }
    ],

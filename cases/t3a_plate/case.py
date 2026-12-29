@@ -13,7 +13,7 @@ BOUNDARIES = 'inlet: 5.4 m/s, intensity 3.3 %, eddy viscosity ratio 12; plate: w
 FIGURE = 'Friction coefficient along the plate: measured (black dots) and computed.'
 NOTES = '''The transition models are sensitive to the mesh at the front edge of the plate. A first mesh had 2.5 mm cells there. With it k-kL-omega on cut cells turned turbulent at 0.25 m
 (-37.5 %, a miss) and the other three runs passed (k-kL-omega snapped 0.35 m; SST with transition 0.38 m cut, 0.48 m snapped). The runs here have 0.6 mm cells round the edge, for both mesh kinds.
-k-kL-omega on cut cells now gives 0.28 m, which is -30.0 %: a pass exactly on the limit, not a comfortable one. The onset is the place of the lowest friction, read in steps of 0.01 m (2.5 %).
+k-kL-omega on cut cells now gives 0.28 m, 30 % too early and before the 295 mm where the measured friction was still falling: a miss. Snapped it gives 0.36 m. The onset is the place of the lowest friction, read in steps of 0.01 m (2.5 %).
 k-kL-omega also overshoots the largest measured friction after the transition by 16 to 18 %.'''
 U, RHO, MU = 5.4, 1.2, 1.8e-5
 

@@ -11,7 +11,7 @@ Air with 3 % turbulence flows along a plate at 5.4 m/s. The boundary layer start
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| x_onset | 0.4 | m | 0.46 | +15.00 % | 0.39 | -2.50 % | 30 % |
+| x_onset | 0.4 | m | 0.46 | +15.00 % | 0.39 | -2.50 % | 25 % |
 | Cf(1.095 m) | 0.004553 | - | 0.004546 | -0.14 % | 0.004368 | -4.07 % | 10 % |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
@@ -23,13 +23,13 @@ Air with 3 % turbulence flows along a plate at 5.4 m/s. The boundary layer start
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| x_onset | 0.4 | m | 0.36 | -10.00 % | 0.28 | -30.00 % | 30 % |
+| x_onset | 0.4 | m | 0.36 | -10.00 % | 0.28 | -30.00 % **miss** | 25 % |
 | Cf(1.095 m) | 0.004553 | - | 0.00475 | +4.32 % | 0.004619 | +1.44 % | 10 % |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 23840 | 2.08 | 3000 | - | 4 cores, 78 s | steady (-0.008 MB per 100 steps) | 0 |
-| cut | pass | 21445 | 1.15 | 3000 | - | 4 cores, 74 s | steady (-0.019 MB per 100 steps) | 0 |
+| cut | **miss** | 21445 | 1.15 | 3000 | - | 4 cores, 74 s | steady (-0.019 MB per 100 steps) | 0 |
 
 ![results against the reference](figure.png)
 
@@ -39,7 +39,7 @@ Friction coefficient along the plate: measured (black dots) and computed.
 
 The transition models are sensitive to the mesh at the front edge of the plate. A first mesh had 2.5 mm cells there. With it k-kL-omega on cut cells turned turbulent at 0.25 m
 (-37.5 %, a miss) and the other three runs passed (k-kL-omega snapped 0.35 m; SST with transition 0.38 m cut, 0.48 m snapped). The runs here have 0.6 mm cells round the edge, for both mesh kinds.
-k-kL-omega on cut cells now gives 0.28 m, which is -30.0 %: a pass exactly on the limit, not a comfortable one. The onset is the place of the lowest friction, read in steps of 0.01 m (2.5 %).
+k-kL-omega on cut cells now gives 0.28 m, 30 % too early and before the 295 mm where the measured friction was still falling: a miss. Snapped it gives 0.36 m. The onset is the place of the lowest friction, read in steps of 0.01 m (2.5 %).
 k-kL-omega also overshoots the largest measured friction after the transition by 16 to 18 %.
 
 ## Pictures
@@ -79,7 +79,7 @@ Not possible in the GUI, done by hand: nothing.
 
 ERCOFTAC test case T3A (experiment of Rolls-Royce, J. Coupland); numbers as shipped with OpenFOAM 14 in tutorials/incompressibleFluid/T3A/validation/exptData; A. M. Savill 1993, 1996
 
-Why this tolerance: measured at Tu 3 %; the onset hangs on how the turbulence decays; models scatter 25 %
+Why this tolerance: onset: the lowest friction was measured at 395 mm, with the next positions at 295 and 495 mm, so the measurement places it only within 0.1 m, which is 25 %. (Before the runs 30 % had been set, for the scatter between models, without a source for that number; it was replaced on 29 December after the runs, which turned one pass into a miss.) Friction at 1.095 m: 10 %, set before the runs
 
 Data: [t3a_expt.csv](../../references/data/t3a_expt.csv)
 
