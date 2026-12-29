@@ -10,7 +10,9 @@ VARIANTS = ['main']
 MESH_TEXT = 'wedge of 2 degrees, one cell thick: 15 m long, 5 m radius; cells 0.2 m, 0.05 m round the disk and its wake (20 across the disk)'
 BOUNDARIES = 'inlet: 10 m/s, 0.1 % turbulence; outlet: pressure; side: slip'
 NOTES = '''The disk is a zone of cells (cylinder, 0.1 m thick) with the model on it. The model puts the thrust of the disk area it is told into the cells of the zone, so for a wedge the area must be that of the wedge,
-2/360 of the disk: 0.004363 m2. Nothing in the GUI says so.'''
+2/360 of the disk: 0.004363 m2. Nothing in the GUI says so.
+This is the way over OpenFOAM's list of models ("actuationDisk"), where the area is written as it is typed. The GUI also has a row "Turbine or rotor disk" that asks for the radius. From version dd0e7e62 on, that row works out by itself
+which share of the disk lies in the mesh. Checked with that version: with the true radius of 0.5 m it writes the same area, 0.004363 m2, and gives the same numbers on both meshes. The results here are the first ones.'''
 FIGURE = 'Speed along the axis, a quarter of a radius off it; dotted: the values of the momentum theory at the disk and in the wake.'
 U, AD, CP, CT = 10.0, np.pi / 4 * 2 / 360, 0.324, 0.36
 
