@@ -1,0 +1,263 @@
+{
+ "case": "plate_hole",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 04:37",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 6246,
+  "maxSkewness": 2.999999999931058,
+  "maxNonOrthogonality": 60.94539590093273,
+  "status": "PASS cells=6246 maxSkew=2.999999999931058 skewFaces=0 maxNonOrtho=60.94539590093273 severe70=0 time=1.0",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 110281,
+   "maxSkewness": 3.3234993518934033,
+   "maxNonOrthogonality": 71.56505117708335
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/plate_hole/cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.1,
+      "axisPoint": [
+       0.0,
+       0.0,
+       -2.98023222767e-09
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 6246,
+      "patches": {
+       "bottom": 60,
+       "hole": 65,
+       "left": 61,
+       "right": 49,
+       "top": 50,
+       "front": 6246,
+       "back": 6246
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 42
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 12.4
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "solidDisplacement",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 2665,
+  "seconds": 7.2,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the first residuals are below their target (D 1e-06) at iteration 2644",
+  "lastResiduals": {
+   "Dx": 7.3314882e-13,
+   "Dy": 8.5282244e-13
+  }
+ },
+ "memory": {
+  "startMB": 137.7,
+  "endMB": 137.7,
+  "peakMB": 137.7,
+  "slopeMBper100Steps": null,
+  "verdict": "too short",
+  "steps": 2496
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "sigma_xx_max/load",
+   "value": 3.0701983351107813,
+   "reference": 3.032222,
+   "unit": "-",
+   "tolerance": 0.05,
+   "errorAs": "relative",
+   "error": 0.012524259474003341,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "s": {
+   "x": [
+    0.503987,
+    0.504115,
+    0.514583,
+    0.514583,
+    0.527083,
+    0.527083,
+    0.539583,
+    0.539583,
+    0.552083,
+    0.552083,
+    0.564583,
+    0.564583,
+    0.577083,
+    0.577083,
+    0.589583,
+    0.589583,
+    0.602083,
+    0.602083,
+    0.614583,
+    0.614583,
+    0.627083,
+    0.627083,
+    0.639583,
+    0.639583,
+    0.652083,
+    0.652083,
+    0.664583,
+    0.664583,
+    0.677083,
+    0.677083,
+    0.689583,
+    0.689583,
+    0.702083,
+    0.702083,
+    0.714583,
+    0.714583,
+    0.727083,
+    0.727083,
+    0.739583,
+    0.739583,
+    0.752083,
+    0.752083,
+    0.764583,
+    0.764583,
+    0.777083,
+    0.777083,
+    0.789583,
+    0.789583,
+    0.802083,
+    0.802083,
+    0.814583,
+    0.814583,
+    0.827083,
+    0.827083,
+    0.845387,
+    0.870833,
+    0.907083,
+    0.958333,
+    1.00833,
+    1.13333,
+    1.28333,
+    1.43333,
+    1.58333
+   ],
+   "y": [
+    3.01838,
+    3.08219,
+    2.8861,
+    2.88396,
+    2.73929,
+    2.73527,
+    2.60091,
+    2.60631,
+    2.48625,
+    2.4812,
+    2.37809,
+    2.3737,
+    2.27677,
+    2.28053,
+    2.19233,
+    2.18912,
+    2.11242,
+    2.10969,
+    2.03985,
+    2.03753,
+    1.97381,
+    1.97183,
+    1.91189,
+    1.91357,
+    1.85852,
+    1.8571,
+    1.8069,
+    1.80811,
+    1.76084,
+    1.76186,
+    1.71935,
+    1.71849,
+    1.67948,
+    1.68021,
+    1.6441,
+    1.64349,
+    1.61075,
+    1.61024,
+    1.57989,
+    1.57947,
+    1.5513,
+    1.55095,
+    1.52476,
+    1.52447,
+    1.50008,
+    1.49985,
+    1.47689,
+    1.47708,
+    1.45563,
+    1.45536,
+    1.43559,
+    1.43499,
+    1.41349,
+    1.41628,
+    1.38967,
+    1.35858,
+    1.31789,
+    1.27594,
+    1.24539,
+    1.18009,
+    1.13137,
+    1.1039,
+    1.08262
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 6246,
+ "peakDiskGB": 0.003,
+ "minutes": 0.35,
+ "values": {
+  "sigma_xx_max/load": 3.0701983351107813
+ },
+ "more": {
+  "largest value in a cell / load": 3.0822
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/plate_hole/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/plate_hole/cut/pictures/flow.png"
+ }
+}
