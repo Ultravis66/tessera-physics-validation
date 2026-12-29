@@ -6,18 +6,18 @@ During every run the resident memory of all solver processes is recorded togethe
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| compressibleVoF | 8 | 5999 | +0.02 | bubble_minnaert slice025 cut | steady |
+| compressibleVoF | 10 | 5999 | +0.02 | bubble_minnaert slice025 cut | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
 | fluid | 38 | 14987 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
 | incompressibleFluid | 80 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 6 | 19949 | +0.009 | liquid_lens coarse cut | steady |
-| incompressibleVoF | 16 | 81005 | +0.803 | droplet_pressure main snapped | steady |
+| incompressibleVoF | 20 | 81005 | +4.22 | floating_sphere main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 5 | 2473 | +0.041 | species_tube main cut | steady |
 | multiphaseEuler | 14 | 75756 | +0.067 | packed_bed_dp still cut | steady |
-| shockFluid | 10 | 31999 | +0.237 | sod_tube main snapped | steady |
+| shockFluid | 15 | 31999 | +0.237 | sod_tube main snapped | steady |
 | solidDisplacement | 5 | 13060 | +0 | lame_cylinder pressure snapped | steady |
 
 pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps. Run on to 4,000 steps (SpalartAllmarasFineLong) it is steady, and its lowest reading does not rise: a false alarm.
@@ -36,6 +36,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | compressibleVoF | bubble_minnaert slice05 | cut | 2925 | 150.9 | 151.2 | -0.004 | steady |
 | compressibleVoF | bubble_minnaert slice1 | snapped | 1459 | 147.7 | 147.8 | -0.009 | steady |
 | compressibleVoF | bubble_minnaert slice1 | cut | 1476 | 147.6 | 147.7 | -0.023 | steady |
+| compressibleVoF | shocked_helium_bubble | snapped | 1088 | 784 | 780.4 | -0.62 | steady |
+| compressibleVoF | shocked_helium_bubble | cut | 1088 | 777.9 | 770.6 | -0.53 | steady |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
 | densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
 | dsmcFoam | dsmc_sphere | snapped | 1494 | 167.3 | 173.4 | 0.54 | steady |
@@ -184,6 +186,10 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleVoF | capillary_rise | cut | 81005 | 146 | 146.3 | 0.002 | steady |
 | incompressibleVoF | droplet_pressure | snapped | 315 | 728.8 | 725.5 | 0.8 | steady |
 | incompressibleVoF | droplet_pressure | cut | 537 | 754.7 | 750.8 | -2.8 | steady |
+| incompressibleVoF | floating_sphere | snapped | 769 | 1151 | 1156 | 4.2 | steady |
+| incompressibleVoF | floating_sphere | cut | 751 | 1185 | 1193 | 0.19 | steady |
+| incompressibleVoF | hydrofoil_waves | snapped | 9780 | 754.3 | 747.4 | 0.016 | steady |
+| incompressibleVoF | hydrofoil_waves | cut | 22254 | 741.4 | 746.5 | 0.012 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | snapped | 13617 | 478.1 | 476.3 | -0.034 | steady |
 | incompressibleVoF | nurick_orifice p2.5 | cut | 10028 | 481.5 | 481 | -0.005 | steady |
 | incompressibleVoF | nurick_orifice p5 | snapped | 14148 | 478.4 | 479.2 | 0.019 | steady |
@@ -228,6 +234,11 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | shockFluid | prandtl_meyer | cut | 3139 | 333.9 | 334 | 0.009 | steady |
 | shockFluid | sod_tube | snapped | 547 | 518.7 | 516 | 0.24 | steady |
 | shockFluid | sod_tube | cut | 1100 | 540.4 | 544 | -0.35 | steady |
+| shockFluid | sphere_bow_shock m2 | snapped | 13284 | 336.6 | 336.9 | -0 | steady |
+| shockFluid | sphere_bow_shock m2 | cut | 13306 | 335.2 | 337.9 | -0.006 | steady |
+| shockFluid | sphere_bow_shock m3 | snapped | 13291 | 335.6 | 334.9 | -0.001 | steady |
+| shockFluid | sphere_bow_shock m3 | cut | 13297 | 336.1 | 334.3 | -0.003 | steady |
+| shockFluid | sphere_bow_shock m3fine | cut | 26636 | 352.9 | 352.3 | 0.02 | steady |
 | shockFluid | wedge_mach5 central | snapped | 4150 | 330.7 | 330.1 | -0.032 | steady |
 | shockFluid | wedge_mach5 central | cut | 2787 | 330.3 | 329.2 | 0.023 | steady |
 | solid | joule_wire | snapped | - | - | - | - | too short |
