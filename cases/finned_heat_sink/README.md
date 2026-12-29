@@ -15,8 +15,8 @@ space: that is why heat sinks have the gaps they have. The heat of the gaps is k
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 21615 | 0.796 | 6000 | - | 4 cores, 281 s | steady (-0.015 MB per 100 steps) | -1 |
-| cut | pass | 22167 | 1.48 | 6000 | - | 4 cores, 260 s | steady (-0.031 MB per 100 steps) | -1 |
+| snapped | pass | 21615 | 0.796 | 6000 | - | 4 cores, 281 s | steady (-0.015 MB per 100 steps) | - |
+| cut | pass | 22167 | 1.48 | 6000 | - | 4 cores, 260 s | steady (-0.031 MB per 100 steps) | - |
 
 - snapped, the same from the heat of the flat sides alone (first evaluation): 1.4521
 
@@ -38,7 +38,7 @@ space: that is why heat sinks have the gaps they have. The heat of the gaps is k
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 18052 | 0.847 | 6000 | - | 4 cores, 208 s | steady (-0.011 MB per 100 steps) | -1 |
+| snapped | pass | 18052 | 0.847 | 6000 | - | 4 cores, 208 s | steady (-0.011 MB per 100 steps) | - |
 | cut | pass | 19221 | 1.48 | 6000 | - | 4 cores, 250 s | steady (-0.06 MB per 100 steps) | - |
 
 - snapped, the same from the heat of the flat sides alone (first evaluation): 0.38197
@@ -61,8 +61,8 @@ space: that is why heat sinks have the gaps they have. The heat of the gaps is k
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 80675 | 0.763 | 6000 | - | 4 cores, 838 s | steady (-0.23 MB per 100 steps) | -1 |
-| cut | pass | 81811 | 1.79 | 6000 | - | 4 cores, 812 s | steady (-0.067 MB per 100 steps) | -1 |
+| snapped | pass | 80675 | 0.763 | 6000 | - | 4 cores, 838 s | steady (-0.23 MB per 100 steps) | - |
+| cut | pass | 81811 | 1.79 | 6000 | - | 4 cores, 812 s | steady (-0.067 MB per 100 steps) | - |
 
 - snapped, the same from the heat of the flat sides alone (first evaluation): 1.4456
 

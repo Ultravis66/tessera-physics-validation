@@ -101,9 +101,7 @@
   "steps": 5959,
   "growthPercent": -0.03
  },
- "conservation": {
-  "massError": -1.0
- },
+ "conservation": {},
  "comparison": [
   {
    "name": "nusselt",
