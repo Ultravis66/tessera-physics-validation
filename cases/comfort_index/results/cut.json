@@ -1,0 +1,94 @@
+{
+ "case": "comfort_index",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 05:02",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 1305,
+  "maxSkewness": 2.2499999999999734,
+  "maxNonOrthogonality": 56.30993247402017,
+  "status": "PASS cells=1305 maxSkew=2.2499999999999734 skewFaces=0 maxNonOrtho=56.309932474020172 severe70=0 qualityPasses=1 time=0:00.15 memKB=73104",
+  "seconds": 3.1
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 20,
+  "seconds": 2.2,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "U": 0.02099434,
+   "h": 0.0206877,
+   "p": 0.37503877
+  }
+ },
+ "memory": {
+  "startMB": null,
+  "endMB": null,
+  "peakMB": null,
+  "slopeMBper100Steps": null,
+  "verdict": "too short"
+ },
+ "conservation": {
+  "massError": -1.83e-05
+ },
+ "comparison": [
+  {
+   "name": "PMV(22 C)",
+   "value": -0.7535348845445476,
+   "reference": -0.753,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.0007103380405679183,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "pmv": {
+   "x": [
+    0.0
+   ],
+   "y": [
+    -0.753535
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 1305,
+ "peakDiskGB": 0.0,
+ "values": {
+  "PMV(22 C)": -0.7535348845445476
+ },
+ "more": {
+  "share of dissatisfied people, PPD (%), exact 16.9": 16.959,
+  "spread of PMV over the box": 1.3818e-07
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/comfort_index/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/comfort_index/cut/pictures/flow.png"
+ },
+ "minutes": 0.14
+}
