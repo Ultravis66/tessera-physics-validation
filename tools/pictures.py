@@ -67,12 +67,14 @@ def make(ctx, folder, spec):
     ax_names = ['xyz'[int(np.argmax(np.abs(w)))] + ' (m)' for w in (u, v)]
     colour = '#D55E00' if ctx.kind == 'cut' else '#0072B2'
 
-    inner, wall = segments(ctx.case, o, n, u, v, detail)
+    m = frame(dict(view, normal=view['meshNormal'], u=view.get('meshU', [0, 1, 0])), data) if view.get('meshNormal') else (n, u, v, o, b)      # the cells may be shown in another plane than the flow
+    inner, wall = segments(ctx.case, m[3], m[0], m[1], m[2], detail)
+    names = ['xyz'[int(np.argmax(np.abs(w)))] + ' (m)' for w in m[1:3]]
     fig, a = plt.subplots(figsize=shape(detail), constrained_layout=True)
     a.add_collection(LineCollection(inner, colors='0.25', linewidths=0.6))
     a.add_collection(LineCollection(wall, colors=colour, linewidths=1.8))
     a.set_xlim(detail[0], detail[1]), a.set_ylim(detail[2], detail[3]), a.set_aspect('equal')
-    a.set_xlabel(ax_names[0]), a.set_ylabel(ax_names[1])
+    a.set_xlabel(names[0]), a.set_ylabel(names[1])
     out['mesh'] = Path(folder) / 'pictures' / 'mesh.png'
     out['mesh'].parent.mkdir(exist_ok=True)
     fig.savefig(out['mesh'], dpi=130)

@@ -6,32 +6,34 @@ During every run the resident memory of all solver processes is recorded togethe
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| densityFluid | 2 | 2003 | +0.008 | wedge_mach5 ausm cut | steady |
-| fluid | 2 | 1236 | +0.235 | pipe_heat_wall_T main snapped | steady |
-| incompressibleFluid | 20 | 3762 | +0.792 | pipe_turbulent_models RNGkEpsilon cut | steady |
-| incompressibleVoF | 2 | 659 | -0.486 | rising_bubble main snapped | steady |
-| shockFluid | 4 | 2981 | +0.034 | prandtl_meyer main cut | steady |
+| densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
+| fluid | 4 | 1830 | +0.595 | pipe_heat_wall_T main cut | steady |
+| incompressibleFluid | 28 | 13989 | +0.792 | pipe_turbulent_models RNGkEpsilon cut | steady |
+| incompressibleVoF | 8 | 29893 | +0.274 | droplet_pressure main snapped | steady |
+| shockFluid | 4 | 5398 | +0.023 | wedge_mach5 central cut | steady |
 
 ## Every run
 
 | Module | Case | Mesh | Steps | Start MB | End MB | Slope (MB per 100 steps) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| densityFluid | wedge_mach5 ausm | snapped | 2003 | 306.5 | 307.1 | -0.016 | steady |
-| densityFluid | wedge_mach5 ausm | cut | 1856 | 307.9 | 307.6 | 0.008 | steady |
-| fluid | pipe_heat_wall_T | snapped | 1179 | 334.6 | 331.2 | 0.23 | steady |
-| fluid | pipe_heat_wall_T | cut | 1236 | 350.3 | 340.2 | -0.13 | steady |
-| incompressibleFluid | couette_annulus frame | snapped | 1153 | 135.9 | 135.7 | -0.045 | steady |
-| incompressibleFluid | couette_annulus frame | cut | 1761 | 136.5 | 136.8 | 0.018 | steady |
-| incompressibleFluid | couette_annulus sliding | snapped | 1195 | 625.1 | 628.2 | 0.084 | steady |
-| incompressibleFluid | couette_annulus sliding | cut | 1197 | 651.9 | 650.2 | -0.27 | steady |
-| incompressibleFluid | couette_annulus wall | snapped | 1185 | 136.1 | 136.3 | 0.009 | steady |
-| incompressibleFluid | couette_annulus wall | cut | 1831 | 135.8 | 136.1 | 0.043 | steady |
-| incompressibleFluid | cylinder_channel_re100 | snapped | 3762 | 632.7 | 619.7 | -0.4 | steady |
-| incompressibleFluid | cylinder_channel_re100 | cut | 2592 | 631.2 | 622 | -0.39 | steady |
-| incompressibleFluid | cylinder_channel_re20 | snapped | 945 | 639.7 | 637.7 | 0.055 | steady |
-| incompressibleFluid | cylinder_channel_re20 | cut | 918 | 641.3 | 635.9 | -0.47 | steady |
-| incompressibleFluid | oscillating_cylinder | snapped | - | - | - | - | too short |
-| incompressibleFluid | oscillating_cylinder | cut | - | - | - | - | too short |
+| densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
+| densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
+| fluid | cht_pipe | snapped | 1724 | 643.6 | 657.2 | 0.43 | steady |
+| fluid | cht_pipe | cut | 1830 | 656.7 | 657.9 | -0.11 | steady |
+| fluid | pipe_heat_wall_T | snapped | 1175 | 334.3 | 337.1 | 0.26 | steady |
+| fluid | pipe_heat_wall_T | cut | 1220 | 340.7 | 347.2 | 0.59 | steady |
+| incompressibleFluid | couette_annulus frame | snapped | 4000 | 137.3 | 137.3 | 0.004 | steady |
+| incompressibleFluid | couette_annulus frame | cut | 1139 | 137.6 | 137.5 | 0.018 | steady |
+| incompressibleFluid | couette_annulus sliding | snapped | 1199 | 627.5 | 628.9 | 0.54 | steady |
+| incompressibleFluid | couette_annulus sliding | cut | 1195 | 659.4 | 656.4 | -0.29 | steady |
+| incompressibleFluid | couette_annulus wall | snapped | 1663 | 137.2 | 137.3 | -0.031 | steady |
+| incompressibleFluid | couette_annulus wall | cut | 1207 | 136.8 | 136.6 | 0.015 | steady |
+| incompressibleFluid | cylinder_channel_re100 | snapped | 13989 | 626.7 | 621.9 | 0.002 | steady |
+| incompressibleFluid | cylinder_channel_re100 | cut | 13985 | 626.6 | 622.4 | -0.003 | steady |
+| incompressibleFluid | cylinder_channel_re20 | snapped | 1198 | 651.2 | 648.8 | 0.046 | steady |
+| incompressibleFluid | cylinder_channel_re20 | cut | 1206 | 652.3 | 648.5 | 0.17 | steady |
+| incompressibleFluid | oscillating_cylinder | snapped | 1598 | 336.4 | 334.3 | -0.037 | steady |
+| incompressibleFluid | oscillating_cylinder | cut | 1585 | 641.4 | 636.4 | -0.17 | steady |
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | snapped | 998 | 640.7 | 638.3 | -0.062 | steady |
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | cut | 1026 | 646.7 | 653.2 | 0.79 | steady |
 | incompressibleFluid | pipe_turbulent_models SpalartAllmaras | snapped | 903 | 646.6 | 625.6 | -1.7 | steady |
@@ -42,11 +44,21 @@ During every run the resident memory of all solver processes is recorded togethe
 | incompressibleFluid | pipe_turbulent_models kOmegaSST | cut | 872 | 644.6 | 642.9 | -0.25 | steady |
 | incompressibleFluid | pipe_turbulent_models realizableKE | snapped | 1147 | 640.5 | 637.4 | -1.1 | steady |
 | incompressibleFluid | pipe_turbulent_models realizableKE | cut | 1124 | 651.6 | 644.8 | 0.55 | steady |
-| incompressibleFluid | spring_cylinder | cut | 26 | - | 313.7 | - | too short |
-| incompressibleVoF | droplet_pressure | cut | 154 | - | 744 | - | too short |
-| incompressibleVoF | rising_bubble | snapped | 659 | 631.5 | 630.3 | -0.49 | steady |
-| incompressibleVoF | rising_bubble | cut | 657 | 632.7 | 630.3 | -0.75 | steady |
-| shockFluid | prandtl_meyer | snapped | 2981 | 304.8 | 304.6 | 0.007 | steady |
-| shockFluid | prandtl_meyer | cut | 2072 | 308.1 | 308.5 | 0.034 | steady |
-| shockFluid | wedge_mach5 central | snapped | 1385 | 328 | 327.7 | -0.029 | steady |
-| shockFluid | wedge_mach5 central | cut | 2077 | 328.5 | 327 | -0.035 | steady |
+| incompressibleFluid | spring_cylinder | snapped | 1600 | 624.9 | 623.8 | 0.01 | steady |
+| incompressibleFluid | spring_cylinder | cut | 1594 | 630 | 625.8 | -0.2 | steady |
+| incompressibleFluid | t3a_plate kOmegaSSTLM | snapped | 2992 | 331.8 | 326 | -0.23 | steady |
+| incompressibleFluid | t3a_plate kOmegaSSTLM | cut | 2998 | 325.1 | 326 | -0.029 | steady |
+| incompressibleFluid | t3a_plate kkLOmega | snapped | 2991 | 333.8 | 331.2 | 0.033 | steady |
+| incompressibleFluid | t3a_plate kkLOmega | cut | 2966 | 332.9 | 327.9 | -0.16 | steady |
+| incompressibleVoF | capillary_rise | snapped | 29893 | 146 | 147.4 | 0.001 | steady |
+| incompressibleVoF | capillary_rise | cut | 1234 | 160.4 | 161.1 | -0.028 | steady |
+| incompressibleVoF | droplet_pressure | snapped | 1000 | 722.5 | 717.5 | 0.27 | steady |
+| incompressibleVoF | droplet_pressure | cut | 1000 | 742 | 704 | -1.2 | steady |
+| incompressibleVoF | rising_bubble | snapped | 5973 | 626.8 | 622.6 | -0.044 | steady |
+| incompressibleVoF | rising_bubble | cut | 5989 | 624.6 | 622.2 | -0.028 | steady |
+| incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
+| incompressibleVoF | sloshing_cylinder | cut | 1162 | 715.5 | 710.2 | -0.36 | steady |
+| shockFluid | prandtl_meyer | snapped | 5398 | 332.9 | 333.2 | -0.03 | steady |
+| shockFluid | prandtl_meyer | cut | 3139 | 333.9 | 334 | 0.009 | steady |
+| shockFluid | wedge_mach5 central | snapped | 4150 | 330.7 | 330.1 | -0.032 | steady |
+| shockFluid | wedge_mach5 central | cut | 2787 | 330.3 | 329.2 | 0.023 | steady |

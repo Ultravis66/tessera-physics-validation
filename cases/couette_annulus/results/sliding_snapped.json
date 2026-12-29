@@ -2,8 +2,8 @@
  "case": "couette_annulus",
  "variant": "sliding",
  "kind": "snapped",
- "date": "2026-12-29 02:04",
- "tessera": "66e8578e",
+ "date": "2026-12-29 04:01",
+ "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "PASS",
@@ -18,7 +18,7 @@
   },
   "maxSkewness": 1.371013782552954,
   "cells": 6560,
-  "status": "stator: PASS cells=3840 maxSkew=1.3185625421041172 skewFaces=0 maxNonOrtho=18.371893360212354 severe70=0 qualityPasses=1 time=0:02.54 memKB=93268; rotor: PASS cells=2720 maxSkew=1.371013782552954 skewFaces=0 maxNonOrtho=21.811023741267384 severe70=0 qualityPasses=1 time=0:01.03 memKB=93164",
+  "status": "stator: PASS cells=3840 maxSkew=1.3185625421041172 skewFaces=0 maxNonOrtho=18.371893360212354 severe70=0 qualityPasses=1 time=0:00.88 memKB=97408; rotor: PASS cells=2720 maxSkew=1.371013782552954 skewFaces=0 maxNonOrtho=21.811023741267384 severe70=0 qualityPasses=1 time=0:00.80 memKB=93012",
   "verdict": "PASS"
  },
  "setup": {
@@ -32,7 +32,7 @@
  "solve": {
   "cores": 4,
   "steps": 1200,
-  "seconds": 172.6,
+  "seconds": 146.6,
   "smallestTimeStep": null,
   "converged": false,
   "end": "FINISHED",
@@ -44,13 +44,13 @@
   }
  },
  "memory": {
-  "startMB": 625.1,
-  "endMB": 628.2,
-  "peakMB": 631.2,
-  "slopeMBper100Steps": 0.084,
+  "startMB": 627.5,
+  "endMB": 628.9,
+  "peakMB": 631.3,
+  "slopeMBper100Steps": 0.543,
   "verdict": "steady",
-  "steps": 1195,
-  "growthPercent": -0.08
+  "steps": 1199,
+  "growthPercent": 0.26
  },
  "conservation": {},
  "comparison": [
@@ -219,15 +219,15 @@
     0.236018,
     0.231078,
     0.226164,
-    0.221416,
-    0.217858,
-    0.214369,
-    0.211748,
-    0.209139,
-    0.206421,
-    0.175079,
-    0.172538,
-    0.169794,
+    0.221286,
+    0.216497,
+    0.211566,
+    0.207011,
+    0.202332,
+    0.197819,
+    0.179149,
+    0.174561,
+    0.170045,
     0.165742,
     0.161471,
     0.157209,
@@ -283,10 +283,10 @@
   "torque_per_m": 0.10539467224798874,
   "u_theta_rms": 0.0036046666206305316
  },
+ "more": {},
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs/couette_annulus/sliding_snapped/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/couette_annulus/sliding_snapped/pictures/flow.png"
  },
- "minutes": 3.19,
- "more": {}
+ "minutes": 2.72
 }

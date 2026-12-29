@@ -2,8 +2,8 @@
  "case": "couette_annulus",
  "variant": "frame",
  "kind": "snapped",
- "date": "2026-12-29 01:57",
- "tessera": "66e8578e",
+ "date": "2026-12-29 03:54",
+ "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "PASS",
@@ -21,7 +21,7 @@
   "cells": 3664,
   "maxSkewness": 0.9145389860025507,
   "maxNonOrthogonality": 36.84733321148483,
-  "status": "PASS cells=3664 maxSkew=0.91453898600255068 maxNonOrtho=36.84733321148483",
+  "status": "PASS cells=3664 maxSkew=0.9145389860025507 skewFaces=0 maxNonOrtho=36.84733321148483 severe70=0 time=0.5",
   "slab": {
    "verdict": "PASS",
    "cells": 7048,
@@ -29,75 +29,95 @@
    "maxNonOrthogonality": 19.588929221134027
   },
   "flatten": {
-   "kind": "flat",
-   "cells": 3664,
-   "faces": 14756,
-   "points": 7528,
-   "removedPoints": 0,
-   "joinedCells": 0,
-   "splitCells": 0,
-   "patches": {
-    "inner": 168,
-    "outer": 312,
-    "front": 3664,
-    "back": 3664
-   },
-   "droppedPatches": [],
-   "thickness": 0.1
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs/couette_annulus/frame_snapped/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.1,
+      "axisPoint": [
+       0.0,
+       0.0,
+       -6.185743759322305e-17
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 3664,
+      "patches": {
+       "inner": 168,
+       "outer": 312,
+       "front": 3664,
+       "back": 3664
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": []
+    }
+   ]
   },
-  "seconds": 5.3
+  "seconds": 8.2
  },
  "setup": {
-  "byHand": [
-   "one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI"
-  ],
+  "byHand": [],
   "warnings": [
    "no boundary fixes the pressure level; the solver will pin it in one cell"
   ],
   "module": "incompressibleFluid",
-  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+  "meshWarning": null
  },
  "solve": {
   "cores": 1,
-  "steps": 1251,
-  "seconds": 6.6,
+  "steps": 4000,
+  "seconds": 23.7,
   "smallestTimeStep": null,
-  "converged": true,
-  "end": "CONVERGED: the monitored values changed by less than 0.05 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: force y, 0.0174 %; iteration 1244)",
+  "converged": false,
+  "end": "FINISHED",
   "lastResiduals": {
-   "U": 8.9474556e-10,
-   "p": 9.3088472e-09
+   "U": 8.0404006e-11,
+   "p": 1.1029861e-08
   }
  },
  "memory": {
-  "startMB": 135.9,
-  "endMB": 135.7,
-  "peakMB": 136.2,
-  "slopeMBper100Steps": -0.045,
+  "startMB": 137.3,
+  "endMB": 137.3,
+  "peakMB": 138.1,
+  "slopeMBper100Steps": 0.004,
   "verdict": "steady",
-  "steps": 1153,
-  "growthPercent": -0.15
+  "steps": 4000,
+  "growthPercent": 0.29
  },
  "conservation": {},
  "comparison": [
   {
    "name": "torque_per_m",
-   "value": 0.10564299741427499,
+   "value": 0.10564298256879998,
    "reference": 0.1047198,
    "unit": "N m/m",
    "tolerance": 0.02,
    "errorAs": "relative",
-   "error": 0.008815882137618577,
+   "error": 0.008815740373835453,
    "pass": true
   },
   {
    "name": "u_theta_rms",
-   "value": 0.003608726335500671,
+   "value": 0.0036087316521704687,
    "reference": 0.0,
    "unit": "m/s",
    "tolerance": 0.005,
    "errorAs": "absolute difference",
-   "error": 0.003608726335500671,
+   "error": 0.0036087316521704687,
    "pass": true
   }
  ],
@@ -223,7 +243,7 @@
     0.38405,
     0.377462,
     0.370907,
-    0.364403,
+    0.364404,
     0.358009,
     0.351762,
     0.345539,
@@ -256,7 +276,7 @@
     0.199381,
     0.194646,
     0.189931,
-    0.185314,
+    0.185315,
     0.180747,
     0.176205,
     0.171673,
@@ -278,7 +298,7 @@
     0.103788,
     0.099761,
     0.0958234,
-    0.091904,
+    0.0919041,
     0.0879947,
     0.0840953,
     0.0802057,
@@ -310,15 +330,15 @@
  "form": "flat",
  "description": "",
  "cells": 3664,
- "peakDiskGB": 0.002,
+ "peakDiskGB": 0.004,
  "values": {
-  "torque_per_m": 0.10564299741427499,
-  "u_theta_rms": 0.003608726335500671
+  "torque_per_m": 0.10564298256879998,
+  "u_theta_rms": 0.0036087316521704687
  },
+ "more": {},
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs/couette_annulus/frame_snapped/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/couette_annulus/frame_snapped/pictures/flow.png"
  },
- "minutes": 0.23,
- "more": {}
+ "minutes": 0.56
 }

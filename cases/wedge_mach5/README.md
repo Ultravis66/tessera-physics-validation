@@ -11,14 +11,14 @@ there follow exactly from the shock relations.
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| p2_over_p1 | 4.7808 | - | 4.783 | +0.04 % | 4.778 | -0.05 % | 1 % |
-| shock_angle | 24.322 | deg | 24.29 | -0.14 % | 24.31 | -0.03 % | 1 % |
-| M2 | 3.504 | - | 3.498 | -0.18 % | 3.488 | -0.45 % | 1 % |
+| p2_over_p1 | 4.7808 | - | 4.783 | +0.04 % | 4.778 | -0.06 % | 1 % |
+| shock_angle | 24.322 | deg | 24.3 | -0.08 % | 24.29 | -0.13 % | 1 % |
+| M2 | 3.504 | - | 3.497 | -0.19 % | 3.488 | -0.46 % | 1 % |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 20653 | 0.707 | 8000 | - | 2 cores, 688 s | steady (-0.067 MB per 100 steps) | 5.7e-05 |
-| cut | pass | 21224 | 3 | 8000 | - | 2 cores, 169 s | steady (-0.061 MB per 100 steps) | -7.4e-05 |
+| snapped | pass | 20653 | 0.707 | 4185 | - | 2 cores, 74 s | steady (-0.032 MB per 100 steps) | 2.3e-05 |
+| cut | pass | 21224 | 3 | 2796 | - | 2 cores, 58 s | steady (+0.023 MB per 100 steps) | 0.00011 |
 
 **ausm**: the AUSM+-up flux (Tessera's add-on densityFluid)
 
@@ -30,8 +30,8 @@ there follow exactly from the shock relations.
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 20653 | 0.707 | 2754 | - | 2 cores, 100 s | steady (-0.12 MB per 100 steps) | 1.6e-06 |
-| cut | pass | 21224 | 3 | 2502 | - | 2 cores, 115 s | steady (+0.001 MB per 100 steps) | -3.9e-06 |
+| snapped | pass | 20653 | 0.707 | 3422 | - | 2 cores, 120 s | steady (-0.042 MB per 100 steps) | 6.3e-07 |
+| cut | pass | 21224 | 3 | 3196 | - | 2 cores, 120 s | steady (-0.061 MB per 100 steps) | 8.1e-08 |
 
 ![results against the reference](figure.png)
 
@@ -39,9 +39,9 @@ Pressure along a vertical line at x = 0.8 m, from the ramp up through the shock,
 
 ## What to know
 
-With the GUI's own setting (stop when the watched pressure stays within 0.05 % over 300 iterations) three of the four runs stopped after 1,100 to 1,400 iterations while
-the shock was still moving: angle 20.1 to 21.6 degrees, 11 to 17 % too small. The runs here use a band of 0.002 % (a field in the GUI). The central flux then never stopped by itself and went on to
-the 8,000 iterations allowed; the AUSM flux stopped after 2,500 to 2,800. The tolerances were not touched.
+With the first setting of the GUI (stop when the watched pressure stays within 0.05 % over 300 iterations) three of the four runs stopped after 1,100 to 1,400 iterations while the shock
+was still moving: angle 20.1 to 21.6 degrees, 11 to 17 % too small. The GUI now sets this test by itself for supersonic flow; the runs here use that and stop with the shock at rest.
+The tolerances were not touched.
 
 ## Pictures
 
@@ -74,7 +74,7 @@ The flow, cut cells
 | Numerics | local time stepping; second order (vanLeer), Courant 0.2 |
 | End | steady mass flow |
 
-Not possible in the GUI, done by hand: one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI
+Not possible in the GUI, done by hand: nothing.
 
 ## Reference
 
@@ -82,4 +82,4 @@ own calculation, refs/references.py (oblique-shock relations; checked with NACA 
 
 Why this tolerance: mesh Mach 2 ramp passed at 0.1 % on such cells
 
-Run with Tessera 66e8578e with changes in flatten.py, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run wedge_mach5`. Set-ups without the mesh: `setup/`.
+Run with Tessera 7dd1d240, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run wedge_mach5`. Set-ups without the mesh: `setup/`.

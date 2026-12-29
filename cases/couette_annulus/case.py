@@ -11,7 +11,7 @@ VARIANT_TEXT = {'wall': 'the inner wall turns, the mesh stands still', 'frame': 
                 'sliding': 'the inner part of the mesh (up to 0.75 m) turns with the wall, transient, two meshes joined at a ring'}
 MESH_TEXT = 'cells 0.025 m, 20 across the gap; one cell thick (a slab first, then flattened); the sliding mesh is a slab of 3D cells'
 NOTES = '''The velocity error is taken over all cells. A first evaluation along eight lines gave 1.7 % for the sliding mesh with cut cells: one point of the
-lines lies on the sliding ring, and there the picture tool's values at the mesh points are wrong (dark spots on the ring in the flow picture). The cell values are right.
+lines lies on the sliding ring, and there the picture tool's values at the mesh points were wrong. The cell values were right. The picture tool has been mended since; the pictures here are made with the mended one.
 The first sliding runs used time steps up to 0.07 s and the first-order scheme (Euler) and gave 7 to 8 % too much torque; with 0.01 s and the second-order scheme the error is below 1 %.'''
 FIGURE = 'Velocity round the axis over the radius: exact solution (black), all runs. The curves lie on each other.'
 RPM = 0.5 / 0.5 * 30 / np.pi
@@ -36,7 +36,7 @@ def spec(variant, kind):
 
 def joined(gui, folder, spec, kind, res):
     """Two rings, meshed one by one and joined with the GUI's "Sliding mesh" dialog."""
-    import physics as PH
+    import bench as PH
     parts = {'stator': (0.75, 1.0, {'inner': 'interface_stator'}), 'rotor': (0.5, 0.75, {'outer': 'interface_rotor'})}
     worst, cells, texts = 0.0, 0, []
     for name, (ri, ro, names) in parts.items():

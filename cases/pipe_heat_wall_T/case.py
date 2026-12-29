@@ -17,8 +17,7 @@ def spec(variant, kind):
     t = 0.002
     return {'form': 'round', 'flatten': {'angle': 2.0}, 'ops': M.pipe_with_run_in(R, 0.1, 0.4, t), 'types': dict(M.SIDES, axis='symmetryPlane', wall='wall', runin='wall', inlet='patch', outlet='patch'),
             'mesh': {'maxCellSize': 0.0005}, 'cores': 2, 'limitMinutes': 15,
-            # the density is set first: the GUI shows no density for a liquid with energy, but keeps the one it has
-            'setup': [('physics.rho', RHO), ('physics.flow', 'compressible'), ('physics.densityLaw', 'constant'), ('physics.turbulence', 'laminar'), ('physics.mu', 1e-3),
+            'setup': [('physics.flow', 'compressible'), ('physics.densityLaw', 'constant'), ('physics.rho', RHO), ('physics.turbulence', 'laminar'), ('physics.mu', 1e-3),
                       ('physics.Cp', CP), ('physics.Pr', 5.0), ('boundaries.inlet.role', 'velocityInlet'), ('boundaries.inlet.speed', U), ('boundaries.inlet.T', TIN),
                       ('boundaries.outlet.role', 'pressureOutlet'), ('boundaries.runin.thermal', 'temperature'), ('boundaries.runin.T', TIN),
                       ('boundaries.wall.thermal', 'temperature'), ('boundaries.wall.T', TW), ('initial.T', TIN), ('initial.U', [U, 0, 0]),
@@ -38,7 +37,7 @@ def post(ctx):
 
 
 def figure(ax, res):
-    import physics as PH
+    import bench as PH
     import report as RP
     d = PH.csv(PH.ROOT / 'references/data/graetz.csv')
     x = d['x/(R Re Pr)'] * R * 100

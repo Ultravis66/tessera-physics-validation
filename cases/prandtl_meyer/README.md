@@ -14,8 +14,8 @@ pressure and Mach number behind the fan follow exactly from the Prandtl-Meyer fu
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 23221 | 0.782 | 4575 | - | 2 cores, 88 s | steady (-0.094 MB per 100 steps) | 2.6e-05 |
-| cut | pass | 23412 | 2.71 | 2345 | - | 2 cores, 48 s | steady (-0.059 MB per 100 steps) | 4.6e-06 |
+| snapped | pass | 23221 | 0.782 | 5448 | - | 2 cores, 104 s | steady (-0.03 MB per 100 steps) | 6.3e-06 |
+| cut | pass | 23412 | 2.71 | 3205 | - | 2 cores, 64 s | steady (+0.009 MB per 100 steps) | -8.4e-06 |
 
 - snapped, Mach number 10 mm above the wall: 2.5676
 
@@ -62,7 +62,7 @@ The flow, cut cells
 | Numerics | as wedge_mach5 |
 | End | steady |
 
-Not possible in the GUI, done by hand: one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI
+Not possible in the GUI, done by hand: nothing.
 
 ## Reference
 
@@ -70,4 +70,4 @@ own calculation, refs/references.py (Prandtl-Meyer function, NACA Report 1135)
 
 Why this tolerance: smooth flow: below 1 %
 
-Run with Tessera 66e8578e, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run prandtl_meyer`. Set-ups without the mesh: `setup/`.
+Run with Tessera 7dd1d240, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run prandtl_meyer`. Set-ups without the mesh: `setup/`.

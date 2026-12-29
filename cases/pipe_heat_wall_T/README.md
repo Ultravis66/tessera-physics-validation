@@ -14,8 +14,8 @@ so the flow is fully developed where the warm wall begins; from there the mean t
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 17964 | 0.333 | 1181 | - | 2 cores, 64 s | steady (+0.23 MB per 100 steps) | 0 |
-| cut | pass | 20496 | 3 | 1267 | - | 2 cores, 85 s | steady (+0.81 MB per 100 steps) | 0 |
+| snapped | pass | 17964 | 0.333 | 1184 | - | 2 cores, 64 s | steady (+0.26 MB per 100 steps) | 0 |
+| cut | pass | 20496 | 3 | 1232 | - | 2 cores, 74 s | steady (+0.59 MB per 100 steps) | 0 |
 
 ![results against the reference](figure.png)
 
@@ -56,7 +56,7 @@ The flow, cut cells
 | Numerics | steady SIMPLE, linearUpwind (GUI "balanced"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6 |
 | End | steady |
 
-Not possible in the GUI, done by hand: one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI
+Not possible in the GUI, done by hand: nothing.
 
 ## Reference
 
@@ -66,4 +66,4 @@ Why this tolerance: 20 cells across: about 1 %
 
 Data: [graetz.csv](../../references/data/graetz.csv)
 
-Run with Tessera 66e8578e, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run pipe_heat_wall_T`. Set-ups without the mesh: `setup/`.
+Run with Tessera 7dd1d240, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run pipe_heat_wall_T`. Set-ups without the mesh: `setup/`.

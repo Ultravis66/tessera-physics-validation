@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 
-import physics as PH  # noqa: E402
+import bench as PH  # noqa: E402
 
 ROOT = PH.ROOT
 STYLE = {'cut': dict(color='#D55E00', ls='--', marker='s', mfc='none', label='cut cells'),

@@ -10,9 +10,9 @@ VARIANTS = ['central', 'ausm']
 VARIANT_TEXT = {'central': 'the central flux of Kurganov (OpenFOAM\'s shockFluid)', 'ausm': 'the AUSM+-up flux (Tessera\'s add-on densityFluid)'}
 MESH_TEXT = 'one cell thick, cells 6.3 mm, no layers (no friction)'
 FIGURE = 'Pressure along a vertical line at x = 0.8 m, from the ramp up through the shock, over the pressure of the stream.'
-NOTES = '''With the GUI's own setting (stop when the watched pressure stays within 0.05 % over 300 iterations) three of the four runs stopped after 1,100 to 1,400 iterations while
-the shock was still moving: angle 20.1 to 21.6 degrees, 11 to 17 % too small. The runs here use a band of 0.002 % (a field in the GUI). The central flux then never stopped by itself and went on to
-the 8,000 iterations allowed; the AUSM flux stopped after 2,500 to 2,800. The tolerances were not touched.'''
+NOTES = '''With the first setting of the GUI (stop when the watched pressure stays within 0.05 % over 300 iterations) three of the four runs stopped after 1,100 to 1,400 iterations while the shock
+was still moving: angle 20.1 to 21.6 degrees, 11 to 17 % too small. The GUI now sets this test by itself for supersonic flow; the runs here use that and stop with the shock at rest.
+The tolerances were not touched.'''
 P1, T1, TH = 101325.0, 288.15, np.radians(15)
 A1 = np.sqrt(1.4 * 287.05 * T1)
 
@@ -20,7 +20,7 @@ A1 = np.sqrt(1.4 * 287.05 * T1)
 def spec(variant, kind):
     s = [('physics.flow', 'supersonic'), ('physics.inviscid', True), ('physics.fluid', 'air'), ('boundaries.inlet.role', 'supersonicInlet'), ('boundaries.inlet.velocity', [5 * A1, 0, 0]),
          ('boundaries.inlet.p', P1), ('boundaries.inlet.T', T1), ('boundaries.outlet.role', 'supersonicOutlet'), ('boundaries.top.role', 'supersonicOutlet'),
-         ('initial.U', [5 * A1, 0, 0]), ('initial.p', P1), ('initial.T', T1), ('numerics.pseudoCo', 0.2), ('run.steadyBand', 0.002), ('run.iterations', 8000), ('run.writeEvery', 8000)]
+         ('initial.U', [5 * A1, 0, 0]), ('initial.p', P1), ('initial.T', T1), ('numerics.pseudoCo', 0.2), ('run.iterations', 8000), ('run.writeEvery', 8000)]
     if variant != 'central':
         s.append(('numerics.densityFlux', variant))
     return {'form': 'flat', 'flatten': {'thickness': 0.00625}, 'ops': G.two_sides(G.ramp(0.2, 1.0, 0.8, 0.05, 15.0)), 'setup': s, 'mesh': {'maxCellSize': 0.00625},

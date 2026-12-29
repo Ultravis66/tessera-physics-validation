@@ -2,8 +2,8 @@
  "case": "pipe_heat_wall_T",
  "variant": "main",
  "kind": "cut",
- "date": "2026-12-29 03:13",
- "tessera": "66e8578e with changes in flatten.py",
+ "date": "2026-12-29 04:07",
+ "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "PASS",
@@ -19,9 +19,9 @@
   "settingsWarnings": [],
   "verdict": "PASS",
   "cells": 20496,
-  "maxSkewness": 3.0000000000002687,
+  "maxSkewness": 3.0000000000002642,
   "maxNonOrthogonality": 40.55532390938906,
-  "status": "PASS cells=20496 maxSkew=3.0000000000002687 maxNonOrtho=40.55532390938906",
+  "status": "PASS cells=20496 maxSkew=3.0000000000002642 skewFaces=0 maxNonOrtho=40.55532390938906 severe70=0 time=4.1",
   "slab": {
    "verdict": "PASS",
    "cells": 104170,
@@ -29,58 +29,79 @@
    "maxNonOrthogonality": 71.56505117707738
   },
   "flatten": {
-   "kind": "round",
-   "cells": 20496,
-   "faces": 82516,
-   "points": 42849,
-   "removedPoints": 223,
-   "joinedCells": 0,
-   "splitCells": 0,
-   "wholeCells": 101,
-   "patches": {
-    "inlet": 12,
-    "outlet": 19,
-    "runin": 200,
-    "wall": 799,
-    "front": 20496,
-    "back": 20496
-   },
-   "droppedPatches": [
-    "axis"
-   ],
-   "angle": 2.0
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs/pipe_heat_wall_T/cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "round",
+      "thickness": 0.005,
+      "axisPoint": [
+       0.0,
+       -2.71050543121e-19,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 20496,
+      "patches": {
+       "inlet": 12,
+       "outlet": 19,
+       "runin": 200,
+       "wall": 799,
+       "front": 20496,
+       "back": 20496
+      },
+      "droppedPatches": [
+       "axis"
+      ],
+      "joinedCells": 0,
+      "removedPoints": 223
+     },
+     "notes": [
+      "left out, as they have no faces in the 2D mesh: axis"
+     ]
+    }
+   ]
   },
-  "seconds": 26.0
+  "seconds": 14.5
  },
  "setup": {
-  "byHand": [
-   "one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI"
-  ],
+  "byHand": [],
   "warnings": [],
   "module": "fluid",
-  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+  "meshWarning": null
  },
  "solve": {
   "cores": 2,
-  "steps": 1267,
-  "seconds": 84.6,
+  "steps": 1232,
+  "seconds": 74.5,
   "smallestTimeStep": null,
   "converged": true,
-  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: Tout (average temperature on outlet), 0.000113 %; iteration 1265)",
+  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: Tout (average temperature on outlet), 0.000294 %; iteration 1230)",
   "lastResiduals": {
-   "U": 0.0029485411,
-   "e": 1.8868151e-12,
-   "p": 9.2729e-09
+   "U": 0.0048328523,
+   "e": 2.5646951e-12,
+   "p": 3.5965663e-09
   }
  },
  "memory": {
-  "startMB": 338.4,
-  "endMB": 344.3,
-  "peakMB": 351.8,
-  "slopeMBper100Steps": 0.808,
+  "startMB": 340.7,
+  "endMB": 347.2,
+  "peakMB": 353.7,
+  "slopeMBper100Steps": 0.595,
   "verdict": "steady",
-  "steps": 1249,
-  "growthPercent": 0.88
+  "steps": 1220,
+  "growthPercent": 1.46
  },
  "conservation": {
   "massError": 0.0
@@ -222,5 +243,5 @@
   "mesh": "/root/test_box/validation_20261229/runs/pipe_heat_wall_T/cut/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/pipe_heat_wall_T/cut/pictures/flow.png"
  },
- "minutes": 1.92
+ "minutes": 1.55
 }
