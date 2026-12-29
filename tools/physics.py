@@ -63,7 +63,7 @@ RUNS = Path(os.environ.get('PHYSICS_RUNS', '/root/test_box/validation_20261229/r
 PORT = int(os.environ.get('PHYSICS_PORT', '8821'))
 HEAVY_LOCK = Path('/root/test_box/.heavy.lock')
 SKEW_LIMIT = 3.8
-CORES = 16                      # all runs of this program together
+CORES = int(os.environ.get("PHYSICS_CORES", 14))         # all runs of this program together
 MOST = int(os.environ.get('PHYSICS_MOST', CORES))       # one run never takes more than this
 for sub in ('solver', 'post', 'schema', 'validation', 'summary'):
     sys.path.insert(0, str(TESSERA / 'tools' / sub))
