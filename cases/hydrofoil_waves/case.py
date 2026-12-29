@@ -15,7 +15,7 @@ FIGURE = 'Height of the water behind the wing (nose of the wing at 0), mean over
 NOTES = '''**The water in the tank swings to and fro.** The flow starts at full speed, and that sets off a long wave of about 20 mm between the two ends. It repeats every 4 s and does not die away within the 10 s of the run.
 The waves of the wing (about 13 mm at the first crest) sit on top of it and stand still.
 
-The evaluation was changed after the first result. At first the mean was taken over the last 3 s, of which only three moments had been saved (1 s, a quarter of a swing), and gave 2.012 chords with cut cells. Now it is taken over the last eight half seconds,
+The evaluation was changed after the first result. At first the mean was to be taken over the last 3 s of 12 s. The run with cut cells stopped at 10 s, so only the moments between 9 and 10 s went into it, a quarter of a swing, and gave 2.012 chords. Now it is taken over the last eight half seconds,
 one whole swing, so that the long wave cancels out. Both numbers lie within the tolerance. The runs were planned for 12 s; the one with cut cells reached its time limit at 10 s, so 10 s is now the end for both.
 
 Only the length of the waves is judged, not their height.'''
