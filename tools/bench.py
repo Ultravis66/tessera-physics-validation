@@ -514,7 +514,8 @@ _CELLS = {}
 
 def centroids(m):
     """The centres of the cells as OpenFOAM works them out, from pyramids over the faces. (cCentre of the mesh reader is only
-    the mean of the face centres: in a cut cell that lies up to a fifth of the cell beside it.)"""
+    the mean of the face centres: in a cut cell that lies up to a fifth of the cell beside it. The reader must be asked for
+    area_centres, else its face centres are the mean of the corners and the cell centres are up to a tenth of a cell off.)"""
     fc, fa, own, nei = np.asarray(m.fCentre, float), np.asarray(m.fArea, float), np.asarray(m.own), np.asarray(m.nei)
     n, ni = m.nCells, len(nei)
     count = np.bincount(own, minlength=n) + np.bincount(nei, minlength=n)
@@ -533,7 +534,7 @@ def cells(case):
     key = str(case)
     if key not in _CELLS:
         from layer_report import Mesh
-        m = Mesh(key)
+        m = Mesh(key, area_centres=True)
         v = np.asarray(m.cVol if hasattr(m, 'cVol') else m.cVolume, float)
         _CELLS[key] = centroids(m), v
     return _CELLS[key]
@@ -570,7 +571,7 @@ def wall_gradient(case, t, name, patch, value):
     """The gradient of a field towards a patch where it has a fixed value: (face centres, face areas, (value - cell value) over
     the distance), as the solver takes it for the flux."""
     from layer_report import Mesh
-    m = Mesh(str(case))
+    m = Mesh(str(case), area_centres=True)
     q = next(x for x in m.patches if x['name'] == patch)
     f = np.arange(q['start'], q['start'] + q['n'])
     own, area = np.asarray(m.own)[f], np.asarray(m.fMag, float)[f]

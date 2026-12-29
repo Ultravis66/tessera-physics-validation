@@ -2,7 +2,7 @@
  "case": "potential_cylinder",
  "variant": "fine",
  "kind": "cut",
- "date": "2026-12-29 04:55",
+ "date": "2026-12-29 06:02",
  "tessera": "32c9ba90",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
@@ -21,7 +21,7 @@
   "cells": 28216,
   "maxSkewness": 2.982278514447329,
   "maxNonOrthogonality": 61.18904774148941,
-  "status": "PASS cells=28216 maxSkew=2.982278514447329 skewFaces=0 maxNonOrtho=61.18904774148941 severe70=0 time=7.1",
+  "status": "PASS cells=28216 maxSkew=2.982278514447329 skewFaces=0 maxNonOrtho=61.18904774148941 severe70=0 time=7.3",
   "slab": {
    "verdict": "PASS",
    "cells": 2700070,
@@ -70,7 +70,7 @@
     }
    ]
   },
-  "seconds": 141.2
+  "seconds": 112.1
  },
  "setup": {
   "byHand": [],
@@ -81,7 +81,7 @@
  "solve": {
   "cores": 1,
   "steps": 1,
-  "seconds": 2.5,
+  "seconds": 2.3,
   "smallestTimeStep": null,
   "converged": false,
   "end": "FINISHED"
@@ -97,22 +97,22 @@
  "comparison": [
   {
    "name": "Cp_min",
-   "value": -3.07735521859644,
+   "value": -3.077377761179045,
    "reference": -3.0,
    "unit": "-",
    "tolerance": 0.03,
    "errorAs": "relative",
-   "error": -0.025785072865479968,
+   "error": -0.025792587059681644,
    "pass": true
   },
   {
    "name": "Cp_rms",
-   "value": 0.03392389030727177,
+   "value": 0.0334888403564,
    "reference": 0.0,
    "unit": "-",
    "tolerance": 0.05,
    "errorAs": "absolute difference",
-   "error": 0.03392389030727177,
+   "error": 0.0334888403564,
    "pass": true
   }
  ],
@@ -159,41 +159,41 @@
    ],
    "y": [
     1.00029,
-    0.966997,
-    0.873231,
-    0.720272,
-    0.520523,
-    0.272231,
-    -0.0086451,
-    -0.315903,
-    -0.638408,
-    -0.972061,
-    -1.31438,
-    -1.64718,
-    -1.97232,
-    -2.2678,
-    -2.46977,
-    -2.67038,
-    -2.83565,
-    -3.06733,
-    -3.07736,
-    -3.00202,
-    -2.79999,
-    -2.74108,
-    -2.53601,
-    -2.25726,
-    -1.96979,
-    -1.64811,
-    -1.31709,
-    -0.978195,
-    -0.644159,
-    -0.318044,
-    -0.00896069,
-    0.270542,
-    0.521295,
-    0.731271,
-    0.876615,
-    0.965474,
+    0.967018,
+    0.873158,
+    0.720235,
+    0.52007,
+    0.272607,
+    -0.00876095,
+    -0.316909,
+    -0.640067,
+    -0.97338,
+    -1.31451,
+    -1.64852,
+    -1.97453,
+    -2.27026,
+    -2.47113,
+    -2.6715,
+    -2.83802,
+    -3.06811,
+    -3.07738,
+    -3.00256,
+    -2.7996,
+    -2.74212,
+    -2.53793,
+    -2.2598,
+    -1.97183,
+    -1.64949,
+    -1.31761,
+    -0.978725,
+    -0.644833,
+    -0.31797,
+    -0.00879728,
+    0.271035,
+    0.522173,
+    0.731554,
+    0.876835,
+    0.965559,
     1.00058
    ]
   }
@@ -203,16 +203,16 @@
  "cells": 28216,
  "peakDiskGB": 0.008,
  "values": {
-  "Cp_min": -3.07735521859644,
-  "Cp_rms": 0.03392389030727177
+  "Cp_min": -3.077377761179045,
+  "Cp_rms": 0.0334888403564
  },
  "more": {
-  "Cp_rms of the exact speed put through the same evaluation": 0.00093076,
+  "Cp_rms of the exact speed put through the same evaluation": 0.0009395,
   "pressure coefficient at the side from the pressure file of the program (-writep)": 0.74985
  },
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs2/potential_cylinder/fine_cut/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs2/potential_cylinder/fine_cut/pictures/flow.png"
  },
- "minutes": 2.51
+ "minutes": 2.01
 }

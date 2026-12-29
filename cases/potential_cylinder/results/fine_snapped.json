@@ -2,7 +2,7 @@
  "case": "potential_cylinder",
  "variant": "fine",
  "kind": "snapped",
- "date": "2026-12-29 04:55",
+ "date": "2026-12-29 06:03",
  "tessera": "32c9ba90",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
@@ -21,7 +21,7 @@
   "cells": 26830,
   "maxSkewness": 0.8426557602582574,
   "maxNonOrthogonality": 40.12042275141662,
-  "status": "PASS cells=26830 maxSkew=0.8426557602582574 skewFaces=0 maxNonOrtho=40.12042275141662 severe70=0 time=5.7",
+  "status": "PASS cells=26830 maxSkew=0.8426557602582574 skewFaces=0 maxNonOrtho=40.12042275141662 severe70=0 time=15.6",
   "slab": {
    "verdict": "PASS",
    "cells": 2640068,
@@ -70,7 +70,7 @@
     }
    ]
   },
-  "seconds": 134.0
+  "seconds": 137.5
  },
  "setup": {
   "byHand": [],
@@ -81,38 +81,39 @@
  "solve": {
   "cores": 1,
   "steps": 1,
-  "seconds": 2.7,
+  "seconds": 11.1,
   "smallestTimeStep": null,
   "converged": false,
   "end": "FINISHED"
  },
  "memory": {
   "startMB": null,
-  "endMB": null,
-  "peakMB": null,
+  "endMB": 53.2,
+  "peakMB": 53.2,
   "slopeMBper100Steps": null,
-  "verdict": "too short"
+  "verdict": "too short",
+  "steps": 0
  },
  "conservation": {},
  "comparison": [
   {
    "name": "Cp_min",
-   "value": -3.0370384466118807,
+   "value": -3.037269953029184,
    "reference": -3.0,
    "unit": "-",
    "tolerance": 0.03,
    "errorAs": "relative",
-   "error": -0.012346148870626905,
+   "error": -0.012423317676394596,
    "pass": true
   },
   {
    "name": "Cp_rms",
-   "value": 0.03689350282592813,
+   "value": 0.0367897873077064,
    "reference": 0.0,
    "unit": "-",
    "tolerance": 0.05,
    "errorAs": "absolute difference",
-   "error": 0.03689350282592813,
+   "error": 0.0367897873077064,
    "pass": true
   }
  ],
@@ -158,43 +159,43 @@
     180.0
    ],
    "y": [
-    0.997166,
-    0.966026,
-    0.868165,
-    0.713671,
-    0.513493,
-    0.273327,
-    -0.00566832,
-    -0.31197,
-    -0.644221,
-    -0.977205,
-    -1.31591,
-    -1.62546,
-    -1.9153,
-    -2.19014,
-    -2.49268,
-    -2.73001,
-    -2.89139,
-    -2.99167,
-    -3.03704,
-    -2.99074,
-    -2.8974,
-    -2.73802,
-    -2.49568,
-    -2.18792,
-    -1.91704,
-    -1.62655,
-    -1.31559,
-    -0.977043,
-    -0.644162,
-    -0.311904,
-    -0.00525785,
-    0.273047,
-    0.513431,
-    0.713877,
-    0.868335,
-    0.966033,
-    0.997165
+    0.997199,
+    0.966048,
+    0.868221,
+    0.713696,
+    0.513503,
+    0.273335,
+    -0.0056743,
+    -0.31201,
+    -0.644258,
+    -0.977216,
+    -1.31606,
+    -1.62568,
+    -1.91557,
+    -2.19042,
+    -2.49315,
+    -2.73046,
+    -2.89168,
+    -2.99198,
+    -3.03727,
+    -2.99104,
+    -2.89765,
+    -2.7385,
+    -2.49617,
+    -2.18819,
+    -1.91731,
+    -1.62677,
+    -1.31574,
+    -0.977054,
+    -0.644202,
+    -0.311947,
+    -0.00526189,
+    0.273052,
+    0.513445,
+    0.713904,
+    0.86839,
+    0.966056,
+    0.997198
    ]
   }
  },
@@ -203,16 +204,16 @@
  "cells": 26830,
  "peakDiskGB": 0.008,
  "values": {
-  "Cp_min": -3.0370384466118807,
-  "Cp_rms": 0.03689350282592813
+  "Cp_min": -3.037269953029184,
+  "Cp_rms": 0.0367897873077064
  },
  "more": {
-  "Cp_rms of the exact speed put through the same evaluation": 0.00094204,
+  "Cp_rms of the exact speed put through the same evaluation": 0.00094384,
   "pressure coefficient at the side from the pressure file of the program (-writep)": -1.1758
  },
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs2/potential_cylinder/fine_snapped/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs2/potential_cylinder/fine_snapped/pictures/flow.png"
  },
- "minutes": 2.42
+ "minutes": 2.77
 }

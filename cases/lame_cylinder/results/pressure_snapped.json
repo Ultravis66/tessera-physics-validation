@@ -102,12 +102,12 @@
  "comparison": [
   {
    "name": "sigma_theta_inner",
-   "value": 16667636.261842826,
+   "value": 16669546.250874816,
    "reference": 16666670.0,
    "unit": "Pa",
    "tolerance": 0.03,
    "errorAs": "relative",
-   "error": 5.797569897444308e-05,
+   "error": 0.00017257501797392693,
    "pass": true
   },
   {
@@ -175,11 +175,11 @@
  "peakDiskGB": 0.004,
  "minutes": 0.29,
  "values": {
-  "sigma_theta_inner": 16667636.261842826,
+  "sigma_theta_inner": 16669546.250874816,
   "u_r_inner": 9.531574471931021e-06
  },
  "more": {
-  "largest difference of a cell from the formula (MPa)": 0.48455
+  "largest difference of a cell from the formula (MPa)": 0.49283
  },
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs2/lame_cylinder/pressure_snapped/pictures/mesh.png",

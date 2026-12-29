@@ -63,12 +63,12 @@
   },
   {
    "name": "current",
-   "value": 25.103606497310476,
+   "value": 25.09772850273466,
    "reference": 25.13274,
    "unit": "A",
    "tolerance": 0.01,
    "errorAs": "relative",
-   "error": -0.0011591852973261913,
+   "error": -0.0013930632818123794,
    "pass": true
   }
  ],
@@ -186,10 +186,10 @@
  "peakDiskGB": 0.003,
  "values": {
   "dT_axis": 0.19977999999997564,
-  "current": 25.103606497310476
+  "current": 25.09772850273466
  },
  "more": {
-  "current out of the other end (A)": 25.1
+  "current out of the other end (A)": 25.098
  },
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs2/joule_wire/cut/pictures/mesh.png",

@@ -9,19 +9,19 @@ errors of the mesh at the wall show directly in the pressure.
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cp_min | -3 | - | -3.063 | -2.11 % | -3.002 | -0.06 % | 3 % |
-| Cp_rms | 0 | - | 0.06315 | +0.063  **miss** | 0.06952 | +0.07  **miss** | 0.05  |
+| Cp_min | -3 | - | -3.065 | -2.18 % | -3.002 | -0.06 % | 3 % |
+| Cp_rms | 0 | - | 0.06322 | +0.063  **miss** | 0.06708 | +0.067  **miss** | 0.05  |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | **miss** | 8520 | 0.914 | 1 | - | 1 core, 2 s | too short | - |
 | cut | **miss** | 7959 | 2.5 | 1 | - | 1 core, 2 s | too short | - |
 
-- snapped, Cp_rms of the exact speed put through the same evaluation: 0.0045008
+- snapped, Cp_rms of the exact speed put through the same evaluation: 0.0045328
 
 - snapped, pressure coefficient at the side from the pressure file of the program (-writep): -1.1879
 
-- cut, Cp_rms of the exact speed put through the same evaluation: 0.0052416
+- cut, Cp_rms of the exact speed put through the same evaluation: 0.0053671
 
 - cut, pressure coefficient at the side from the pressure file of the program (-writep): 0.781
 
@@ -29,19 +29,19 @@ errors of the mesh at the wall show directly in the pressure.
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cp_min | -3 | - | -3.037 | -1.23 % | -3.077 | -2.58 % | 3 % |
-| Cp_rms | 0 | - | 0.03689 | +0.037  | 0.03392 | +0.034  | 0.05  |
+| Cp_min | -3 | - | -3.037 | -1.24 % | -3.077 | -2.58 % | 3 % |
+| Cp_rms | 0 | - | 0.03679 | +0.037  | 0.03349 | +0.033  | 0.05  |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | pass | 26830 | 0.843 | 1 | - | 1 core, 3 s | too short | - |
+| snapped | pass | 26830 | 0.843 | 1 | - | 1 core, 11 s | too short | - |
 | cut | pass | 28216 | 2.98 | 1 | - | 1 core, 2 s | too short | - |
 
-- snapped, Cp_rms of the exact speed put through the same evaluation: 0.00094204
+- snapped, Cp_rms of the exact speed put through the same evaluation: 0.00094384
 
 - snapped, pressure coefficient at the side from the pressure file of the program (-writep): -1.1758
 
-- cut, Cp_rms of the exact speed put through the same evaluation: 0.00093076
+- cut, Cp_rms of the exact speed put through the same evaluation: 0.0009395
 
 - cut, pressure coefficient at the side from the pressure file of the program (-writep): 0.74985
 
@@ -52,7 +52,7 @@ Pressure coefficient round the cylinder, from the front (0 degrees) to the rear 
 ## What to know
 
 **Why both miss.** The lowest pressure is right; the mean difference round the cylinder is 0.06 to 0.07 where 0.05 was allowed. It comes from the two flanks, ahead and behind (45 to 75 and 105 to 135 degrees),
-where the speed next to the wall comes out up to 4 % too low: the pressure coefficient is 0.14 to 0.15 too high at 60 and 120 degrees. With cells half as large at the cylinder ("fine") the difference halves, 0.034 and 0.037: an error of first order in the cells at the wall, on both kinds of mesh. The evaluation itself is not
+where the speed next to the wall comes out up to 2.5 % too low: the pressure coefficient is 0.11 to 0.15 too high at 60 and 120 degrees. With cells half as large at the cylinder ("fine") the difference halves, 0.033 and 0.037: an error of first order in the cells at the wall, on both kinds of mesh. The evaluation itself is not
 the cause: the exact speed put into the same cells gives 0.005.
 
 The Simulation tab uses potentialFoam only as a start for another run. Here it is a run of its own: the boundaries are set in the form ("Start from a potential flow" on, for its settings), the files written,

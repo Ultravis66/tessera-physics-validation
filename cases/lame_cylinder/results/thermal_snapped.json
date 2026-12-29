@@ -103,12 +103,12 @@
  "comparison": [
   {
    "name": "sigma_theta_inner_thermal",
-   "value": -208370012.39050394,
+   "value": -208425528.74351898,
    "reference": -209823700.0,
    "unit": "Pa",
    "tolerance": 0.05,
    "errorAs": "relative",
-   "error": 0.0069281382870288585,
+   "error": 0.006663552575238267,
    "pass": true
   }
  ],
@@ -166,10 +166,10 @@
  "peakDiskGB": 0.009,
  "minutes": 0.32,
  "values": {
-  "sigma_theta_inner_thermal": -208370012.39050394
+  "sigma_theta_inner_thermal": -208425528.74351898
  },
  "more": {
-  "largest difference of a cell from the formula (MPa)": 9.3302
+  "largest difference of a cell from the formula (MPa)": 9.558
  },
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs2/lame_cylinder/thermal_snapped/pictures/mesh.png",

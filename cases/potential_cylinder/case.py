@@ -14,7 +14,7 @@ BOUNDARIES = 'inlet: 1 m/s; outlet: pressure 0; bottom, top: symmetry; cylinder:
 NUMERICS = 'potentialFoam with 10 corrections for slanted faces'
 FIGURE = 'Pressure coefficient round the cylinder, from the front (0 degrees) to the rear (180 degrees).'
 NOTES = '''**Why both miss.** The lowest pressure is right; the mean difference round the cylinder is 0.06 to 0.07 where 0.05 was allowed. It comes from the two flanks, ahead and behind (45 to 75 and 105 to 135 degrees),
-where the speed next to the wall comes out up to 4 % too low: the pressure coefficient is 0.14 to 0.15 too high at 60 and 120 degrees. With cells half as large at the cylinder ("fine") the difference halves, 0.034 and 0.037: an error of first order in the cells at the wall, on both kinds of mesh. The evaluation itself is not
+where the speed next to the wall comes out up to 2.5 % too low: the pressure coefficient is 0.11 to 0.15 too high at 60 and 120 degrees. With cells half as large at the cylinder ("fine") the difference halves, 0.033 and 0.037: an error of first order in the cells at the wall, on both kinds of mesh. The evaluation itself is not
 the cause: the exact speed put into the same cells gives 0.005.
 
 The Simulation tab uses potentialFoam only as a start for another run. Here it is a run of its own: the boundaries are set in the form ("Start from a potential flow" on, for its settings), the files written,

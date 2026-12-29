@@ -13,7 +13,7 @@ VARIANT_TEXT = {'pressure': '100 bar inside', 'thermal': 'inside 400 K, outside 
 MESH_TEXT = 'a quarter of the ring, one cell thick (a slab first, then flattened), cells 5 mm (20 through the wall)'
 BOUNDARIES = 'inner: pressure 100 bar (or 400 K); outer: free (300 K); the two cuts: symmetry; plane strain'
 NOTES = '''**Why the cut cells miss.** The error sits in the row of cells at the bore: their hoop stress is up to 1.3 MPa too low (thermal: up to 14 MPa too weak), the cells further in and the widening of the bore are right.
-With cells half as large the error halves (3.4 to 1.7 %, thermal 4.3 to 2.0 %): cut cells at a curved wall give a stress there of first order only, snapped cells do better. For peak stresses at a wall take snapped cells, or smaller cut ones.
+With cells half as large the error halves (3.3 to 1.6 %, thermal 4.0 to 2.0 %): cut cells at a curved wall give a stress there of first order only, snapped cells do better. For peak stresses at a wall take snapped cells, or smaller cut ones.
 
 A quarter is meshed because nothing would hold a whole ring in its place. The hoop stress at the bore is carried on to the wall by a curve of second order through the first four cells.'''
 FIGURE = 'Hoop stress through the wall: under pressure (left) and with the hot inside (right).'

@@ -32,7 +32,7 @@ Density along the axis at 0.6 ms.
 
 ## What to know
 
-Density and pressure are averages over the cells within 12 mm of the axis, section by section (5 mm, one cell). The step between the two gases is spread over about 8 cells, the shock over 3;
+Density and pressure are averages over the cells within 12 mm of the axis, section by section (5 mm, one cell). The step between the two gases is spread over about 10 cells, the shock over 3;
 with the scheme of second order that is usual. The GUI warns that nothing drives the flow (it looks for an inlet); the run was started all the same.
 
 ## Pictures
