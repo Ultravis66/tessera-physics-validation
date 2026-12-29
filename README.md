@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**88 runs of 34 cases: 73 passed, 14 missed the tolerance, 1 did not run through.**
+**94 runs of 35 cases: 73 passed, 14 missed the tolerance, 7 did not run through.**
 
 ## Results
 
@@ -15,6 +15,9 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | acoustics | [Ringing of a round air-filled can](cases/acoustic_cavity/README.md) | 4948 / 5010 | +0.00 % (f01) | +0.01 % (f01) | steady / steady | pass / pass |
 | momentum source | [Actuator disk in a free stream](cases/actuator_disk/README.md) | 4925 / 4834 | -1.53 % (u_disk/U) | +2.55 % (u_wake/U) | steady / steady | pass / pass |
 | surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -9.09 % (mean_height) | steady / steady | **miss** / **miss** |
+| buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e4 | 6084 / 6492 | broke off | broke off | - / - | **failed** / **failed** |
+| buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e5 | 6084 / 6492 | broke off | broke off | - / - | **failed** / **failed** |
+| buoyancy | [Heated square cavity](cases/cavity_convection/README.md), turned | 6308 / 6370 | broke off | broke off | - / - | **failed** / **failed** |
 | conjugate heat transfer | [Heat through a pipe wall into the flow](cases/cht_pipe/README.md) | 192632 / 208502 | -0.50 % (dT_outer_minus_bulk) | +0.07 % (heat_balance) | steady / steady | pass / pass |
 | electrostatics | [Electric field in a coaxial cable](cases/coax_field/README.md) | 7416 / 7529 | -0.14 % (phi(0.02 m)/V) | -0.14 % (phi(0.02 m)/V) | too short / too short | pass / pass |
 | function object comfort (ISO 7730) | [Thermal comfort numbers](cases/comfort_index/README.md) | 512 / 1305 | -0.07 % (PMV(22 C)) | -0.07 % (PMV(22 C)) | too short / too short | pass / pass |
@@ -22,7 +25,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | laminar, rotating wall; the same again with MRF and with a sliding mesh | [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md), frame | 3664 / 3752 | +0.0036 m/s (u_theta_rms) | +0.0039 m/s (u_theta_rms) | steady / steady | pass / pass |
 | laminar, rotating wall; the same again with MRF and with a sliding mesh | [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md), sliding | 6560 / 19678 | +0.0036 m/s (u_theta_rms) | +0.0042 m/s (u_theta_rms) | steady / steady | pass / pass |
 | laminar, unsteady | [Cylinder in a channel, Re 100: vortex street](cases/cylinder_channel_re100/README.md) | 29634 / 29789 | -3.70 % (Cl_max) | -2.17 % (Cl_max) | steady / steady | pass / pass |
-| laminar, steady | [Cylinder in a channel, Re 20](cases/cylinder_channel_re20/README.md) | 38422 / 37889 | -0.73 % (dp_front_rear) | +18.15 % (Cl) | steady / steady | pass / pass, narrowly |
+| laminar, steady | [Cylinder in a channel, Re 20](cases/cylinder_channel_re20/README.md) | 38422 / 37919 | -0.73 % (dp_front_rear) | -0.45 % (dp_front_rear) | steady / steady | pass / pass |
 | surface tension | [Drop at rest: the pressure inside](cases/droplet_pressure/README.md) | 54872 / 68828 | -16.09 % (dp) | +0.61 m/s (spurious_speed) | steady / steady | **miss** / **miss** |
 | molecular gas (DSMC) | [Ball in a very thin gas](cases/dsmc_sphere/README.md) | 6520 / 10046 | -1.48 % (Cd) | -1.65 % (Cd) | steady / steady | pass / pass |
 | liquid film | [Water film running down a rod](cases/falling_film/README.md) | 10656 / 9966 | +0.00 % (thickness) | broke off | steady / steady | pass / **failed** |
@@ -104,4 +107,4 @@ Everything else in these cases was done with requests of the GUI. These steps ha
 
 ## Planned, not run yet
 
-Natural convection between two horizontal cylinders (buoyancy), Heated square cavity, Ra 1e5 (buoyancy), Shear-thinning liquid in a pipe (non-Newtonian), Elastic liquid set in motion in a pipe (viscoelastic (Maxwell with solvent = Oldroyd-B)), Melting front in a block (melting and solidification), Radiation between two round walls (radiation (discrete ordinates), Oil film warmed by its own shear (viscous heating), Wind profile over open ground (atmospheric boundary layer), Two gases mixing in a closed tube (species diffusion), Cavitating orifice (cavitation), Regular wave in a channel (water waves), Ringing gas bubble (compressible two-phase), Drop of one liquid between two others (three fluids), Settling suspension (drift flux), Even bubble flow in a column (gas-liquid Euler-Euler), Air through a resting bed of beads (gas-solid Euler-Euler, packed bed), Drops merging (population balance), Boiling refrigerant in a heated pipe (DEBORA 1) (wall boiling), Self-ignition in a closed ball (chemistry), Flame ball in a closed vessel (premixed combustion), Water drop drying in warm air (evaporating particles (spray physics)).
+Shear-thinning liquid in a pipe (non-Newtonian), Elastic liquid set in motion in a pipe (viscoelastic (Maxwell with solvent = Oldroyd-B)), Melting front in a block (melting and solidification), Radiation between two round walls (radiation (discrete ordinates), Oil film warmed by its own shear (viscous heating), Wind profile over open ground (atmospheric boundary layer), Two gases mixing in a closed tube (species diffusion), Cavitating orifice (cavitation), Regular wave in a channel (water waves), Ringing gas bubble (compressible two-phase), Drop of one liquid between two others (three fluids), Settling suspension (drift flux), Even bubble flow in a column (gas-liquid Euler-Euler), Air through a resting bed of beads (gas-solid Euler-Euler, packed bed), Drops merging (population balance), Boiling refrigerant in a heated pipe (DEBORA 1) (wall boiling), Self-ignition in a closed ball (chemistry), Flame ball in a closed vessel (premixed combustion), Water drop drying in warm air (evaporating particles (spray physics)).

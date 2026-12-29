@@ -490,6 +490,7 @@ class Ctx:
         ctx.field = lambda t, name: field(case, t, name)
         ctx.wall_gradient = lambda name, patch, value: wall_gradient(case, ctx.time, name, patch, value)
         ctx.particles = lambda t: particles(case, t)
+        ctx.wall_heat = lambda: wall_heat(case)
         ctx.data_file = lambda name: csv(ROOT / 'references/data' / name)
         return ctx
 
@@ -580,6 +581,20 @@ def wall_gradient(case, t, name, patch, value):
     n = np.asarray(m.fArea, float)[f] / area[:, None]
     d = ((np.asarray(m.fCentre, float)[f] - cells(case)[0][own]) * n).sum(1)
     return np.asarray(m.fCentre, float)[f], area, (value - field(case, t, name)[own]) / d
+
+
+def wall_heat(case):
+    """The heat through the walls as the GUI records it: {wall: array of (time, heat flow in W, heat flux in W/m2)}, positive into the fluid."""
+    rows = {}
+    base = Path(case) / 'postProcessing' / 'wallHeatFlux'
+    if not base.is_dir():
+        raise StepError('ERROR', 'no heat through the walls recorded')
+    for d in sorted((x for x in base.iterdir() if x.is_dir()), key=lambda x: float(x.name)):
+        for line in (d / 'wallHeatFlux.dat').read_text().split('\n'):
+            p = line.split()
+            if len(p) >= 6 and not line.startswith('#'):
+                rows.setdefault(p[1], {})[float(p[0])] = (float(p[0]), float(p[4]), float(p[5]))
+    return {w: np.array([r[t] for t in sorted(r)]) for w, r in rows.items()}
 
 
 def csv(path):
