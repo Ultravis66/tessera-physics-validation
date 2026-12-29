@@ -66,7 +66,7 @@ def post(ctx):
 def figure(ax, res):
     import report as RP
     for i, ((v, k), q) in enumerate(res.items()):
-        RP.curve(ax, q, 'p', k, every=(3 * i, 24), label='%s, Mach %g' % ('cut cells' if k == 'cut' else 'snapped', MACH[v]), alpha=1 if v == 'm3' else 0.5)
+        RP.curve(ax, q, 'p', k, every=(3 * i, 24), label='%s, Mach %g%s' % ('cut cells' if k == 'cut' else 'snapped', MACH[v], ', finer mesh' if v == 'm3fine' else ''), alpha=1 if v == 'm3' else 0.5)
     for v in ('m3', 'm2'):
         ax.axvline(-1 - billig(MACH[v]), color='k', lw=1, ls=':', label='fit to measurements' if v == 'm3' else None)
     ax.set_xlim(-1.6, -1), ax.set_xlabel('distance from the middle of the ball / radius'), ax.set_ylabel('pressure / pressure ahead')
