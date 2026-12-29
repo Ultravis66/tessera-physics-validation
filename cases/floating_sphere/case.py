@@ -9,6 +9,7 @@ ABOUT = '''A ball that floats half under water is lifted 30 mm and let go. It bo
 test for wave energy machines.'''
 VARIANTS = ['main']
 MESH_TEXT = 'quarter of the ball, water 1.5 x 1.5 m and 0.9 m deep, 0.6 m of air; cells 5 mm at the ball and at the water line near it, 10 mm at the water line up to 0.9 m from the middle, 40 mm elsewhere'
+MOVIE = 'water and air in a cut through the ball, two seconds, about half as fast as real.'
 FIGURE = 'Height of the ball over its rest place. Black: linear theory of the paper (period 0.76 s, decay rate 0.695 1/s).'
 R, MASS, DROP, LOW = 0.15, 7.056, 0.03, 0.0348
 
@@ -28,6 +29,7 @@ def spec(variant, kind):
                      ('run.endTime', 2.0), ('run.deltaT', 0.001), ('run.maxCo', 0.5), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.002), ('run.writeInterval', 1.0)],
             'requests': [('results/scene', {'name': 'bobbing', 'scene': {'record': True, 'every': 'time', 'interval': 0.04, 'layers': [cut], 'view': {'camera': {'preset': 'side', 'normal': [0, 1, 0]}, 'cmap': 'Blues',
                                                                          'ranges': {'alpha.water': {'mode': 'fixed', 'min': 0, 'max': 1}}}}})],
+            'movie': {'scene': 'bobbing', 'fps': 12, 'width': 640, 'size': '900x600', 'flat': True},
             'view': {'field': 'U', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0.0005, 0], 'whole': [0, 0.8, -0.3, 0.2], 'detail': [0.08, 0.24, -0.06, 0.06], 'contour': 'alpha.water'}}
 
 

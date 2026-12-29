@@ -655,6 +655,8 @@ def judge(mod, plan, case, folder, spec, res, failed=None):
     try:
         import pictures
         res['pictures'] = pictures.make(ctx, folder, spec)
+        if spec.get('movie'):
+            res['pictures']['movie'] = pictures.movie(case, folder, spec['movie'], dict(os.environ))
     except Exception as e:                      # noqa: BLE001  (a run counts also without a picture)
         res['pictureError'] = '%s: %s' % (type(e).__name__, e)
         traceback.print_exc()
@@ -746,7 +748,7 @@ def keep_results(name, variant, kind, folder, res):
     (out / 'results').mkdir(parents=True, exist_ok=True)
     (out / 'results' / (tag + '.json')).write_text(json.dumps(res, indent=1) + '\n')
     for what, f in (res.get('pictures') or {}).items():
-        shutil.copy2(f, out / ('%s_%s.png' % (what, tag)))
+        shutil.copy2(f, out / ('%s_%s%s' % (what, tag, Path(f).suffix)))
     case = folder / 'case'
     if not (case / 'system').is_dir():
         return

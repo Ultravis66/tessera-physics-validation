@@ -134,8 +134,11 @@ def case_page(name):
     pics = [('mesh', 'snapped'), ('mesh', 'cut'), ('flow', 'snapped'), ('flow', 'cut')]
     have = [(w, k, '%s_%s.png' % (w, PH.run_name(shown, k))) for w, k in pics]
     have = [x for x in have if (here / x[2]).is_file()]
-    if have:
+    films = [f.name for f in sorted(here.glob('movie_*.gif'))]
+    if have or films:
         L += ['## Pictures', '']
+        for f in films[:1]:                                             # one is enough: both meshes show the same
+            L += ['In motion, ' + ('cut cells' if 'cut' in f else 'snapped') + (': ' + mod.MOVIE if getattr(mod, 'MOVIE', '') else ''), '', '![movie](%s)' % f, '']
         for w, k, f in have:
             L += ['%s, %s' % ('Cells near the body' if w == 'mesh' else 'The flow', 'cut cells' if k == 'cut' else 'snapped'), '', '![%s %s](%s)' % (w, k, f), '']
     L += ['## Set-up', '']
@@ -167,7 +170,7 @@ def gallery():
     """One picture of the flow per case, three in a row."""
     cells = []
     for name in PH.available():
-        pics = sorted((ROOT / 'cases' / name).glob('flow_*.png'))
+        pics = sorted((ROOT / 'cases' / name).glob('movie_*.gif'))[:1] + sorted((ROOT / 'cases' / name).glob('flow_*.png'))
         if pics:
             cells.append('<td align="center"><a href="cases/%s/README.md"><img src="cases/%s/%s" width="260"><br>%s</a></td>' % (
                 name, name, pics[0].name, PH.load_case(name).TITLE))

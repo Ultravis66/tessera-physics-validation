@@ -10,6 +10,7 @@ ABOUT = '''Helium flows slowly out of a long slot in the floor and rises through
 runs up with it, just like the flicker of a camp fire.'''
 VARIANTS = ['main']
 MESH_TEXT = 'slice 0.4 m wide, 0.6 m high; slot 20 mm wide with rounded edges; cells 1 mm in the plume, 2 mm around it, 8 mm far away'
+MOVIE = 'share of helium in the slice, the last 0.75 seconds, eight times slower than real.'
 FIGURE = 'Speed upwards 20 mm above the middle of the slot.'
 W, V, G = 0.020, 0.20, 9.81
 RHO = 4.0026 / 28.96
@@ -37,6 +38,7 @@ def spec(variant, kind):
                          s('boundaries.open.role', 'totalPressureInlet'), s('boundaries.open.p0', 101325.0), s('boundaries.open.T0', 293.15), s('boundaries.open.mix', 'air 1'),
                          ('results/scene', {'name': 'puffs', 'scene': {'record': True, 'every': 'time', 'interval': 0.0125, 'layers': [{'kind': 'slice', 'field': 'HE', 'origin': [0, 0, 0.001], 'normal': [0, 0, 1], 'name': 'helium'}],
                                                                        'view': {'camera': {'preset': 'side', 'normal': [0, 0, 1]}, 'cmap': 'inferno', 'ranges': {'HE': {'mode': 'fixed', 'min': 0, 'max': 0.6}}}}})],
+            'movie': {'scene': 'puffs', 'fps': 10, 'width': 420, 'size': '600x700', 'flat': True, 'last': 60},
             'monitors': [{'kind': 'probe', 'name': 'above', 'point': [0.0003, W, 0.001], 'field': 'U'}],
             'view': {'field': 'HE', 'label': 'share of helium by mass', 'unit': '-', 'cmap': 'inferno', 'whole': [-0.1, 0.1, -0.01, 0.4], 'detail': [-0.02, 0.02, -0.01, 0.02]}}
 

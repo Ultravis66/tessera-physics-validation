@@ -58,7 +58,7 @@ def shape(box, width=7.0, lo=2.2, hi=6.0):
 def make(ctx, folder, spec):
     view = dict(spec.get('view') or {})
     out = {}
-    sub = ctx.at_time(view['time'](ctx.times)) if callable(view.get('time')) else ctx
+    sub = ctx.at_time(view['time'](ctx.times) if callable(view['time']) else view['time']) if view.get('time') else ctx
     data = sub.data
     n, u, v, o, b = frame(view, data)
     pts = np.array([[x, y, z] for x in b[0] for y in b[1] for z in b[2]])
@@ -107,3 +107,32 @@ def make(ctx, folder, spec):
     fig.savefig(out['flow'], dpi=130)
     plt.close(fig)
     return {k: str(f) for k, f in out.items()}
+
+
+def movie(case, folder, m, build_env):
+    """A short animated GIF of a recorded view, drawn and stitched by Tessera's own programs (tools/post/scene_frames.py, stitch.py).
+    m = {scene, fps, width, every, size, flat: True (drawn face-on without a display), results: True (from the saved fields), last: N (only the last N pictures)}"""
+    import shutil
+    import subprocess
+    import sys
+    from bench import TESSERA, BASHRC
+    out = Path(folder) / 'pictures' / 'frames'
+    shutil.rmtree(out, ignore_errors=True)
+    post = Path(TESSERA) / 'tools/post'
+    cmd = [sys.executable, '-B', str(post / 'scene_frames.py'), str(case), m['scene'], '--out', str(out), '--size', m.get('size', '900x600'), '--every', str(m.get('every', 1))]
+    cmd += (['--2d'] if m.get('flat') else []) + (['--from-results', '--bashrc', str(BASHRC)] if m.get('results') else [])
+    cmd += ['--title', m['title']] if m.get('title') else []
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=1500, env=build_env)
+    if r.returncode:
+        raise RuntimeError('scene_frames: ' + (r.stderr or r.stdout)[-400:])
+    for f in sorted(out.glob('frame_*'))[:-m['last']] if m.get('last') else []:        # only the last ones
+        f.unlink()
+    gif = out.parent / 'movie.gif'
+    r = subprocess.run([sys.executable, '-B', str(post / 'stitch.py'), str(out), '--fps', str(m.get('fps', 10)), '--formats', 'gif', '--width', str(m.get('width', 600)), '--out', str(gif)],
+                       capture_output=True, text=True, timeout=900, env=build_env)
+    if r.returncode or not gif.is_file():
+        raise RuntimeError('stitch: ' + (r.stderr or r.stdout)[-400:])
+    shutil.rmtree(out, ignore_errors=True)
+    if gif.stat().st_size > 5e6:
+        raise RuntimeError('the GIF has %.1f MB, more than 5' % (gif.stat().st_size / 1e6))
+    return str(gif)
