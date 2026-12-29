@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**122 runs of 47 cases: 96 passed, 21 missed the tolerance, 5 did not run through.**
+**122 runs of 47 cases: 97 passed, 19 missed the tolerance, 6 did not run through.**
 
 ## Results
 
@@ -17,7 +17,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | momentum source | [Actuator disk in a free stream](cases/actuator_disk/README.md) | 4925 / 4834 | -1.53 % (u_disk/U) | +2.55 % (u_wake/U) | steady / steady | pass / pass |
 | buoyancy | [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md), Ra1e4 | 8844 / 8720 | broke off | broke off | too short / too short | **failed** / **failed** |
 | buoyancy | [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md), Ra5e4 | 8844 / 8720 | broke off | broke off | too short / too short | **failed** / **failed** |
-| gas-liquid Euler-Euler | [Even bubble flow in a column](cases/bubble_column_holdup/README.md) | 2496 / 4634 | -6.66 % (gas_holdup) | -0.46 % (gas_holdup) | steady / steady | **miss** / pass |
+| gas-liquid Euler-Euler | [Even bubble flow in a column](cases/bubble_column_holdup/README.md) | 2496 / 4634 | +0.30 % (gas_holdup) | +1.88 % (gas_holdup) | steady / steady | pass / pass |
 | surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -9.09 % (mean_height) | steady / steady | **miss** / **miss** |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e4 | 6084 / 6492 | +0.29 % (Nu(1e4)) | +0.18 % (Nu(1e4)) | steady / steady | pass / pass |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e5 | 6084 / 6492 | +0.86 % (Nu(1e5)) | +0.50 % (Nu(1e5)) | steady / steady | pass / pass |
@@ -44,7 +44,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | forced convection, given heat flux | [Heat transfer in a laminar pipe, even heat flux](cases/pipe_heat_flux/README.md) | 14364 / 16589 | +0.68 % (Nu_developed) | -0.20 % (dT_bulk) | steady / steady | pass / pass |
 | forced convection | [Heat transfer in a laminar pipe, wall at a fixed temperature](cases/pipe_heat_wall_T/README.md) | 17964 / 20496 | +1.86 % (Nu_developed) | +1.83 % (Nu_developed) | steady / steady | pass, narrowly / pass, narrowly |
 | viscoelastic (Maxwell with solvent = Oldroyd-B) | [Elastic liquid set in motion in a pipe](cases/pipe_oldroyd/README.md) | 10560 / 12761 | +11.82 % (u_centre_steady) | +12.84 % (u_centre_steady) | steady / steady | **miss** / **miss** |
-| non-Newtonian | [Shear-thinning liquid in a pipe](cases/pipe_power_law/README.md) | 17472 / 20193 | -20.97 % (u_mean) | -28.89 % (u_mean) | steady / steady | **miss** / **miss** |
+| non-Newtonian | [Shear-thinning liquid in a pipe](cases/pipe_power_law/README.md) | 17472 / 20193 | broke off | -28.89 % (u_mean) | steady / steady | **failed** / **miss** |
 | passive scalar, residence time | [Dye and age of the water in a laminar pipe](cases/pipe_scalar_age/README.md) | 14364 / 16589 | -0.32 % (mean_age_outlet) | -0.32 % (mean_age_outlet) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kOmegaSST | 19980 / 24012 | -1.84 % (friction_factor) | -0.99 % (friction_factor) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kEpsilon | 19980 / 24012 | -0.00 % (friction_factor) | -0.29 % (friction_factor) | steady / steady | pass / pass |

@@ -1,0 +1,156 @@
+{
+ "case": "bubble_column_holdup",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 06:46",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 4634,
+  "maxSkewness": 3.4937554655589285,
+  "maxNonOrthogonality": 61.76297171412809,
+  "status": "PASS cells=4634 maxSkew=3.4937554655589285 skewFaces=0 maxNonOrtho=61.762971714128092 severe70=0 qualityPasses=1 time=0:00.65 memKB=77888",
+  "seconds": 4.1
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "multiphaseEuler",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 3,
+  "steps": 1042,
+  "seconds": 84.6,
+  "smallestTimeStep": 0.0011961722,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "p_rgh": 3.0723442e-07
+  }
+ },
+ "memory": {
+  "startMB": 535.2,
+  "endMB": 533.8,
+  "peakMB": 535.9,
+  "slopeMBper100Steps": -0.089,
+  "verdict": "steady",
+  "steps": 1042,
+  "growthPercent": -0.07
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "gas_holdup",
+   "value": 0.035662233980141574,
+   "reference": 0.0350039,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.01880744660285214,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "a": {
+   "x": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0
+   ],
+   "y": [
+    0.0,
+    5.80593e-08,
+    0.00596975,
+    0.0194057,
+    0.0318012,
+    0.03643,
+    0.0356825,
+    0.0356625,
+    0.0356604,
+    0.0356589,
+    0.0356638,
+    0.0356623,
+    0.035659,
+    0.0356522,
+    0.0356519,
+    0.0356592,
+    0.035672,
+    0.0356905,
+    0.0357163,
+    0.0357565,
+    0.0358063,
+    0.0358437,
+    0.0358432,
+    0.0357632,
+    0.0355939,
+    0.0353524,
+    0.0350765,
+    0.0347027,
+    0.0341464,
+    0.0335378,
+    0.0330118,
+    0.0326125,
+    0.0322308
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 4634,
+ "peakDiskGB": 0.072,
+ "values": {
+  "gas_holdup": 0.035662233980141574
+ },
+ "more": {
+  "mean from 4 to 8 s, and its error": "0.0348 (-0.5 %)",
+  "upward and downward speed of the water after 2 s and 6 s, rms (m/s)": "0.004, 0.070"
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/bubble_column_holdup/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/bubble_column_holdup/cut/pictures/flow.png"
+ },
+ "minutes": 1.54
+}
