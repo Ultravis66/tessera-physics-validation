@@ -2,12 +2,12 @@
  "case": "wall_boiling",
  "variant": "main",
  "kind": "cut",
- "date": "2026-12-29 07:08",
- "tessera": "ef4f8646",
+ "date": "2026-12-29 10:28",
+ "tessera": "bde59537",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
- "status": "ERROR",
- "note": "evaluation: IndexError: list index out of range",
+ "status": "PASS",
+ "note": "",
  "mesh": {
   "surface": {
    "openEdges": 0,
@@ -21,7 +21,7 @@
   "cells": 14530,
   "maxSkewness": 1.998707312651279,
   "maxNonOrthogonality": 35.11611748482021,
-  "status": "PASS cells=14530 maxSkew=1.998707312651279 skewFaces=0 maxNonOrtho=35.11611748482021 severe70=0 time=2.6",
+  "status": "PASS cells=14530 maxSkew=1.998707312651279 skewFaces=0 maxNonOrtho=35.11611748482021 severe70=0 time=2.7",
   "slab": {
    "verdict": "PASS",
    "cells": 75170,
@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/wall_boiling/cut/slab",
+   "from": "/root/test_box/validation_20261229/runs3/wall_boiling/cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -72,7 +72,7 @@
     }
    ]
   },
-  "seconds": 12.2
+  "seconds": 12.8
  },
  "setup": {
   "byHand": [],
@@ -82,37 +82,241 @@
  },
  "solve": {
   "cores": 4,
-  "steps": 6326,
-  "seconds": 588.7,
-  "smallestTimeStep": 0.0001199904,
+  "steps": 30664,
+  "seconds": 3774.8,
+  "smallestTimeStep": 0.00011092392,
   "converged": false,
-  "end": "FAILED: the solver stopped with an error. [2] y 324.68324 out of range 325 to 425     of table hs [2]",
+  "end": "FINISHED",
   "lastResiduals": {
-   "kappai.gas": 0.00026762904,
-   "h.gas": 6.3024111e-05,
-   "h.liquid": 0.00013006389,
-   "p_rgh": null,
-   "omega.gas": null,
-   "k.gas": null,
-   "omega.liquid": null,
-   "k.liquid": null
+   "kappai.gas": 0.00021261794,
+   "h.gas": 0.00013911337,
+   "h.liquid": 6.6558945e-05,
+   "p_rgh": 4.9205796e-05,
+   "omega.gas": 0.00034475343,
+   "k.gas": 0.0010002637,
+   "omega.liquid": 8.7296154e-05,
+   "k.liquid": 0.00019035083
   }
  },
  "memory": {
-  "startMB": 786.8,
-  "endMB": 787.1,
-  "peakMB": 788.9,
-  "slopeMBper100Steps": 0.002,
+  "startMB": 790.3,
+  "endMB": 787.3,
+  "peakMB": 793.6,
+  "slopeMBper100Steps": 0.0,
   "verdict": "steady",
-  "steps": 6306,
-  "growthPercent": 0.04
+  "steps": 30658,
+  "growthPercent": -0.27
  },
  "conservation": {},
- "comparison": [],
- "curves": {},
+ "comparison": [
+  {
+   "name": "void_profile_rms",
+   "value": 0.07692956082173576,
+   "reference": 0.0,
+   "unit": "-",
+   "tolerance": 0.08,
+   "errorAs": "absolute difference",
+   "error": 0.07692956082173576,
+   "pass": true
+  },
+  {
+   "name": "T_liquid_rms",
+   "value": 1.3622073370543193,
+   "reference": 0.0,
+   "unit": "K",
+   "tolerance": 2.0,
+   "errorAs": "absolute difference",
+   "error": 1.3622073370543193,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "v": {
+   "x": [
+    0.107567,
+    0.313084,
+    0.477052,
+    0.642414,
+    0.808306,
+    0.94539
+   ],
+   "y": [
+    8.41626e-06,
+    0.00153051,
+    0.0674274,
+    0.316307,
+    0.425184,
+    0.362375
+   ]
+  },
+  "T": {
+   "x": [
+    0.107567,
+    0.313084,
+    0.477052,
+    0.642414,
+    0.808306,
+    0.94539
+   ],
+   "y": [
+    356.28,
+    356.739,
+    358.274,
+    359.626,
+    359.804,
+    359.913
+   ]
+  },
+  "vm": {
+   "x": [
+    0.0187866,
+    0.0420091,
+    0.0626513,
+    0.0807132,
+    0.102646,
+    0.125868,
+    0.14264,
+    0.164572,
+    0.182634,
+    0.201986,
+    0.218758,
+    0.248431,
+    0.261333,
+    0.276814,
+    0.296166,
+    0.320679,
+    0.343901,
+    0.361963,
+    0.383896,
+    0.398087,
+    0.420019,
+    0.439372,
+    0.458724,
+    0.478076,
+    0.496138,
+    0.51678,
+    0.538712,
+    0.555484,
+    0.577416,
+    0.594188,
+    0.61612,
+    0.636763,
+    0.652244,
+    0.671596,
+    0.690948,
+    0.711591,
+    0.719331,
+    0.728362,
+    0.743844,
+    0.767066,
+    0.787709,
+    0.80448,
+    0.821252,
+    0.843185,
+    0.863827,
+    0.875438,
+    0.89866,
+    0.918013,
+    0.932204,
+    0.958007
+   ],
+   "y": [
+    0.0388447,
+    0.0380701,
+    0.038083,
+    0.0380942,
+    0.0373189,
+    0.0397005,
+    0.0397109,
+    0.0405136,
+    0.042892,
+    0.0452712,
+    0.0492269,
+    0.0508235,
+    0.0531986,
+    0.0563645,
+    0.0626889,
+    0.0682275,
+    0.0737652,
+    0.0769327,
+    0.0840477,
+    0.0864237,
+    0.0951169,
+    0.10223,
+    0.113289,
+    0.115668,
+    0.121992,
+    0.130684,
+    0.137799,
+    0.148856,
+    0.161495,
+    0.163872,
+    0.178878,
+    0.185203,
+    0.197048,
+    0.199427,
+    0.227056,
+    0.234959,
+    0.223917,
+    0.243649,
+    0.253127,
+    0.265767,
+    0.27367,
+    0.294984,
+    0.299729,
+    0.315524,
+    0.335263,
+    0.347106,
+    0.350276,
+    0.364491,
+    0.373968,
+    0.37793
+   ]
+  },
+  "Tm": {
+   "x": [
+    -0.00281321,
+    0.100098,
+    0.197518,
+    0.299034,
+    0.39645,
+    0.496605,
+    0.599507,
+    0.69966,
+    0.799824,
+    0.897235,
+    0.949368
+   ],
+   "y": [
+    358.442,
+    358.442,
+    358.476,
+    358.813,
+    358.914,
+    359.083,
+    359.218,
+    359.421,
+    359.455,
+    359.623,
+    359.758
+   ]
+  }
+ },
  "form": "round",
  "description": "",
  "cells": 14530,
- "peakDiskGB": 0.033,
- "minutes": 10.09
+ "peakDiskGB": 0.171,
+ "values": {
+  "void_profile_rms": 0.07692956082173576,
+  "T_liquid_rms": 1.3622073370543193
+ },
+ "more": {
+  "mean difference of the share of vapour, of the temperature (K)": "+0.018, -0.85",
+  "largest change of the share over the last second": "0.0397"
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs3/wall_boiling/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs3/wall_boiling/cut/pictures/flow.png"
+ },
+ "minutes": 63.31
 }

@@ -213,7 +213,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | multiphaseEuler | packed_bed_dp still | snapped | 377 | 693.9 | 693.9 | 0 | steady |
 | multiphaseEuler | packed_bed_dp still | cut | 1100 | 698.4 | 697.4 | 0.067 | steady |
 | multiphaseEuler | wall_boiling | snapped | 14408 | 750.2 | 755.8 | -0.011 | steady |
-| multiphaseEuler | wall_boiling | cut | 6306 | 786.8 | 787.1 | 0.002 | steady |
+| multiphaseEuler | wall_boiling | cut | 30658 | 790.3 | 787.3 | 0 | steady |
 | shockFluid | mach_disk_jet npr10 | snapped | 31999 | 667.4 | 668.1 | 0.022 | steady |
 | shockFluid | mach_disk_jet npr10 | cut | 31947 | 666.5 | 665.1 | -0.011 | steady |
 | shockFluid | mach_disk_jet npr6 | snapped | 31987 | 667.5 | 667 | 0.029 | steady |
