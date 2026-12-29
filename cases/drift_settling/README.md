@@ -27,7 +27,8 @@ Height of the front (share of solids 5 %); black: exact.
 ## What to know
 
 The height of the front is where the mean share of solids over a layer of 5 mm crosses 5 %, half of the start value. Its speed is the slope of a straight line through the heights saved every 10 s from 20 to 100 s; the first 20 s are left out, in which the front forms.
-The front is spread over a few cells, as the picture shows; its place is not touched by that. All solids are still there at the end.
+**The front falls at the right speed on both meshes, but it stays sharp only with cut cells.** Its width, from 9 % to 1 % of solids, is 9 to 11 mm there (two cells) from 20 to 100 s. On the snapped mesh it grows from 18 to 25 mm, and the bed at the bottom has a heap in the middle, as the pictures show.
+Both runs have slow currents that the exact, one-dimensional solution does not have (a few mm/s on average, against 0.57 mm/s of the front). On the snapped mesh the cells are not all of the same height, which may set them off; that was not tested. All solids are still there at the end.
 The solids gather at the bottom. How dense they get there was not compared with anything.
 
 ## Pictures

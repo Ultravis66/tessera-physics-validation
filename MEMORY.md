@@ -16,7 +16,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | incompressibleVoF | 14 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 5 | 2473 | +0.041 | species_tube main cut | steady |
-| multiphaseEuler | 6 | 14408 | +0.002 | wall_boiling main cut | steady |
+| multiphaseEuler | 7 | 14408 | +0.002 | wall_boiling main cut | steady |
 | shockFluid | 6 | 5398 | +0.237 | sod_tube main snapped | steady |
 | solidDisplacement | 5 | 13060 | +0 | lame_cylinder pressure snapped | steady |
 
@@ -172,6 +172,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | multiphaseEuler | bubble_column_holdup | cut | 1042 | 535.2 | 533.8 | -0.089 | steady |
 | multiphaseEuler | coalescence | snapped | 396 | 160.8 | 160.8 | -0 | steady |
 | multiphaseEuler | coalescence | cut | 399 | 161.2 | 161.2 | -0 | steady |
+| multiphaseEuler | packed_bed_dp | snapped | 407 | 695.7 | 695.7 | -0.087 | steady |
 | multiphaseEuler | wall_boiling | snapped | 14408 | 750.2 | 755.8 | -0.011 | steady |
 | multiphaseEuler | wall_boiling | cut | 6306 | 786.8 | 787.1 | 0.002 | steady |
 | shockFluid | prandtl_meyer | snapped | 5398 | 332.9 | 333.2 | -0.03 | steady |
