@@ -2,7 +2,7 @@
 
 Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera's own GUI, and OpenFOAM Foundation 14 solves them. The tolerances in [cases.json](cases.json) were fixed before the first run. A miss stays in the table and the page of the case says why.
 
-**46 runs of 15 cases: 38 passed, 7 missed the tolerance, 1 did not run through.**
+**46 runs of 15 cases: 38 passed, 8 missed the tolerance.**
 
 ## Results
 
@@ -10,14 +10,14 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 
 | Physics | Case | Cells | Error snapped | Error cut cells | Memory | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 8290 | -8.04 % (mean_height) | broke off | steady / steady | **miss** / **failed** |
+| surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -8.91 % (mean_height) | steady / steady | **miss** / **miss** |
 | conjugate heat transfer | [Heat through a pipe wall into the flow](cases/cht_pipe/README.md) | 192632 / 208502 | -0.50 % (dT_outer_minus_bulk) | +0.07 % (heat_balance) | steady / steady | pass / pass |
 | laminar, rotating wall; the same again with MRF and with a sliding mesh | [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md), wall | 3664 / 3752 | +0.0037 m/s (u_theta_rms) | +0.0039 m/s (u_theta_rms) | steady / steady | pass / pass |
 | laminar, rotating wall; the same again with MRF and with a sliding mesh | [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md), frame | 3664 / 3752 | +0.0036 m/s (u_theta_rms) | +0.0039 m/s (u_theta_rms) | steady / steady | pass / pass |
 | laminar, rotating wall; the same again with MRF and with a sliding mesh | [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md), sliding | 6560 / 19678 | +0.0036 m/s (u_theta_rms) | +0.0042 m/s (u_theta_rms) | steady / steady | pass / pass |
 | laminar, unsteady | [Cylinder in a channel, Re 100: vortex street](cases/cylinder_channel_re100/README.md) | 29634 / 29789 | -3.70 % (Cl_max) | -2.17 % (Cl_max) | steady / steady | pass / pass |
 | laminar, steady | [Cylinder in a channel, Re 20](cases/cylinder_channel_re20/README.md) | 38422 / 37889 | -0.73 % (dp_front_rear) | +18.15 % (Cl) | steady / steady | pass / pass |
-| surface tension | [Drop at rest: the pressure inside](cases/droplet_pressure/README.md) | 54872 / 68828 | -16.05 % (dp) | +0.66 m/s (spurious_speed) | steady / steady | **miss** / **miss** |
+| surface tension | [Drop at rest: the pressure inside](cases/droplet_pressure/README.md) | 54872 / 68828 | -16.09 % (dp) | +0.61 m/s (spurious_speed) | steady / steady | **miss** / **miss** |
 | moving mesh, prescribed motion | [Cylinder swinging in a filled vessel](cases/oscillating_cylinder/README.md) | 14852 / 15041 | +1.31 % (damping) | -0.32 % (added_mass_coefficient) | steady / steady | pass / pass |
 | forced convection | [Heat transfer in a laminar pipe, wall at a fixed temperature](cases/pipe_heat_wall_T/README.md) | 17964 / 20496 | +1.86 % (Nu_developed) | +1.83 % (Nu_developed) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kOmegaSST | 19980 / 24012 | -1.84 % (friction_factor) | -0.99 % (friction_factor) | steady / steady | pass / pass |
@@ -26,9 +26,9 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), RNGkEpsilon | 19980 / 24012 | -3.50 % (friction_factor) | -3.78 % (friction_factor) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), SpalartAllmaras | 19980 / 24012 | +6.18 % (friction_factor) | +6.09 % (friction_factor) | steady / steady | **miss** / **miss** |
 | supersonic expansion | [Mach 2 round a corner of 15 degrees](cases/prandtl_meyer/README.md) | 23221 / 23412 | -0.03 % (M2) | -0.05 % (M2) | steady / steady | pass / pass |
-| two fluids: surface tension and buoyancy | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | 12324 / 13038 | -2.93 % (circularity_min) | -2.72 % (circularity_min) | steady / steady | **miss** / **miss** |
+| two fluids: surface tension and buoyancy | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | 50244 / 51678 | -1.68 % (y_c(3 s)) | -1.74 % (y_c(3 s)) | steady / steady | **miss** / **miss** |
 | two fluids with a free surface: gravity waves | [Sloshing in a round tank](cases/sloshing_cylinder/README.md) | 44384 / 53178 | -0.08 % (period) | +1.9e-06  (volume_change) | steady / steady | pass / pass |
-| body moved by the flow (rigid body motion) | [Cylinder on a spring, moved by the liquid](cases/spring_cylinder/README.md) | 14852 / 15041 | +1.14 % (log_decrement) | +0.47 % (log_decrement) | steady / steady | pass / pass |
+| body moved by the flow (rigid body motion) | [Cylinder on a spring, moved by the liquid](cases/spring_cylinder/README.md) | 14852 / 15041 | +1.15 % (log_decrement) | +0.47 % (log_decrement) | steady / steady | pass / pass |
 | laminar-turbulent transition (k-omega SST LM, k-kL-omega) | [Flat plate T3A: laminar to turbulent](cases/t3a_plate/README.md), kOmegaSSTLM | 23840 / 21445 | +15.00 % (x_onset) | -4.07 % (Cf(1.095 m)) | steady / steady | pass / pass |
 | laminar-turbulent transition (k-omega SST LM, k-kL-omega) | [Flat plate T3A: laminar to turbulent](cases/t3a_plate/README.md), kkLOmega | 23840 / 21445 | +4.32 % (Cf(1.095 m)) | -30.00 % (x_onset) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), central | 20653 / 21224 | -0.19 % (M2) | -0.46 % (M2) | steady / steady | pass / pass |
@@ -58,9 +58,8 @@ Needs OpenFOAM Foundation 14, Python 3 with numpy, scipy, matplotlib and vtk.
 
 Everything else in these cases was done with requests of the GUI. These steps have no field or button yet:
 
-- one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI (oscillating_cylinder, rising_bubble, spring_cylinder, t3a_plate)
+- one cell thick mesh from the slab: tools/solver/flatten.py (flat), no button in the GUI (oscillating_cylinder, t3a_plate)
 - one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI (pipe_turbulent_models)
-- constant/dynamicMeshDict: accelerationRelaxation 0.5 instead of 0.9: the added mass is 1.2 times the mass of the body (spring_cylinder)
 
 ## Planned, not run yet
 

@@ -2,8 +2,8 @@
  "case": "droplet_pressure",
  "variant": "main",
  "kind": "cut",
- "date": "2026-12-29 03:10",
- "tessera": "66e8578e with changes in flatten.py",
+ "date": "2026-12-29 04:27",
+ "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "MISS",
@@ -21,60 +21,60 @@
   "cells": 68828,
   "maxSkewness": 2.2500000000000306,
   "maxNonOrthogonality": 66.03751102542218,
-  "status": "PASS cells=68828 maxSkew=2.2500000000000306 skewFaces=0 maxNonOrtho=66.037511025422177 severe70=0 qualityPasses=1 time=0:06.37 memKB=164612",
-  "seconds": 13.6
+  "status": "PASS cells=68828 maxSkew=2.2500000000000306 skewFaces=0 maxNonOrtho=66.037511025422177 severe70=0 qualityPasses=1 time=0:01.92 memKB=166980",
+  "seconds": 6.1
  },
  "setup": {
   "byHand": [],
   "warnings": [
-   "no gravity: nothing pulls the heavier fluid down; the fill level and the reference height are then measured along z",
-   "with a fixed time step the interface Courant number is not watched: a step too long for the flow at the interface smears it or breaks the run off"
+   "no gravity: nothing pulls the heavier fluid down; the fill level and the reference height are then measured along z"
   ],
   "module": "incompressibleVoF",
   "meshWarning": null
  },
  "solve": {
   "cores": 4,
-  "steps": 1000,
-  "seconds": 206.8,
-  "smallestTimeStep": null,
+  "steps": 542,
+  "seconds": 118.3,
+  "smallestTimeStep": 1.199904e-06,
   "converged": false,
   "end": "FINISHED",
   "lastResiduals": {
-   "p_rgh": 8.0241777e-05
+   "alpha.water": 0.00024315932,
+   "p_rgh": 0.00013285882
   }
  },
  "memory": {
-  "startMB": 742.0,
-  "endMB": 704.0,
-  "peakMB": 755.0,
-  "slopeMBper100Steps": -1.184,
+  "startMB": 751.6,
+  "endMB": 751.0,
+  "peakMB": 759.8,
+  "slopeMBper100Steps": -3.354,
   "verdict": "steady",
-  "steps": 1000,
-  "growthPercent": -4.75
+  "steps": 537,
+  "growthPercent": -0.16
  },
  "conservation": {
-  "liquidChange": 1.81e-08
+  "liquidChange": 5.42e-08
  },
  "comparison": [
   {
    "name": "dp",
-   "value": 59.18576753749545,
+   "value": 59.19938324539974,
    "reference": 70.0,
    "unit": "Pa",
    "tolerance": 0.05,
    "errorAs": "relative",
-   "error": -0.1544890351786364,
+   "error": -0.15429452506571803,
    "pass": false
   },
   {
    "name": "spurious_speed",
-   "value": 0.660134957,
+   "value": 0.606278734,
    "reference": 0.0,
    "unit": "m/s",
    "tolerance": 0.1,
    "errorAs": "absolute difference",
-   "error": 0.660134957,
+   "error": 0.606278734,
    "pass": false
   }
  ],
@@ -128,51 +128,51 @@
     4.5
    ],
    "y": [
-    59.8838,
-    59.6204,
-    59.5574,
-    59.4949,
-    59.5937,
-    59.6045,
-    59.5605,
-    59.5178,
-    59.4969,
-    59.5422,
-    59.5314,
-    59.4238,
-    59.3325,
-    59.1746,
-    59.2086,
-    59.071,
-    58.6796,
-    55.1142,
-    42.8258,
-    20.0451,
-    5.35104,
-    0.549613,
-    -0.00115725,
-    -0.00509431,
-    -0.00336285,
-    -0.00143179,
-    -0.00159313,
-    -0.00139526,
-    -0.00148578,
-    -0.00150847,
-    -0.00135814,
-    -0.00126291,
-    -0.00103065,
-    -0.000921962,
-    -0.000782966,
-    -0.00062781,
-    -0.000540698,
-    -0.000412857,
-    -0.00034222,
-    -0.000292226,
-    -0.000242413,
-    -0.000217242,
-    -0.000176147,
-    -0.000153051,
-    -0.000141675
+    59.791,
+    59.6085,
+    59.5626,
+    59.5147,
+    59.5858,
+    59.5951,
+    59.5557,
+    59.5206,
+    59.501,
+    59.5413,
+    59.5298,
+    59.4267,
+    59.3403,
+    59.1847,
+    59.2162,
+    59.0733,
+    58.6932,
+    55.1104,
+    42.8486,
+    20.0761,
+    5.35383,
+    0.553248,
+    -0.00117336,
+    -0.00405036,
+    -0.00313664,
+    -0.00161493,
+    -0.00155733,
+    -0.00129441,
+    -0.00134201,
+    -0.00137016,
+    -0.00125035,
+    -0.00115652,
+    -0.00094391,
+    -0.000852985,
+    -0.000718291,
+    -0.000580657,
+    -0.000500128,
+    -0.00038147,
+    -0.000321592,
+    -0.000272142,
+    -0.000228717,
+    -0.000203364,
+    -0.000165639,
+    -0.000147583,
+    -0.000134903
    ]
   }
  },
@@ -181,19 +181,19 @@
  "cells": 68828,
  "peakDiskGB": 0.084,
  "values": {
-  "dp": 59.18576753749545,
-  "spurious_speed": 0.660134957
+  "dp": 59.19938324539974,
+  "spurious_speed": 0.606278734
  },
  "more": {
   "pressure jump at the saved times (Pa)": [
-   59.33,
-   59.08,
-   59.14
+   59.31,
+   59.13,
+   59.15
   ]
  },
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs/droplet_pressure/cut/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/droplet_pressure/cut/pictures/flow.png"
  },
- "minutes": 3.76
+ "minutes": 2.14
 }
