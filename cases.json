@@ -2025,7 +2025,7 @@
      "name": "x_onset",
      "reference": 0.4,
      "unit": "m",
-     "tolerance": 0.3,
+     "tolerance": 0.25,
      "measuredBy": "smallest Cf along the plate",
      "errorAs": "relative"
     },
@@ -2040,7 +2040,7 @@
    ],
    "dataFile": "t3a_expt.csv",
    "source": "ERCOFTAC test case T3A (experiment of Rolls-Royce, J. Coupland); numbers as shipped with OpenFOAM 14 in tutorials/incompressibleFluid/T3A/validation/exptData; A. M. Savill 1993, 1996",
-   "toleranceReason": "measured at Tu 3 %; the onset hangs on how the turbulence decays; models scatter 25 %",
+   "toleranceReason": "onset: the lowest friction was measured at 395 mm, with the next positions at 295 and 495 mm, so the measurement places it only within 0.1 m, which is 25 %. (Before the runs 30 % had been set, for the scatter between models, without a source for that number; it was replaced on 29 December after the runs, which turned one pass into a miss.) Friction at 1.095 m: 10 %, set before the runs",
    "expected": "",
    "minutesPerRun": 40,
    "savedTimes": 1,
@@ -6435,6 +6435,526 @@
    "note": "one state in space: the mesh does not matter",
    "reuse": null,
    "kind": "3D"
+  },
+  {
+   "id": "tesla_valve",
+   "title": "Tesla's valve: a pipe without moving parts that likes one direction",
+   "physics": "laminar flow that turns unsteady",
+   "module": "incompressibleFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "water-like liquid, laminar equations, kinematic viscosity 0.89e-6 m2/s; Re = U D / nu on the mean speed U = Q / (w d) with D 8 mm, w 9 mm, d 19 mm as in the paper",
+   "boundaries": "flow rate in at one end, pressure at the other, and the other way round in a second run; symmetry at half depth; walls",
+   "start": "at rest",
+   "schemes": "Re 100: steady; Re 500: transient, 2nd order in time; the two directions are two runs on the same mesh",
+   "end": "Re 500: 10 s per direction, about two flow-through times, mean over the second half",
+   "quantities": [
+    {
+     "name": "diodicity",
+     "reference": "see variant",
+     "unit": "-",
+     "tolerance": null,
+     "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Q. M. Nguyen, J. Abouezzi, L. Ristroph, Early turbulence and pulsatile flows enhance diodicity of Tesla's macrofluidic valve, Nature Communications 12, 2884 (2021), https://pmc.ncbi.nlm.nih.gov/articles/PMC8128925. Read at the source: diodicity 2.0 at Re 500, about 2 for Re 300 to 1500, close to 1 up to Re of about 100.",
+   "toleranceReason": "20 % at Re 500: the outline is traced from a small picture. The hydraulic diameter of the tracing is 7.9 mm (paper 8 mm), but its mean width is 10.2 mm (paper 9 mm). At Re 100 the paper says \"close to unity\" without a number: 0.25 either way.",
+   "risks": "",
+   "kind": "3D",
+   "quantitiesOf": {
+    "re500": [
+     {
+      "name": "diodicity",
+      "reference": 2.0,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "relative"
+     }
+    ],
+    "re100": [
+     {
+      "name": "diodicity",
+      "reference": 1.0,
+      "unit": "-",
+      "tolerance": 0.25,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "absolute"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mach_disk_jet",
+   "title": "Shock diamonds: the Mach disk of a jet",
+   "physics": "supersonic free jet with shocks",
+   "module": "shockFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "air as a perfect gas, gamma 1.4, no viscosity",
+   "boundaries": "nozzle mouth: sonic flow, total pressure 10 (6) times the outer pressure of 1 bar, total temperature 300 K; a flange 5 mm behind the mouth; outer side and far end open: air drawn in has a total pressure of 1 bar",
+   "start": "air at rest, 1 bar, 300 K",
+   "schemes": "transient, central-upwind (Kurganov), van Leer",
+   "end": "mean over the second half of the run",
+   "quantities": [],
+   "dataFile": null,
+   "source": "x/D = sqrt(p0 / (2.4 p)), Crist, Sherman, Glass (AIAA Journal 1966) as eq. 5.2 in arXiv 2404.07329 (read there; the 1966 paper was not read). That paper compares it with its own runs and six sets of measurements and calls it less good below a pressure ratio of 5.",
+   "toleranceReason": "the paper that was read gives no error band (\"good agreement\"); 5 % is about the spread between this constant and the other common form 0.67 sqrt(p0/p), 4 % higher",
+   "risks": "",
+   "kind": "3D",
+   "quantitiesOf": {
+    "npr10": [
+     {
+      "name": "x_disk_over_D",
+      "reference": 2.041241452319315,
+      "unit": "-",
+      "tolerance": 0.05,
+      "measuredBy": "steepest rise of the pressure along the axis",
+      "errorAs": "relative"
+     }
+    ],
+    "npr6": [
+     {
+      "name": "x_disk_over_D",
+      "reference": 1.5811388300841898,
+      "unit": "-",
+      "tolerance": 0.05,
+      "measuredBy": "steepest rise of the pressure along the axis",
+      "errorAs": "relative"
+     }
+    ]
+   }
+  },
+  {
+   "id": "taylor_vortices",
+   "title": "Taylor vortices: doughnuts between two cylinders",
+   "physics": "rotating flow, start of an instability",
+   "module": "incompressibleFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "laminar, kinematic viscosity 1e-5 m2/s; radii 10 and 20 mm, height 20 mm = one pair of vortices; Re = U_i d / nu",
+   "boundaries": "inner wall turning, outer wall at rest, top and bottom symmetry planes",
+   "start": "exact flow without vortices plus an up and down velocity of a thousandth of the wall speed",
+   "schemes": "transient, 2nd order in time and space",
+   "end": "Re 80 first (vortices grow), then Re 60 (they die away), in one run",
+   "quantities": [
+    {
+     "name": "critical_Re",
+     "reference": 68.188,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "speed at which the growth rate is zero, on the straight line through the two rates",
+     "errorAs": "relative"
+    },
+    {
+     "name": "growth_rate_Re80",
+     "reference": 4.6792,
+     "unit": "nu/d2",
+     "tolerance": 0.15,
+     "measuredBy": "slope of the logarithm of the wave of two gaps in the up and down velocity over time",
+     "errorAs": "relative"
+    },
+    {
+     "name": "growth_rate_Re60",
+     "reference": -3.1846,
+     "unit": "nu/d2",
+     "tolerance": 0.15,
+     "measuredBy": "slope of the logarithm of the wave of two gaps in the up and down velocity over time",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Own calculation: exact linear theory with a spectral method (references/taylor_couette.py), wave length 2 gaps. Checked against the table of Recktenwald, Luecke, Mueller as quoted in a master thesis of HAW Hamburg (Table 1, https://reposit.haw-hamburg.de/bitstream/20.500.12738/5324/1/Masterthesis_Office_2003.pdf, read): critical Re 68.2 at wave number 3.16 for a radius ratio of 0.5. Growth rates: own calculation only.",
+   "toleranceReason": "20 cells across the gap: the rates are small differences of large terms, so they are allowed 15 %; the critical speed 3 %",
+   "risks": "",
+   "kind": "3D"
+  },
+  {
+   "id": "floating_sphere",
+   "title": "A ball bobbing on water",
+   "physics": "free surface with a floating body",
+   "module": "incompressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "ball of 300 mm, 7.056 kg, centre of gravity 34.8 mm below the middle, floats half under water; water 998.2 kg/m3, 0.9 m deep; g 9.82 m/s2; only up and down is free",
+   "boundaries": "quarter of the ball with two symmetry planes; far sides walls; open to the air above",
+   "start": "ball held 30 mm above its rest place and let go, water at rest",
+   "schemes": "transient, free surface kept sharp by interface compression",
+   "end": "2 s (2.6 periods)",
+   "quantities": [
+    {
+     "name": "period",
+     "reference": 0.76,
+     "unit": "s",
+     "tolerance": 0.03,
+     "measuredBy": "twice the mean time between crossings of the rest height",
+     "errorAs": "relative"
+    },
+    {
+     "name": "decay_rate",
+     "reference": 0.695,
+     "unit": "1/s",
+     "tolerance": 0.15,
+     "measuredBy": "slope of the logarithm of the turning points",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "M. B. Kramer et al., Highly Accurate Experimental Heave Decay Tests with a Floating Sphere, Energies 14(2) 269 (2021), https://www.mdpi.com/1996-1073/14/2/269. Read at the source: diameter, mass, centre of gravity, density, g; the period 0.76 s and the decay rate 0.695 1/s are those of the linear theory the authors compare the smallest drop (30 mm) with (their Table A2).",
+   "toleranceReason": "the period follows from stiffness and added water mass; the decay depends on waves only a few cells high",
+   "risks": "",
+   "kind": "3D"
+  },
+  {
+   "id": "hydrofoil_waves",
+   "title": "Waves behind an underwater wing",
+   "physics": "free surface and turbulent flow round a wing",
+   "module": "incompressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "water and air, k-omega SST; speed 0.80 m/s (Froude number on the chord 0.567, Reynolds number 1.6e5); middle of the wing 1.034 chords under the calm surface",
+   "boundaries": "water and air come in at 0.80 m/s with the calm level; floor moves along; beach (damping zone) before the outlet; open to the air above",
+   "start": "uniform stream, level surface",
+   "schemes": "transient, k-omega SST with wall functions",
+   "end": "12 s, mean over the last 3 s",
+   "quantities": [
+    {
+     "name": "wave_length_over_chord",
+     "reference": 2.0,
+     "unit": "-",
+     "tolerance": 0.07,
+     "measuredBy": "distance from the first to the second crest and from the first to the second trough behind the wing, mean of the two",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "J. H. Duncan, Journal of Fluid Mechanics 126, 507-520 (1983): the article itself is behind a pay wall and was not read. Its wave length for this depth (2.0 chords) is taken from Table 4.16 of a master thesis (J. Sprong, TU Delft 2019, https://resolver.tudelft.nl/uuid:58d1eaa7-f37f-40d2-980f-cd98b6905795). Second, independent check: exact theory of low waves on deep water, 2 pi U2 / g = 2.02 chords.",
+   "toleranceReason": "measured value given to two figures, theory 1 % beside it; waves only a few cells high",
+   "risks": "",
+   "kind": "flat"
+  },
+  {
+   "id": "shocked_helium_bubble",
+   "title": "Shock wave hits a helium bubble",
+   "physics": "two gases with shocks",
+   "module": "compressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "air (gamma 1.4, R 287 J/(kg K)) and helium with 28 % air by mass (gamma 1.648, R 1578 J/(kg K)), both perfect gases at 1 bar and 293 K; shock of Mach 1.22; bubble 50 mm wide in a tube 89 mm high",
+   "boundaries": "air behind the shock comes in with its exact speed and temperature; far end 1 bar; walls without friction; symmetry on the axis",
+   "start": "shock 15 mm before the bubble, air at rest",
+   "schemes": "transient, pressure-based, van Leer",
+   "end": "0.29 ms",
+   "quantities": [
+    {
+     "name": "incident_shock",
+     "reference": 410,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "straight line through the place of half the pressure rise near the tube wall, up to 90 microseconds after the hit",
+     "errorAs": "relative"
+    },
+    {
+     "name": "refracted_shock",
+     "reference": 900,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "foremost pressure rise on the axis inside the helium",
+     "errorAs": "relative"
+    },
+    {
+     "name": "transmitted_shock",
+     "reference": 393,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "foremost pressure rise on the axis, 5 to 30 mm behind the bubble",
+     "errorAs": "relative"
+    },
+    {
+     "name": "upstream_edge",
+     "reference": 170,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "back edge of the helium on the axis, 10 to 100 microseconds after the hit",
+     "errorAs": "relative"
+    },
+    {
+     "name": "downstream_edge",
+     "reference": 145,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "front edge of the helium on the axis, 100 to 240 microseconds after the hit",
+     "errorAs": "relative"
+    },
+    {
+     "name": "air_jet",
+     "reference": 230,
+     "unit": "m/s",
+     "tolerance": 0.11,
+     "measuredBy": "back edge of the helium on the axis, 120 to 200 microseconds after the hit",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Haas and Sturtevant, Journal of Fluid Mechanics 181, 41-76 (1987), as Table 3 in J. J. Quirk and S. Karni, On the dynamics of a shock-bubble interaction, NASA ICASE report 94-75 (1994), https://ntrs.nasa.gov/citations/19950015908 (read: sizes in Figure 6, gases in Table 1, speeds in Table 3, uncertainty in section 4).",
+   "toleranceReason": "the uncertainty of the measured speeds, 11 % (read in the same report); a pressure-based solver smears shocks over several cells",
+   "risks": "",
+   "kind": "flat"
+  },
+  {
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "dataFile": null,
+   "risks": "",
+   "id": "helium_plume",
+   "title": "Puffing helium plume",
+   "physics": "two gases that mix, driven by their weight",
+   "module": "multicomponentFluid",
+   "kind": "flat",
+   "setup": "helium into still air, 293 K, 1 atm, laminar; diffusion coefficient of helium in air 6.9e-5 m2/s; slot 20 mm wide, 0.20 m/s; Richardson number (1 - rho_he/rho_air) g W / V2 = 4.23",
+   "boundaries": "helium at an even speed 10 mm down in the slot; sides and top open to still air; floor a wall",
+   "start": "still air",
+   "schemes": "transient, 2nd order in space",
+   "end": "4 s, the first 1.5 s not used",
+   "quantities": [
+    {
+     "name": "puffs_per_second",
+     "reference": 10.522,
+     "unit": "1/s",
+     "tolerance": 0.15,
+     "measuredBy": "highest peak in the spectrum of the upward speed one slot width above the slot",
+     "errorAs": "relative"
+    }
+   ],
+   "source": "Cetegen, Dong, Soteriou, Physics of Fluids 10, 1658 (1998): Strouhal number f W / V = 0.55 Ri^0.45 for long slots. The article itself was not read; the law is quoted in Wimer et al. 2019, https://arxiv.org/abs/1904.01580 (read).",
+   "toleranceReason": "a power law fitted to measurements that scatter; the experiment had a slot of limited length, this is a slice"
+  },
+  {
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "dataFile": null,
+   "risks": "",
+   "id": "methane_flame",
+   "title": "Height of a small gas flame",
+   "physics": "fire: fuel and air burn where they meet",
+   "module": "multicomponentFluid",
+   "kind": "round",
+   "quantities": [],
+   "quantitiesOf": {
+    "nogravity": [
+     {
+      "name": "length_over_dRe",
+      "reference": 0.192,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "height where the mixture fraction on the axis falls to 0.055 (just enough air to burn all), over tube width and Reynolds number",
+      "errorAs": "relative"
+     }
+    ],
+    "gravity": [
+     {
+      "name": "length_over_dRe",
+      "reference": 0.129,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "height where the mixture fraction on the axis falls to 0.055 (just enough air to burn all), over tube width and Reynolds number",
+      "errorAs": "relative"
+     }
+    ]
+   },
+   "setup": "methane from a tube 2 mm wide into air at 298 K and 1 atm; Reynolds number of the cold gas 50 (0.425 m/s); laminar; one-step reaction, burnt as soon as mixed; no radiation, species spread as fast as heat (Lewis number 1)",
+   "boundaries": "methane with a laminar profile 5 mm down in the tube; slow air (0.05 m/s) beside it; side and top open",
+   "start": "air moving up at 0.05 m/s",
+   "schemes": "transient, laminar",
+   "end": "0.3 s",
+   "source": "P. B. Sunderland, B. J. Mendelson, Z.-G. Yuan, D. L. Urban, Combustion and Flame 116, 376-386 (1999), Table 2 (read): length / (tube width x Reynolds number) 0.192 +- 0.018 without gravity, 0.129 +- 0.006 with gravity.",
+   "toleranceReason": "scatter of the measured fit 9 % (no gravity); the one-step reaction and equal spreading of heat and species are rough"
+  },
+  {
+   "id": "fluidised_bed",
+   "title": "Fluidised bed of glass beads",
+   "physics": "gas with dense particles",
+   "module": "multiphaseEuler",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "flat",
+   "setup": "24,750 glass beads of 2.49 mm and 2526 kg/m3 in a bed 150 mm wide and 15 mm deep; air 1.2 kg/m3, 1.8e-5 Pa s; granular model with restitution 0.97, drag by Gidaspow",
+   "boundaries": "air comes evenly through the plate below; beads slide along the side walls with some friction; open at the top",
+   "start": "heap of 0.55 packing",
+   "schemes": "transient",
+   "end": "20 s, mean over the last 15 s",
+   "quantities": [],
+   "quantitiesOf": {
+    "u125": [
+     {
+      "name": "mean_height",
+      "reference": 92,
+      "unit": "mm",
+      "tolerance": 0.15,
+      "measuredBy": "mean height of the beads above 13 mm, mean from 5 s to 20 s",
+      "errorAs": "relative"
+     }
+    ],
+    "u150": [
+     {
+      "name": "mean_height",
+      "reference": 114,
+      "unit": "mm",
+      "tolerance": 0.15,
+      "measuredBy": "mean height of the beads above 13 mm, mean from 5 s to 20 s",
+      "errorAs": "relative"
+     }
+    ],
+    "u200": [
+     {
+      "name": "mean_height",
+      "reference": 135,
+      "unit": "mm",
+      "tolerance": 0.15,
+      "measuredBy": "mean height of the beads above 13 mm, mean from 5 s to 20 s",
+      "errorAs": "relative"
+     }
+    ]
+   },
+   "dataFile": null,
+   "source": "M. J. V. Goldschmidt et al., Powder Technology 142, 39-47 (2004), as Tables 1 and 2 in arXiv 1909.02067, https://arxiv.org/abs/1909.02067 (read; the article of 2004 was not read).",
+   "toleranceReason": "calculations bead by bead in the paper that was read are up to 12 % off; a two-fluid model is rougher",
+   "risks": ""
+  },
+  {
+   "id": "parshall_flume",
+   "title": "Parshall flume: how farms measure water",
+   "physics": "open channel flow",
+   "module": "incompressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "3D",
+   "setup": "water and air, k-omega SST; flume number 13 of ISO 9826: throat 2.4 m wide",
+   "boundaries": "given flow rate in, its level free to find itself; water falls out freely at the end; symmetry in the middle; open air above",
+   "start": "water at the expected level up to the throat, dry behind it",
+   "schemes": "transient",
+   "end": "60 s",
+   "quantities": [
+    {
+     "name": "flow_by_formula_over_true",
+     "reference": 1.0,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "level 1.6 m before the end of the narrow floor, mean over the width, put into Q = 6.004 h^1.605, over the flow rate set at the inlet",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Shape and formula of flume 13 of ISO 9826:1992 as given in OpenFOAM's tutorial incompressibleVoF/parshallFlume (read; the standard itself was not read). Accuracy: USBR Water Measurement Manual, chapter 8 section 10, https://www.usbr.gov/tsc/techreferences/mands/wmm/chap08_10.html (read). Its formula for the nearest US size, 8 ft (2.44 m), Q = 32 h^1.61 in feet, gives 1.01 to 1.02 times the flow of the ISO formula at these levels.",
+   "toleranceReason": "a flume built to the standard is good to 3 to 5 % (USBR manual)",
+   "risks": ""
+  },
+  {
+   "id": "finned_heat_sink",
+   "title": "Cooling fins: warm air rising between plates",
+   "physics": "heat in metal and air together, air moved by its warmth",
+   "module": "fluid and solid (multi-region)",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "flat",
+   "setup": "air as a perfect gas with the viscosity, conductivity and heat capacity of 45 C; fins of aluminium held at 60 C inside; laminar",
+   "boundaries": "all sides open to still air of 30 C",
+   "start": "still air",
+   "schemes": "steady (pseudo-time)",
+   "end": "until the heat stands still",
+   "quantities": [],
+   "quantitiesOf": {
+    "gap8": [
+     {
+      "name": "nusselt",
+      "reference": 1.6279,
+      "unit": "-",
+      "tolerance": 0.1,
+      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "errorAs": "relative"
+     }
+    ],
+    "gap5": [
+     {
+      "name": "nusselt",
+      "reference": 0.5056,
+      "unit": "-",
+      "tolerance": 0.1,
+      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "errorAs": "relative"
+     }
+    ]
+   },
+   "dataFile": null,
+   "source": "A. Bar-Cohen and W. M. Rohsenow, Journal of Heat Transfer 106, 116-123 (1984): Nu = (576/El^2 + 2.87/El^0.5)^-0.5, El = g beta dT S^4 / (nu alpha L). The 1984 article was not read; the formula with its constants (576 and 2.873) was read as eq. 12 of an open article that credits it to them, https://www.mdpi.com/2673-7264/5/4/57. Its limit for narrow gaps, Nu = El/24, is exact.",
+   "toleranceReason": "a law fitted between two limits for an endless row of plates; here two gaps with open air beside them",
+   "risks": ""
+  },
+  {
+   "id": "rushton_tank",
+   "title": "Stirred tank (Rushton turbine)",
+   "physics": "turbulent flow in a stirred vessel",
+   "module": "incompressibleFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "3D",
+   "setup": "water, 188.4 rpm, Reynolds number N D2 / nu 28,900, k-omega SST",
+   "boundaries": "turbine and disc turn with a rotating frame in a drum of 144 mm width and 44 mm height; baffles and tank at rest; flat surface without friction",
+   "start": "at rest",
+   "schemes": "steady (SIMPLE)",
+   "end": "2500 iterations, mean over the last 500",
+   "quantities": [
+    {
+     "name": "power_number",
+     "reference": 4.99,
+     "unit": "-",
+     "tolerance": 0.12,
+     "measuredBy": "torque on turbine and disc times angular speed, over rho N3 D5",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Measured value 4.99: Gimbun et al., AIChE Journal 58(10) (2012), not read; quoted at https://www.simscale.com/projects/slainedemo/rushton_tank_validation_-gimbun_2012-_re_29-000-_1122357132/ (read), a page that calls itself a synthetic validation case. So this case is for information only.",
+   "toleranceReason": "published calculations of the same tank run from 4.5 to 5.1",
+   "risks": ""
   }
  ],
  "existing": [

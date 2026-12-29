@@ -6,7 +6,7 @@
  "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
- "status": "PASS",
+ "status": "MISS",
  "note": "",
  "mesh": {
   "surface": {
@@ -114,10 +114,10 @@
    "value": 0.28,
    "reference": 0.4,
    "unit": "m",
-   "tolerance": 0.3,
+   "tolerance": 0.25,
    "errorAs": "relative",
    "error": -0.3,
-   "pass": true
+   "pass": false
   },
   {
    "name": "Cf(1.095 m)",

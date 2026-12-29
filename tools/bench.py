@@ -25,6 +25,8 @@ A case is cases/<case>/case.py:
                    ('+particles.injectors', kind) a row more in a list, ('add', item) "More models and settings, Add...",
                    ('press', 'film.make') a button of a section
         monitors   [{kind, name, field, ...}, ...]
+        second     {'fromResult': True|False, 'setup': [...]}: afterwards another run on the same mesh with other settings, in a copy of the case
+        requests   [(route, body), ...]: further requests of the GUI after the settings (a start by a formula, a list's rows)
         hand       [(file, function(text) -> text, why), ...]: written in the GUI's file editor, a gap of the GUI
         cores, limitMinutes, threads, view
         run        function(gui, folder, spec): a case that needs more than one mesh does its own meshing
@@ -236,7 +238,7 @@ def make_mesh(gui, folder, spec, kind, res):
     """Geometry and mesh of one run in <folder>/case; for one cell thick the slab goes to <folder>/slab first."""
     t0 = time.time()
     form = spec.get('form', '3D')
-    slab, res['mesh']['surface'] = gui.geometry(spec['ops'], folder, 'case' if form == '3D' else 'slab', spec.get('featureAngle', 30))
+    slab, res['mesh']['surface'] = gui.geometry(spec['ops'], folder, spec.get('name', 'case') if form == '3D' else 'slab', spec.get('featureAngle', 30))
     entries = dict(spec['mesh'])
     if kind == 'cut':
         entries = merge(entries, {'cutCell': {'enabled': True}})
@@ -249,7 +251,7 @@ def make_mesh(gui, folder, spec, kind, res):
     case = slab
     if form != '3D':
         res['mesh']['slab'] = read_status(status)
-        case = folder / 'case'
+        case = folder / spec.get('into', 'case')
         shutil.rmtree(case, ignore_errors=True)
         f = dict(spec.get('flatten') or {})
         values = {q['path']: q['value'] for q in gui.get('mesh/form', case=str(slab), step='flatten')['fields']}     # what the form shows, then what this case gives
@@ -299,6 +301,15 @@ def solver_set(gui, case, spec, res):
         for k, v in m.items():
             if k != 'kind':
                 gui.post('solve/set', dict(c, path='monitors.items.%s.%s' % (mid, k), value=v))
+    for q in spec.get('requests', []):                       # lists and additions of the form: the start by a formula, species, recorded views, ...
+        if q[0] == 'NEWEST':                                 # (module, list, values): the values of the row added last
+            rows = json.loads((case / 'system/solverSetup.json').read_text())['px'][q[1]][q[2]]
+            row = max((k for k, v in rows.items() if v), key=lambda k: int(re.sub(r'\D', '', k) or 0))
+            for k, v in q[3].items():
+                gui.post('solve/set', dict(c, path='px.%s.%s.%s.%s' % (q[1], q[2], row, k), value=v))
+            continue
+        route, body = q
+        gui.post(route, dict(c, **body))
     gui.post('solve/write', c)
     for name, edit, why in spec.get('hand', []):
         old = gui.get('solve/file', case=str(case), name=name)
@@ -421,8 +432,31 @@ def leak_verdict(rows):
     return out
 
 
-def solve(gui, case, spec, res):
+def second_run(gui, case, spec, res):
+    """Another flow on the same mesh after the first run: a copy of the case beside it ("Copy this case"), other settings, a fresh start, from the first
+    one's result if so asked. (Not by "Continue": there the saved fields keep their boundary conditions, as the GUI says when one presses it.)"""
+    q = spec['second']
+    gui.post('solve/copy', {'case': str(case), 'name': 'second', 'startFrom': bool(q.get('fromResult'))})
+    other = case.parent / 'second'
+    for path, value in q['setup']:
+        gui.post('solve/set', {'case': str(other), 'path': path, 'value': value})
+    gui.post('solve/write', {'case': str(other)})
+    one = res['solve'], res['memory']
+    try:
+        solve(gui, other, {k: v for k, v in spec.items() if k not in ('then', 'second')}, res, 'memory_second.csv')
+    finally:
+        if res['solve'] is not one[0]:
+            a, b = one[0], res['solve']
+            res['solve'] = dict(b, steps=a['steps'] + b['steps'], seconds=round(a['seconds'] + b['seconds'], 1), smallestTimeStep=min([x for x in (a['smallestTimeStep'], b['smallestTimeStep']) if x] or [0]) or None,
+                                first=a, second=b)
+            res['memoryOfBoth'] = [one[1], res['memory']]
+            res['memory'] = max(res['memoryOfBoth'], key=lambda m: (m.get('verdict') == 'LEAK?', m.get('slopeMBper100Steps') or 0))
+
+
+def solve(gui, case, spec, res, memory='memory.csv'):
     import run as RUN
+    if any(path.startswith('boundaries.') for phase in spec.get('then', []) for path, _ in phase):
+        raise StepError('ERROR', 'a change of a boundary needs a fresh start: use "second", not "then"')
     cores, limit = spec.get('cores', 1), 60.0 * spec.get('limitMinutes', 10)
     lock = None
     if cores > 4 and HEAVY_LOCK.parent.is_dir():
@@ -463,7 +497,7 @@ def solve(gui, case, spec, res):
     finally:
         if lock:
             lock.close()
-    (logs / 'memory.csv').write_text('seconds,step,MB\n' + ''.join('%s,%s,%s\n' % r for r in rows))
+    (logs / memory).write_text('seconds,step,MB\n' + ''.join('%s,%s,%s\n' % r for r in rows))
     text = (case / '.solver/STATUS').read_text().strip()
     p = RUN.progress(case, max_points=100000)
     dt = [x for x in p['deltaT'] if x]
@@ -610,13 +644,20 @@ def csv(path):
 
 
 def conservation(case):
-    """Net mass over the open patches at the end of the run, as a share of what comes in; liquid volume change."""
+    """Net mass over the open patches, as a share of what comes in: at the end of a steady run, over the second half of the time
+    of one in time steps (a jet or a wake pulses, and what is stored in between is no error); liquid volume change."""
     out = {}
+    schemes = Path(case) / 'system/fvSchemes'
+    steady = not schemes.is_file() or 'steadyState' in schemes.read_text(errors='replace')
     base = Path(case) / 'postProcessing'
     ends = []
     for f in sorted(base.glob('flow_*')) + sorted(base.glob('*/flow_*')):
         a = dat(case, f.name)
-        ends.append(float(np.mean(a[-min(len(a), 20):, 1])))
+        if steady:
+            ends.append(float(np.mean(a[-min(len(a), 20):, 1])))
+        else:
+            w = a[a[:, 0] >= 0.5 * (a[0, 0] + a[-1, 0])]
+            ends.append(float(np.trapz(w[:, 1], w[:, 0]) / (w[-1, 0] - w[0, 0])) if len(w) > 1 else float(a[-1, 1]))
     into = -sum(x for x in ends if x < 0)
     if into > 0:
         out['massError'] = float('%.3g' % (sum(ends) / into))
@@ -693,6 +734,7 @@ def judge(mod, plan, case, folder, spec, res, failed=None):
     """Values, curves and pictures of a finished run, and the verdict, into res."""
     bad = (res['mesh'].get('maxSkewness') or 0) > SKEW_LIMIT or not str(res['mesh'].get('verdict', '')).startswith('PASS')
     ctx = Ctx(case, spec, res['variant'], res['kind'])
+    ctx.second = Ctx(folder / 'second', spec, res['variant'], res['kind']) if spec.get('second') and (folder / 'second/system').is_dir() else None
     try:
         got = mod.post(ctx)
     except Exception as e:                      # noqa: BLE001  (a run that broke off may have nothing to compare)
@@ -702,10 +744,13 @@ def judge(mod, plan, case, folder, spec, res, failed=None):
     res['values'] = {k: (float(v) if v is not None else None) for k, v in got['values'].items()}
     res['more'] = {k: float('%.5g' % v) if np.isscalar(v) and not isinstance(v, str) else v for k, v in got.get('more', {}).items()}      # said, not judged
     res['curves'] = {k: {a: [float('%.6g' % x) for x in np.asarray(b, float)] for a, b in c.items()} for k, c in got.get('curves', {}).items()}
+    plan = dict(plan, quantities=plan.get('quantitiesOf', {}).get(res['variant'], plan['quantities']))      # another reference for each variant
     res['comparison'] = compare(plan, res['values'], spec.get('skip', ()), spec.get('only'))
     try:
         import pictures
         res['pictures'] = pictures.make(ctx, folder, spec)
+        if spec.get('movie'):
+            res['pictures']['movie'] = pictures.movie(case, folder, spec['movie'], dict(os.environ))
     except Exception as e:                      # noqa: BLE001  (a run counts also without a picture)
         res['pictureError'] = '%s: %s' % (type(e).__name__, e)
         traceback.print_exc()
@@ -726,6 +771,8 @@ def again(name, variant, kind):
     if not res.get('solve', {}).get('steps') or not any((folder / 'case' / t / 'U').exists() or (folder / 'case' / t).is_dir() for t in fields_times(folder / 'case')):
         return None
     mod, plan = load_case(name), PLAN[getattr(load_case(name), 'PLAN_ID', name)]
+    if (folder / 'case/postProcessing').is_dir():
+        res['conservation'] = conservation(folder / 'case')
     res['status'], res['note'] = 'ERROR', ''
     try:
         judge(mod, plan, folder / 'case', folder, mod.spec(variant, kind), res)
@@ -765,6 +812,8 @@ def one_run(gui, name, variant, kind, keep=False):
         failed = None
         try:
             (run_programs if spec.get('programs') else solve)(gui, case, spec, res)
+            if spec.get('second'):
+                second_run(gui, case, spec, res)
         except StepError as e:
             failed = e
         res['peakDiskGB'] = round(size(folder) / 1e9, 3)
@@ -793,7 +842,7 @@ def keep_results(name, variant, kind, folder, res):
     (out / 'results').mkdir(parents=True, exist_ok=True)
     (out / 'results' / (tag + '.json')).write_text(json.dumps(res, indent=1) + '\n')
     for what, f in (res.get('pictures') or {}).items():
-        shutil.copy2(f, out / ('%s_%s.png' % (what, tag)))
+        shutil.copy2(f, out / ('%s_%s%s' % (what, tag, Path(f).suffix)))
     case = folder / 'case'
     if not (case / 'system').is_dir():
         return
@@ -804,7 +853,7 @@ def keep_results(name, variant, kind, folder, res):
             parts = rel.parts
             if not f.is_file() or 'polyMesh' in parts or f.stat().st_size > 3e6 or f.name.endswith('.bak') or '.solver' in parts:
                 continue
-            if len(parts) > 2 and parts[1] in ('0', 'constant', 'system') and parts[0] in ('case', 'slab') and 'meshes' not in parts:
+            if len(parts) > 2 and parts[1] in ('0', 'constant', 'system') and parts[0] in ('case', 'second', 'slab') and 'meshes' not in parts:
                 z.write(f, str(rel))
 
 
