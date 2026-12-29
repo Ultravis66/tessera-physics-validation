@@ -15,8 +15,8 @@ MESH_TEXT = 'half of a tube 89 mm high, 200 mm long; cells 0.25 mm around the bu
 NOTES = '''The bubble holds helium with 28 % of air by mass (from leaks through its skin in the experiment), as in the calculation of Quirk and Karni. No viscosity to speak of, no surface tension, no skin.
 The domain is a plain box, so cut cells and snapped cells give nearly the same mesh.
 A first run was thrown away: the gas ahead of the shock had started at the speed of the inlet (114.5 m/s) instead of at rest, because the start speed was left at its default. It gave no result.
-The edges of the bubble do not move at a constant speed. The back edge runs at about 177 m/s in the first 40 microseconds and at about 200 m/s later on. The time over which each speed is taken was fixed before the first run (10 to 100 microseconds for the back edge) and has stayed so.'''
-FIGURE = 'Way of the shock and of the bubble along the axis over time. Black: measured speeds.'
+The edges of the bubble do not move at a constant speed. The back edge runs at about 177 m/s in the first 40 microseconds and at about 200 m/s later on. The time over which each speed is taken was fixed before the first run (10 to 100 microseconds for the back edge) and has stayed so. Over that time the back edge is 11.2 % (cut cells) and 13.0 % (snapped) too fast, just outside the 11 % that the measurement allows; the other five speeds are inside.'''
+FIGURE = 'Way of the shock and of the bubble along the axis over time. Squares: cut cells, circles: snapped. Black: measured speeds.'
 G, R, T1, P1, MS = 1.4, 287.05, 293.15, 1.0e5, 1.22
 P2 = P1 * (1 + 2 * G / (G + 1) * (MS ** 2 - 1))
 RHO = (G + 1) * MS ** 2 / (2 + (G - 1) * MS ** 2)
@@ -89,7 +89,7 @@ def figure(ax, res):
     for i, (name, a, b, va) in enumerate((('shock', 0, 120, 410), ('inside', 0, 55, 900), ('behind', 60, 120, 393), ('back', 0, 100, 170), ('front', 100, 240, 145), ('back', 120, 200, 230))):
         for (v, k), q in res.items():
             if i < 5:
-                RP.curve(ax, q, name, k, every=(0 if k == 'cut' else 2, 5), label='%s, %s' % (text[name], 'cut cells' if k == 'cut' else 'snapped') if k == 'cut' else None, color='C%d' % i, ls='none')
+                RP.curve(ax, q, name, k, every=(0 if k == 'cut' else 2, 5), label=text[name] if k == 'cut' else '_nolegend_', color='C%d' % i, ls='none')
             if k == 'cut' or len(res) == 1:
                 x, y = np.array(q['curves'][name]['x']), np.array(q['curves'][name]['y'])
                 m = (a + b) / 2

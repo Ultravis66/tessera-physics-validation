@@ -28,6 +28,8 @@ The rates are slopes of a straight line through the logarithm of the ring motion
 snapped mesh it never settles: it falls from 5.6 to 4.4 during the growth, and from 3.1 to 2.4 during the decay, so its mean passes but is no clean measurement of the rate.
 The likely reason, not proven: its layers of cells bend near the walls and push a little ring motion of their own, on top of the one that grows and dies.
 
+**The pictures of these runs stand on their head:** their vertical axis is minus z, though it says z. This does not touch the numbers. The view is corrected for the next run; the fields of these runs are deleted, so they could not be drawn again.
+
 ## Pictures
 
 Cells near the body, snapped

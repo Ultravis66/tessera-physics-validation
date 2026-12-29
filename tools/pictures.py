@@ -63,6 +63,12 @@ def few_ticks(fig, axes):
         a.locator_params(axis='x', nbins=max(2, min(9, int(a.get_window_extent().width / fig.dpi / 0.8))))
 
 
+def axis_name(w):
+    """'x (m)', or '-x (m)' where the axis of the picture runs against it."""
+    i = int(np.argmax(np.abs(w)))
+    return ('-' if w[i] < 0 else '') + 'xyz'[i] + ' (m)'
+
+
 def make(ctx, folder, spec):
     view = dict(spec.get('view') or {})
     out = {}
@@ -72,12 +78,12 @@ def make(ctx, folder, spec):
     pts = np.array([[x, y, z] for x in b[0] for y in b[1] for z in b[2]])
     whole = view.get('whole') or [(pts @ u).min(), (pts @ u).max(), (pts @ v).min(), (pts @ v).max()]
     detail = view.get('detail') or whole
-    ax_names = ['xyz'[int(np.argmax(np.abs(w)))] + ' (m)' for w in (u, v)]
+    ax_names = [axis_name(w) for w in (u, v)]
     colour = '#D55E00' if ctx.kind == 'cut' else '#0072B2'
 
     m = frame(dict(view, normal=view['meshNormal'], u=view.get('meshU', [0, 1, 0])), data) if view.get('meshNormal') else (n, u, v, o, b)      # the cells may be shown in another plane than the flow
     inner, wall = segments(ctx.case, m[3], m[0], m[1], m[2], detail)
-    names = ['xyz'[int(np.argmax(np.abs(w)))] + ' (m)' for w in m[1:3]]
+    names = [axis_name(w) for w in m[1:3]]
     fig, a = plt.subplots(figsize=shape(detail), constrained_layout=True)
     a.add_collection(LineCollection(inner, colors='0.25', linewidths=0.6))
     a.add_collection(LineCollection(wall, colors=colour, linewidths=1.8))
@@ -143,6 +149,16 @@ def movie(case, folder, m, build_env):
         raise RuntimeError('scene_frames: ' + (r.stderr or r.stdout)[-400:])
     for f in sorted(out.glob('frame_*'))[:-m['last']] if m.get('last') else []:        # only the last ones
         f.unlink()
+    if m.get('crop'):                                              # (left, top, right, bottom) as shares of the picture; the right edge is then a plane of symmetry: the other half is its mirror image
+        from PIL import Image, ImageOps
+        for f in sorted(out.glob('frame_*')):
+            q = Image.open(f).convert('RGB')
+            q = q.crop([int(a * b) for a, b in zip(m['crop'], q.size * 2)])
+            seen = np.where((np.asarray(q)[2] < 250).any(1))[0]                     # the picture ends where the white margin begins
+            q = q.crop((0, 0, seen[-1] - 2, q.height))
+            both = Image.new('RGB', (2 * q.width, q.height))
+            both.paste(q, (0, 0)), both.paste(ImageOps.mirror(q), (q.width, 0))
+            both.save(f)
     gif = out.parent / 'movie.gif'
     r = subprocess.run([sys.executable, '-B', str(post / 'stitch.py'), str(out), '--fps', str(m.get('fps', 10)), '--formats', 'gif', '--width', str(m.get('width', 600)), '--out', str(gif)],
                        capture_output=True, text=True, timeout=900, env=build_env)
