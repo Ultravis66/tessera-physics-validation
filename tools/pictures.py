@@ -143,6 +143,16 @@ def movie(case, folder, m, build_env):
         raise RuntimeError('scene_frames: ' + (r.stderr or r.stdout)[-400:])
     for f in sorted(out.glob('frame_*'))[:-m['last']] if m.get('last') else []:        # only the last ones
         f.unlink()
+    if m.get('crop'):                                              # (left, top, right, bottom) as shares of the picture; the right edge is then a plane of symmetry: the other half is its mirror image
+        from PIL import Image, ImageOps
+        for f in sorted(out.glob('frame_*')):
+            q = Image.open(f).convert('RGB')
+            q = q.crop([int(a * b) for a, b in zip(m['crop'], q.size * 2)])
+            seen = np.where((np.asarray(q)[2] < 250).any(1))[0]                     # the picture ends where the white margin begins
+            q = q.crop((0, 0, seen[-1] - 2, q.height))
+            both = Image.new('RGB', (2 * q.width, q.height))
+            both.paste(q, (0, 0)), both.paste(ImageOps.mirror(q), (q.width, 0))
+            both.save(f)
     gif = out.parent / 'movie.gif'
     r = subprocess.run([sys.executable, '-B', str(post / 'stitch.py'), str(out), '--fps', str(m.get('fps', 10)), '--formats', 'gif', '--width', str(m.get('width', 600)), '--out', str(gif)],
                        capture_output=True, text=True, timeout=900, env=build_env)

@@ -8,6 +8,7 @@ import two_fluids as V
 TITLE = 'A ball bobbing on water'
 ABOUT = '''A ball that floats half under water is lifted 30 mm and let go. It bobs up and down, makes rings of waves and comes to rest. Exactly this was measured with great care as a
 test for wave energy machines.'''
+MOVIE = 'at about half speed, water in yellow. One half is computed, the other half is its mirror image.'
 VARIANTS = ['main']
 MESH_TEXT = 'quarter of the ball, water 1.5 x 1.5 m and 0.9 m deep, 0.6 m of air (0.58 m snapped, 0.633 m cut cells, so that the water line falls between two rows of cells); cells 5 mm at the ball and at the water line up to 0.3 m from the middle, 10 mm at the water line up to 0.9 m from the middle, 40 mm elsewhere'
 MOVIE = 'water and air in a cut through the ball, two seconds, about half as fast as real.'
@@ -36,7 +37,7 @@ def spec(variant, kind):
                          ('NEWEST', 'bodies', 'bodies', {'name': 'ball', 'patches': ['ball'], 'axis': [0, 0, 1], 'mass': MASS / 4, 'centre': [0, 0, DROP - LOW], 'inertia': [0.02, 0.02, 0.02], 'inner': 0.02, 'outer': 0.4}),
                          ('results/scene', {'name': 'bobbing', 'scene': {'record': True, 'every': 'time', 'interval': 0.04, 'layers': [cut], 'view': {'camera': {'preset': 'side', 'normal': [0, 1, 0]}, 'cmap': 'Blues',
                                                                          'ranges': {'alpha.water': {'mode': 'fixed', 'min': 0, 'max': 1}}}}})],
-            'movie': {'scene': 'bobbing', 'fps': 12, 'width': 640, 'size': '900x600', 'flat': True},
+            'movie': {'scene': 'bobbing', 'fps': 12, 'width': 640, 'size': '2400x1600', 'flat': True, 'crop': (0.5, 0.2, 0.75, 0.52)},
             'view': {'field': 'U', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0.0005, 0], 'whole': [0, 0.8, -0.3, 0.2], 'detail': [0.08, 0.24, -0.06, 0.06], 'contour': 'alpha.water'}}
 
 
