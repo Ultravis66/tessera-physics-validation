@@ -14,6 +14,8 @@ SIDES = {'back': 'symmetryPlane', 'front': 'symmetryPlane'}
 
 def layers(kind, patch, n, ratio, first):
     """Wall layers: offset layers with cut cells, the planner with snapped ones (never the other way round)."""
+    if kind == 'cut' and not first:                       # the mesher would only write a line in its log and make none
+        raise ValueError('offset layers need the height of the first layer')
     b = {'nLayers': n, 'thicknessRatio': ratio}
     if first:
         b['maxFirstLayerThickness'] = first

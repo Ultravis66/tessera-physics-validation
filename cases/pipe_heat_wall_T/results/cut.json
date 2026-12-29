@@ -2,8 +2,8 @@
  "case": "pipe_heat_wall_T",
  "variant": "main",
  "kind": "cut",
- "date": "2026-12-29 02:03",
- "tessera": "66e8578e",
+ "date": "2026-12-29 03:13",
+ "tessera": "66e8578e with changes in flatten.py",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "PASS",
@@ -18,10 +18,10 @@
   },
   "settingsWarnings": [],
   "verdict": "PASS",
-  "cells": 21110,
+  "cells": 20496,
   "maxSkewness": 3.0000000000002687,
-  "maxNonOrthogonality": 83.66076603424223,
-  "status": "PASS cells=21110 maxSkew=3.0000000000002687 maxNonOrtho=83.660766034242229",
+  "maxNonOrthogonality": 40.55532390938906,
+  "status": "PASS cells=20496 maxSkew=3.0000000000002687 maxNonOrtho=40.55532390938906",
   "slab": {
    "verdict": "PASS",
    "cells": 104170,
@@ -30,26 +30,27 @@
   },
   "flatten": {
    "kind": "round",
-   "cells": 21110,
-   "faces": 84459,
-   "points": 43051,
+   "cells": 20496,
+   "faces": 82516,
+   "points": 42849,
    "removedPoints": 223,
    "joinedCells": 0,
    "splitCells": 0,
+   "wholeCells": 101,
    "patches": {
     "inlet": 12,
     "outlet": 19,
     "runin": 200,
     "wall": 799,
-    "front": 21110,
-    "back": 21110
+    "front": 20496,
+    "back": 20496
    },
    "droppedPatches": [
     "axis"
    ],
    "angle": 2.0
   },
-  "seconds": 12.2
+  "seconds": 26.0
  },
  "setup": {
   "byHand": [
@@ -61,25 +62,25 @@
  },
  "solve": {
   "cores": 2,
-  "steps": 1250,
-  "seconds": 88.3,
+  "steps": 1267,
+  "seconds": 84.6,
   "smallestTimeStep": null,
   "converged": true,
-  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: Tout (average temperature on outlet), 0.000268 %; iteration 1248)",
+  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: Tout (average temperature on outlet), 0.000113 %; iteration 1265)",
   "lastResiduals": {
-   "U": 0.0049694561,
-   "e": 5.1890379e-12,
-   "p": 2.6011671e-07
+   "U": 0.0029485411,
+   "e": 1.8868151e-12,
+   "p": 9.2729e-09
   }
  },
  "memory": {
-  "startMB": 350.3,
-  "endMB": 340.2,
-  "peakMB": 351.7,
-  "slopeMBper100Steps": -0.13,
+  "startMB": 338.4,
+  "endMB": 344.3,
+  "peakMB": 351.8,
+  "slopeMBper100Steps": 0.808,
   "verdict": "steady",
-  "steps": 1236,
-  "growthPercent": 0.62
+  "steps": 1249,
+  "growthPercent": 0.88
  },
  "conservation": {
   "massError": 0.0
@@ -87,22 +88,22 @@
  "comparison": [
   {
    "name": "Nu_developed",
-   "value": 3.723670657184162,
+   "value": 3.72373045119282,
    "reference": 3.656793,
    "unit": "-",
    "tolerance": 0.02,
    "errorAs": "relative",
-   "error": 0.01828860894892384,
+   "error": 0.01830496043741613,
    "pass": true
   },
   {
    "name": "theta_bulk(z=0.1)",
-   "value": 0.38951373591461336,
+   "value": 0.3895126972247624,
    "reference": 0.3952988,
    "unit": "-",
    "tolerance": 0.03,
    "errorAs": "relative",
-   "error": -0.014634661388768821,
+   "error": -0.014637288995660021,
    "pass": true
   }
  ],
@@ -170,55 +171,56 @@
     0.747906,
     0.680529,
     0.62369,
-    0.574044,
+    0.574046,
     0.529802,
     0.489857,
-    0.453481,
-    0.420158,
-    0.389514,
-    0.361241,
-    0.335117,
+    0.453482,
+    0.42016,
+    0.389513,
+    0.361242,
+    0.335116,
     0.310937,
-    0.288864,
-    0.267607,
-    0.248353,
-    0.230495,
-    0.213931,
-    0.198887,
-    0.184413,
-    0.171181,
-    0.158895,
-    0.147493,
-    0.136907,
-    0.12708,
-    0.11796,
-    0.109493,
-    0.101635,
-    0.0943411,
-    0.0875703,
-    0.0812853,
-    0.0754512,
+    0.288929,
+    0.267611,
+    0.248355,
+    0.230497,
+    0.213932,
+    0.19883,
+    0.184416,
+    0.171183,
+    0.158897,
+    0.147494,
+    0.136908,
+    0.127082,
+    0.117961,
+    0.109495,
+    0.101636,
+    0.0943422,
+    0.0875709,
+    0.0812863,
+    0.0754518,
     0.0700369,
-    0.0650093,
-    0.0603437,
-    0.0560131,
-    0.0519936,
-    0.0482609,
+    0.0650105,
+    0.0603445,
+    0.0560135,
+    0.0519937,
+    0.0482619,
     0.0447982
    ]
   }
  },
  "form": "round",
  "description": "",
- "cells": 21110,
+ "cells": 20496,
  "peakDiskGB": 0.013,
  "values": {
-  "Nu_developed": 3.723670657184162,
-  "theta_bulk(z=0.1)": 0.38951373591461336
+  "Nu_developed": 3.72373045119282,
+  "theta_bulk(z=0.1)": 0.3895126972247624
  },
+ "more": {},
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs/pipe_heat_wall_T/cut/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/pipe_heat_wall_T/cut/pictures/flow.png"
  },
- "minutes": 1.73
+ "minutes": 1.92
 }

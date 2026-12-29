@@ -15,7 +15,7 @@ so the flow is fully developed where the warm wall begins; from there the mean t
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 17964 | 0.333 | 1181 | - | 2 cores, 64 s | steady (+0.23 MB per 100 steps) | 0 |
-| cut | pass | 21110 | 3 | 1250 | - | 2 cores, 88 s | steady (-0.13 MB per 100 steps) | 0 |
+| cut | pass | 20496 | 3 | 1267 | - | 2 cores, 85 s | steady (+0.81 MB per 100 steps) | 0 |
 
 ![results against the reference](figure.png)
 

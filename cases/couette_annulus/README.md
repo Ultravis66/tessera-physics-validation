@@ -12,25 +12,25 @@ reference (MRF) and from a mesh of which the inner part turns.
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| torque_per_m | 0.10472 | N m/m | 0.1057 | +0.92 % | 0.1056 | +0.83 % | 2 % |
-| u_theta_rms | 0 | m/s | 0.00369 | +0.0037 m/s | 0.00427 | +0.0043 m/s | 0.005 m/s |
+| torque_per_m | 0.10472 | N m/m | 0.1057 | +0.92 % | 0.1049 | +0.22 % | 2 % |
+| u_theta_rms | 0 | m/s | 0.00369 | +0.0037 m/s | 0.003904 | +0.0039 m/s | 0.005 m/s |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 3664 | 0.915 | 1299 | - | 1 core, 7 s | steady (+0.009 MB per 100 steps) | - |
-| cut | pass | 3763 | 3.12 | 1920 | - | 1 core, 12 s | steady (+0.043 MB per 100 steps) | - |
+| cut | pass | 3752 | 3.12 | 1515 | - | 1 core, 20 s | steady (-0.015 MB per 100 steps) | - |
 
 **frame**: one rotating frame for all cells (steady), the inner wall turns with it, the outer stands still
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| torque_per_m | 0.10472 | N m/m | 0.1056 | +0.88 % | 0.1056 | +0.80 % | 2 % |
-| u_theta_rms | 0 | m/s | 0.003609 | +0.0036 m/s | 0.004265 | +0.0043 m/s | 0.005 m/s |
+| torque_per_m | 0.10472 | N m/m | 0.1056 | +0.88 % | 0.1049 | +0.19 % | 2 % |
+| u_theta_rms | 0 | m/s | 0.003609 | +0.0036 m/s | 0.003901 | +0.0039 m/s | 0.005 m/s |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 3664 | 0.915 | 1251 | - | 1 core, 7 s | steady (-0.045 MB per 100 steps) | - |
-| cut | pass | 3763 | 3.12 | 1859 | - | 1 core, 12 s | steady (+0.018 MB per 100 steps) | - |
+| cut | pass | 3752 | 3.12 | 1541 | - | 1 core, 20 s | steady (-0.039 MB per 100 steps) | - |
 
 **sliding**: the inner part of the mesh (up to 0.75 m) turns with the wall, transient, two meshes joined at a ring
 

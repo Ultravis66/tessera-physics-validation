@@ -15,7 +15,7 @@ step with the acceleration (added mass) and a part in step with the speed (dampi
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 14852 | 0.889 | 1600 | - | 2 cores, 545 s | steady (-0.037 MB per 100 steps) | - |
-| cut | pass | 15033 | 2.78 | 1600 | - | 4 cores, 583 s | steady (-0.073 MB per 100 steps) | - |
+| cut | pass | 15041 | 2.53 | 1600 | - | 4 cores, 289 s | steady (-0.17 MB per 100 steps) | - |
 
 ![results against the reference](figure.png)
 
