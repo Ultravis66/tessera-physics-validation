@@ -34,7 +34,7 @@ def spec(variant, kind):
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'compressible')] + [('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('role', 'pressureOutlet'), ('backflow', 'allow'))] + [('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 298.0), ('initial.p', 101325.0), ('initial.U', [0.05, 0, 0])] + grav + [
                       (p + 'mix', 'air 1'), (p + 'chemistry', 'list'), (p + 'combustion', 'laminar'), ('numerics.outerCorrectors', 2),
-                      ('run.endTime', END), ('run.deltaT', 2e-6), ('run.maxCo', 0.4), ('run.writeInterval', END / 3)],
+                      ('run.endTime', END), ('run.deltaT', 2e-6), ('run.maxCo', 0.4 if kind == 'cut' else 0.8), ('run.writeInterval', END / 3)],
             'requests': [('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'CO2'}), ('solve/rows', {'module': 'species', 'list': 'gases', 'action': 'add', 'kind': 'H2O'}),
                          ('solve/rows', {'module': 'species', 'list': 'reactions', 'action': 'add', 'kind': 'CH4'}),
                          s('boundaries.fuel.role', 'velocityInlet'), s('boundaries.fuel.speed', U), s('boundaries.fuel.T', 298.0), s('boundaries.fuel.mix', 'CH4 1'), s('boundaries.fuel.profile', 'laminar'),
