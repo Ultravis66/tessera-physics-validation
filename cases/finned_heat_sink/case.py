@@ -8,14 +8,14 @@ import more_shapes as M
 TITLE = 'Cooling fins: warm air rising between plates'
 ABOUT = '''Three upright aluminium fins at 60 C stand in still air of 30 C. The air between them warms up, rises and carries the heat away. Close fins choke the flow, wide gaps waste
 space: that is why heat sinks have the gaps they have. The heat of the gaps is known from measurements on rows of plates.'''
-VARIANTS = ['gap8', 'gap5']
-VARIANT_TEXT = {'gap8': 'gaps of 8 mm', 'gap5': 'gaps of 5 mm'}
+VARIANTS = ['gap8', 'gap5', 'gap8fine']
+VARIANT_TEXT = {'gap8': 'gaps of 8 mm', 'gap5': 'gaps of 5 mm', 'gap8fine': 'gaps of 8 mm, cells half as big'}
 MESH_TEXT = 'slice through three fins 100 mm high and 2 mm thick with round ends, 80 mm of air below and beside, 150 mm above; cells 0.5 mm in and near the gaps, 4 mm far away; the metal is a mesh of its own, 0.2 mm deep under every surface'
 NOTES = '''The metal is a second mesh joined face to face with the air (Set-up tab, "Add a solid behind walls"). It is a skin of 0.2 mm under the surface of each fin, held at 60 C on its inner side.
 Only the four surfaces that face a gap are judged, because the law is for a long row of plates. No radiation. The pressure at the open sides falls with height as in still air: OpenFOAM's entrainmentPressure for p_rgh, added with "More models and settings";
 with the GUI's total pressure alone, which is the same at every height, the outside air falls through the domain.'''
 FIGURE = 'Heat transfer (Nusselt number on the gap) against the Elenbaas number. Black: law of Bar-Cohen and Rohsenow.'
-GAP = {'gap8': 0.008, 'gap5': 0.005}
+GAP = {'gap8': 0.008, 'gap5': 0.005, 'gap8fine': 0.008}
 L, B, TA, TW, G = 0.100, 0.002, 303.15, 333.15, 9.81
 TF = (TA + TW) / 2
 P0, CP, PR, W = 101325.0, 1007.0, 0.71, 28.96
@@ -32,7 +32,7 @@ def law(el):
 
 
 def spec(variant, kind):
-    s, r = GAP[variant], B / 2
+    s, r, k = GAP[variant], B / 2, 2 if variant == 'gap8fine' else 1
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                    # noqa: E731
     wide = B * 1.5 + s + 0.08
     rows = [dict(kind='start', x=-wide, y=-0.08, patch='open'), line(wide, -0.08, 'open'), line(wide, L + 0.15, 'open'), line(-wide, L + 0.15, 'open'), line(-wide, -0.08, 'open')]
@@ -43,7 +43,7 @@ def spec(variant, kind):
     box = lambda size, x, y0, y1: {'type': 'box', 'cellSize': size, 'centre': [0, (y0 + y1) / 2, 0.008], 'lengthX': 2 * x, 'lengthY': y1 - y0, 'lengthZ': 0.1}   # noqa: E731
     p = 'boundaries.open.'
     return {'form': 'flat', 'run': air_and_metal, 'flatten': {'thickness': 0.001}, 'ops': [['add_outline', dict(rows=rows, thickness=0.016)]], 'types': dict(M.SIDES, open='patch', gap='wall', rest='wall'),
-            'mesh': {'maxCellSize': 0.004, 'objectRefinements': {'fins': box(0.0005, wide - 0.075, -0.004, L + 0.004), 'plume': box(0.001, wide - 0.068, -0.012, L + 0.05)}},
+            'mesh': {'maxCellSize': 0.004 / k, 'objectRefinements': {'fins': box(0.0005 / k, wide - 0.075, -0.004, L + 0.004), 'plume': box(0.001 / k, wide - 0.068, -0.012, L + 0.05)}},
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'compressible'), ('boundaries.open.role', 'totalPressureInlet'), ('boundaries.open.direction', 'normal'), ('physics.flow', 'buoyant'), ('physics.turbulence', 'laminar'), ('px.buoyant.gravity', [0, -G, 0]), ('physics.mu', MU), ('physics.Cp', CP), ('physics.Pr', PR), ('physics.molWeight', W),
                       ('initial.T', TA), ('initial.p', P0), (p + 'p0', P0), (p + 'T0', TA), ('solids.metal.T', TW),
