@@ -10,7 +10,9 @@ VARIANTS = ['main']
 MESH_TEXT = 'full ring, radii 10 and 20 mm, 20 mm high; cells 0.5 mm (20 across the gap), no wall layers'
 NOTES = '''The rates are slopes of a straight line through the logarithm of the ring motion (Re 80: 2 to 8 s; Re 60: 11 to 18 s). On cut cells the growth settles at 4.35 and stays there. On the
 snapped mesh it never settles: it falls from 5.6 to 4.4 during the growth, and from 3.1 to 2.4 during the decay, so its mean passes but is no clean measurement of the rate.
-The likely reason, not proven: its layers of cells bend near the walls and push a little ring motion of their own, on top of the one that grows and dies.'''
+The likely reason, not proven: its layers of cells bend near the walls and push a little ring motion of their own, on top of the one that grows and dies.
+
+**The pictures of these runs stand on their head:** their vertical axis is minus z, though it says z. This does not touch the numbers. The view is corrected for the next run; the fields of these runs are deleted, so they could not be drawn again.'''
 FIGURE = 'Size of the ring motion over time; black: slopes of the exact theory. The inner cylinder turns at Re 80 for 8 s, then at Re 60.'
 RI, RO, H, NU = 0.01, 0.02, 0.02, 1e-5
 D = RO - RI
@@ -35,7 +37,7 @@ def spec(variant, kind):
                       ('monitors.forcePatches', ['inner']), ('run.endTime', T1), ('run.deltaT', 0.004), ('run.adjustTimeStep', False), ('run.writeInterval', 0.5)],
             'requests': [('solve/extra', {'action': 'add', 'item': {'start': 'formula', 'field': 'U', 'text': start}})],
             'second': {'fromResult': True, 'setup': [('boundaries.inner.rpm', rpm(60)), ('run.endTime', T2 - T1)]},
-            'view': {'field': 'U:z', 'label': 'speed upwards', 'factor': 1000, 'unit': 'mm/s', 'cmap': 'RdBu_r', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0, 0.01], 'times': [('%g' % T1, 'after 8 s at Re 80')],
+            'view': {'field': 'U:z', 'label': 'speed upwards', 'factor': 1000, 'unit': 'mm/s', 'cmap': 'RdBu_r', 'normal': [0, -1, 0], 'u': [1, 0, 0], 'origin': [0, 0, 0.01], 'times': [('%g' % T1, 'after 8 s at Re 80')],
                      'whole': [-0.021, 0.021, -0.02, 0.0], 'detail': [0.0095, 0.0205, -0.0205, -0.0095]}}
 
 

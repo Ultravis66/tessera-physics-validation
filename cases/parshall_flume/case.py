@@ -36,7 +36,7 @@ def spec(variant, kind):
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.0, [0, 0, -9.81]) + [('physics.turbulence', 'kOmegaSST'), ('initial.fill', 'none')] + V.region(1, 'box', 'phase1', min=[-1, -1, -1], max=[7.5, 9, h]) +
                      [('boundaries.inlet.role', 'channelInlet'), ('boundaries.inlet.flow', q / 2), ('boundaries.inlet.levelGiven', 'free'), ('boundaries.outlet.role', 'channelOutlet'), ('boundaries.outlet.outlet', 'fall'),
                       ('boundaries.air.role', 'atmosphere'), ('run.endTime', END), ('run.deltaT', 0.002), ('run.maxCo', 1.0), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.04), ('run.writeInterval', 10.0)],
-            'view': {'field': 'U', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0.03, 0], 'whole': [0, 15.86, -0.2, 0.8], 'detail': [7, 10, -0.2, 0.8], 'contour': 'alpha.water', 'stretch': True, 'range': [0, 4]}}
+            'view': {'field': 'U', 'normal': [0, -1, 0], 'u': [1, 0, 0], 'origin': [0, 0.03, 0], 'whole': [0, 15.86, -0.2, 0.8], 'detail': [7, 10, -0.2, 0.8], 'contour': 'alpha.water', 'stretch': True, 'range': [0, 4]}}
 
 
 def surface(c, x, y):

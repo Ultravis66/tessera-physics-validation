@@ -32,7 +32,7 @@ def spec(variant, kind):
             'setup': [('physics.turbulence', 'kOmegaSST'), ('physics.rho', RHO), ('physics.mu', MU), (p, True), (p + 'Zone', 'drum'), (p + 'Axis', [0, 0, 1]), (p + 'Origin', [0, 0, 0]), (p + 'Rpm', RPM)] +
                      [('boundaries.%s.motion' % w, 'frame') for w in ('turbine', 'disc')] +
                      [('monitors.forcePatches', ['turbine', 'disc']), ('run.iterations', 2500), ('run.writeEvery', 2500), ('run.steadyStop', False)],
-            'view': {'field': 'U', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0.0005, 0], 'whole': [-0.144, 0.144, 0, 0.288], 'detail': [0.02, 0.06, 0.076, 0.116], 'range': [0, 0.9]}}
+            'view': {'field': 'U', 'normal': [0, -1, 0], 'u': [1, 0, 0], 'origin': [0, 0.0005, 0], 'whole': [-0.144, 0.144, 0, 0.288], 'detail': [0.02, 0.06, 0.076, 0.116], 'range': [0, 0.9]}}
 
 
 def with_zone(gui, folder, spec, kind, res):

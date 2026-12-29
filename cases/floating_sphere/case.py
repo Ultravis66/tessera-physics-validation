@@ -16,7 +16,9 @@ NOTES = '''**A first pair of runs was thrown away.** The start fills whole cells
 from this trough reached the ball after 0.2 s and pushed it to and fro around a place 18 mm too low. Now a plane of the grid lies at the water line everywhere.
 The runs cover 1.5 s, two periods, and not the 2 s first planned, because 2 s would have taken more than 90 minutes on this mesh.
 On the snapped mesh a wind of up to 4 m/s builds up in the air just above the water, which is an artefact of the calculation (the ball never moves faster than 0.3 m/s). With the limit first set for the time step (Courant number 0.5) the step had shrunk to a fifth
-at 0.5 s, so that run was stopped and started again with a limit of 2. The limit for the water line itself is separate (1) and was not changed. The run with cut cells was started with the limit of 0.5, but never came above 0.35. Up to 0.5 s the ball's height on the two meshes differed by less than 0.5 mm.'''
+at 0.5 s, so that run was stopped and started again with a limit of 2. The limit for the water line itself is separate (1) and was not changed. The run with cut cells was started with the limit of 0.5, but never came above 0.35. Up to 0.5 s the ball's height on the two meshes differed by less than 0.5 mm.
+There are such false currents in the water too, at the water line far from the ball, where the cells are 40 mm. With cut cells the moving water holds 0.21 J at the end, more than the 0.08 J the quarter of the ball had to give (snapped: 0.07 J).
+They stay far away and do not show in the ball's motion, which is nearly the same on both meshes; but do not read the waves far from the ball off these runs.'''
 FIGURE = 'Height of the ball over its rest place. Black: linear theory of the paper (period 0.76 s, decay rate 0.695 1/s).'
 R, MASS, DROP, LOW = 0.15, 7.056, 0.03, 0.0348
 
@@ -38,7 +40,7 @@ def spec(variant, kind):
                          ('results/scene', {'name': 'bobbing', 'scene': {'record': True, 'every': 'time', 'interval': 0.04, 'layers': [cut], 'view': {'camera': {'preset': 'side', 'normal': [0, 1, 0]}, 'cmap': 'Blues',
                                                                          'ranges': {'alpha.water': {'mode': 'fixed', 'min': 0, 'max': 1}}}}})],
             'movie': {'scene': 'bobbing', 'fps': 12, 'width': 640, 'size': '2400x1600', 'flat': True, 'crop': (0.5, 0.2, 0.75, 0.52)},
-            'view': {'field': 'U', 'normal': [0, 1, 0], 'u': [1, 0, 0], 'origin': [0, 0.0005, 0], 'whole': [0, 0.8, -0.3, 0.2], 'detail': [0.08, 0.24, -0.06, 0.06], 'contour': 'alpha.water'}}
+            'view': {'field': 'U', 'normal': [0, -1, 0], 'u': [1, 0, 0], 'origin': [0, 0.0005, 0], 'whole': [0, 0.8, -0.3, 0.2], 'detail': [0.08, 0.24, -0.06, 0.06], 'contour': 'alpha.water'}}
 
 
 def height(case):
