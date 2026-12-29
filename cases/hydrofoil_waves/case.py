@@ -18,7 +18,10 @@ The waves of the wing (about 13 mm at the first crest) sit on top of it and stan
 The evaluation was changed after the first result. At first the mean was to be taken over the last 3 s of 12 s. The run with cut cells stopped at 10 s, so only the moments between 9 and 10 s went into it, a quarter of a swing, and gave 2.012 chords. Now it is taken over the last eight half seconds,
 one whole swing, so that the long wave cancels out. Both numbers lie within the tolerance. The runs were planned for 12 s; the one with cut cells reached its time limit at 10 s, so 10 s is now the end for both.
 
-Only the length of the waves is judged, not their height.'''
+Only the length of the waves is judged, not their height.
+
+The snapped mesh has a few very small cells at the sharp tail of the wing. With the time step limit of the cut cells (Courant number 0.9) it would have needed more than 3 hours, so it runs with a limit of 3, which gives about the same time step as with cut cells.
+The limit for the water line is separate and the same for both.'''
 C, U, LEVEL, FLOOR, ANGLE = 0.203, 0.80, 0.0, 0.86, 5.0
 H = 1.034 * C                                              # depth of the middle of the wing
 END = 10.0
@@ -47,7 +50,7 @@ def spec(variant, kind):
                      ('px.waves.on', True), ('px.waves.current', [U, 0, 0]), ('px.waves.end', 'damping'), ('px.waves.endLength', 1.2),
                      ('boundaries.inlet.role', 'waveInlet'), ('boundaries.outlet.role', 'channelOutlet'), ('boundaries.outlet.outlet', 'mean'), ('boundaries.outlet.speed', U), ('boundaries.air.role', 'atmosphere'),
                      ('boundaries.floor.motion', 'moving'), ('boundaries.floor.velocity', [U, 0, 0]), ('monitors.forcePatches', ['wing']),
-                     ('run.endTime', END), ('run.deltaT', 0.0005), ('run.maxCo', 0.9), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.002), ('run.writeInterval', 0.5)],
+                     ('run.endTime', END), ('run.deltaT', 0.0005), ('run.maxCo', 0.9 if kind == 'cut' else 3), ('run.surfaceStep', 'given'), ('run.maxDeltaT', 0.002), ('run.writeInterval', 0.5)],
             'view': {'field': 'U', 'whole': [-0.3, 2.0, -0.38, 0.12], 'detail': [-0.05, 0.4, -0.3, 0.05], 'contour': 'alpha.water', 'range': [0, 1.2]}}
 
 
