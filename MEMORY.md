@@ -6,7 +6,7 @@ During every run the resident memory of all solver processes is recorded togethe
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| compressibleVoF | 7 | 5999 | +0.02 | bubble_minnaert slice025 cut | steady |
+| compressibleVoF | 8 | 5999 | +0.02 | bubble_minnaert slice025 cut | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
 | fluid | 26 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
@@ -32,6 +32,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | compressibleVoF | bubble_minnaert slice025 | snapped | 5987 | 165.4 | 165.7 | -0.018 | steady |
 | compressibleVoF | bubble_minnaert slice025 | cut | 5999 | 165.4 | 164.1 | 0.02 | steady |
 | compressibleVoF | bubble_minnaert slice05 | snapped | 2945 | 151.4 | 150.9 | -0.022 | steady |
+| compressibleVoF | bubble_minnaert slice05 | cut | 2925 | 150.9 | 151.2 | -0.004 | steady |
 | compressibleVoF | bubble_minnaert slice1 | snapped | 1459 | 147.7 | 147.8 | -0.009 | steady |
 | compressibleVoF | bubble_minnaert slice1 | cut | 1476 | 147.6 | 147.7 | -0.023 | steady |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
