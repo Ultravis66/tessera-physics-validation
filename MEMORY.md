@@ -8,9 +8,10 @@ During every run the resident memory of all solver processes is recorded togethe
 | --- | --- | --- | --- | --- | --- |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | fluid | 4 | 1722 | +0.595 | pipe_heat_wall_T main cut | steady |
-| incompressibleFluid | 28 | 13989 | +0.792 | pipe_turbulent_models RNGkEpsilon cut | steady |
+| incompressibleFluid | 30 | 13989 | +0.792 | pipe_turbulent_models RNGkEpsilon cut | steady |
 | incompressibleVoF | 4 | 1162 | +0.274 | droplet_pressure main snapped | steady |
 | shockFluid | 4 | 5398 | +0.023 | wedge_mach5 central cut | steady |
+| solidDisplacement | 4 | 13060 | +0 | lame_cylinder pressure snapped | steady |
 
 ## Every run
 
@@ -50,6 +51,8 @@ During every run the resident memory of all solver processes is recorded togethe
 | incompressibleFluid | t3a_plate kOmegaSSTLM | cut | 2998 | 325.1 | 326 | -0.029 | steady |
 | incompressibleFluid | t3a_plate kkLOmega | snapped | 2991 | 333.8 | 331.2 | 0.033 | steady |
 | incompressibleFluid | t3a_plate kkLOmega | cut | 2966 | 332.9 | 327.9 | -0.16 | steady |
+| incompressibleFluid | womersley_pipe | snapped | 1197 | 328.6 | 328.8 | -0.017 | steady |
+| incompressibleFluid | womersley_pipe | cut | 1196 | 333.4 | 332.5 | -0.093 | steady |
 | incompressibleVoF | droplet_pressure | snapped | 1000 | 722.5 | 717.5 | 0.27 | steady |
 | incompressibleVoF | droplet_pressure | cut | 1000 | 742 | 704 | -1.2 | steady |
 | incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
@@ -58,3 +61,13 @@ During every run the resident memory of all solver processes is recorded togethe
 | shockFluid | prandtl_meyer | cut | 3139 | 333.9 | 334 | 0.009 | steady |
 | shockFluid | wedge_mach5 central | snapped | 4150 | 330.7 | 330.1 | -0.032 | steady |
 | shockFluid | wedge_mach5 central | cut | 2787 | 330.3 | 329.2 | 0.023 | steady |
+| solid | joule_wire | snapped | - | - | - | - | too short |
+| solid | joule_wire | cut | - | - | - | - | too short |
+| solid | sphere_cooling | snapped | 569 | 138.8 | 138.8 | - | too short |
+| solid | sphere_cooling | cut | 510 | 140.2 | 140.2 | - | too short |
+| solidDisplacement | lame_cylinder pressure | snapped | 13060 | 130.5 | 130.5 | 0 | steady |
+| solidDisplacement | lame_cylinder pressure | cut | 12322 | 130.8 | 130.8 | -0 | steady |
+| solidDisplacement | lame_cylinder thermal | snapped | 2344 | 138 | 138 | -0 | steady |
+| solidDisplacement | lame_cylinder thermal | cut | 1972 | 138 | 138 | -0 | steady |
+| solidDisplacement | plate_hole | snapped | 1951 | 136.8 | 136.4 | - | too short |
+| solidDisplacement | plate_hole | cut | 2496 | 137.7 | 137.7 | - | too short |

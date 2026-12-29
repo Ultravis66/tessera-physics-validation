@@ -528,11 +528,11 @@ def field(case, t, name):
     raw = (Path(case) / str(t) / name).read_bytes()
     n = len(cells(case)[1])
     at = raw.index(b'internalField') + 13
-    m = re.match(rb'\s*(uniform|nonuniform)\s+(?:List<(scalar|vector)>\s*(\d+)\s*)?', raw[at:at + 200])
+    m = re.match(rb'\s*(uniform|nonuniform)\s+(?:List<(scalar|vector|symmTensor)>\s*(\d+)\s*)?', raw[at:at + 200])
     if m.group(1) == b'uniform':
         v = [float(x) for x in re.findall(rb'[-+\d.eE]+', raw[at + m.end():raw.index(b';', at)])]
-        return np.tile(v, (n, 1)) if len(v) == 3 else np.full(n, v[0])
-    k = 3 if m.group(2) == b'vector' else 1
+        return np.tile(v, (n, 1)) if len(v) > 1 else np.full(n, v[0])
+    k = {b'vector': 3, b'symmTensor': 6}.get(m.group(2), 1)            # (xx xy xz yy yz zz)
     count, start = int(m.group(3)), at + m.end()
     if raw[start:start + 1] == b'{':
         return np.full(count, float(raw[start + 1:raw.index(b'}', start)]))
@@ -541,7 +541,7 @@ def field(case, t, name):
         v = np.frombuffer(raw, '<f8', count * k, start)
     else:
         v = np.array(re.sub(rb'[()]', b' ', raw[start:raw.index(b'boundaryField')].rsplit(b')', 1)[0]).split(), float)[:count * k]
-    return v.reshape(-1, 3) if k == 3 else v
+    return v.reshape(-1, k) if k > 1 else v
 
 
 def particles(case, t):

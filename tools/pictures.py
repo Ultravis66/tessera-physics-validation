@@ -1,7 +1,7 @@
 """Pictures of one run: the cells near the body (mesh) and the flow on a plane (flow), from the GUI's own field reader.
 
 spec['view'] = {field, label, normal, u, origin, whole: [u0, u1, v0, v1], detail: [u0, u1, v0, v1], range: [lo, hi],
-                time, log: False}; whatever is missing is taken from the mesh."""
+                time, log: False, ticks: how many numbers under the picture at most}; whatever is missing is taken from the mesh."""
 from pathlib import Path
 
 import numpy as np
@@ -93,6 +93,8 @@ def make(ctx, folder, spec):
         a.tricontour(Triangulation(P @ u, P @ v, T), line, levels=[level], colors='white', linewidths=1)
     a.set_xlim(whole[0], whole[1]), a.set_ylim(whole[2], whole[3]), a.set_aspect('equal' if not view.get('stretch') else 'auto')
     a.set_xlabel(ax_names[0]), a.set_ylabel(ax_names[1])
+    if view.get('ticks'):
+        a.locator_params(axis='x', nbins=view['ticks'])
     fig.colorbar(pc, ax=a, orientation='horizontal' if whole[1] - whole[0] > 1.6 * (whole[3] - whole[2]) else 'vertical', shrink=0.8, aspect=40,
                  label='%s (%s)' % (view.get('label') or NAMES.get(fid, fid), view.get('unit') or UNITS.get(fid, '-')))
     out['flow'] = Path(folder) / 'pictures' / 'flow.png'
