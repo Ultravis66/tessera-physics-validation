@@ -39,7 +39,7 @@ def post(ctx):
     u = (500 if ctx.variant == 're500' else 100) * NU / DH
     n = T.numbers()
     ql, qr = 0.5 * RHO * (u * W / n['inlet']) ** 2, 0.5 * RHO * (u * W / n['outlet']) ** 2
-    t, d = a[:, 0], a[:, 1] - b[:, 1]
+    t, d = a[:, 0], RHO * (a[:, 1] - b[:, 1])                    # the solver's p is pressure over density
     if ctx.variant == 're500':
         w1, w2 = (t > TIME / 2) & (t <= TIME), t > 1.5 * TIME
         mean = lambda w: np.trapz(d[w], t[w]) / (t[w][-1] - t[w][0])         # noqa: E731
