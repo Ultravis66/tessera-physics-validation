@@ -8,10 +8,11 @@ During every run the resident memory of all solver processes is recorded togethe
 | --- | --- | --- | --- | --- | --- |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
-| fluid | 13 | 7938 | +0.595 | pipe_heat_wall_T main cut | steady |
+| fluid | 20 | 6614 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleFluid | 49 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
+| multicomponentFluid | 1 | 1945 | -0 | reactor_0d main cut | steady |
 | shockFluid | 6 | 5398 | +0.237 | sod_tube main snapped | steady |
 | solidDisplacement | 5 | 13060 | +0 | lame_cylinder pressure snapped | steady |
 
@@ -21,11 +22,6 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 
 | Module | Case | Mesh | Steps | Start MB | End MB | Slope (MB per 100 steps) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| - | cavity_convection Ra1e4 | snapped | - | - | - | - | - |
-| - | cavity_convection Ra1e4 | cut | - | - | - | - | - |
-| - | cavity_convection Ra1e5 | snapped | - | - | - | - | - |
-| - | cavity_convection Ra1e5 | cut | - | - | - | - | - |
-| - | cavity_convection turned | cut | - | - | - | - | - |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
 | densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
 | dsmcFoam | dsmc_sphere | snapped | 1494 | 167.3 | 173.4 | 0.54 | steady |
@@ -34,9 +30,16 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | electrostaticFoam | coax_field | cut | - | - | - | - | too short |
 | fluid | acoustic_cavity | snapped | 6614 | 300 | 301.9 | 0.021 | steady |
 | fluid | acoustic_cavity | cut | 6570 | 301.3 | 302.4 | 0.016 | steady |
-| fluid | annulus_convection Ra1e4 | snapped | 5795 | 301.5 | 300.9 | -0.044 | steady |
-| fluid | annulus_convection Ra1e4 | cut | 4378 | 302.6 | 301.3 | -0.023 | steady |
-| fluid | cavity_convection turned | snapped | 7938 | 298.8 | 296.9 | -0.011 | steady |
+| fluid | annulus_convection Ra1e4 | snapped | 1708 | 316 | 315.2 | 0.09 | steady |
+| fluid | annulus_convection Ra1e4 | cut | - | - | - | - | too short |
+| fluid | annulus_convection Ra5e4 | snapped | 2905 | 314.8 | 315 | -0.056 | steady |
+| fluid | annulus_convection Ra5e4 | cut | 2 | - | 158.6 | - | too short |
+| fluid | cavity_convection Ra1e4 | snapped | 1462 | 311.9 | 313 | 0.006 | steady |
+| fluid | cavity_convection Ra1e4 | cut | 1491 | 314.9 | 314.7 | -0.12 | steady |
+| fluid | cavity_convection Ra1e5 | snapped | 1591 | 312.2 | 312.2 | 0.007 | steady |
+| fluid | cavity_convection Ra1e5 | cut | 1749 | 312.1 | 311.7 | -0.007 | steady |
+| fluid | cavity_convection turned | snapped | 1813 | 311.5 | 311.7 | -0.026 | steady |
+| fluid | cavity_convection turned | cut | 1729 | 313.1 | 313.2 | 0.032 | steady |
 | fluid | cht_pipe | snapped | 1722 | 941.5 | 932.3 | -0.31 | steady |
 | fluid | cht_pipe | cut | 1823 | 960.8 | 967.2 | -0.21 | steady |
 | fluid | comfort_index | snapped | - | - | - | - | too short |
@@ -47,6 +50,12 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | fluid | pipe_heat_wall_T long | cut | 2487 | 337.9 | 341 | 0.45 | steady |
 | fluid | pipe_heat_wall_T | snapped | 1175 | 334.3 | 337.1 | 0.26 | steady |
 | fluid | pipe_heat_wall_T | cut | 1220 | 340.7 | 347.2 | 0.59 | steady |
+| fluid | radiation_cylinders cylinders | snapped | - | - | - | - | too short |
+| fluid | radiation_cylinders cylinders | cut | - | - | - | - | too short |
+| fluid | radiation_cylinders spheres | snapped | - | - | - | - | too short |
+| fluid | radiation_cylinders spheres | cut | - | - | - | - | too short |
+| fluid | viscous_heating | snapped | 5996 | 323.4 | 321 | -0.01 | steady |
+| fluid | viscous_heating | cut | 5963 | 323.7 | 322.2 | -0.018 | steady |
 | incompressibleFluid | actuator_disk | snapped | 850 | 316.1 | 314.2 | -0.085 | steady |
 | incompressibleFluid | actuator_disk | cut | 2997 | 310.9 | 311.5 | 0.008 | steady |
 | incompressibleFluid | couette_annulus frame | snapped | 4000 | 137.3 | 137.3 | 0.004 | steady |
@@ -63,6 +72,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | oscillating_cylinder | cut | 1592 | 645.3 | 642 | -0.15 | steady |
 | incompressibleFluid | pipe_brinkman | snapped | 723 | 538.7 | 536.6 | -0.79 | steady |
 | incompressibleFluid | pipe_brinkman | cut | 941 | 539.8 | 536.5 | -1.8 | steady |
+| incompressibleFluid | pipe_power_law | snapped | - | - | - | - | too short |
+| incompressibleFluid | pipe_power_law | cut | - | - | - | - | too short |
 | incompressibleFluid | pipe_scalar_age | snapped | 1499 | 328.8 | 328.9 | -0.23 | steady |
 | incompressibleFluid | pipe_scalar_age | cut | 1500 | 333.3 | 331.6 | -0.08 | steady |
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | snapped | 974 | 643.8 | 639.3 | -0.083 | steady |
@@ -116,6 +127,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | isothermalFilm | falling_film | cut | 24794 | 325.9 | 325.7 | 0.012 | steady |
 | mhdFoam | hartmann | snapped | 777 | 52.4 | 52.4 | - | too short |
 | mhdFoam | hartmann | cut | 735 | 52.3 | 52.3 | - | too short |
+| multicomponentFluid | reactor_0d | snapped | 1859 | - | 149.5 | - | too short |
+| multicomponentFluid | reactor_0d | cut | 1945 | 149 | 149 | -0 | steady |
 | shockFluid | prandtl_meyer | snapped | 5398 | 332.9 | 333.2 | -0.03 | steady |
 | shockFluid | prandtl_meyer | cut | 3139 | 333.9 | 334 | 0.009 | steady |
 | shockFluid | sod_tube | snapped | 547 | 518.7 | 516 | 0.24 | steady |
