@@ -39,7 +39,9 @@ def spec(variant, kind):
 
 def post(ctx):
     x = np.arange(-0.089, 0.109, 0.0001)
-    axis, high = np.stack([x, 0 * x + 1.3e-4, 0 * x + 5e-4], 1), np.stack([x, 0 * x + 0.0430, 0 * x + 5e-4], 1)
+    b = ctx.data.grid.GetBounds()
+    z = 0.5 * (b[4] + b[5])
+    axis, high = np.stack([x, 0 * x + 1.3e-4, 0 * x + z], 1), np.stack([x, 0 * x + 0.0430, 0 * x + z], 1)
     half = (P1 + P2) / 2
     way = {k: [] for k in ('shock', 'inside', 'behind', 'back', 'front')}
 
@@ -60,8 +62,8 @@ def post(ctx):
             way['front'].append((t, place(a, 0.5, he[-1])))
         i = np.where((p[:-1] - P1 >= 0.05 * (P2 - P1)) & (p[1:] - P1 < 0.05 * (P2 - P1)))[0]           # the foremost pressure rise on the axis
         if len(i):
-            z = place(p, P1 + 0.05 * (P2 - P1), i[-1])
-            way['inside' if z < 0.025 else 'behind'].append((t, z))
+            y = place(p, P1 + 0.05 * (P2 - P1), i[-1])
+            way['inside' if y < 0.025 else 'behind'].append((t, y))
     w = {k: np.array(v) for k, v in way.items()}
     hit = np.interp(-0.025, w['shock'][:, 1], w['shock'][:, 0])
 

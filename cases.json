@@ -6924,6 +6924,37 @@
    "source": "A. Bar-Cohen and W. M. Rohsenow, Journal of Heat Transfer 106, 116-123 (1984): Nu = (576/El^2 + 2.87/El^0.5)^-0.5, El = g beta dT S^4 / (nu alpha L). The article was not read. The formula with these constants was found only as an extract of a preprint in a web search (https://www.preprints.org/manuscript/202410.0390), not in the paper itself; its limit for narrow gaps, Nu = El/24, is exact.",
    "toleranceReason": "a law fitted between two limits for an endless row of plates; here two gaps with open air beside them",
    "risks": ""
+  },
+  {
+   "id": "rushton_tank",
+   "title": "Stirred tank (Rushton turbine)",
+   "physics": "turbulent flow in a stirred vessel",
+   "module": "incompressibleFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "3D",
+   "setup": "water, 188.4 rpm, Reynolds number N D2 / nu 28,900, k-omega SST",
+   "boundaries": "turbine and disc turn with a rotating frame in a drum of 144 mm width and 44 mm height; shaft turns; baffles and tank at rest; flat surface without friction",
+   "start": "at rest",
+   "schemes": "steady (SIMPLE)",
+   "end": "2500 iterations, mean over the last 500",
+   "quantities": [
+    {
+     "name": "power_number",
+     "reference": 4.99,
+     "unit": "-",
+     "tolerance": 0.12,
+     "measuredBy": "torque on turbine, disc and shaft times angular speed, over rho N3 D5",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Measured value 4.99: Gimbun et al., AIChE Journal 58(10) (2012), not read; quoted at https://www.simscale.com/projects/slainedemo/rushton_tank_validation_-gimbun_2012-_re_29-000-_1122357132/ (read), a page that calls itself a synthetic validation case. So this case is for information only.",
+   "toleranceReason": "published calculations of the same tank run from 4.5 to 5.1",
+   "risks": ""
   }
  ],
  "existing": [

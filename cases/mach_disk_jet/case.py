@@ -33,7 +33,7 @@ def spec(variant, kind):
             'setup': [('physics.flow', 'supersonic'), ('physics.time', 'transient'), ('physics.inviscid', True), ('physics.fluid', 'air'), ('boundaries.inlet.role', 'supersonicInlet'), ('boundaries.inlet.velocity', [u, 0, 0]),
                       ('boundaries.inlet.p', p), ('boundaries.inlet.T', T), ('boundaries.outlet.role', 'totalPressureInlet'), ('boundaries.outlet.p0', PA), ('boundaries.outlet.T0', T0), ('boundaries.side.role', 'totalPressureInlet'), ('boundaries.side.p0', PA), ('boundaries.side.T0', T0),
                       ('initial.U', [0, 0, 0]), ('initial.p', PA), ('initial.T', T0), ('run.endTime', END), ('run.deltaT', 5e-8), ('run.adjustTimeStep', False), ('run.writeInterval', END / 32)],
-            'view': {'field': 'Ma', 'whole': [-0.005, 0.045, 0, 0.02], 'detail': [-0.003, 0.007, 0, 0.009]}}
+            'view': {'field': 'Ma', 'origin': [0, 0, 0], 'whole': [-0.005, 0.045, 0, 0.02], 'detail': [-0.003, 0.007, 0, 0.009]}}
 
 
 def post(ctx):

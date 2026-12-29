@@ -232,7 +232,7 @@ def make_mesh(gui, folder, spec, kind, res):
     """Geometry and mesh of one run in <folder>/case; for one cell thick the slab goes to <folder>/slab first."""
     t0 = time.time()
     form = spec.get('form', '3D')
-    slab, res['mesh']['surface'] = gui.geometry(spec['ops'], folder, 'case' if form == '3D' else 'slab', spec.get('featureAngle', 30))
+    slab, res['mesh']['surface'] = gui.geometry(spec['ops'], folder, spec.get('name', 'case') if form == '3D' else 'slab', spec.get('featureAngle', 30))
     entries = dict(spec['mesh'])
     if kind == 'cut':
         entries = merge(entries, {'cutCell': {'enabled': True}})

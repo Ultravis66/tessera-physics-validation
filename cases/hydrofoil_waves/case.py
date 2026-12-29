@@ -44,10 +44,15 @@ def spec(variant, kind):
             'view': {'field': 'U', 'whole': [-0.3, 2.0, -0.38, 0.12], 'detail': [-0.05, 0.4, -0.3, 0.05], 'contour': 'alpha.water', 'range': [0, 1.2]}}
 
 
+def middle(ctx):
+    b = ctx.data.grid.GetBounds()
+    return 0.5 * (b[4] + b[5])
+
+
 def water(ctx, t, x):
     y = np.arange(-0.05, 0.05, 0.00125) + 0.000625
     X, Y = np.meshgrid(x, y, indexing='ij')
-    a = np.asarray(ctx.at_time(t).probe('alpha.water', np.stack([X, Y, 0 * X], -1).reshape(-1, 3)), float).reshape(X.shape)
+    a = np.asarray(ctx.at_time(t).probe('alpha.water', np.stack([X, Y, 0 * X + middle(ctx)], -1).reshape(-1, 3)), float).reshape(X.shape)
     return -0.05 + a.sum(1) * 0.00125
 
 

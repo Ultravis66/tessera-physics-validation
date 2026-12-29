@@ -36,7 +36,7 @@ def spec(variant, kind):
                          s('boundaries.fuel.role', 'velocityInlet'), s('boundaries.fuel.speed', U), s('boundaries.fuel.T', 298.0), s('boundaries.fuel.mix', 'CH4 1'), s('boundaries.fuel.profile', 'laminar'),
                          s('boundaries.air.role', 'velocityInlet'), s('boundaries.air.speed', 0.05), s('boundaries.air.T', 298.0), s('boundaries.air.mix', 'air 1')] +
                         [s('boundaries.%s.%s' % (n, k), v) for n in ('side', 'top') for k, v in (('role', 'totalPressureInlet'), ('p0', 101325.0), ('T0', 298.0), ('mix', 'air 1'))],
-            'view': {'field': 'T', 'cmap': 'inferno', 'whole': [-0.005, 0.045, 0, 0.012], 'detail': [-0.004, 0.003, 0, 0.004]}}
+            'view': {'field': 'T', 'origin': [0, 0, 0], 'cmap': 'inferno', 'whole': [-0.005, 0.045, 0, 0.012], 'detail': [-0.004, 0.003, 0, 0.004]}}
 
 
 def fraction(c, x):
