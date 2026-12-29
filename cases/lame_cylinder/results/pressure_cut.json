@@ -1,0 +1,188 @@
+{
+ "case": "lame_cylinder",
+ "variant": "pressure",
+ "kind": "cut",
+ "date": "2026-12-29 04:37",
+ "tessera": "32c9ba90",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "MISS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 947,
+  "maxSkewness": 3.0685220084994156,
+  "maxNonOrthogonality": 62.385473854523376,
+  "status": "PASS cells=947 maxSkew=3.0685220084994156 skewFaces=0 maxNonOrtho=62.385473854523376 severe70=0 time=0.2",
+  "slab": {
+   "verdict": "PASS",
+   "cells": 4921,
+   "maxSkewness": 2.250000000000051,
+   "maxNonOrthogonality": 66.63108681453164
+  },
+  "flatten": {
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs2/lame_cylinder/pressure_cut/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "flat",
+      "thickness": 0.005,
+      "axisPoint": [
+       0.0,
+       0.0,
+       -2.6154225475172247e-18
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 947,
+      "patches": {
+       "cutx": 18,
+       "cuty": 16,
+       "inner": 33,
+       "outer": 61,
+       "front": 947,
+       "back": 947
+      },
+      "droppedPatches": [],
+      "joinedCells": 0,
+      "removedPoints": 36
+     },
+     "notes": []
+    }
+   ]
+  },
+  "seconds": 7.4
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "solidDisplacement",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 1,
+  "steps": 13155,
+  "seconds": 7.3,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the first residuals are below their target (D 1e-07) at iteration 12541",
+  "lastResiduals": {
+   "Dx": 8.5008326e-13,
+   "Dy": 7.5639421e-13
+  }
+ },
+ "memory": {
+  "startMB": 130.8,
+  "endMB": 130.8,
+  "peakMB": 130.8,
+  "slopeMBper100Steps": -0.0,
+  "verdict": "steady",
+  "steps": 12322,
+  "growthPercent": 0.0
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "sigma_theta_inner",
+   "value": 16099095.35772436,
+   "reference": 16666670.0,
+   "unit": "Pa",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.034054471725644096,
+   "pass": false
+  },
+  {
+   "name": "u_r_inner",
+   "value": 9.52446227818733e-06,
+   "reference": 9.533333e-06,
+   "unit": "m",
+   "tolerance": 0.02,
+   "errorAs": "relative",
+   "error": -0.0009304953275699949,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "hoop": {
+   "x": [
+    0.1025,
+    0.1075,
+    0.1125,
+    0.1175,
+    0.1225,
+    0.1275,
+    0.1325,
+    0.1375,
+    0.1425,
+    0.1475,
+    0.1525,
+    0.1575,
+    0.1625,
+    0.1675,
+    0.1725,
+    0.1775,
+    0.1825,
+    0.1875,
+    0.1925,
+    0.1975
+   ],
+   "y": [
+    15.6612,
+    14.8077,
+    13.8798,
+    12.9616,
+    12.1859,
+    11.5187,
+    10.9087,
+    10.3566,
+    9.88019,
+    9.42636,
+    9.06435,
+    8.69595,
+    8.38084,
+    8.07898,
+    7.79463,
+    7.55991,
+    7.3264,
+    7.11312,
+    6.91668,
+    6.79585
+   ]
+  }
+ },
+ "form": "flat",
+ "description": "",
+ "cells": 947,
+ "peakDiskGB": 0.004,
+ "minutes": 0.29,
+ "values": {
+  "sigma_theta_inner": 16099095.35772436,
+  "u_r_inner": 9.52446227818733e-06
+ },
+ "more": {
+  "largest difference of a cell from the formula (MPa)": 1.2727
+ },
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs2/lame_cylinder/pressure_cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs2/lame_cylinder/pressure_cut/pictures/flow.png"
+ }
+}
