@@ -2,8 +2,8 @@
  "case": "pipe_turbulent_models",
  "variant": "SpalartAllmaras",
  "kind": "snapped",
- "date": "2026-12-29 02:09",
- "tessera": "66e8578e",
+ "date": "2026-12-29 04:42",
+ "tessera": "7dd1d240",
  "mesherBuild": "d0a92d88",
  "openfoam": "14",
  "status": "MISS",
@@ -21,7 +21,7 @@
   "cells": 19980,
   "maxSkewness": 0.3329272168303345,
   "maxNonOrthogonality": 4.853795271620133,
-  "status": "PASS cells=19980 maxSkew=0.33292721683033449 maxNonOrtho=4.8537952716201334",
+  "status": "PASS cells=19980 maxSkew=0.3329272168303345 skewFaces=0 maxNonOrtho=4.853795271620133 severe70=0 time=3.6",
   "slab": {
    "verdict": "PASS",
    "cells": 39960,
@@ -29,56 +29,78 @@
    "maxNonOrthogonality": 3.221873995218017
   },
   "flatten": {
-   "kind": "round",
-   "cells": 19980,
-   "faces": 79930,
-   "points": 41979,
-   "removedPoints": 0,
-   "joinedCells": 0,
-   "splitCells": 0,
-   "patches": {
-    "inlet": 10,
-    "outlet": 10,
-    "wall": 1998,
-    "front": 19980,
-    "back": 19980
-   },
-   "droppedPatches": [
-    "axis"
-   ],
-   "angle": 2.0
+   "version": 1,
+   "base": "mesher",
+   "from": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/SpalartAllmaras_snapped/slab",
+   "steps": [
+    {
+     "id": "flatten",
+     "args": {
+      "plane": "back",
+      "kind": "round",
+      "thickness": 0.1,
+      "axisPoint": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle": 2.0
+     },
+     "result": {
+      "cells": 19980,
+      "patches": {
+       "inlet": 10,
+       "outlet": 10,
+       "wall": 1998,
+       "front": 19980,
+       "back": 19980
+      },
+      "droppedPatches": [
+       "axis"
+      ],
+      "joinedCells": 0,
+      "removedPoints": 0
+     },
+     "notes": [
+      "left out, as they have no faces in the 2D mesh: axis"
+     ]
+    }
+   ]
   },
-  "seconds": 17.0
+  "seconds": 18.3
  },
  "setup": {
-  "byHand": [
-   "one cell thick mesh from the slab: tools/solver/flatten.py (round), no button in the GUI"
-  ],
+  "byHand": [],
   "warnings": [],
   "module": "incompressibleFluid",
-  "meshWarning": "The checks of this mesh are missing, not finished, or belong to an older mesh."
+  "meshWarning": null
  },
  "solve": {
   "cores": 4,
-  "steps": 903,
-  "seconds": 38.1,
+  "steps": 851,
+  "seconds": 38.9,
   "smallestTimeStep": null,
   "converged": true,
-  "end": "CONVERGED: the monitored values changed by less than 0.05 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: pin (average pressure on inlet), 0.02 %; iteration 901)",
+  "end": "CONVERGED: the monitored values changed by less than 0.05 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (most: pin (average pressure on inlet), 0.0196 %; iteration 849)",
   "lastResiduals": {
-   "U": 0.053160034,
-   "p": 3.1921249e-08,
-   "nuTilda": 9.0587383e-07
+   "U": 0.052687111,
+   "p": 7.9346475e-08,
+   "nuTilda": 1.2877642e-06
   }
  },
  "memory": {
-  "startMB": 646.6,
-  "endMB": 625.6,
-  "peakMB": 648.7,
-  "slopeMBper100Steps": -1.652,
+  "startMB": 641.5,
+  "endMB": 642.4,
+  "peakMB": 652.6,
+  "slopeMBper100Steps": -0.477,
   "verdict": "steady",
-  "steps": 903,
-  "growthPercent": -2.2
+  "steps": 845,
+  "growthPercent": 0.0
  },
  "conservation": {
   "massError": 0.0
@@ -86,17 +108,17 @@
  "comparison": [
   {
    "name": "friction_factor",
-   "value": 0.019111992070790576,
+   "value": 0.01911198954196996,
    "reference": 0.018,
    "unit": "-",
    "tolerance": 0.05,
    "errorAs": "relative",
-   "error": 0.06177733726614319,
+   "error": 0.061777196776109045,
    "pass": false
   },
   {
    "name": "u_centre_over_bulk",
-   "value": 1.163881973512793,
+   "value": 1.1638719006054257,
    "reference": null,
    "unit": "-",
    "tolerance": 0.05,
@@ -167,60 +189,60 @@
     0.05
    ],
    "y": [
-    1.16639,
-    1.16263,
-    1.16263,
-    1.16263,
-    1.16263,
-    1.16263,
-    1.15088,
-    1.15088,
-    1.15088,
-    1.15088,
-    1.15088,
-    1.15088,
+    1.16638,
+    1.16262,
+    1.16262,
+    1.16262,
+    1.16262,
+    1.16262,
+    1.15087,
+    1.15087,
+    1.15087,
+    1.15087,
+    1.15087,
+    1.15087,
     1.1309,
     1.1309,
     1.1309,
     1.1309,
     1.1309,
     1.1309,
-    1.10274,
-    1.10274,
-    1.10274,
-    1.10274,
-    1.10274,
-    1.10274,
+    1.10273,
+    1.10273,
+    1.10273,
+    1.10273,
+    1.10273,
+    1.10273,
     1.06574,
     1.06574,
     1.06574,
     1.06574,
     1.06574,
     1.06574,
-    1.01841,
-    1.01841,
-    1.01841,
-    1.01841,
-    1.01841,
-    1.01841,
-    0.956261,
-    0.956261,
-    0.956261,
-    0.956261,
-    0.956261,
-    0.956261,
-    0.872257,
-    0.872257,
-    0.872257,
-    0.872257,
-    0.872257,
-    0.872257,
-    0.755764,
-    0.755764,
-    0.755764,
-    0.755764,
-    0.755764,
-    0.755764,
+    1.01842,
+    1.01842,
+    1.01842,
+    1.01842,
+    1.01842,
+    1.01842,
+    0.956263,
+    0.956263,
+    0.956263,
+    0.956263,
+    0.956263,
+    0.956263,
+    0.872259,
+    0.872259,
+    0.872259,
+    0.872259,
+    0.872259,
+    0.872259,
+    0.755766,
+    0.755766,
+    0.755766,
+    0.755766,
+    0.755766,
+    0.755766,
     0.0,
     0.0,
     0.0
@@ -267,43 +289,43 @@
     9.5
    ],
    "y": [
-    892.105,
-    866.994,
-    843.027,
-    819.47,
-    796.402,
-    773.781,
-    751.372,
-    729.137,
-    707.03,
-    684.963,
-    662.886,
-    640.724,
-    618.39,
-    595.815,
-    572.951,
-    549.795,
-    526.385,
-    502.771,
-    479.012,
-    455.154,
-    431.236,
-    407.285,
-    383.322,
-    359.355,
-    335.393,
-    311.439,
-    287.494,
-    263.556,
-    239.626,
-    215.701,
-    191.782,
-    167.867,
-    143.952,
-    120.039,
-    96.128,
-    72.215,
-    48.3033
+    892.116,
+    867.005,
+    843.038,
+    819.48,
+    796.413,
+    773.791,
+    751.382,
+    729.148,
+    707.04,
+    684.973,
+    662.896,
+    640.734,
+    618.4,
+    595.825,
+    572.961,
+    549.805,
+    526.395,
+    502.782,
+    479.022,
+    455.164,
+    431.247,
+    407.296,
+    383.332,
+    359.365,
+    335.403,
+    311.449,
+    287.504,
+    263.566,
+    239.636,
+    215.712,
+    191.792,
+    167.877,
+    143.961,
+    120.048,
+    96.135,
+    72.2203,
+    48.3069
    ]
   }
  },
@@ -312,12 +334,13 @@
  "cells": 19980,
  "peakDiskGB": 0.013,
  "values": {
-  "friction_factor": 0.019111992070790576,
-  "u_centre_over_bulk": 1.163881973512793
+  "friction_factor": 0.01911198954196996,
+  "u_centre_over_bulk": 1.1638719006054257
  },
+ "more": {},
  "pictures": {
   "mesh": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/SpalartAllmaras_snapped/pictures/mesh.png",
   "flow": "/root/test_box/validation_20261229/runs/pipe_turbulent_models/SpalartAllmaras_snapped/pictures/flow.png"
  },
- "minutes": 0.96
+ "minutes": 1.01
 }
