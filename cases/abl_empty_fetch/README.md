@@ -51,9 +51,9 @@ Wind speed (marks, lower axis) and energy of the turbulence k (thin lines, upper
 
 ## What to know
 
-OpenFOAM holds the turbulent viscosity of its RAS models below 100 000 times that of the fluid ("nutMaxCoeff"). In real wind it is over a million times that of air from 100 m up, so with the value as it stands the dissipation is
-raised and the turbulence dies away over the fetch: that was the first result here, kept as "capped". OpenFOAM's own wind example (turbineSiting) sets 1e8, and so does this case, through the GUI's list of models. The GUI does not point it out.
-The GUI has no wind profile of its own either: inlet, rough ground and the values at the top come from the same list, and the numbers of the wind (constant/atmosphericBoundaryLayerProperties) from its "own file" entry.
+Two runs are shown: with OpenFOAM's cap on the turbulent viscosity as it stands ("capped"), and with the cap raised (the result above). OpenFOAM holds the turbulent viscosity of its RAS models below 100 000 times that of the fluid ("nutMaxCoeff"). In real wind it is over a million times that of air from 100 m up, so with the cap as it stands the dissipation is raised and the turbulence dies away over the fetch. That was the first result here.
+OpenFOAM's own wind example (turbineSiting) sets 1e8, and so does this case, through the GUI's list of models. The version of the GUI used here has no field for it and does not point it out; the newer one has the setting ("Largest turbulent viscosity" under Numerics) and warns in cases of this size.
+The GUI has no wind profile of its own: inlet, rough ground and the values at the top come from the list of models, and the numbers of the wind (constant/atmosphericBoundaryLayerProperties) from its "own file" entry.
 
 ## Pictures
 

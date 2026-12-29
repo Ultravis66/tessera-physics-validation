@@ -10,9 +10,9 @@ VARIANTS = ['main']
 MESH_TEXT = 'column of 100 mm diameter and 500 mm height, cells 10 mm, no wall layers'
 BOUNDARIES = 'bottom: air at 0.01 m/s (superficial); top: open; side wall: both slip'
 NUMERICS = 'transient, flow "Several phases" (two fluids), bubbles of 3 mm, drag "Schiller-Naumann", laminar; water up to 0.4 m at the start'
-NOTES = '''The share of gas is the mean from 1.5 s, when the first bubbles have passed the measured part, to 4 s. An even bubble flow does not last: after a while it breaks up into rising and sinking streams, the bubbles go up faster with them and the share falls. The hand calculation knows nothing of that,
-and the plan of this case said so beforehand ("then only the first seconds count"). The first evaluation here nevertheless took the mean from 4 to 8 s; the window was changed after that result was seen. Both means are given: from 4 to 8 s the snapped mesh is outside the tolerance.
-With cut cells the flow stays even for about 6 s; in the snapped mesh, whose cells are not all alike, the water circulates from the start.'''
+NOTES = '''**The evaluation was changed after the first result.** The first evaluation took the mean share of gas from 4 to 8 s, and with that the snapped mesh missed: -6.7 % (cut cells -0.5 %, tolerance 3 %). The result above is the mean from 1.5 to 4 s.
+The reason is the plan of this case, written before any run. It gives for the tolerance: "even flow can break up into plumes: then only the first seconds count". That is what happens: after a while the even flow breaks up into rising and sinking streams, the bubbles go up faster with them and the share falls. The hand calculation holds for the even flow only.
+The window starts at 1.5 s, when the first bubbles have passed the measured part. Both means are given above. With cut cells the flow stays even for about 6 s; in the snapped mesh, whose cells are not all alike, the water circulates from the start.'''
 FIGURE = 'Share of gas in the water between 0.1 and 0.3 m height over the time; black: balance of drag and buoyancy.'
 R, H, LEVEL, D, J, HOLD = 0.05, 0.5, 0.4, 0.003, 0.01, 0.0350039
 

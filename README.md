@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**124 runs of 48 cases: 101 passed, 21 missed the tolerance, 2 did not run through.**
+**125 runs of 49 cases: 103 passed, 21 missed the tolerance, 1 did not run through.**
 
 ## Results
 
@@ -44,8 +44,8 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | porous medium (Darcy with wall friction) | [Pipe filled with porous matter](cases/pipe_brinkman/README.md) | 61712 / 69597 | -0.18 % (u_max_over_u_mean) | -0.14 % (u_max_over_u_mean) | steady / steady | pass / pass |
 | forced convection, given heat flux | [Heat transfer in a laminar pipe, even heat flux](cases/pipe_heat_flux/README.md) | 14364 / 16589 | +0.68 % (Nu_developed) | -0.20 % (dT_bulk) | steady / steady | pass / pass |
 | forced convection | [Heat transfer in a laminar pipe, wall at a fixed temperature](cases/pipe_heat_wall_T/README.md) | 17964 / 20496 | +1.86 % (Nu_developed) | +1.83 % (Nu_developed) | steady / steady | pass, narrowly / pass, narrowly |
-| viscoelastic (Maxwell with solvent = Oldroyd-B) | [Elastic liquid set in motion in a pipe](cases/pipe_oldroyd/README.md) | 10560 / 12761 | +11.82 % (u_centre_steady) | +12.84 % (u_centre_steady) | steady / steady | **miss** / **miss** |
-| non-Newtonian | [Shear-thinning liquid in a pipe](cases/pipe_power_law/README.md) | 17472 / 20193 | +2854234711095942399757728172696874513923073795075162803011584.00 % (u_mean) | broke off | steady / steady | **miss** / **failed** |
+| viscoelastic (Maxwell with solvent = Oldroyd-B) | [Elastic liquid set in motion in a pipe](cases/pipe_oldroyd/README.md) | 10560 / 12761 | +11.82 % (u_centre_steady) | -2.60 % (t_overshoot) | steady / steady | **miss** / pass |
+| non-Newtonian | [Shear-thinning liquid in a pipe](cases/pipe_power_law/README.md) | 17472 / 20193 | +2854234711095942399757728172696874513923073795075162803011584.00 % (u_mean) | +581948.60 % (u_mean) | steady / steady | **miss** / **miss** |
 | passive scalar, residence time | [Dye and age of the water in a laminar pipe](cases/pipe_scalar_age/README.md) | 14364 / 16589 | -0.32 % (mean_age_outlet) | -0.32 % (mean_age_outlet) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kOmegaSST | 19980 / 24012 | -1.84 % (friction_factor) | -0.99 % (friction_factor) | steady / steady | pass / pass |
 | RAS turbulence (k-omega SST, k-epsilon, realizable, RNG, Spalart-Allmaras) | [Turbulent pipe, Re 100 000: the RAS models](cases/pipe_turbulent_models/README.md), kEpsilon | 19980 / 24012 | -0.00 % (friction_factor) | -0.29 % (friction_factor) | steady / steady | pass / pass |
@@ -71,6 +71,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h20 | 2436 / 2559 | +1.19 % (E_end_over_E_start) | +2.06 % (E_end_over_E_start) | steady / steady | pass / **miss** |
 | laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h10 | 9888 / 10124 | +1.49 % (E_end_over_E_start) | +2.10 % (E_end_over_E_start) | steady / steady | pass / **miss** |
 | viscous heating | [Oil film warmed by its own shear](cases/viscous_heating/README.md) | 13440 / 13760 | -24.79 % (dT_max) | -7.59 % (dT_max) | steady / steady | **miss** / **miss** |
+| water waves | [Regular wave in a channel](cases/wave_channel/README.md) | - / 33832 | - | -3.74 % (height_at_4m) | - / steady | - / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), central | 20653 / 21224 | -0.19 % (M2) | -0.46 % (M2) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), ausm | 20653 / 21224 | -0.22 % (M2) | -0.51 % (M2) | steady / steady | pass / pass |
 | laminar, unsteady, time-varying boundary | [Pulsating pipe flow](cases/womersley_pipe/README.md) | 17472 / 20193 | -1.92 % (u_centre_amplitude) | -4.60 % (u_centre_amplitude) | steady / steady | pass, narrowly / **miss** |
@@ -93,7 +94,8 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 <tr><td align="center"><a href="cases/settling_particle/README.md"><img src="cases/settling_particle/flow_cut.png" width="260"><br>Small glass ball sinking in water</a></td><td align="center"><a href="cases/sloshing_cylinder/README.md"><img src="cases/sloshing_cylinder/flow_cut.png" width="260"><br>Sloshing in a round tank</a></td><td align="center"><a href="cases/sod_tube/README.md"><img src="cases/sod_tube/flow_cut.png" width="260"><br>Shock tube in a round pipe</a></td></tr>
 <tr><td align="center"><a href="cases/species_tube/README.md"><img src="cases/species_tube/flow_cut.png" width="260"><br>Two gases mixing in a closed tube</a></td><td align="center"><a href="cases/sphere_cooling/README.md"><img src="cases/sphere_cooling/flow_cut.png" width="260"><br>Hot ball cooling in air</a></td><td align="center"><a href="cases/spring_cylinder/README.md"><img src="cases/spring_cylinder/flow_cut.png" width="260"><br>Cylinder on a spring, moved by the liquid</a></td></tr>
 <tr><td align="center"><a href="cases/stefan_melting/README.md"><img src="cases/stefan_melting/flow_cut.png" width="260"><br>Melting front in a block</a></td><td align="center"><a href="cases/t3a_plate/README.md"><img src="cases/t3a_plate/flow_kOmegaSSTLM_cut.png" width="260"><br>Flat plate T3A: laminar to turbulent</a></td><td align="center"><a href="cases/taylor_green_2d/README.md"><img src="cases/taylor_green_2d/flow_h10_cut.png" width="260"><br>Decaying vortex in a turned box</a></td></tr>
-<tr><td align="center"><a href="cases/viscous_heating/README.md"><img src="cases/viscous_heating/flow_cut.png" width="260"><br>Oil film warmed by its own shear</a></td><td align="center"><a href="cases/wedge_mach5/README.md"><img src="cases/wedge_mach5/flow_ausm_cut.png" width="260"><br>Mach 5 on a wedge of 15 degrees</a></td><td align="center"><a href="cases/womersley_pipe/README.md"><img src="cases/womersley_pipe/flow_cut.png" width="260"><br>Pulsating pipe flow</a></td></tr>
+<tr><td align="center"><a href="cases/viscous_heating/README.md"><img src="cases/viscous_heating/flow_cut.png" width="260"><br>Oil film warmed by its own shear</a></td><td align="center"><a href="cases/wave_channel/README.md"><img src="cases/wave_channel/flow_cut.png" width="260"><br>Regular wave in a channel</a></td><td align="center"><a href="cases/wedge_mach5/README.md"><img src="cases/wedge_mach5/flow_ausm_cut.png" width="260"><br>Mach 5 on a wedge of 15 degrees</a></td></tr>
+<tr><td align="center"><a href="cases/womersley_pipe/README.md"><img src="cases/womersley_pipe/flow_cut.png" width="260"><br>Pulsating pipe flow</a></td></tr>
 </table>
 
 ## How to repeat
@@ -123,7 +125,3 @@ Everything else in these cases was done with requests of the GUI. These steps ha
 - the case files of electrostaticFoam, written in the file editor (stand-alone solvers have no form) (coax_field)
 - the case files of dsmcFoam, written in the file editor (stand-alone solvers have no form) (dsmc_sphere)
 - the case files of mhdFoam, written in the file editor (stand-alone solvers have no form) (hartmann)
-
-## Planned, not run yet
-
-Boiling refrigerant in a heated pipe (DEBORA 1) (wall boiling).

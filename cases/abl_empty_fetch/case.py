@@ -13,9 +13,9 @@ VARIANT_TEXT = {'main': 'limit of the turbulent viscosity raised (nutMaxCoeff 1e
 MESH_TEXT = 'slice one cell thick, 1000 m long and 200 m high, cells 8 m, 2 m near the ground'
 BOUNDARIES = 'inlet: logarithmic profile, 5.67 m/s at 10 m, roughness length 0.03 m; ground: wall function for rough ground; top: speed and turbulence of the profile held; outlet: pressure'
 NUMERICS = 'steady SIMPLE, k-epsilon, linearUpwind (GUI "balanced")'
-NOTES = '''OpenFOAM holds the turbulent viscosity of its RAS models below 100 000 times that of the fluid ("nutMaxCoeff"). In real wind it is over a million times that of air from 100 m up, so with the value as it stands the dissipation is
-raised and the turbulence dies away over the fetch: that was the first result here, kept as "capped". OpenFOAM's own wind example (turbineSiting) sets 1e8, and so does this case, through the GUI's list of models. The GUI does not point it out.
-The GUI has no wind profile of its own either: inlet, rough ground and the values at the top come from the same list, and the numbers of the wind (constant/atmosphericBoundaryLayerProperties) from its "own file" entry.'''
+NOTES = '''Two runs are shown: with OpenFOAM's cap on the turbulent viscosity as it stands ("capped"), and with the cap raised (the result above). OpenFOAM holds the turbulent viscosity of its RAS models below 100 000 times that of the fluid ("nutMaxCoeff"). In real wind it is over a million times that of air from 100 m up, so with the cap as it stands the dissipation is raised and the turbulence dies away over the fetch. That was the first result here.
+OpenFOAM's own wind example (turbineSiting) sets 1e8, and so does this case, through the GUI's list of models. The version of the GUI used here has no field for it and does not point it out; the newer one has the setting ("Largest turbulent viscosity" under Numerics) and warns in cases of this size.
+The GUI has no wind profile of its own: inlet, rough ground and the values at the top come from the list of models, and the numbers of the wind (constant/atmosphericBoundaryLayerProperties) from its "own file" entry.'''
 FIGURE = 'Wind speed (marks, lower axis) and energy of the turbulence k (thin lines, upper axis) over the height at the outlet; black: the profile that came in.'
 US, Z0, KAP, CMU, L, H = 0.4, 0.03, 0.41, 0.09, 1000.0, 200.0
 
