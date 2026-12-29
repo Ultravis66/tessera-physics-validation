@@ -6921,7 +6921,7 @@
     ]
    },
    "dataFile": null,
-   "source": "A. Bar-Cohen and W. M. Rohsenow, Journal of Heat Transfer 106, 116-123 (1984): Nu = (576/El^2 + 2.87/El^0.5)^-0.5, El = g beta dT S^4 / (nu alpha L). The article was not read. The formula with these constants was found only as an extract of a preprint in a web search (https://www.preprints.org/manuscript/202410.0390), not in the paper itself; its limit for narrow gaps, Nu = El/24, is exact.",
+   "source": "A. Bar-Cohen and W. M. Rohsenow, Journal of Heat Transfer 106, 116-123 (1984): Nu = (576/El^2 + 2.87/El^0.5)^-0.5, El = g beta dT S^4 / (nu alpha L). The 1984 article was not read; the formula with its constants (576 and 2.873) was read as eq. 12 of an open article that credits it to them, https://www.mdpi.com/2673-7264/5/4/57. Its limit for narrow gaps, Nu = El/24, is exact.",
    "toleranceReason": "a law fitted between two limits for an endless row of plates; here two gaps with open air beside them",
    "risks": ""
   },
