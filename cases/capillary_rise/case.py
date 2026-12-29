@@ -20,7 +20,7 @@ The column still swings at the end. Its rest height is taken from the last three
 (snapped -7.99 to -8.04 %, cut -8.91 to -9.09 %).
 With cut cells the time step the GUI picks for surface tension is set by the small sliced cells: 81,000 steps against 30,000 on the snapped mesh. The runs with cells half as large used a step limit of 0.01 ms given in the GUI.
 The first run was set up wrongly: the start velocity was left at what the GUI filled in then (1 m/s along x). The water shot up and filled the whole tube. It starts at rest now.'''
-FIGURE = 'Mean height of the water (volume over cross-section) over time.'
+FIGURE = 'Mean height of the water (volume over cross-section) over time; dotted: cells half as large, for information.'
 R = 0.001
 
 
@@ -54,6 +54,9 @@ def figure(ax, res):
     import report as RP
     ax.axhline(10.12159, color='k', lw=1.2, label='exact rest height')
     for (v, k), q in res.items():
-        RP.curve(ax, q, 'h', k, every=(0 if k == 'cut' else 12, 25))
+        if v == 'main':
+            RP.curve(ax, q, 'h', k, every=(0 if k == 'cut' else 12, 25))
+        else:
+            ax.plot(q['curves']['h']['x'], q['curves']['h']['y'], ':', color=RP.STYLE[k]['color'], lw=1.2, label=RP.STYLE[k]['label'] + ', cells half as large')
     ax.set_xlabel('time (s)'), ax.set_ylabel('mean height of the water (mm)')
     ax.legend(frameon=False)

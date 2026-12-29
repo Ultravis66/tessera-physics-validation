@@ -19,6 +19,7 @@ An earlier run with small cells and a lower first cell gave +4.4 % (cut) and +9.
 
 Memory: the run of Spalart-Allmaras with small cut cells was marked LEAK? (1.4 MB per 100 steps over 1,424 steps). The raw readings jump between 762 and 815 MB, but the lowest level does not rise.
 The same case run on to 4,000 steps is steady (-0.5 MB per 100 steps; lowest reading 763 MB near step 1,000 and 762 MB at the end). So this was a false alarm of the test, not a leak.'''
+MEMORY_NOTE = 'pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps. Run on to 4,000 steps (SpalartAllmarasFineLong) it is steady, and its lowest reading does not rise: a false alarm.'
 FIGURE = 'Friction factor of each model against the friction law (black) with the tolerance of 5 % (grey).'
 D, U, RHO, MU, F = 0.1, 1.002, 998.2, 1.002e-3, 0.018
 

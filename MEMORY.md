@@ -12,6 +12,8 @@ During every run the resident memory of all solver processes is recorded togethe
 | incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | shockFluid | 4 | 5398 | +0.023 | wedge_mach5 central cut | steady |
 
+pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps. Run on to 4,000 steps (SpalartAllmarasFineLong) it is steady, and its lowest reading does not rise: a false alarm.
+
 ## Every run
 
 | Module | Case | Mesh | Steps | Start MB | End MB | Slope (MB per 100 steps) | Verdict |

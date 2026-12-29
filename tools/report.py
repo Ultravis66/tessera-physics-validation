@@ -234,7 +234,8 @@ def memory_page(rows):
             groups.setdefault(module, []).append((r['memory']['slopeMBper100Steps'], r['memory']['steps'], name, v, r['kind'], r['memory']['verdict']))
     L += table(['Module', 'Runs with a verdict', 'Longest run (steps)', 'Largest slope (MB per 100 steps)', 'in', 'Verdict'],
                [[m, len(g), max(x[1] for x in g), '%+.3g' % max(g)[0], '%s %s %s' % tuple(max(g)[2:5]), 'LEAK?' if any(x[5] != 'steady' for x in g) else 'steady'] for m, g in sorted(groups.items())])
-    L += ['## Every run', '']
+    notes = [getattr(PH.load_case(n), 'MEMORY_NOTE', None) for n in PH.available()]
+    L += [x for n in notes if n for x in (n, '')] + ['## Every run', '']
     L += table(['Module', 'Case', 'Mesh', 'Steps', 'Start MB', 'End MB', 'Slope (MB per 100 steps)', 'Verdict'],
                [[m, name + ('' if v == 'main' else ' ' + v), r['kind'], r['memory'].get('steps', '-'), num(r['memory'].get('startMB')), num(r['memory'].get('endMB')),
                  num(r['memory'].get('slopeMBper100Steps'), 2), r['memory'].get('verdict', '-')] for m, name, v, r in sorted(rows, key=lambda x: x[:3])])

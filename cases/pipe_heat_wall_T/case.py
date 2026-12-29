@@ -45,6 +45,8 @@ def figure(ax, res):
     x = d['x/(R Re Pr)'] * R * 100
     RP.reference(ax, x[x < 0.4], d['bulk_theta'][x < 0.4], label='Graetz-Nusselt series')
     for (v, k), q in res.items():
+        if v != 'main':             # the longer runs lie on top of these
+            continue
         RP.curve(ax, q, 'theta', k, every=(0 if k == 'cut' else 2, 4))
     ax.set_xlabel('distance from the start of the warm wall (m)'), ax.set_ylabel('(mean temperature - wall) / (inlet - wall)')
     ax.legend(frameon=False)

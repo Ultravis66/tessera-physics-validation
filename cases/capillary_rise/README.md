@@ -45,7 +45,7 @@ The lower end of a tube of 2 mm stands in water. Surface tension with a contact 
 
 ![results against the reference](figure.png)
 
-Mean height of the water (volume over cross-section) over time.
+Mean height of the water (volume over cross-section) over time; dotted: cells half as large, for information.
 
 ## What to know
 
