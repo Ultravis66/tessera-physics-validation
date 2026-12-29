@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**130 runs of 52 cases: 108 passed, 20 missed the tolerance, 2 did not run through.**
+**131 runs of 52 cases: 109 passed, 20 missed the tolerance, 2 did not run through.**
 
 ## Results
 
@@ -74,7 +74,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h10 | 9888 / 10124 | +1.49 % (E_end_over_E_start) | +2.10 % (E_end_over_E_start) | steady / steady | pass / **miss** |
 | viscous heating | [Oil film warmed by its own shear](cases/viscous_heating/README.md) | 13440 / 13760 | -24.79 % (dT_max) | -7.59 % (dT_max) | steady / steady | **miss** / **miss** |
 | wall boiling | [Boiling refrigerant in a heated pipe](cases/wall_boiling/README.md) | - / 14530 | - | broke off | - / steady | - / **failed** |
-| water waves | [Regular wave in a channel](cases/wave_channel/README.md) | - / 33832 | - | -3.74 % (height_at_4m) | - / steady | - / pass |
+| water waves | [Regular wave in a channel](cases/wave_channel/README.md) | 37672 / 33832 | +0.53 % (wavelength) | -3.74 % (height_at_4m) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), central | 20653 / 21224 | -0.19 % (M2) | -0.46 % (M2) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), ausm | 20653 / 21224 | -0.22 % (M2) | -0.51 % (M2) | steady / steady | pass / pass |
 | laminar, unsteady, time-varying boundary | [Pulsating pipe flow](cases/womersley_pipe/README.md) | 17472 / 20193 | -1.92 % (u_centre_amplitude) | -4.60 % (u_centre_amplitude) | steady / steady | pass, narrowly / **miss** |

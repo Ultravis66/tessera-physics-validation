@@ -12,7 +12,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | fluid | 28 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleFluid | 57 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 3 | 20002 | -0.003 | liquid_lens aligned cut | steady |
-| incompressibleVoF | 11 | 81005 | +0.851 | droplet_pressure main snapped | steady |
+| incompressibleVoF | 12 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 5 | 2473 | +0.041 | species_tube main cut | steady |
 | multiphaseEuler | 5 | 6306 | +0.002 | wall_boiling main cut | steady |
@@ -149,6 +149,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleVoF | rising_bubble | cut | 6474 | 692 | 684.5 | -0.071 | steady |
 | incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
 | incompressibleVoF | sloshing_cylinder | cut | 1162 | 715.5 | 710.2 | -0.36 | steady |
+| incompressibleVoF | wave_channel | snapped | 1652 | 566.9 | 563.4 | -0.25 | steady |
 | incompressibleVoF | wave_channel | cut | 1478 | 563.1 | 559.8 | -0.44 | steady |
 | isothermalFilm | falling_film coarse | snapped | 426 | - | 307.7 | - | too short |
 | isothermalFilm | falling_film coarse | cut | 2078 | 309.5 | 310.4 | 0.093 | steady |
