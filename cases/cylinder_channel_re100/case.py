@@ -14,7 +14,10 @@ below. Compared are the largest drag, the largest lift and the frequency, over t
 VARIANTS = ['main']
 MESH_TEXT = 'one cell thick; cells 12.5 mm, 3.1 mm near the cylinder, 1.6 mm on it (64 over the diameter), 3 wall layers, the first 0.32 mm'
 NOTES = '''An earlier run with cut cells and no wall layers gave drag +0.3 %, lift -1.0 % and frequency -0.2 %: the layers are not what makes the case work.
-A first look at a run that had been stopped after 3.6 s showed the lift 10 % too low; the vortices need about 4 s to reach their full strength, so the runs go to 7 s and the last 3 s count.'''
+A first look at a run that had been stopped after 3.6 s showed the lift 10 % too low; the vortices need about 4 s to reach their full strength, so the runs go to 7 s and the last 3 s count.
+
+The film comes from an extra run with the same mesh settings and set-up, with recording on. It gave the same drag, lift and frequency to five digits; the results on this page are those of the first run.'''
+MOVIE = 'speed over one beat of the vortices (a third of a second), about six times slower than real.'
 FIGURE = 'Lift coefficient over the last second, shifted so that the runs start with the same phase; black: the largest value and the period of the reference.'
 U = 1.0
 NUMERICS = 'transient, backward in time, Courant number at most 0.5; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
