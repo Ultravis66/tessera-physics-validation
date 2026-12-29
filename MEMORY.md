@@ -10,7 +10,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | fluid | 6 | 2491 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleFluid | 31 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
-| shockFluid | 4 | 5398 | +0.023 | wedge_mach5 central cut | steady |
+| shockFluid | 8 | 31999 | +0.029 | mach_disk_jet npr6 snapped | steady |
 
 pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps. Run on to 4,000 steps (SpalartAllmarasFineLong) it is steady, and its lowest reading does not rise: a false alarm.
 
@@ -67,6 +67,10 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleVoF | rising_bubble | cut | 6474 | 692 | 684.5 | -0.071 | steady |
 | incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
 | incompressibleVoF | sloshing_cylinder | cut | 1162 | 715.5 | 710.2 | -0.36 | steady |
+| shockFluid | mach_disk_jet npr10 | snapped | 31999 | 667.4 | 668.1 | 0.022 | steady |
+| shockFluid | mach_disk_jet npr10 | cut | 31947 | 666.5 | 665.1 | -0.011 | steady |
+| shockFluid | mach_disk_jet npr6 | snapped | 31987 | 667.5 | 667 | 0.029 | steady |
+| shockFluid | mach_disk_jet npr6 | cut | 31978 | 668.8 | 669.9 | 0.018 | steady |
 | shockFluid | prandtl_meyer | snapped | 5398 | 332.9 | 333.2 | -0.03 | steady |
 | shockFluid | prandtl_meyer | cut | 3139 | 333.9 | 334 | 0.009 | steady |
 | shockFluid | wedge_mach5 central | snapped | 4150 | 330.7 | 330.1 | -0.032 | steady |

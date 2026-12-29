@@ -526,13 +526,20 @@ def csv(path):
 
 
 def conservation(case):
-    """Net mass over the open patches at the end of the run, as a share of what comes in; liquid volume change."""
+    """Net mass over the open patches, as a share of what comes in: at the end of a steady run, over the second half of the time
+    of one in time steps (a jet or a wake pulses, and what is stored in between is no error); liquid volume change."""
     out = {}
+    schemes = Path(case) / 'system/fvSchemes'
+    steady = not schemes.is_file() or 'steadyState' in schemes.read_text(errors='replace')
     base = Path(case) / 'postProcessing'
     ends = []
     for f in sorted(base.glob('flow_*')) + sorted(base.glob('*/flow_*')):
         a = dat(case, f.name)
-        ends.append(float(np.mean(a[-min(len(a), 20):, 1])))
+        if steady:
+            ends.append(float(np.mean(a[-min(len(a), 20):, 1])))
+        else:
+            w = a[a[:, 0] >= 0.5 * (a[0, 0] + a[-1, 0])]
+            ends.append(float(np.trapz(w[:, 1], w[:, 0]) / (w[-1, 0] - w[0, 0])) if len(w) > 1 else float(a[-1, 1]))
     into = -sum(x for x in ends if x < 0)
     if into > 0:
         out['massError'] = float('%.3g' % (sum(ends) / into))
@@ -643,6 +650,8 @@ def again(name, variant, kind):
     if not res.get('solve', {}).get('steps') or not any((folder / 'case' / t / 'U').exists() or (folder / 'case' / t).is_dir() for t in fields_times(folder / 'case')):
         return None
     mod, plan = load_case(name), PLAN[getattr(load_case(name), 'PLAN_ID', name)]
+    if (folder / 'case/postProcessing').is_dir():
+        res['conservation'] = conservation(folder / 'case')
     res['status'], res['note'] = 'ERROR', ''
     try:
         judge(mod, plan, folder / 'case', folder, mod.spec(variant, kind), res)

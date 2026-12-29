@@ -47,7 +47,8 @@ def post(ctx):
         rows.append(p)
         near = x > 0.6 * (NPR[ctx.variant] / 2.4) ** 0.5 * DE                       # past the mouth, where the pressure only falls
         place.append(x[:-1][near[:-1]][np.argmax(np.diff(p)[near[:-1]])])
-    return {'values': {'x_disk_over_D': float(np.mean(place)) / DE}, 'more': {'the disk moves to and fro by (standard deviation, in D)': float(np.std(place)) / DE},
+    return {'values': {'x_disk_over_D': float(np.mean(place)) / DE}, 'more': {'the disk moves to and fro by (standard deviation, in D)': float(np.std(place)) / DE,
+                                                                             'moments in the mean': len(place), 'mean of the first and of the second half of them (in D)': '%.3f and %.3f' % tuple(float(np.mean(q)) / DE for q in (place[:len(place) // 2], place[len(place) // 2:]))},
             'curves': {'p': {'x': x / DE, 'y': np.mean(rows, 0) / PA}}}
 
 
