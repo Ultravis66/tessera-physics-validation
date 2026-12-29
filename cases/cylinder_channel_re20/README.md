@@ -58,7 +58,7 @@ The flow, cut cells
 | Fluid and model | laminar, rho 1, nu 1e-3 |
 | Boundaries | inlet: velocity, PARABOLIC 4*0.3*y*(0.41-y)/0.41^2; outlet: pressure 0; top, bottom, cylinder: wall; sides: symmetry |
 | Start | 0.2 m/s along x |
-| Numerics | steady SIMPLE, linearUpwind (GUI "balanced"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6 |
+| Numerics | steady SIMPLE, stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | steady |
 
 Not possible in the GUI, done by hand: nothing.

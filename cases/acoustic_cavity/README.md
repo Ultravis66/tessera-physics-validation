@@ -56,7 +56,7 @@ The flow, cut cells
 | Fluid and model | air 288.15 K, laminar |
 | Boundaries | wall: slips, no heat |
 | Start | region: cylinder of radius 30 mm on the axis with 100 Pa more |
-| Numerics | transient, backward in time, linear (GUI "accurate"), fixed step of 1.5e-6 s (sound crosses 0.2 of a cell) |
+| Numerics | transient, backward in time, fixed step of 1.5e-6 s (sound crosses 0.2 of a cell); velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 10 ms (20 periods) |
 
 Not possible in the GUI, done by hand: nothing.

@@ -54,7 +54,7 @@ The flow, cut cells
 | Fluid and model | as above; body 15.708 kg/m, spring 1395.3 N/m (times 0.02 m), free along x only |
 | Boundaries | vessel: wall; cylinder: moved by the flow, 15.708 kg and spring 1395.3 N/m per metre of length |
 | Start | body starts at the spring's rest point with 0.02 m/s |
-| Numerics | transient, backward in time, linear (GUI "accurate"), Courant number at most 0.5 |
+| Numerics | transient, backward in time, Courant number at most 0.5; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 4 s |
 
 Not possible in the GUI, done by hand: nothing.

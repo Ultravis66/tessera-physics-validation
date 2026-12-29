@@ -9,7 +9,7 @@ speed of sound and the first zero of the Bessel function J1: 2075 Hz.'''
 VARIANTS = ['main']
 MESH_TEXT = 'one cell thick (a slab first, then flattened), cells 2.5 mm (80 across), no layers'
 BOUNDARIES = 'wall: slips, no heat'
-NUMERICS = 'transient, backward in time, linear (GUI "accurate"), fixed step of 1.5e-6 s (sound crosses 0.2 of a cell)'
+NUMERICS = 'transient, backward in time, fixed step of 1.5e-6 s (sound crosses 0.2 of a cell); velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
 FIGURE = 'Spectrum of the pressure in the middle. The two black lines are the exact first and second tone.'
 NOTES = '''The tone is read from the peak of the spectrum of 10 ms (Hann window, parabola through the peak).'''
 A = 0.1

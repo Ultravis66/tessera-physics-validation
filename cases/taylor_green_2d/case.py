@@ -12,7 +12,7 @@ VARIANT_TEXT = {'h20': 'cells 0.02 m (50 across), time step 2 ms', 'h10': 'cells
                 'loops': 'as h20, with 3 outer loops in each time step in place of the 1 the GUI starts with'}
 MESH_TEXT = 'one cell thick (a slab first, then flattened), no layers'
 BOUNDARIES = 'all four sides: symmetry (slip)'
-NUMERICS = 'transient, backward in time, linear (GUI "accurate"); Courant number 0.1'
+NUMERICS = 'transient, backward in time, Courant number 0.1; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
 FIGURE = 'Energy that is left over time (left), and how much more that is than the exact solution keeps (right).'
 PANELS = 2
 NOTES = '''**Why the vortex dies too slowly.** Half the cells and half the time step bring nothing: the energy stays 1 to 2 % too high (its rate of decay is 1.2 to 2.1 % too low). Trials on the coarse cut mesh show where it comes from:

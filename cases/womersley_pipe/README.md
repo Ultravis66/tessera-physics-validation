@@ -79,7 +79,7 @@ The flow, cut cells
 | Fluid and model | laminar, rho 1000, nu 1e-5; Womersley number 4 |
 | Boundaries | inlet: pressure outlet with p = 0.4 Pa x cos(2 pi t / 3.927 s); outlet: 0 Pa; both let flow in; wall |
 | Start | at rest |
-| Numerics | transient, backward in time, linear (GUI "accurate"), Courant number at most 0.5, 400 steps a period |
+| Numerics | transient, backward in time, Courant number at most 0.5, 400 steps a period; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 3 periods, judged on the last |
 
 Not possible in the GUI, done by hand: nothing.

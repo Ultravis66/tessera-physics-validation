@@ -55,7 +55,7 @@ The flow, cut cells
 | Fluid and model | laminar, rho 1, nu 1e-3 |
 | Boundaries | as re20 with 1.5 m/s in the middle (mean 1 m/s) |
 | Start | the steady run, or 1 m/s along x |
-| Numerics | transient, backward in time, linear (GUI "accurate"), Courant number at most 0.5 |
+| Numerics | transient, backward in time, Courant number at most 0.5; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 8 s (about 24 periods); judged on the last 3 s |
 
 Not possible in the GUI, done by hand: nothing.

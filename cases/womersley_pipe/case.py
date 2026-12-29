@@ -11,6 +11,7 @@ EXTRA = ['long']
 VARIANT_TEXT = {'long': 'the same with a pipe three times as long, everything read in the middle of it (a check of what the open ends do, not part of the judged case)'}
 MESH_TEXT = '3D pipe of 20 mm, 20 mm long; cells 0.8 mm (25 across) and 3 wall layers, the first 0.15 mm, growth 1.2'
 BOUNDARIES = 'inlet: pressure outlet with p = 0.4 Pa x cos(2 pi t / 3.927 s); outlet: 0 Pa; both let flow in; wall'
+NUMERICS = 'transient, backward in time, Courant number at most 0.5, 400 steps a period; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
 NOTES = '''**Why the cut cells miss.** The liquid moves about 10 mm to and fro, half the length of this pipe, so what leaves at an open end comes back in. OpenFOAM lets it come back with the speed the cells at the end have
 at that moment, and small differences there grow from period to period: at the peak of the pressure the speed on the axis is even from the inlet to three quarters of the pipe and then falls from 2.3 to 1.0 mm/s at the outlet (snapped: from 2.4 to 2.1).
 In a pipe three times as long, read in its middle, both meshes with the same cells stay within the tolerances (cut cells -1.5 % and -0.9 %, "long" above). So it is the open ends of the short pipe, which the cut cells upset more, not the cells at the wall.

@@ -103,7 +103,7 @@ The flow, cut cells
 | Fluid and model | laminar, nu 0.01 |
 | Boundaries | all four sides: symmetry (slip) |
 | Start | u = sin(pi x') cos(pi y'), v = -cos(pi x') sin(pi y') in the turned axes |
-| Numerics | transient, backward in time, linear (GUI "accurate"); Courant number 0.1 |
+| Numerics | transient, backward in time, Courant number 0.1; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 2.5 s |
 
 Not possible in the GUI, done by hand: nothing.

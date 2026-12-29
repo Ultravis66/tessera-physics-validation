@@ -25,6 +25,7 @@ def mesh(kind, wall=0.0008, layers=3, first=1.6e-4):
 
 SHAPE = G.two_sides(G.slab_cylinder([0, 0, 0], [2.2, 0.41, 0.05], [0.2, 0.2], 0.05))
 TYPES = dict(M.SIDES, inlet='patch', outlet='patch', bottom='wall', top='wall', cylinder='wall')
+NUMERICS = 'steady SIMPLE, stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
 
 
 def spec(variant, kind):
