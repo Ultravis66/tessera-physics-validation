@@ -12,7 +12,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | fluid | 28 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
 | incompressibleFluid | 57 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
-| incompressibleMultiphaseVoF | 4 | 20002 | +0 | liquid_lens coarse snapped | steady |
+| incompressibleMultiphaseVoF | 5 | 20002 | +0.009 | liquid_lens coarse cut | steady |
 | incompressibleVoF | 16 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 5 | 2473 | +0.041 | species_tube main cut | steady |
@@ -141,6 +141,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | womersley_pipe | cut | 1196 | 333.4 | 332.5 | -0.093 | steady |
 | incompressibleMultiphaseVoF | liquid_lens aligned | cut | 19919 | 312.1 | 312.5 | -0.003 | steady |
 | incompressibleMultiphaseVoF | liquid_lens coarse | snapped | 5323 | 304.5 | 304.5 | 0 | steady |
+| incompressibleMultiphaseVoF | liquid_lens coarse | cut | 7139 | 305 | 305.2 | 0.009 | steady |
 | incompressibleMultiphaseVoF | liquid_lens | snapped | 14887 | 312.6 | 310 | -0.019 | steady |
 | incompressibleMultiphaseVoF | liquid_lens | cut | 20002 | 311.8 | 310.1 | -0.007 | steady |
 | incompressibleVoF | capillary_rise fine | snapped | 39989 | 158.7 | 156.3 | -0.003 | steady |
