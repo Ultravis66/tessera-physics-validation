@@ -15,7 +15,7 @@ FIGURE = 'Mean pressure along the axis of the jet. Dotted: place of the Mach dis
 NOTES = '''The time step is fixed (0.05 microseconds, Courant number about 0.3 in the jet). The automatic step of the solver came out 20 to 60 times shorter: OpenFOAM's shockFluid counts
 the two side faces of the wedge as if sound crossed them, and at the axis these are a few micrometres apart.
 A first set-up had the plane beside the nozzle open at a fixed pressure. The jet draws air in there, and with a fixed static pressure this inflow ran away after 0.3 ms (cut cells). The plane is now a wall
-(a flange, 5 mm behind the mouth), and the outer side lets still air in at its total pressure.'''
+(a flange, 5 mm behind the mouth). A fixed static pressure at the far end failed too, when the first swirl of the jet passed it after 0.4 ms. The outer side and the far end now let still air in at its total pressure.'''
 DE, PA, T0, G, R = 0.01, 1e5, 300.0, 1.4, 287.05
 NPR = {'npr10': 10.0, 'npr6': 6.0}
 END = 1.6e-3
@@ -31,7 +31,7 @@ def spec(variant, kind):
             'mesh': {'maxCellSize': 0.0008, 'objectRefinements': {'jet': {'type': 'box', 'cellSize': 0.0002, 'centre': [0.015, 0.01, 0.0016], 'lengthX': 0.042, 'lengthY': 0.024, 'lengthZ': 0.02}}},
             'cores': 4, 'threads': 4, 'limitMinutes': 40,
             'setup': [('physics.flow', 'supersonic'), ('physics.time', 'transient'), ('physics.inviscid', True), ('physics.fluid', 'air'), ('boundaries.inlet.role', 'supersonicInlet'), ('boundaries.inlet.velocity', [u, 0, 0]),
-                      ('boundaries.inlet.p', p), ('boundaries.inlet.T', T), ('boundaries.outlet.role', 'pressureOutlet'), ('boundaries.outlet.p', PA), ('boundaries.side.role', 'totalPressureInlet'), ('boundaries.side.p0', PA), ('boundaries.side.T0', T0), ('boundaries.outlet.T', T0),
+                      ('boundaries.inlet.p', p), ('boundaries.inlet.T', T), ('boundaries.outlet.role', 'totalPressureInlet'), ('boundaries.outlet.p0', PA), ('boundaries.outlet.T0', T0), ('boundaries.side.role', 'totalPressureInlet'), ('boundaries.side.p0', PA), ('boundaries.side.T0', T0),
                       ('initial.U', [0, 0, 0]), ('initial.p', PA), ('initial.T', T0), ('run.endTime', END), ('run.deltaT', 5e-8), ('run.adjustTimeStep', False), ('run.writeInterval', END / 32)],
             'view': {'field': 'Ma', 'whole': [-0.005, 0.045, 0, 0.02], 'detail': [-0.003, 0.007, 0, 0.009]}}
 

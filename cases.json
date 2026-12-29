@@ -6500,7 +6500,7 @@
     "note": ""
    },
    "setup": "air as a perfect gas, gamma 1.4, no viscosity",
-   "boundaries": "nozzle mouth: sonic flow, total pressure 10 (6) times the outer pressure of 1 bar, total temperature 300 K; a flange 5 mm behind the mouth; outer side: air drawn in at a total pressure of 1 bar; far end: 1 bar",
+   "boundaries": "nozzle mouth: sonic flow, total pressure 10 (6) times the outer pressure of 1 bar, total temperature 300 K; a flange 5 mm behind the mouth; outer side and far end open: air drawn in has a total pressure of 1 bar",
    "start": "air at rest, 1 bar, 300 K",
    "schemes": "transient, central-upwind (Kurganov), van Leer",
    "end": "mean over the second half of the run",
@@ -6795,6 +6795,91 @@
    "end": "0.3 s",
    "source": "P. B. Sunderland, B. J. Mendelson, Z.-G. Yuan, D. L. Urban, Combustion and Flame 116, 376-386 (1999), Table 2 (read): length / (tube width x Reynolds number) 0.192 +- 0.018 without gravity, 0.129 +- 0.006 with gravity.",
    "toleranceReason": "scatter of the measured fit 9 % (no gravity); the one-step reaction and equal spreading of heat and species are rough"
+  },
+  {
+   "id": "fluidised_bed",
+   "title": "Fluidised bed of glass beads",
+   "physics": "gas with dense particles",
+   "module": "multiphaseEuler",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "flat",
+   "setup": "24,750 glass beads of 2.49 mm and 2526 kg/m3 in a bed 150 mm wide and 15 mm deep; air 1.2 kg/m3, 1.8e-5 Pa s; granular model with restitution 0.97, drag by Gidaspow",
+   "boundaries": "air comes evenly through the plate below; beads slide along the side walls with some friction; open at the top",
+   "start": "heap of 0.55 packing",
+   "schemes": "transient",
+   "end": "20 s, mean over the last 15 s",
+   "quantities": [],
+   "quantitiesOf": {
+    "u125": [
+     {
+      "name": "mean_height",
+      "reference": 92,
+      "unit": "mm",
+      "tolerance": 0.15,
+      "measuredBy": "mean height of the beads above 13 mm, mean from 5 s to 20 s",
+      "errorAs": "relative"
+     }
+    ],
+    "u150": [
+     {
+      "name": "mean_height",
+      "reference": 114,
+      "unit": "mm",
+      "tolerance": 0.15,
+      "measuredBy": "mean height of the beads above 13 mm, mean from 5 s to 20 s",
+      "errorAs": "relative"
+     }
+    ],
+    "u200": [
+     {
+      "name": "mean_height",
+      "reference": 135,
+      "unit": "mm",
+      "tolerance": 0.15,
+      "measuredBy": "mean height of the beads above 13 mm, mean from 5 s to 20 s",
+      "errorAs": "relative"
+     }
+    ]
+   },
+   "dataFile": null,
+   "source": "M. J. V. Goldschmidt et al., Powder Technology 142, 39-47 (2004), as Tables 1 and 2 in arXiv 1909.02067, https://arxiv.org/abs/1909.02067 (read; the article of 2004 was not read).",
+   "toleranceReason": "calculations bead by bead in the paper that was read are up to 12 % off; a two-fluid model is rougher",
+   "risks": ""
+  },
+  {
+   "id": "parshall_flume",
+   "title": "Parshall flume: how farms measure water",
+   "physics": "open channel flow",
+   "module": "incompressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "kind": "3D",
+   "setup": "water and air, k-omega SST; flume number 13 of ISO 9826: throat 2.4 m wide",
+   "boundaries": "given flow rate in, its level free to find itself; water falls out freely at the end; symmetry in the middle; open air above",
+   "start": "water at the expected level up to the throat, dry behind it",
+   "schemes": "transient",
+   "end": "60 s",
+   "quantities": [
+    {
+     "name": "flow_by_formula_over_true",
+     "reference": 1.0,
+     "unit": "-",
+     "tolerance": 0.05,
+     "measuredBy": "level 1.6 m before the end of the narrow floor, mean over the width, put into Q = 6.004 h^1.605, over the flow rate set at the inlet",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Shape and formula of flume 13 of ISO 9826:1992 as given in OpenFOAM's tutorial incompressibleVoF/parshallFlume (read; the standard itself was not read). Accuracy: USBR Water Measurement Manual, chapter 8 section 10, https://www.usbr.gov/tsc/techreferences/mands/wmm/chap08_10.html (read). Its formula for the nearest US size, 8 ft (2.44 m), Q = 32 h^1.61 in feet, gives 1.01 to 1.02 times the flow of the ISO formula at these levels.",
+   "toleranceReason": "a flume built to the standard is good to 3 to 5 % (USBR manual)",
+   "risks": ""
   }
  ],
  "existing": [
