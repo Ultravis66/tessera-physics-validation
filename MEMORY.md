@@ -8,7 +8,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | --- | --- | --- | --- | --- | --- |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
-| fluid | 20 | 6614 | +0.595 | pipe_heat_wall_T main cut | steady |
+| fluid | 22 | 9858 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleFluid | 49 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
@@ -30,7 +30,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | electrostaticFoam | coax_field | cut | - | - | - | - | too short |
 | fluid | acoustic_cavity | snapped | 6614 | 300 | 301.9 | 0.021 | steady |
 | fluid | acoustic_cavity | cut | 6570 | 301.3 | 302.4 | 0.016 | steady |
-| fluid | annulus_convection Ra1e4 | snapped | 1708 | 316 | 315.2 | 0.09 | steady |
+| fluid | annulus_convection Ra1e4 | snapped | 2014 | 317.5 | 314.5 | -0.021 | steady |
 | fluid | annulus_convection Ra1e4 | cut | - | - | - | - | too short |
 | fluid | annulus_convection Ra5e4 | snapped | 2905 | 314.8 | 315 | -0.056 | steady |
 | fluid | annulus_convection Ra5e4 | cut | 2 | - | 158.6 | - | too short |
@@ -54,6 +54,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | fluid | radiation_cylinders cylinders | cut | - | - | - | - | too short |
 | fluid | radiation_cylinders spheres | snapped | - | - | - | - | too short |
 | fluid | radiation_cylinders spheres | cut | - | - | - | - | too short |
+| fluid | stefan_melting | snapped | 9858 | 134 | 134.1 | -0.003 | steady |
+| fluid | stefan_melting | cut | 9850 | 134.1 | 134.5 | 0 | steady |
 | fluid | viscous_heating | snapped | 5996 | 323.4 | 321 | -0.01 | steady |
 | fluid | viscous_heating | cut | 5963 | 323.7 | 322.2 | -0.018 | steady |
 | incompressibleFluid | actuator_disk | snapped | 850 | 316.1 | 314.2 | -0.085 | steady |
