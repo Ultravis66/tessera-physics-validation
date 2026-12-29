@@ -6496,6 +6496,16 @@
       "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
       "errorAs": "relative"
      }
+    ],
+    "re500narrow": [
+     {
+      "name": "diodicity",
+      "reference": 2.0,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "relative"
+     }
     ]
    }
   },

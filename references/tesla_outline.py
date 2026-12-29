@@ -20,7 +20,39 @@ def add(tip, pts):
     return [(tip[0] + x, tip[1] + y) for x, y in pts]
 
 
-def polygons():
+def moved(q, d):
+    """A closed polygon with every side moved by d to its left (metres); corners at most 2 d away from where they were, ends of the channel stay at their x."""
+    q = np.array(q)
+    e = np.roll(q, -1, 0) - q
+    n = np.stack([-e[:, 1], e[:, 0]], 1) / np.linalg.norm(e, axis=1)[:, None]
+    m = np.roll(n, 1, 0) + n
+    m = 2 * m / (m * m).sum(1)[:, None]                                       # to the corner of the two moved sides
+    m *= np.minimum(1, 2 / np.linalg.norm(m, axis=1))[:, None]
+    for i in range(len(q)):
+        if min(abs(q[i, 0]), abs(q[i, 0] - 0.3)) < 1e-9:                      # at the inlet or outlet: only up or down, along the end
+            side = n[i] if abs(n[i][0]) < 0.9 else n[i - 1]
+            m[i] = [0, 1 / side[1]]
+    return [tuple(x) for x in q + d * m]
+
+
+def turning(q):
+    q = np.array(q)
+    return np.sign(np.dot(q[:, 0], np.roll(q[:, 1], -1)) - np.dot(q[:, 1], np.roll(q[:, 0], -1)))
+
+
+def polygons(shift=0.0):
+    """Lower wall, outlet end, upper wall, islands (metres). shift: every wall moved into the channel by that much."""
+    low, end, up, isl = drawn()
+    if shift:
+        ring = low + end + up[::-1]
+        ring = moved(ring, shift * turning(ring))
+        a, b = len(low), len(low) + len(end)
+        low, end, up = ring[:a], ring[a:b], ring[b:][::-1]
+        isl = [moved(i, -shift * turning(i)) for i in isl]
+    return low, end, up, isl
+
+
+def drawn():
     lower = [(345, 272), (390, 277), (435, 294), (460, 317), (480, 349), (505, 371), (535, 381), (565, 376)]
     for t in LOW:
         lower += [t] + add(t, LOW_ROUND)
@@ -33,8 +65,8 @@ def polygons():
     return f(lower), f([(X1, 276), (X1, 150)]), f(upper), [f(q) for q in islands]
 
 
-def rows():
-    low, end, up, isl = polygons()
+def rows(shift=0.0):
+    low, end, up, isl = polygons(shift)
     out = [dict(kind='start', x=low[0][0], y=low[0][1], patch='walls')]
     line = lambda q, patch: dict(kind='line', x=q[0], y=q[1], patch=patch)  # noqa: E731
     out += [line(q, 'walls') for q in low[1:]] + [line(end[0], 'walls'), line(end[1], 'right')]
@@ -44,8 +76,8 @@ def rows():
     return out
 
 
-def numbers(depth=0.019):
-    low, end, up, isl = polygons()
+def numbers(depth=0.019, shift=0.0):
+    low, end, up, isl = polygons(shift)
     outer = np.array(low + end + up[::-1])
     area = lambda q: 0.5 * abs(np.dot(q[:, 0], np.roll(q[:, 1], -1)) - np.dot(q[:, 1], np.roll(q[:, 0], -1)))         # noqa: E731
     length = lambda q: np.linalg.norm(q - np.roll(q, -1, 0), axis=1).sum()                                       # noqa: E731
