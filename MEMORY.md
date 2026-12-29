@@ -6,9 +6,10 @@ During every run the resident memory of all solver processes is recorded togethe
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
+| compressibleVoF | 2 | 1500 | -0.099 | bubble_minnaert main snapped | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
-| fluid | 22 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
+| fluid | 26 | 14961 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleFluid | 57 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleVoF | 10 | 81005 | +0.851 | droplet_pressure main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
@@ -25,6 +26,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | viscous_heating light | snapped | - | - | - | - | - |
 | - | viscous_heating light | cut | - | - | - | - | - |
+| compressibleVoF | bubble_minnaert | snapped | 1498 | 633.2 | 631 | -0.099 | steady |
+| compressibleVoF | bubble_minnaert | cut | 1500 | 640.4 | 640.7 | -0.69 | steady |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
 | densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
 | dsmcFoam | dsmc_sphere | snapped | 1494 | 167.3 | 173.4 | 0.54 | steady |
@@ -33,10 +36,10 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | electrostaticFoam | coax_field | cut | - | - | - | - | too short |
 | fluid | acoustic_cavity | snapped | 6614 | 300 | 301.9 | 0.021 | steady |
 | fluid | acoustic_cavity | cut | 6570 | 301.3 | 302.4 | 0.016 | steady |
-| fluid | annulus_convection Ra1e4 | snapped | 2 | - | 158.1 | - | too short |
-| fluid | annulus_convection Ra1e4 | cut | - | - | - | - | too short |
-| fluid | annulus_convection Ra5e4 | snapped | 2 | - | 157.9 | - | too short |
-| fluid | annulus_convection Ra5e4 | cut | 2 | - | 159.1 | - | too short |
+| fluid | annulus_convection Ra1e4 | snapped | 2791 | 316.1 | 316 | -0.002 | steady |
+| fluid | annulus_convection Ra1e4 | cut | 3341 | 317.4 | 316.1 | 0.012 | steady |
+| fluid | annulus_convection Ra5e4 | snapped | 4850 | 316 | 314.5 | -0.03 | steady |
+| fluid | annulus_convection Ra5e4 | cut | 6824 | 315.6 | 313.5 | -0.006 | steady |
 | fluid | cavity_convection Ra1e4 | snapped | 1462 | 311.9 | 313 | 0.006 | steady |
 | fluid | cavity_convection Ra1e4 | cut | 1491 | 314.9 | 314.7 | -0.12 | steady |
 | fluid | cavity_convection Ra1e5 | snapped | 1591 | 312.2 | 312.2 | 0.007 | steady |
@@ -85,8 +88,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | pipe_brinkman | cut | 941 | 539.8 | 536.5 | -1.8 | steady |
 | incompressibleFluid | pipe_oldroyd | snapped | 7476 | 470.3 | 469.9 | 0.016 | steady |
 | incompressibleFluid | pipe_oldroyd | cut | 7479 | 472.2 | 473.7 | 0.003 | steady |
-| incompressibleFluid | pipe_power_law | snapped | 2805 | 325.2 | 325.5 | -0.095 | steady |
-| incompressibleFluid | pipe_power_law | cut | 3972 | 325.1 | 325.2 | -0.018 | steady |
+| incompressibleFluid | pipe_power_law | snapped | 1500 | 329.1 | 327.2 | -0.09 | steady |
+| incompressibleFluid | pipe_power_law | cut | 5125 | 329.4 | 325.7 | -0.083 | steady |
 | incompressibleFluid | pipe_scalar_age | snapped | 1499 | 328.8 | 328.9 | -0.23 | steady |
 | incompressibleFluid | pipe_scalar_age | cut | 1500 | 333.3 | 331.6 | -0.08 | steady |
 | incompressibleFluid | pipe_turbulent_models RNGkEpsilon | snapped | 974 | 643.8 | 639.3 | -0.083 | steady |
