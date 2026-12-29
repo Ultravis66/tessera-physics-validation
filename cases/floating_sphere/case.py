@@ -8,7 +8,7 @@ TITLE = 'A ball bobbing on water'
 ABOUT = '''A ball that floats half under water is lifted 30 mm and let go. It bobs up and down, makes rings of waves and comes to rest. Exactly this was measured with great care as a
 test for wave energy machines.'''
 VARIANTS = ['main']
-MESH_TEXT = 'quarter of the ball, water 1.5 x 1.5 m and 0.9 m deep, 0.6 m of air; cells 5 mm at the ball and at the water line near it, 10 mm at the water line up to 0.9 m from the middle, 40 mm elsewhere'
+MESH_TEXT = 'quarter of the ball, water 1.5 x 1.5 m and 0.9 m deep, 0.6 m of air; cells 5 mm at the ball and at the water line up to 0.3 m from the middle, 10 mm at the water line up to 0.9 m from the middle, 40 mm elsewhere'
 MOVIE = 'water and air in a cut through the ball, two seconds, about half as fast as real.'
 FIGURE = 'Height of the ball over its rest place. Black: linear theory of the paper (period 0.76 s, decay rate 0.695 1/s).'
 R, MASS, DROP, LOW = 0.15, 7.056, 0.03, 0.0348
@@ -20,7 +20,7 @@ def spec(variant, kind):
     return {'ops': [G.box([0, 0, -0.9], [1.5, 1.5, 0.6], ['symx', 'far', 'symy', 'far', 'floor', 'air']), G.ball(R, 'ball', 192, (0, 0, DROP)), G.sub(['symx', 'far', 'symy', 'floor', 'air'], ['ball'])],
             'types': {'symx': 'symmetryPlane', 'symy': 'symmetryPlane', 'far': 'wall', 'floor': 'wall', 'air': 'patch', 'ball': 'wall'},
             'mesh': {'maxCellSize': 0.04, 'localRefinement': {'ball': {'cellSize': 0.005, 'refinementThickness': 0.02}},
-                     'objectRefinements': {'near': box(0.005, 0.45, -0.04, 0.04), 'line': box(0.01, 0.9, -0.05, 0.05)}},
+                     'objectRefinements': {'near': box(0.005, 0.3, -0.04, 0.04), 'line': box(0.01, 0.9, -0.05, 0.05)}},
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': V.base(998.2, 1.002e-3, 1.2, 1.8e-5, 0.07, [0, 0, -9.82]) + [('boundaries.air.role', 'atmosphere'), ('initial.fill', 'level'), ('initial.fillLevel', 0.0),
                      ('px.bodies.on', True), ('numerics.outerCorrectors', 3),
