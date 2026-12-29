@@ -6435,6 +6435,189 @@
    "note": "one state in space: the mesh does not matter",
    "reuse": null,
    "kind": "3D"
+  },
+  {
+   "id": "tesla_valve",
+   "title": "Tesla's valve: a pipe without moving parts that likes one direction",
+   "physics": "laminar flow that turns unsteady",
+   "module": "incompressibleFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "water-like liquid, laminar equations, kinematic viscosity 0.89e-6 m2/s; Re = U D / nu on the mean speed U = Q / (w d) with D 8 mm, w 9 mm, d 19 mm as in the paper",
+   "boundaries": "flow rate in at one end, pressure at the other, then turned round on the same mesh; symmetry at half depth; walls",
+   "start": "at rest",
+   "schemes": "Re 100: steady; Re 500: transient, 2nd order in time, both directions one after the other in one run",
+   "end": "Re 500: about two flow-through times per direction, mean over the second one",
+   "quantities": [
+    {
+     "name": "diodicity",
+     "reference": "see variant",
+     "unit": "-",
+     "tolerance": null,
+     "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Q. M. Nguyen, J. Abouezzi, L. Ristroph, Early turbulence and pulsatile flows enhance diodicity of Tesla's macrofluidic valve, Nature Communications 12, 2884 (2021), https://pmc.ncbi.nlm.nih.gov/articles/PMC8128925. Read at the source: diodicity 2.0 at Re 500, about 2 for Re 300 to 1500, close to 1 up to Re of about 100.",
+   "toleranceReason": "20 % at Re 500: the outline is traced from a small picture. The hydraulic diameter of the tracing is 7.9 mm (paper 8 mm), but its mean width is 10.2 mm (paper 9 mm). At Re 100 the paper says \"close to unity\" without a number: 0.25 either way.",
+   "risks": "",
+   "kind": "3D",
+   "quantitiesOf": {
+    "re500": [
+     {
+      "name": "diodicity",
+      "reference": 2.0,
+      "unit": "-",
+      "tolerance": 0.2,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "relative"
+     }
+    ],
+    "re100": [
+     {
+      "name": "diodicity",
+      "reference": 1.0,
+      "unit": "-",
+      "tolerance": 0.25,
+      "measuredBy": "pressure drop backward over forward at the same flow rate; the drop is the total pressure at the inlet minus the pressure at the outlet, as between two tanks",
+      "errorAs": "absolute"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mach_disk_jet",
+   "title": "Shock diamonds: the Mach disk of a jet",
+   "physics": "supersonic free jet with shocks",
+   "module": "shockFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "air as a perfect gas, gamma 1.4, no viscosity",
+   "boundaries": "nozzle mouth: sonic flow, total pressure 10 (6) times the outer pressure of 1 bar, total temperature 300 K; outer sides open at 1 bar",
+   "start": "air at rest, 1 bar, 300 K",
+   "schemes": "transient, central-upwind (Kurganov), van Leer",
+   "end": "mean over the second half of the run",
+   "quantities": [],
+   "dataFile": null,
+   "source": "x/D = sqrt(p0 / (2.4 p)), Crist, Sherman, Glass (AIAA Journal 1966) as eq. 5.2 in arXiv 2404.07329 (read there; the 1966 paper was not read). That paper compares it with its own runs and six sets of measurements and calls it less good below a pressure ratio of 5.",
+   "toleranceReason": "the paper that was read gives no error band (\"good agreement\"); 5 % is about the spread between this constant and the other common form 0.67 sqrt(p0/p), 4 % higher",
+   "risks": "",
+   "kind": "3D",
+   "quantitiesOf": {
+    "npr10": [
+     {
+      "name": "x_disk_over_D",
+      "reference": 2.041241452319315,
+      "unit": "-",
+      "tolerance": 0.05,
+      "measuredBy": "steepest rise of the pressure along the axis",
+      "errorAs": "relative"
+     }
+    ],
+    "npr6": [
+     {
+      "name": "x_disk_over_D",
+      "reference": 1.5811388300841898,
+      "unit": "-",
+      "tolerance": 0.05,
+      "measuredBy": "steepest rise of the pressure along the axis",
+      "errorAs": "relative"
+     }
+    ]
+   }
+  },
+  {
+   "id": "taylor_vortices",
+   "title": "Taylor vortices: doughnuts between two cylinders",
+   "physics": "rotating flow, start of an instability",
+   "module": "incompressibleFluid",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "laminar, kinematic viscosity 1e-5 m2/s; radii 10 and 20 mm, height 20 mm = one pair of vortices; Re = U_i d / nu",
+   "boundaries": "inner wall turning, outer wall at rest, top and bottom symmetry planes",
+   "start": "exact flow without vortices plus an up and down velocity of a thousandth of the wall speed",
+   "schemes": "transient, 2nd order in time and space",
+   "end": "Re 80 first (vortices grow), then Re 60 (they die away), in one run",
+   "quantities": [
+    {
+     "name": "critical_Re",
+     "reference": 68.188,
+     "unit": "-",
+     "tolerance": 0.03,
+     "measuredBy": "speed at which the growth rate is zero, on the straight line through the two rates",
+     "errorAs": "relative"
+    },
+    {
+     "name": "growth_rate_Re80",
+     "reference": 4.6792,
+     "unit": "nu/d2",
+     "tolerance": 0.15,
+     "measuredBy": "slope of the logarithm of the wave of two gaps in the up and down velocity over time",
+     "errorAs": "relative"
+    },
+    {
+     "name": "growth_rate_Re60",
+     "reference": -3.1846,
+     "unit": "nu/d2",
+     "tolerance": 0.15,
+     "measuredBy": "slope of the logarithm of the wave of two gaps in the up and down velocity over time",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "Own calculation: exact linear theory with a spectral method (references/taylor_couette.py), wave length 2 gaps. Checked against the table of Recktenwald, Luecke, Mueller as quoted in a master thesis of HAW Hamburg (Table 1, https://reposit.haw-hamburg.de/bitstream/20.500.12738/5324/1/Masterthesis_Office_2003.pdf, read): critical Re 68.2 at wave number 3.16 for a radius ratio of 0.5. Growth rates: own calculation only.",
+   "toleranceReason": "20 cells across the gap: the rates are small differences of large terms, so they are allowed 15 %; the critical speed 3 %",
+   "risks": "",
+   "kind": "3D"
+  },
+  {
+   "id": "floating_sphere",
+   "title": "A ball bobbing on water",
+   "physics": "free surface with a floating body",
+   "module": "incompressibleVoF",
+   "wave": "cool",
+   "geometry": [],
+   "mesh": {
+    "note": ""
+   },
+   "setup": "ball of 300 mm, 7.056 kg, centre of gravity 34.8 mm below the middle, floats half under water; water 998.2 kg/m3, 0.9 m deep; g 9.82 m/s2; only up and down is free",
+   "boundaries": "quarter of the ball with two symmetry planes; far sides walls; open to the air above",
+   "start": "ball held 30 mm above its rest place and let go, water at rest",
+   "schemes": "transient, free surface kept sharp by interface compression",
+   "end": "2 s (2.6 periods)",
+   "quantities": [
+    {
+     "name": "period",
+     "reference": 0.76,
+     "unit": "s",
+     "tolerance": 0.03,
+     "measuredBy": "twice the mean time between crossings of the rest height",
+     "errorAs": "relative"
+    },
+    {
+     "name": "decay_rate",
+     "reference": 0.695,
+     "unit": "1/s",
+     "tolerance": 0.15,
+     "measuredBy": "slope of the logarithm of the turning points",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "M. B. Kramer et al., Highly Accurate Experimental Heave Decay Tests with a Floating Sphere, Energies 14(2) 269 (2021), https://www.mdpi.com/1996-1073/14/2/269. Read at the source: diameter, mass, centre of gravity, density, g; the period 0.76 s and the decay rate 0.695 1/s are those of the linear theory the authors compare the smallest drop (30 mm) with (their Table A2).",
+   "toleranceReason": "the period follows from stiffness and added water mass; the decay depends on waves only a few cells high",
+   "risks": "",
+   "kind": "3D"
   }
  ],
  "existing": [

@@ -80,20 +80,28 @@ def make(ctx, folder, spec):
     fig.savefig(out['mesh'], dpi=130)
     plt.close(fig)
 
-    P, T, cd = sub.plane(o, n, cells=False)
     fid = view.get('field', 'U')
-    val = np.asarray(sub.values(cd, fid), float)
-    lo, hi = view.get('range') or np.nanpercentile(val, [0.3, 99.7])
-    fig, a = plt.subplots(figsize=shape(whole, lo=1.6), constrained_layout=True)
-    pc = a.tripcolor(Triangulation(P @ u, P @ v, T), val, shading='gouraud', cmap=view.get('cmap', 'viridis'), vmin=lo, vmax=hi, rasterized=True)
-    if view.get('contour') is not None:
-        level, line = view['contour'], val
-        if isinstance(level, str):                                           # the name of a phase: its surface is where it takes half of the cell
-            level, line = 0.5, np.asarray(sub.values(cd, level), float)
-        a.tricontour(Triangulation(P @ u, P @ v, T), line, levels=[level], colors='white', linewidths=1)
-    a.set_xlim(whole[0], whole[1]), a.set_ylim(whole[2], whole[3]), a.set_aspect('equal' if not view.get('stretch') else 'auto')
-    a.set_xlabel(ax_names[0]), a.set_ylabel(ax_names[1])
-    fig.colorbar(pc, ax=a, orientation='horizontal' if whole[1] - whole[0] > 1.6 * (whole[3] - whole[2]) else 'vertical', shrink=0.8, aspect=40,
+    panels = [(ctx.at_time(t), text) for t, text in view['times']] if view.get('times') else [(sub, None)]         # several times one below the other, on one colour scale
+    planes = []
+    for c, text in panels:
+        P, T, cd = c.plane(o, n, cells=False)
+        planes.append((c, text, P, T, cd, np.asarray(c.values(cd, fid), float) * view.get('factor', 1.0)))
+    lo, hi = view.get('range') or np.nanpercentile(np.concatenate([q[-1] for q in planes]), [0.3, 99.7])
+    w, h = shape(whole, lo=1.6 if len(panels) == 1 else 0.6)
+    fig, axes = plt.subplots(len(panels), 1, figsize=(w, h * len(panels) + (0.4 if len(panels) > 1 else 0)), constrained_layout=True, squeeze=False)
+    for a, (c, text, P, T, cd, val) in zip(axes[:, 0], planes):
+        pc = a.tripcolor(Triangulation(P @ u, P @ v, T), val, shading='gouraud', cmap=view.get('cmap', 'viridis'), vmin=lo, vmax=hi, rasterized=True)
+        if view.get('contour') is not None:
+            level, line = view['contour'], val
+            if isinstance(level, str):                                       # the name of a phase: its surface is where it takes half of the cell
+                level, line = 0.5, np.asarray(c.values(cd, level), float)
+            a.tricontour(Triangulation(P @ u, P @ v, T), line, levels=[level], colors='white', linewidths=1)
+        a.set_xlim(whole[0], whole[1]), a.set_ylim(whole[2], whole[3]), a.set_aspect('equal' if not view.get('stretch') else 'auto')
+        a.set_ylabel(ax_names[1])
+        if text:
+            a.set_title(text, loc='left')
+    a.set_xlabel(ax_names[0])
+    fig.colorbar(pc, ax=axes[:, 0], orientation='horizontal' if whole[1] - whole[0] > 1.6 * (whole[3] - whole[2]) else 'vertical', shrink=0.8, aspect=40,
                  label='%s (%s)' % (view.get('label') or NAMES.get(fid, fid), view.get('unit') or UNITS.get(fid, '-')))
     out['flow'] = Path(folder) / 'pictures' / 'flow.png'
     fig.savefig(out['flow'], dpi=130)

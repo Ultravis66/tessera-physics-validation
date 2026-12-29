@@ -22,6 +22,7 @@ A case is cases/<case>/case.py:
         flatten    {plane, thickness | angle, axis, axisPoint}
         setup      [(path, value), ...] in the order a person would set them
         monitors   [{kind, name, field, ...}, ...]
+        requests   [(route, body), ...]: further requests of the GUI after the settings (a start by a formula, a list's rows)
         hand       [(file, function(text) -> text, why), ...]: written in the GUI's file editor, a gap of the GUI
         cores, limitMinutes, threads, view
         run        function(gui, folder, spec): a case that needs more than one mesh does its own meshing
@@ -279,6 +280,8 @@ def solver_set(gui, case, spec, res):
         for k, v in m.items():
             if k != 'kind':
                 gui.post('solve/set', dict(c, path='monitors.items.%s.%s' % (mid, k), value=v))
+    for route, body in spec.get('requests', []):             # lists and additions of the form: the start by a formula, species, recorded views, ...
+        gui.post(route, dict(c, **body))
     gui.post('solve/write', c)
     for name, edit, why in spec.get('hand', []):
         old = gui.get('solve/file', case=str(case), name=name)
@@ -591,6 +594,7 @@ def judge(mod, plan, case, folder, spec, res, failed=None):
     res['values'] = {k: (float(v) if v is not None else None) for k, v in got['values'].items()}
     res['more'] = {k: float('%.5g' % v) if np.isscalar(v) and not isinstance(v, str) else v for k, v in got.get('more', {}).items()}      # said, not judged
     res['curves'] = {k: {a: [float('%.6g' % x) for x in np.asarray(b, float)] for a, b in c.items()} for k, c in got.get('curves', {}).items()}
+    plan = dict(plan, quantities=plan.get('quantitiesOf', {}).get(res['variant'], plan['quantities']))      # another reference for each variant
     res['comparison'] = compare(plan, res['values'], spec.get('skip', ()), spec.get('only'))
     try:
         import pictures
