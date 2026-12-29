@@ -6925,7 +6925,7 @@
       "reference": 1.6279,
       "unit": "-",
       "tolerance": 0.1,
-      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "measuredBy": "heat the air carries through the upper end of the two gaps, over the four fin sides of 100 mm height, times gap over (conductivity of air x 30 K)",
       "errorAs": "relative"
      }
     ],
@@ -6935,7 +6935,7 @@
       "reference": 0.5056,
       "unit": "-",
       "tolerance": 0.1,
-      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "measuredBy": "heat the air carries through the upper end of the two gaps, over the four fin sides of 100 mm height, times gap over (conductivity of air x 30 K)",
       "errorAs": "relative"
      }
     ],
@@ -6945,7 +6945,7 @@
       "reference": 1.6279,
       "unit": "-",
       "tolerance": 0.1,
-      "measuredBy": "heat that leaves the four fin surfaces facing a gap, over their area, times gap over (conductivity of air x 30 K)",
+      "measuredBy": "heat the air carries through the upper end of the two gaps, over the four fin sides of 100 mm height, times gap over (conductivity of air x 30 K)",
       "errorAs": "relative"
      }
     ]
