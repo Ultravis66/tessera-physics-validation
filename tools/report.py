@@ -175,6 +175,8 @@ def summary():
     for name in PH.available():
         mod, res = PH.load_case(name), results(name)
         plan = PH.PLAN[getattr(mod, 'PLAN_ID', name)]
+        for v in getattr(mod, 'EXTRA', []):                 # not judged against the reference, but their memory counts
+            memory += [(r['setup'].get('module') or '-', name, v, r) for r in (res.get((v, 'snapped')), res.get((v, 'cut'))) if r]
         for v in mod.VARIANTS:
             s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
             for r in (s, c):
@@ -225,7 +227,7 @@ def summary():
 def memory_page(rows):
     L = ['# Memory check', '', 'During every run the resident memory of all solver processes is recorded together with the step number. The slope is a straight line '
          'through the second half of the run. LEAK? means: more than 1 MB per 100 steps, more than 5 % growth over that part, and still growing in its last quarter. '
-         'Runs under 200 steps get no verdict.', '', '## Per solver module', '']
+         'Runs under 200 steps get no verdict. A run with LEAK? is repeated with more steps; both stay in the table.', '', '## Per solver module', '']
     groups = {}
     for module, name, v, r in rows:
         if r['memory'].get('slopeMBper100Steps') is not None:

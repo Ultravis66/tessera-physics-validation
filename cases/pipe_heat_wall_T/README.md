@@ -17,6 +17,18 @@ so the flow is fully developed where the warm wall begins; from there the mean t
 | snapped | pass | 17964 | 0.333 | 1184 | - | 2 cores, 64 s | steady (+0.26 MB per 100 steps) | 0 |
 | cut | pass | 20496 | 3 | 1232 | - | 2 cores, 74 s | steady (+0.59 MB per 100 steps) | 0 |
 
+**long**: run on to 2,500 steps to check the memory
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Nu_developed | 3.6568 | - | 3.725 | +1.86 % | 3.724 | +1.83 % | 2 % |
+| theta_bulk(z=0.1) | 0.3953 | - | 0.3893 | -1.53 % | 0.3895 | -1.46 % | 3 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | info | 17964 | 0.333 | 2500 | - | 2 cores, 130 s | steady (+0.023 MB per 100 steps) | 0 |
+| cut | info | 20496 | 3 | 2500 | - | 2 cores, 143 s | steady (+0.45 MB per 100 steps) | 0 |
+
 ![results against the reference](figure.png)
 
 Share of the starting temperature difference that is left (mixed mean) over the distance from the start of the warm wall.

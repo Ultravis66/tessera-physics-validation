@@ -342,6 +342,8 @@ def leak_verdict(rows):
     a = np.array([r for r in rows if r[2] > 0], float)
     if len(a) < 4:
         return out
+    while len(a) > 4 and a[-1, 2] < 0.5 * np.median(a[:, 2]):           # read while the solver was closing: some of its processes were gone already
+        a = a[:-1]
     steps = a[-1, 1]
     kept = a[a[:, 1] >= max(50, 0.2 * steps)]
     out.update(peakMB=round(a[:, 2].max(), 1), endMB=round(a[-1, 2], 1), steps=int(steps))
