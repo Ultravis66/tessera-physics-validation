@@ -9,8 +9,19 @@ and throws it against the rest, and the channel needs about twice the pressure f
 VARIANTS = ['re500', 're500narrow', 're500fine', 're100']
 VARIANT_TEXT = {'re500': 'Reynolds number 500, unsteady', 're500narrow': 'Reynolds number 500, every wall moved 0.36 mm into the channel (mean width 9 mm as in the paper), 4 s per direction, snapped only', 're500fine': 'Reynolds number 500, finer mesh, 4 s per direction, snapped only', 're100': 'Reynolds number 100, steady'}
 MESH_TEXT = 'channel 300 mm long, half of its depth of 19 mm; cells 0.7 mm (4 to 5 across the narrow loops), 0.5 mm in the finer mesh, no wall layers'
-NOTES = '''The outline is read off the picture of the channel in the paper (references/tesla_outline.py). Hydraulic diameter 7.9 mm (paper: 8 mm), mean width 10.2 mm (paper: 9 mm).
-The flow rate is the one of the paper's Reynolds number, so the flow in the slightly wider drawing is the same in litres per second.'''
+NOTES = '''**This case is no proof either way, neither its misses nor its pass.** The outline was traced from a small picture in the paper, and the result depends strongly on it.
+
+The traced channel has a hydraulic diameter of 7.9 mm (paper: 8 mm) but a mean width of 10.2 mm (paper: 9 mm). Both cannot be right at once, so the tracing is off by some tenths of a millimetre.
+The flow rate is the one of the paper's Reynolds number, in litres per second.
+
+The published result is the first one (re500). Two side runs, both snapped, looked for the reason of the miss:
+
+- Finer mesh (re500fine): 4.14 instead of 3.61, further from the paper and level with the cut cells (4.12). So the cells do not explain the miss; this drawing gives about 4.1, and the first snapped mesh was too coarse for it.
+- Every wall moved 0.36 mm into the channel, which makes the mean width 9 mm (re500narrow): 2.48 on the coarser mesh, still a miss. A third of a millimetre changes the result by a third. The hydraulic diameter is then 7.0 mm, so this is not the paper's channel either.
+
+The shape is therefore the most likely reason, but this is not proven. A test would need the drawing of the channel itself.
+
+The backward run on cut cells was stopped by the time limit at 7.1 of 10 s; its pressure had been steady since about 2 s.'''
 FIGURE = 'Pressure needed to push the flow through, the easy way and backward (Reynolds number 500), each started from rest.'
 RHO, NU, W, D, DH = 1000.0, 0.89e-6, 0.009, 0.019, 0.008
 TIME = {'re500': 10.0, 're500fine': 4.0, 're500narrow': 4.0}             # the pressure is steady from 2 s on (seen in the first runs)
@@ -32,7 +43,7 @@ def spec(variant, kind):
     if variant in TIME:
         end = TIME[variant]
         return dict(s, setup=setup + [('physics.time', 'transient'), ('numerics.timeScheme', 'backward'), ('run.endTime', end), ('run.deltaT', 1e-3), ('run.maxCo', 2), ('run.writeInterval', end)],
-                    second={'setup': turn}, view=dict(view, times=[('%g' % end, 'the easy way, left to right'), ('%g' % end, 'backward, right to left', 'second')], whole=[0.0, 0.3, -0.0125, 0.0105]))
+                    second={'setup': turn}, view=dict(view, times=[('last', 'the easy way, left to right'), ('last', 'backward, right to left', 'second')], whole=[0.0, 0.3, -0.0125, 0.0105]))
     return dict(s, setup=setup + [('numerics.residualTarget', 1e-6), ('run.iterations', 1500), ('run.writeEvery', 1500)], second={'setup': turn},
                 view=dict(view, whole=[0.0, 0.3, -0.0125, 0.0105]))
 

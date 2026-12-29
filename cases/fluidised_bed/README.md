@@ -51,7 +51,7 @@ number is how high the beads are on average, at three air speeds.
 
 ![results against the reference](figure.png)
 
-Mean height of the beads over time. Black: measured means.
+Mean height of the beads over time. Dashed: measured means.
 
 ## What to know
 
@@ -59,8 +59,8 @@ Mean height of the beads over time. Black: measured means.
 only lifts the heap into an even, thinner bed that then stands still; its mean height goes up and down by less than 0.1 mm (standard deviation). So the runs are shown for information and count neither as pass nor as miss. At the lower speed the height agrees within
 3 % for the wrong reason; at the higher one it is 13 to 15 % too low, just inside the 15 % that were allowed.
 The third speed, 2.5 m/s, was stopped after 4 s (snapped) and 1.6 s (cut cells) to save time: also an even bed, 38 % beads, no bubbles, 143 mm high and still sinking (measured 135 mm).
-Why is not proven. Candidates: the start is perfectly even and nothing disturbs it, as the holes of a real floor would; and with beads that lose little speed when they hit each other (restitution 0.97) this kind of model is known to give few
-bubbles or none. Next to try: an uneven start, cells of one bead diameter, or beads followed one by one.
+Why is not proven. Candidates: the start is perfectly even and nothing disturbs it, as the holes of a real floor would; and with beads that lose little speed when they hit each other (restitution 0.97) this kind of model tends to give few
+bubbles or none (from memory, not looked up). Next to try: an uneven start, cells of one bead diameter, or beads followed one by one.
 Solver and memory are fine: 40 000 steps and more without growth.
 Two-fluid model: the beads are treated as a second fluid with granular pressure, not one by one. With 60 beads across the bed this is at the edge of what such a model can do.
 The camera of the experiment could not see the lowest 13 mm, so the mean height counts only beads above 13 mm, here too. The domain is a plain box.
