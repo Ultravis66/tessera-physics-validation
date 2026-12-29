@@ -43,6 +43,8 @@ def check(where):
     out = ['%s, %s, %s' % (mod.TITLE, variant, {'cut': 'cut cells'}.get(kind, kind)), '  ' + str(case)]
     status = (case / 'STATUS').read_text().strip() if (case / 'STATUS').is_file() else 'no mesh'
     out.append('  mesh: %s  (first run: %s cells)' % (status, first.get('cells')))
+    if not (case / 'constant/polyMesh').is_dir():
+        return out + ['  not meshed yet: Mesher page, "Run mesher"'], False
     if (case / '.solver/resultsOfOldMesh').exists():
         return out + ['  not run since it was meshed again: press "Run solver", "Start fresh" on the Simulation page'], False
     run = (case / '.solver/STATUS').read_text().strip() if (case / '.solver/STATUS').is_file() else '-'
