@@ -9,7 +9,8 @@ import open_air as A
 TITLE = 'Puffing helium plume'
 ABOUT = '''Helium flows slowly out of a long slot in the floor and rises through still air. It does not rise evenly: at a steady beat a swirl rolls up at both sides, pinches the stream and
 runs up with it, just like the flicker of a camp fire.'''
-VARIANTS = ['main']
+VARIANTS = ['main', 'half']
+VARIANT_TEXT = {'main': 'the runs that are judged', 'half': 'a control: the right half only, with a mirror plane in the middle, so that both sides must roll up together'}
 MESH_TEXT = 'slice 0.4 m wide, 0.6 m high; slot 20 mm wide with rounded edges; cells 0.5 mm at the mouth, 1 mm in the plume, 2 mm around it, 8 mm far away'
 MOVIE = 'share of helium in the slice, the last 0.75 seconds, eight times slower than real.'
 NOTES = A.NOTE
@@ -28,10 +29,13 @@ def spec(variant, kind):
     arc = lambda cx, a0, a1: [line(cx + r * math.cos(a), -r + r * math.sin(a), 'floor') for a in np.linspace(a0, a1, 9)[1:]]      # noqa: E731
     rows = [dict(kind='start', x=-W / 2, y=-h, patch='slot'), line(W / 2, -h, 'slot'), line(W / 2, -r, 'floor')] + arc(W / 2 + r, math.pi, math.pi / 2) + [line(0.2, 0, 'floor'), line(0.2, 0.6, 'open'),
             line(-0.2, 0.6, 'open'), line(-0.2, 0, 'open'), line(-W / 2 - r, 0, 'floor')] + arc(-W / 2 - r, math.pi / 2, 0) + [line(-W / 2, -h, 'floor')]
+    if variant == 'half':
+        rows = [dict(kind='start', x=0, y=-h, patch='slot'), line(W / 2, -h, 'slot'), line(W / 2, -r, 'floor')] + arc(W / 2 + r, math.pi, math.pi / 2) + [line(0.2, 0, 'floor'), line(0.2, 0.6, 'open'), line(0, 0.6, 'open'),
+                line(0, -h, 'middle')]
     box = lambda size, x, y0, y1: {'type': 'box', 'cellSize': size, 'centre': [0, (y0 + y1) / 2, 0.016], 'lengthX': 2 * x, 'lengthY': y1 - y0, 'lengthZ': 0.2}                  # noqa: E731
     p = 'px.species.'
     s = lambda path, value: ('solve/set', {'path': path, 'value': value})                  # noqa: E731
-    return {'form': 'flat', 'flatten': {'thickness': 0.002}, 'ops': [['add_outline', dict(rows=rows, thickness=0.032)]], 'types': dict(M.SIDES, floor='wall', slot='patch', open='patch'),
+    return {'form': 'flat', 'flatten': {'thickness': 0.002}, 'ops': [['add_outline', dict(rows=rows, thickness=0.032)]], 'types': dict(M.SIDES, floor='wall', slot='patch', open='patch', **({'middle': 'symmetryPlane'} if variant == 'half' else {})),
             'mesh': {'maxCellSize': 0.008, 'objectRefinements': {'mouth': box(0.0005, 0.016, -0.008, 0.004), 'plume': box(0.001, 0.03, -0.02, 0.2), 'round': box(0.002, 0.07, -0.02, 0.45)}},
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'compressible'), ('boundaries.open.role', 'totalPressureInlet'), ('boundaries.open.direction', 'normal'), ('physics.flow', 'species'), ('physics.turbulence', 'laminar'), ('physics.time', 'transient'), ('initial.T', 293.15), ('initial.p', 101325.0), (p + 'gravityOn', True), (p + 'gravity', [0, -G, 0]),
@@ -43,7 +47,7 @@ def spec(variant, kind):
                                                                        'view': {'camera': {'preset': 'side', 'normal': [0, 0, 1]}, 'cmap': 'inferno', 'ranges': {'HE': {'mode': 'fixed', 'min': 0, 'max': 0.6}}}}})],
             'movie': {'scene': 'puffs', 'fps': 10, 'width': 420, 'size': '600x700', 'flat': True, 'last': 60},
             'monitors': [{'kind': 'probe', 'name': 'above', 'point': [0.0003, W, 0.001], 'field': 'U'}],
-            'view': {'field': 'HE', 'label': 'share of helium by mass', 'unit': '-', 'cmap': 'inferno', 'whole': [-0.1, 0.1, -0.01, 0.4], 'detail': [-0.02, 0.02, -0.01, 0.02]}}
+            'view': {'field': 'HE', 'label': 'share of helium by mass', 'unit': '-', 'cmap': 'inferno', 'whole': [0 if variant == 'half' else -0.1, 0.1, -0.01, 0.4], 'detail': [0 if variant == 'half' else -0.02, 0.02, -0.01, 0.02]}}
 
 
 def post(ctx):
@@ -63,6 +67,6 @@ def post(ctx):
 def figure(ax, res):
     import report as RP
     for (v, k), q in res.items():
-        RP.curve(ax, q, 'v', k, every=(0, 10 ** 6), marker=None)
+        RP.curve(ax, q, 'v', k, every=(0, 10 ** 6), marker=None, label=('cut cells' if k == 'cut' else 'snapped') + (', half' if v == 'half' else ''), alpha=1 if v == 'main' else 0.5)
     ax.set_xlim(2.0, 3.5), ax.set_xlabel('time (s)'), ax.set_ylabel('speed upwards (m/s)')
     ax.legend(frameon=False)
