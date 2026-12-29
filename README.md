@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**146 runs of 57 cases: 120 passed, 24 missed the tolerance, 2 did not run through.**
+**148 runs of 58 cases: 122 passed, 24 missed the tolerance, 2 did not run through.**
 
 ## Results
 
@@ -78,6 +78,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | laminar-turbulent transition (k-omega SST LM, k-kL-omega) | [Flat plate T3A: laminar to turbulent](cases/t3a_plate/README.md), kkLOmega | 23840 / 21445 | +4.32 % (Cf(1.095 m)) | -30.00 % (x_onset) | steady / steady | pass / **miss** |
 | laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h20 | 2436 / 2559 | +1.19 % (E_end_over_E_start) | +2.06 % (E_end_over_E_start) | steady / steady | pass / **miss** |
 | laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h10 | 9888 / 10124 | +1.49 % (E_end_over_E_start) | +2.10 % (E_end_over_E_start) | steady / steady | pass / **miss** |
+| rotating flow, start of an instability | [Taylor vortices: doughnuts between two cylinders](cases/taylor_vortices/README.md) | 133912 / 159515 | +14.35 % (growth_rate_Re60) | -7.32 % (growth_rate_Re80) | steady / steady | pass, narrowly / pass |
 | LES (WALE, Smagorinsky, k equation; no model as a control) | [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE | 262144 / 274480 | -5.08 % (t_peak) | -5.08 % (t_peak) | steady / steady | pass / pass |
 | viscous heating | [Oil film warmed by its own shear](cases/viscous_heating/README.md) | 13440 / 13760 | -24.79 % (dT_max) | -7.59 % (dT_max) | steady / steady | **miss** / **miss** |
 | wall boiling | [Boiling refrigerant in a heated pipe](cases/wall_boiling/README.md) | 8744 / 14530 | +0.1  (void_profile_rms) | broke off | steady / steady | **miss** / **failed** |

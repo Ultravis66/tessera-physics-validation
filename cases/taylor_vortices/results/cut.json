@@ -1,0 +1,228 @@
+{
+ "case": "taylor_vortices",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-29 08:29",
+ "tessera": "ef4f8646",
+ "mesherBuild": "d0a92d88",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 159515,
+  "maxSkewness": 2.922853252369575,
+  "maxNonOrthogonality": 67.58837775094949,
+  "status": "PASS cells=159515 maxSkew=2.9228532523695749 skewFaces=0 maxNonOrtho=67.588377750949491 severe70=0 qualityPasses=1 time=0:03.17 memKB=420636",
+  "seconds": 6.5
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [
+   "no boundary fixes the pressure level; the solver will pin it in one cell"
+  ],
+  "module": "incompressibleFluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 4,
+  "steps": 4500,
+  "seconds": 2079.9,
+  "smallestTimeStep": null,
+  "converged": false,
+  "end": "FINISHED",
+  "lastResiduals": {
+   "U": 0.00042767708,
+   "p": 4.1194439e-07
+  },
+  "first": {
+   "cores": 4,
+   "steps": 2000,
+   "seconds": 808.2,
+   "smallestTimeStep": null,
+   "converged": false,
+   "end": "FINISHED",
+   "lastResiduals": {
+    "U": 0.00084926273,
+    "p": 1.4902525e-05
+   }
+  },
+  "second": {
+   "cores": 4,
+   "steps": 2500,
+   "seconds": 1271.7,
+   "smallestTimeStep": null,
+   "converged": false,
+   "end": "FINISHED",
+   "lastResiduals": {
+    "U": 0.00042767708,
+    "p": 4.1194439e-07
+   }
+  }
+ },
+ "memory": {
+  "startMB": 813.6,
+  "endMB": 801.1,
+  "peakMB": 830.5,
+  "slopeMBper100Steps": 0.172,
+  "verdict": "steady",
+  "steps": 1998,
+  "growthPercent": -0.16
+ },
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "critical_Re",
+   "value": 68.68339927447748,
+   "reference": 68.188,
+   "unit": "-",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.0072651973144465,
+   "pass": true
+  },
+  {
+   "name": "growth_rate_Re80",
+   "value": 4.336500846642917,
+   "reference": 4.6792,
+   "unit": "nu/d2",
+   "tolerance": 0.15,
+   "errorAs": "relative",
+   "error": -0.07323883427874063,
+   "pass": true
+  },
+  {
+   "name": "growth_rate_Re60",
+   "value": -3.3274628325964426,
+   "reference": -3.1846,
+   "unit": "nu/d2",
+   "tolerance": 0.15,
+   "errorAs": "relative",
+   "error": -0.04486052647002528,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "a": {
+   "x": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0,
+    16.5,
+    17.0,
+    17.5,
+    18.0
+   ],
+   "y": [
+    0.0189299,
+    0.0204258,
+    0.0245335,
+    0.030011,
+    0.0369971,
+    0.0457939,
+    0.056804,
+    0.0705423,
+    0.0876586,
+    0.108965,
+    0.135475,
+    0.168448,
+    0.209446,
+    0.260402,
+    0.32371,
+    0.402318,
+    0.363761,
+    0.260304,
+    0.187524,
+    0.138795,
+    0.105676,
+    0.0825722,
+    0.0659661,
+    0.0536643,
+    0.0442878,
+    0.0369572,
+    0.0311006,
+    0.0263378,
+    0.0224089,
+    0.0191315,
+    0.0163746,
+    0.0140407,
+    0.0120554,
+    0.0103606,
+    0.00891,
+    0.00766601
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 159515,
+ "memoryOfBoth": [
+  {
+   "startMB": 813.6,
+   "endMB": 801.1,
+   "peakMB": 830.5,
+   "slopeMBper100Steps": 0.172,
+   "verdict": "steady",
+   "steps": 1998,
+   "growthPercent": -0.16
+  },
+  {
+   "startMB": 799.5,
+   "endMB": 798.0,
+   "peakMB": 829.0,
+   "slopeMBper100Steps": 0.015,
+   "verdict": "steady",
+   "steps": 2499,
+   "growthPercent": -0.21
+  }
+ ],
+ "peakDiskGB": 1.339,
+ "values": {
+  "critical_Re": 68.68339927447748,
+  "growth_rate_Re80": 4.336500846642917,
+  "growth_rate_Re60": -3.3274628325964426
+ },
+ "more": {},
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/runs/taylor_vortices/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/runs/taylor_vortices/cut/pictures/flow.png"
+ },
+ "minutes": 34.88
+}

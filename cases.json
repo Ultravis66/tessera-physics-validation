@@ -6557,7 +6557,7 @@
    "boundaries": "inner wall turning, outer wall at rest, top and bottom symmetry planes",
    "start": "exact flow without vortices plus an up and down velocity of a thousandth of the wall speed",
    "schemes": "transient, 2nd order in time and space",
-   "end": "Re 80 first (vortices grow), then Re 60 (they die away), in one run",
+   "end": "Re 80 first for 8 s (vortices grow); a second run starts from its result and goes on at Re 60 for 10 s (they die away)",
    "quantities": [
     {
      "name": "critical_Re",
