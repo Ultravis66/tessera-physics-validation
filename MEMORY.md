@@ -9,7 +9,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | compressibleVoF | 14 | 6893 | +0.025 | dam_break_wall airfine cut | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
-| fluid | 38 | 14987 | +0.595 | pipe_heat_wall_T main cut | steady |
+| fluid | 42 | 14987 | +1.08 | heated_sleeves main snapped | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
 | incompressibleFluid | 80 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 6 | 19949 | +0.009 | liquid_lens coarse cut | steady |
@@ -66,12 +66,16 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | fluid | cht_pipe | cut | 1823 | 960.8 | 967.2 | -0.21 | steady |
 | fluid | comfort_index | snapped | - | - | - | - | too short |
 | fluid | comfort_index | cut | - | - | - | - | too short |
+| fluid | finned_cold_plate | snapped | 697 | 337.8 | 341.9 | -0.11 | steady |
+| fluid | finned_cold_plate | cut | 621 | 368.2 | 371.5 | 0.019 | steady |
 | fluid | finned_heat_sink gap5 | snapped | 5958 | 639.5 | 641.4 | -0.011 | steady |
 | fluid | finned_heat_sink gap5 | cut | 5976 | 643.1 | 642.7 | -0.06 | steady |
 | fluid | finned_heat_sink gap8 | snapped | 5976 | 649 | 645.8 | -0.015 | steady |
 | fluid | finned_heat_sink gap8 | cut | 5959 | 645 | 642 | -0.031 | steady |
 | fluid | finned_heat_sink gap8fine | snapped | 5991 | 739.7 | 733.9 | -0.23 | steady |
 | fluid | finned_heat_sink gap8fine | cut | 5995 | 740.1 | 737.8 | -0.067 | steady |
+| fluid | heated_sleeves | snapped | 638 | 793.5 | 792.8 | 1.1 | steady |
+| fluid | heated_sleeves | cut | 782 | 818.7 | 819.1 | -0.25 | steady |
 | fluid | pipe_heat_flux | snapped | 1551 | 334.5 | 331.8 | -0.39 | steady |
 | fluid | pipe_heat_flux | cut | 1722 | 344.5 | 345.1 | 0.36 | steady |
 | fluid | pipe_heat_wall_T long | snapped | 2491 | 336.1 | 335.9 | 0.023 | steady |

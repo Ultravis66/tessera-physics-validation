@@ -1,0 +1,187 @@
+{
+ "case": "finned_cold_plate",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-30 01:48",
+ "tessera": "6d47145f",
+ "mesherBuild": "046992eb",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 36,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 15024,
+  "maxSkewness": 0.100336,
+  "maxNonOrthogonality": 5.71977,
+  "cellsOfParts": {
+   "before": 1824,
+   "fins": 7584,
+   "after": 1824,
+   "plate": 3792
+  },
+  "status": "before PASS cells=1824 maxSkew=0.0989148 skewFaces=0 maxNonOrtho=5.71977 severe70=0 qualityPasses=1 time=0:00.41 memKB=91224; fins PASS cells=7584 maxSkew=0.0973032 skewFaces=0 maxNonOrtho=5.57986 severe70=0 qualityPasses=1 time=0:00.90 memKB=96556; after PASS cells=1824 maxSkew=0.100336 skewFaces=0 maxNonOrtho=5.68789 severe70=0 qualityPasses=1 time=0:00.30 memKB=90848; plate PASS cells=3792 maxSkew=0.0679606 skewFaces=0 maxNonOrtho=3.33669 severe70=0 qualityPasses=1 time=0:00.67 memKB=95352",
+  "seconds": 35.3
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 2,
+  "steps": 704,
+  "seconds": 38.6,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (largest change: temperature of solid plate, 0 %; iteration 702)",
+  "lastResiduals": {
+   "U": 2.0516072e-07,
+   "e": 1.7899079e-09,
+   "e (plate)": 9.6324503e-11,
+   "p": 7.7502457e-09
+  }
+ },
+ "memory": {
+  "startMB": 337.8,
+  "endMB": 341.9,
+  "peakMB": 342.0,
+  "slopeMBper100Steps": -0.114,
+  "verdict": "steady",
+  "steps": 697,
+  "growthPercent": 0.06
+ },
+ "conservation": {
+  "massError": -4.03e-08
+ },
+ "comparison": [
+  {
+   "name": "fins",
+   "value": 1.6154610087253332,
+   "reference": 1.6181229773462782,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.00164509660774403,
+   "pass": true
+  },
+  {
+   "name": "fins_top",
+   "value": 2.4193801029305178,
+   "reference": 2.4271844660194173,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.003215397592626609,
+   "pass": true
+  },
+  {
+   "name": "solder",
+   "value": 2.0125426707558063,
+   "reference": 2.0,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.006271335377903142,
+   "pass": true
+  },
+  {
+   "name": "plate",
+   "value": 2.999538739570255,
+   "reference": 3.0,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.00015375347658164173,
+   "pass": true
+  },
+  {
+   "name": "pressure_gradient",
+   "value": 20011.748844224356,
+   "reference": 20000.0,
+   "unit": "Pa/m",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.0005874422112177853,
+   "pass": true
+  },
+  {
+   "name": "heat_balance",
+   "value": 1.0001185164941817,
+   "reference": 1.0,
+   "unit": "-",
+   "tolerance": 0.01,
+   "errorAs": "relative",
+   "error": 0.00011851649418170851,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "fins": {
+   "x": [
+    0.3,
+    1.0,
+    1.6,
+    1.7,
+    2.2,
+    2.8,
+    3.3,
+    3.4,
+    4.0,
+    4.7
+   ],
+   "y": [
+    1.29923,
+    0.743904,
+    0.308057,
+    0.282718,
+    -0.0501022,
+    -0.327436,
+    -0.537504,
+    -0.550358,
+    -0.70556,
+    -0.792323
+   ]
+  },
+  "plate": {
+   "x": [
+    -2.6,
+    -1.9,
+    -1.1,
+    -0.4
+   ],
+   "y": [
+    6.25141,
+    5.50148,
+    4.75401,
+    4.00419
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 15024,
+ "peakDiskGB": 0.01,
+ "values": {
+  "fins": 1.6154610087253332,
+  "fins_top": 2.4193801029305178,
+  "solder": 2.0125426707558063,
+  "plate": 2.999538739570255,
+  "pressure_gradient": 20011.748844224356,
+  "heat_balance": 1.0001185164941817
+ },
+ "more": {},
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/solids/runs/finned_cold_plate/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/solids/runs/finned_cold_plate/snapped/pictures/flow.png"
+ },
+ "minutes": 1.46
+}

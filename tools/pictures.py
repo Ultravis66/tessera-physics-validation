@@ -75,8 +75,57 @@ def axis_name(w):
     return ('-' if w[i] < 0 else '') + 'xyz'[i] + ' (m)'
 
 
+def of_regions(ctx, folder, view):
+    """The mesh and one field over all regions of a case (view['regions']): plane through 'at' for the field, 'meshAt' for the mesh."""
+    import runner
+    from several_parts import region_case
+    cs = [runner.Ctx(region_case(ctx, r), ctx.model, ctx.time) for r in view['regions']]
+    out, colour = {}, '#D55E00' if ctx.kind == 'cut' else '#0072B2'
+    folder = Path(folder) / 'pictures'
+    folder.mkdir(exist_ok=True)
+
+    def plane(normal, at, u):
+        n, u, v, o, _ = frame({'normal': normal, 'u': u}, cs[0].data)
+        return n, u, v, o + (at - o @ n) * n
+    n, u, v, o = plane(view['meshNormal'], view.get('meshAt', view['at']), view.get('meshU', [0, 1, 0]))
+    box = view['detail']
+    fig, a = plt.subplots(figsize=shape(box), constrained_layout=True)
+    for c in cs:
+        inner, wall = segments(c.case, o, n, u, v, box)
+        a.add_collection(LineCollection(inner, colors='0.25', linewidths=0.5))
+        a.add_collection(LineCollection(wall, colors=colour, linewidths=1.5))
+    a.set_xlim(box[0], box[1]), a.set_ylim(box[2], box[3]), a.set_aspect('equal')
+    a.set_xlabel(axis_name(u)), a.set_ylabel(axis_name(v))
+    few_ticks(fig, [a])
+    out['mesh'] = folder / 'mesh.png'
+    fig.savefig(out['mesh'], dpi=130)
+    plt.close(fig)
+    n, u, v, o = plane(view['normal'], view['at'], view.get('u', [1, 0, 0]))
+    fid, cut = view['field'], []
+    for c in cs:
+        P, T, cd = c.plane(o, n, cells=False)
+        cut.append((Triangulation(P @ u, P @ v, T), np.asarray(c.values(cd, fid), float)))
+    lo, hi = view.get('range') or (min(q[1].min() for q in cut), max(q[1].max() for q in cut))
+    whole = view['whole']
+    fig, a = plt.subplots(figsize=shape(whole, lo=1.9), constrained_layout=True)
+    for tri, val in cut:
+        pc = a.tripcolor(tri, val, shading='gouraud', cmap='viridis', vmin=lo, vmax=hi, rasterized=True)
+    for y in view.get('lines', []):
+        a.axhline(y, color='white', lw=0.8)
+    a.set_xlim(whole[0], whole[1]), a.set_ylim(whole[2], whole[3]), a.set_aspect('equal' if not view.get('stretch') else 'auto')
+    a.set_xlabel(axis_name(u)), a.set_ylabel(axis_name(v))
+    fig.colorbar(pc, ax=a, orientation='horizontal', shrink=0.8, aspect=40, label='%s (%s)' % (NAMES.get(fid, fid), UNITS.get(fid, '-')))
+    few_ticks(fig, [a])
+    out['flow'] = folder / 'flow.png'
+    fig.savefig(out['flow'], dpi=130)
+    plt.close(fig)
+    return {k: str(f) for k, f in out.items()}
+
+
 def make(ctx, folder, spec):
     view = dict(spec.get('view') or {})
+    if view.get('regions'):
+        return of_regions(ctx, folder, view)
     out = {}
     sub = ctx.at_time(view['time'](ctx.times) if callable(view['time']) else view['time']) if view.get('time') else ctx
     data = sub.data

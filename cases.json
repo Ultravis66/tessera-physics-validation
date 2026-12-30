@@ -7210,6 +7210,182 @@
    "toleranceReason": "The 95 % band of the 100 repeats is -7 to +10 % at 15 mm, -9 to +13 % at 30 mm and -20 to +20 % at 80 mm. Allowed: 15 %, 15 % and 20 %, a little more than the band for the two lower ones, because the gate and the third direction are left out. Front speed: 10 %.",
    "risks": "",
    "kind": "3D"
+  },
+  {
+   "id": "heated_sleeves",
+   "title": "Two sleeves that touch, heated, round a water pipe",
+   "physics": "conjugate heat transfer",
+   "module": "multiRegion fluid + two solids",
+   "wave": 4,
+   "quantities": [
+    {
+     "name": "water",
+     "reference": 7.2946015583785355,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "inner wall over the flow-weighted mean of the water, 0.15 m from the inlet",
+     "errorAs": "relative"
+    },
+    {
+     "name": "layer",
+     "reference": 3.1830988618379066,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "over the layer between water and inner sleeve",
+     "errorAs": "relative"
+    },
+    {
+     "name": "inner",
+     "reference": 5.355121967145188,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "through the inner sleeve",
+     "errorAs": "relative"
+    },
+    {
+     "name": "contact",
+     "reference": 4.547284088339867,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "over the contact between the sleeves",
+     "errorAs": "relative"
+    },
+    {
+     "name": "heater",
+     "reference": 3.172954885576588,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "through the outer sleeve, from the contact to its outside",
+     "errorAs": "relative"
+    },
+    {
+     "name": "heat_balance",
+     "reference": 1.0,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "heat the water takes out / heat made",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "exact: laminar flow with an even heat flux (Nu 48/11), the logarithm law in the inner sleeve, conduction with even heating in the outer one, and heat flux times resistance at the two contacts",
+   "toleranceReason": "as for \"Heat through a pipe wall into the flow\"",
+   "minutesPerRun": 3,
+   "kind": "3D",
+   "note": "",
+   "reuse": null,
+   "needs": [],
+   "geometry": {},
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0005
+    },
+    "cut": {
+     "maxCellSize": 0.0005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {},
+   "setup": "see the case file",
+   "boundaries": "see the case file",
+   "start": "300 K",
+   "schemes": "steady SIMPLE (GUI \"balanced\")",
+   "end": "steady",
+   "expected": "",
+   "savedTimes": 1,
+   "peakGB": 0.3,
+   "risks": ""
+  },
+  {
+   "id": "finned_cold_plate",
+   "title": "Cold plate with fins as a porous block",
+   "physics": "conjugate heat transfer; porous medium",
+   "module": "multiRegion fluid + solid, porous zone that conducts",
+   "wave": 4,
+   "quantities": [
+    {
+     "name": "fins",
+     "reference": 1.6181229773462782,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "foot of the fins over the flow-weighted mean of the water, 60 mm into the block",
+     "errorAs": "relative"
+    },
+    {
+     "name": "fins_top",
+     "reference": 2.4271844660194173,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "foot of the fins over their top",
+     "errorAs": "relative"
+    },
+    {
+     "name": "solder",
+     "reference": 2.0,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "over the paste",
+     "errorAs": "relative"
+    },
+    {
+     "name": "plate",
+     "reference": 3.0,
+     "unit": "K",
+     "tolerance": 0.03,
+     "measuredBy": "through the plate",
+     "errorAs": "relative"
+    },
+    {
+     "name": "pressure_gradient",
+     "reference": 20000.0,
+     "unit": "Pa/m",
+     "tolerance": 0.03,
+     "measuredBy": "slope of the pressure in the block",
+     "errorAs": "relative"
+    },
+    {
+     "name": "heat_balance",
+     "reference": 1.0,
+     "unit": "-",
+     "tolerance": 0.01,
+     "measuredBy": "heat the water takes out / heat put in",
+     "errorAs": "relative"
+    }
+   ],
+   "dataFile": null,
+   "source": "exact: plug flow between a heated and an insulated wall, q H / (3 k) from the wall to the mean of the fluid (k: fluid and metal together, upwards), q t / k in the plate and the paste, Darcy law for the pressure",
+   "toleranceReason": "as for \"Heat through a pipe wall into the flow\"",
+   "minutesPerRun": 3,
+   "kind": "3D",
+   "note": "",
+   "reuse": null,
+   "needs": [],
+   "geometry": {},
+   "mesh": {
+    "snapped": {
+     "maxCellSize": 0.0005
+    },
+    "cut": {
+     "maxCellSize": 0.0005,
+     "cutCell": {
+      "enabled": true
+     }
+    },
+    "note": ""
+   },
+   "cells": {},
+   "setup": "see the case file",
+   "boundaries": "see the case file",
+   "start": "300 K",
+   "schemes": "steady SIMPLE (GUI \"balanced\")",
+   "end": "steady",
+   "expected": "",
+   "savedTimes": 1,
+   "peakGB": 0.3,
+   "risks": ""
   }
  ],
  "existing": [

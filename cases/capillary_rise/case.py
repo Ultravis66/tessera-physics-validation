@@ -12,8 +12,16 @@ EXTRA = ['fine']
 VARIANT_TEXT = {'fine': 'cells half as large (0.05 mm), for information'}
 MESH_TEXT = 'wedge of 2 degrees, one cell thick, cells 0.1 mm (10 over the radius), no layers'
 BOUNDARIES = 'lower end: pressure 0 at the free level of the water outside, water may flow in; upper end: open to the air; wall: contact angle 45 degrees'
-NOTES = '''Both meshes miss: the column settles 8 % (snapped) and 9 % (cut) too low. Cells half as large hardly help (-8.3 and -8.7 %, for information), so the mesh is not the main reason. Part of it is the setting
-that keeps the surface sharp (interface compression 1, the usual value and what the GUI fills in): a side calculation on the snapped mesh with 0.25 gives -4.7 % instead of -8.0 %. The rest is not explained.
+NOTES = '''Both meshes miss: the column settles 8 % (snapped) and 9 % (cut) too low. Finer cells do not help. What helps is a softer setting for keeping the surface sharp (interface compression): 1 is the usual value and
+what the GUI fills in, and with 0.25 the finest mesh is inside the limit of 5 %. Snapped meshes, rest height against the exact 10.12 mm:
+
+| Cells | Compression 1 (usual) | Compression 0.25 |
+|---|---|---|
+| 0.1 mm | -8.0 % | -4.7 % |
+| 0.05 mm | -8.3 % | -5.3 % |
+| 0.02 mm | -9.1 % | -4.1 % |
+
+The verdict stays with the usual setting: a miss. For a thin tube or a small drop at rest, set the compression lower. The other 4 % are not explained.
 The drop at rest shows the same: the solver's pull of the surface is too weak on small shapes. The results here keep the usual value.
 
 The column still swings at the end. Its rest height is taken from the last three turning points. This replaced the mean of the last quarter after the first results were seen; it changed little

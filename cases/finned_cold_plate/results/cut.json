@@ -1,0 +1,199 @@
+{
+ "case": "finned_cold_plate",
+ "variant": "main",
+ "kind": "cut",
+ "date": "2026-12-30 01:50",
+ "tessera": "6d47145f",
+ "mesherBuild": "046992eb",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 36,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 33850,
+  "maxSkewness": 3.0,
+  "maxNonOrthogonality": 71.5651,
+  "cellsOfParts": {
+   "before": 4012,
+   "fins": 15810,
+   "after": 4012,
+   "plate": 10016
+  },
+  "status": "before PASS cells=4012 maxSkew=2.25 skewFaces=0 maxNonOrtho=66.0375 severe70=0 qualityPasses=1 time=0:00.29 memKB=83548; fins PASS cells=15810 maxSkew=3 skewFaces=0 maxNonOrtho=71.5651 severe70=4 qualityPasses=1 time=0:00.54 memKB=97148; after PASS cells=4012 maxSkew=2.25 skewFaces=0 maxNonOrtho=66.0375 severe70=0 qualityPasses=1 time=0:00.28 memKB=83852; plate PASS cells=10016 maxSkew=2.25 skewFaces=0 maxNonOrtho=66.0375 severe70=0 qualityPasses=1 time=0:00.48 memKB=89912",
+  "seconds": 35.4
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 2,
+  "steps": 630,
+  "seconds": 74.4,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED: the monitored values changed by less than 0.001 % (force coefficients: or by less than 0.0001 in lift and moment, 1e-05 in drag) over the last 300 iterations (largest change: temperature of solid plate, 0 %; iteration 628)",
+  "lastResiduals": {
+   "U": 4.0001491e-07,
+   "e": 9.804294e-09,
+   "e (plate)": 9.3952259e-11,
+   "p": 9.9698289e-09
+  }
+ },
+ "memory": {
+  "startMB": 368.2,
+  "endMB": 371.5,
+  "peakMB": 372.6,
+  "slopeMBper100Steps": 0.019,
+  "verdict": "steady",
+  "steps": 621,
+  "growthPercent": 1.09
+ },
+ "conservation": {
+  "massError": -2.96e-06
+ },
+ "comparison": [
+  {
+   "name": "fins",
+   "value": 1.6248992293078004,
+   "reference": 1.6181229773462782,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.004187723712220723,
+   "pass": true
+  },
+  {
+   "name": "fins_top",
+   "value": 2.42402032711351,
+   "reference": 2.4271844660194173,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.0013036252292337523,
+   "pass": true
+  },
+  {
+   "name": "solder",
+   "value": 2.0014107406023527,
+   "reference": 2.0,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.0007053703011763446,
+   "pass": true
+  },
+  {
+   "name": "plate",
+   "value": 2.99869881317386,
+   "reference": 3.0,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.0004337289420467035,
+   "pass": true
+  },
+  {
+   "name": "pressure_gradient",
+   "value": 20027.158591578165,
+   "reference": 20000.0,
+   "unit": "Pa/m",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.0013579295789082606,
+   "pass": true
+  },
+  {
+   "name": "heat_balance",
+   "value": 1.000105180515775,
+   "reference": 1.0,
+   "unit": "-",
+   "tolerance": 0.01,
+   "errorAs": "relative",
+   "error": 0.0001051805157750163,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "fins": {
+   "x": [
+    0.1,
+    0.3,
+    0.4,
+    0.9,
+    1.4,
+    1.9,
+    2.4,
+    2.9,
+    3.4,
+    3.9,
+    4.4,
+    4.8
+   ],
+   "y": [
+    1.54687,
+    1.31482,
+    1.23358,
+    0.813738,
+    0.441346,
+    0.117827,
+    -0.156867,
+    -0.382842,
+    -0.56022,
+    -0.689119,
+    -0.769636,
+    -0.796468
+   ]
+  },
+  "plate": {
+   "x": [
+    -2.9,
+    -2.7,
+    -2.6,
+    -2.1,
+    -1.6,
+    -1.1,
+    -0.6,
+    -0.2
+   ],
+   "y": [
+    6.54178,
+    6.28571,
+    6.20852,
+    5.70877,
+    5.20901,
+    4.7092,
+    4.20939,
+    3.79286
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 33850,
+ "peakDiskGB": 0.019,
+ "values": {
+  "fins": 1.6248992293078004,
+  "fins_top": 2.42402032711351,
+  "solder": 2.0014107406023527,
+  "plate": 2.99869881317386,
+  "pressure_gradient": 20027.158591578165,
+  "heat_balance": 1.000105180515775
+ },
+ "more": {},
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/solids/runs/finned_cold_plate/cut/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/solids/runs/finned_cold_plate/cut/pictures/flow.png"
+ },
+ "minutes": 2.0
+}

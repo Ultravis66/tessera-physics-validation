@@ -1,0 +1,205 @@
+{
+ "case": "heated_sleeves",
+ "variant": "main",
+ "kind": "snapped",
+ "date": "2026-12-30 01:52",
+ "tessera": "6d47145f",
+ "mesherBuild": "046992eb",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "",
+ "mesh": {
+  "surface": {
+   "openEdges": 0,
+   "nonManifoldEdges": 1098,
+   "degenerateTriangles": 0,
+   "duplicateTriangles": 0,
+   "foldedTriangles": 0
+  },
+  "settingsWarnings": [],
+  "verdict": "PASS",
+  "cells": 84774,
+  "maxSkewness": 1.35677,
+  "maxNonOrthogonality": 40.1987,
+  "cellsOfParts": {
+   "water": 19900,
+   "inner": 18706,
+   "heater": 46168
+  },
+  "status": "water PASS cells=19900 maxSkew=1.23158 skewFaces=0 maxNonOrtho=22.2001 severe70=0 qualityPasses=1 time=0:02.40 memKB=117180; inner PASS cells=18706 maxSkew=1.35677 skewFaces=0 maxNonOrtho=40.1987 severe70=0 qualityPasses=1 time=0:04.32 memKB=120920; heater PASS cells=46168 maxSkew=1.3347 skewFaces=0 maxNonOrtho=26.777 severe70=0 qualityPasses=1 time=0:05.27 memKB=153364",
+  "seconds": 50.6
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "fluid",
+  "meshWarning": null
+ },
+ "solve": {
+  "cores": 4,
+  "steps": 639,
+  "seconds": 90.4,
+  "smallestTimeStep": null,
+  "converged": true,
+  "end": "CONVERGED",
+  "lastResiduals": {
+   "U": 7.738872e-09,
+   "e": 9.6125262e-09,
+   "e (heater)": 9.1517321e-09,
+   "e (inner)": 1.2882605e-08,
+   "p": 5.0590122e-09
+  }
+ },
+ "memory": {
+  "startMB": 793.5,
+  "endMB": 792.8,
+  "peakMB": 793.6,
+  "slopeMBper100Steps": 1.084,
+  "verdict": "steady",
+  "steps": 638,
+  "growthPercent": 0.0
+ },
+ "conservation": {
+  "massError": 0.0
+ },
+ "comparison": [
+  {
+   "name": "water",
+   "value": 7.2071037825788835,
+   "reference": 7.2946015583785355,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.011994867039605828,
+   "pass": true
+  },
+  {
+   "name": "layer",
+   "value": 3.2275022890275977,
+   "reference": 3.1830988618379066,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.013949748065334298,
+   "pass": true
+  },
+  {
+   "name": "inner",
+   "value": 5.317372994714617,
+   "reference": 5.355121967145188,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.00704913401826686,
+   "pass": true
+  },
+  {
+   "name": "contact",
+   "value": 4.576231258842711,
+   "reference": 4.547284088339867,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": 0.00636581527357609,
+   "pass": true
+  },
+  {
+   "name": "heater",
+   "value": 3.148560320319689,
+   "reference": 3.172954885576588,
+   "unit": "K",
+   "tolerance": 0.03,
+   "errorAs": "relative",
+   "error": -0.007688279895749644,
+   "pass": true
+  },
+  {
+   "name": "heat_balance",
+   "value": 1.0004176714460082,
+   "reference": 1.0,
+   "unit": "-",
+   "tolerance": 0.01,
+   "errorAs": "relative",
+   "error": 0.0004176714460082387,
+   "pass": true
+  }
+ ],
+ "curves": {
+  "fluid": {
+   "x": [
+    0.467219,
+    1.03206,
+    1.56726,
+    1.93981,
+    2.35188,
+    3.02607,
+    3.64937,
+    4.16623,
+    4.68772
+   ],
+   "y": [
+    -4.53659,
+    -4.00748,
+    -3.14979,
+    -2.36909,
+    -1.34751,
+    0.628535,
+    2.6649,
+    4.43285,
+    6.19732
+   ]
+  },
+  "inner": {
+   "x": [
+    5.28967,
+    5.57049,
+    6.0091,
+    6.36985,
+    6.71139
+   ],
+   "y": [
+    11.3144,
+    12.1493,
+    13.3548,
+    14.2478,
+    15.0852
+   ]
+  },
+  "heater": {
+   "x": [
+    7.27143,
+    7.7396,
+    8.25327,
+    8.71694,
+    9.2106,
+    9.71871
+   ],
+   "y": [
+    20.9103,
+    21.7641,
+    22.4711,
+    22.9496,
+    23.2854,
+    23.4555
+   ]
+  }
+ },
+ "form": "3D",
+ "description": "",
+ "cells": 84774,
+ "peakDiskGB": 0.054,
+ "values": {
+  "water": 7.2071037825788835,
+  "layer": 3.2275022890275977,
+  "inner": 5.317372994714617,
+  "contact": 4.576231258842711,
+  "heater": 3.148560320319689,
+  "heat_balance": 1.0004176714460082
+ },
+ "more": {},
+ "pictures": {
+  "mesh": "/root/test_box/validation_20261229/solids/runs/heated_sleeves/snapped/pictures/mesh.png",
+  "flow": "/root/test_box/validation_20261229/solids/runs/heated_sleeves/snapped/pictures/flow.png"
+ },
+ "minutes": 2.5
+}
