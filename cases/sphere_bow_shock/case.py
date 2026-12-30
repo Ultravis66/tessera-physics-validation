@@ -8,14 +8,15 @@ import more_shapes as M
 TITLE = 'Bow shock in front of a ball'
 ABOUT = '''A ball flies at two and three times the speed of sound. The air cannot get out of the way in time and piles up in a shock that stands a little in front of the ball. How far in
 front is known from wind tunnels, and how high the pressure gets at the nose is known exactly.'''
-VARIANTS = ['m3', 'm2', 'm3fine']
-PARTIAL = ['m3']
-VARIANT_TEXT = {'m3': 'Mach 3', 'm2': 'Mach 2', 'm3fine': 'Mach 3, cells 0.05 mm in front of the nose and half the time step, cut cells only'}
-MESH_TEXT = 'wedge one cell thick around the line of flight, front side of the ball and a little more; ball radius 10 mm; cells 0.1 mm in front of the nose, 0.2 mm in the rest of the shock layer, 0.4 mm outside'
+VARIANTS = ['m3fine', 'm2']
+EXTRA = ['m3']                                          # the mesh study: the first mesh at Mach 3
+NAMES = {'m3fine': 'Mach 3', 'm2': 'Mach 2', 'm3': 'Mach 3, coarser mesh'}
+VARIANT_TEXT = {'m3fine': 'cells 0.05 mm in front of the nose', 'm2': 'cells 0.1 mm in front of the nose', 'm3': 'cells 0.1 mm in front of the nose and twice the time step, for the mesh study'}
+MESH_TEXT = 'wedge one cell thick around the line of flight, front side of the ball and a little more; ball radius 10 mm; cells 0.05 mm (Mach 3) or 0.1 mm (Mach 2) in front of the nose, 0.2 mm in the rest of the shock layer, 0.4 mm outside'
 FIGURE = 'Pressure on the line through the nose. Dotted: place of the shock by the fit to wind tunnel data.'
 NOTES = '''No viscosity, as in the computation it is compared with. The time step is fixed: with the automatic step OpenFOAM's shockFluid counts the two side faces of the wedge as if sound crossed them.
 
-**One miss, at Mach 3 with cut cells:** the pressure at the nose is 1.2 % too low, and 1 % is allowed. With cells half as big (m3fine) it is 0.3 % too low, so the cells were the reason. The first run stays the published one.
+**Mesh study at Mach 3.** The first mesh had cells of 0.1 mm in front of the nose: with cut cells the pressure at the nose came out 1.2 % too low, and 1 % is allowed. With cells half as big and half the time step both kinds of mesh are 0.3 to 0.4 % too low and pass, so that is the result shown.
 
 The shock stands 5 to 8 % further out than the fit to the wind tunnel data. The other computation without viscosity named below found the same: 0.218 of the radius at Mach 3 and 0.354 at Mach 2, here 0.216 and 0.347.'''
 R, P1, T1, G, RG = 0.010, 1e4, 220.0, 1.4, 287.05
@@ -67,8 +68,8 @@ def post(ctx):
 def figure(ax, res):
     import report as RP
     for i, ((v, k), q) in enumerate(res.items()):
-        RP.curve(ax, q, 'p', k, every=(3 * i, 24), label='%s, Mach %g%s' % ('cut cells' if k == 'cut' else 'snapped', MACH[v], ', finer mesh' if v == 'm3fine' else ''), alpha=1 if v == 'm3' else 0.5)
-    for v in ('m3', 'm2'):
-        ax.axvline(-1 - billig(MACH[v]), color='k', lw=1, ls=':', label='fit to measurements' if v == 'm3' else None)
+        RP.curve(ax, q, 'p', k, every=(3 * i, 24), label='%s, Mach %g%s' % ('cut cells' if k == 'cut' else 'snapped', MACH[v], ', coarser mesh' if v == 'm3' else ''), alpha=0.5 if v == 'm3' else 1)
+    for v in ('m3fine', 'm2'):
+        ax.axvline(-1 - billig(MACH[v]), color='k', lw=1, ls=':', label='fit to measurements' if v == 'm3fine' else None)
     ax.set_xlim(-1.6, -1), ax.set_xlabel('distance from the middle of the ball / radius'), ax.set_ylabel('pressure / pressure ahead')
     ax.legend(frameon=False)

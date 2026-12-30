@@ -6,7 +6,7 @@ During every run the resident memory of all solver processes is recorded togethe
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| compressibleVoF | 13 | 6893 | +0.02 | bubble_minnaert slice025 cut | steady |
+| compressibleVoF | 14 | 6893 | +0.025 | dam_break_wall airfine cut | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
 | fluid | 38 | 14987 | +0.595 | pipe_heat_wall_T main cut | steady |
@@ -17,7 +17,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 14 | 29551 | +0.041 | species_tube main cut | steady |
 | multiphaseEuler | 14 | 75756 | +0.067 | packed_bed_dp still cut | steady |
-| shockFluid | 15 | 31999 | +0.237 | sod_tube main snapped | steady |
+| shockFluid | 16 | 31999 | +0.237 | sod_tube main snapped | steady |
 | solidDisplacement | 5 | 13060 | +0 | lame_cylinder pressure snapped | steady |
 
 pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps. Run on to 4,000 steps (SpalartAllmarasFineLong) it is steady, and its lowest reading does not rise: a false alarm.
@@ -41,6 +41,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | compressibleVoF | dam_break_wall air | snapped | 3369 | 406.6 | 409.6 | -0.032 | steady |
 | compressibleVoF | dam_break_wall air | cut | 3007 | 725.9 | 715.8 | -0.034 | steady |
 | compressibleVoF | dam_break_wall airfine | snapped | 6893 | 994.1 | 989.5 | -0.029 | steady |
+| compressibleVoF | dam_break_wall airfine | cut | 6169 | 1011 | 1021 | 0.025 | steady |
 | compressibleVoF | shocked_helium_bubble | snapped | 1088 | 784 | 780.4 | -0.62 | steady |
 | compressibleVoF | shocked_helium_bubble | cut | 1088 | 777.9 | 770.6 | -0.53 | steady |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
@@ -263,6 +264,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | shockFluid | sphere_bow_shock m2 | cut | 13306 | 335.2 | 337.9 | -0.006 | steady |
 | shockFluid | sphere_bow_shock m3 | snapped | 13291 | 335.6 | 334.9 | -0.001 | steady |
 | shockFluid | sphere_bow_shock m3 | cut | 13297 | 336.1 | 334.3 | -0.003 | steady |
+| shockFluid | sphere_bow_shock m3fine | snapped | 26617 | 654.4 | 657.8 | -0.003 | steady |
 | shockFluid | sphere_bow_shock m3fine | cut | 26636 | 352.9 | 352.3 | 0.02 | steady |
 | shockFluid | wedge_mach5 central | snapped | 4150 | 330.7 | 330.1 | -0.032 | steady |
 | shockFluid | wedge_mach5 central | cut | 2787 | 330.3 | 329.2 | 0.023 | steady |

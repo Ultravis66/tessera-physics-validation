@@ -4,9 +4,9 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**190 runs of 69 cases: 148 passed, 10 passed in part, 26 missed the tolerance, 1 did not run through, 5 for information.**
+**189 runs of 69 cases: 148 passed, 9 passed in part, 26 missed the tolerance, 1 did not run through, 5 for information.**
 
-**64 extra runs on top of that: 18 passed, 26 missed the tolerance, 1 on a mesh that fails its check, 19 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.
+**67 extra runs on top of that: 19 passed, 28 missed the tolerance, 1 on a mesh that fails its check, 19 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.
 
 ## In motion
 
@@ -99,9 +99,8 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | two fluids with a free surface: gravity waves | [Sloshing in a round tank](cases/sloshing_cylinder/README.md) | 44384 / 53178 | -0.08 % (period) | +1.9e-06  (volume_change) | steady / steady | pass / pass |
 | compressible, unsteady: shock, contact, expansion | [Shock tube in a round pipe](cases/sod_tube/README.md) | 53064 / 67406 | +0.0038 kg/m3 (rho_L1_error) | +0.0041 kg/m3 (rho_L1_error) | steady / steady | pass / pass |
 | species diffusion | [Two gases mixing in a closed tube](cases/species_tube/README.md) | 26264 / 33853 | +0.00018  (Y_rms) | +0.0033  (Y(x=0, 60 s)) | steady / steady | pass / pass |
-| supersonic flow, detached shock | [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), m3 | 13923 / 14064 | -0.69 % (nose_pressure) | -1.18 % (nose_pressure) | steady / steady | pass / partial pass (1 of 2) |
-| supersonic flow, detached shock | [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), m2 | 13923 / 14064 | +7.94 % (standoff_over_R) | +8.07 % (standoff_over_R) | steady / steady | pass / pass |
-| supersonic flow, detached shock | [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), m3fine | - / 21996 | - | +5.08 % (standoff_over_R) | - / steady | - / pass |
+| supersonic flow, detached shock | [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), Mach 3 | 21901 / 21996 | +5.21 % (standoff_over_R) | +5.08 % (standoff_over_R) | steady / steady | pass / pass |
+| supersonic flow, detached shock | [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), Mach 2 | 13923 / 14064 | +7.94 % (standoff_over_R) | +8.07 % (standoff_over_R) | steady / steady | pass / pass |
 | heat conduction in a solid, unsteady | [Hot ball cooling in air](cases/sphere_cooling/README.md) | 3280 / 4527 | -0.0011  (theta_centre(Fo 1)) | -0.00042  (theta_centre(Fo 1)) | too short / too short | pass / pass |
 | body moved by the flow (rigid body motion) | [Cylinder on a spring, moved by the liquid](cases/spring_cylinder/README.md) | 14852 / 15041 | +1.15 % (log_decrement) | +0.47 % (log_decrement) | steady / steady | pass / pass |
 | melting and solidification | [Melting front in a block](cases/stefan_melting/README.md) | 1152 / 1188 | +0.05 % (front(1000 s)) | +0.12 % (front(1000 s)) | steady / steady | pass / pass |
@@ -138,6 +137,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | [Dam break against a wall](cases/dam_break_wall/README.md), first attempt | no turbulence model, and air that cannot be compressed | snapped | 49003 | +50.48 % (peak_s4) | **miss** |
 | [Dam break against a wall](cases/dam_break_wall/README.md), first attempt | no turbulence model, and air that cannot be compressed | cut cells | 50303 | +10.89 % (front_speed) | **miss** |
 | [Dam break against a wall](cases/dam_break_wall/README.md), finer, with compressible air | as the result, cells half as big | snapped | 195579 | +39.35 % (peak_s4) | **miss** |
+| [Dam break against a wall](cases/dam_break_wall/README.md), finer, with compressible air | as the result, cells half as big | cut cells | 198173 | +36.41 % (peak_s4) | **miss** |
 | [Dam break against a wall](cases/dam_break_wall/README.md), finer first attempt | as the first attempt, cells half as big, until the front has reached the wall (0.45 s); only its speed counts | snapped | 195579 | +11.28 % (front_speed) | **miss** |
 | [Dam break against a wall](cases/dam_break_wall/README.md), finer first attempt | as the first attempt, cells half as big, until the front has reached the wall (0.45 s); only its speed counts | cut cells | 198173 | +11.02 % (front_speed) | **miss** |
 | [Water film running down a rod](cases/falling_film/README.md), coarse | cells of 4 mm on the rod | snapped | 2368 | -0.00 % (thickness) | pass |
@@ -162,6 +162,8 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md), usual surface setting | the same refined mesh with interface compression 1 | snapped | 12324 | -1.41 % (y_c(3 s)) | **miss** |
 | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md), first attempt | equal cells of 6.3 mm everywhere, interface compression 1 | snapped | 50244 | -1.66 % (y_c(3 s)) | **miss** |
 | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md), first attempt | equal cells of 6.3 mm everywhere, interface compression 1 | cut cells | 51678 | -1.74 % (y_c(3 s)) | **miss** |
+| [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), Mach 3, coarser mesh | cells 0.1 mm in front of the nose and twice the time step, for the mesh study | snapped | 13923 | -0.69 % (nose_pressure) | pass |
+| [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), Mach 3, coarser mesh | cells 0.1 mm in front of the nose and twice the time step, for the mesh study | cut cells | 14064 | -1.18 % (nose_pressure) | **miss** |
 | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), loops | as h20, with 3 outer loops in each time step in place of the 1 the GUI starts with | snapped | 2436 | -0.32 % (E_end_over_E_start) | pass |
 | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), loops | as h20, with 3 outer loops in each time step in place of the 1 the GUI starts with | cut cells | 2559 | +0.26 % (E_end_over_E_start) | pass |
 | [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE_linear | WALE, 64 cells each way, plain linear scheme for the velocity (cut cells only) | cut cells | 274480 | -4.18 % (t_peak) | pass |

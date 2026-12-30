@@ -18,7 +18,7 @@ VARIANT_TEXT = {'main': 'no turbulence model, and air that cannot be compressed'
 MESH_TEXT = 'slice 1.61 m long and 0.6 m high; cells 5 mm, 2.5 mm along the floor and at the wall that is hit'
 FIGURE = 'Pressure at the three upper sensors (15, 30 and 80 mm over the floor). Dotted: median of the highest pressures of 100 repeats.'
 FLUID = 'water 997 kg/m3, 8.9e-7 m2/s, and air, both compressible (perfect gas, water with its compressibility); surface tension 0.072 N/m; k-omega SST, 2D'
-NOTES = '''**Three of the four numbers pass on both meshes: the speed of the front and the pressures at 15 and 30 mm. The top sensor (80 mm) reads 27 to 38 % too high**; the limit is 20 %.
+NOTES = '''**With the cells laid down for this case, three of the four numbers pass on both meshes: the speed of the front and the pressures at 15 and 30 mm. The top sensor (80 mm) reads 27 to 38 % too high**; the limit is 20 %.
 
 **Two things were changed after the first attempt missed.** The water and the air can now be compressed, so the air cushions the blow when the falling water closes over it, and a turbulence model (k-omega SST) is on. The meshes are the same. Both changes were made with the answer known, so this is a
 weaker proof than a run with everything fixed beforehand. What they did:
@@ -26,7 +26,7 @@ weaker proof than a run with everything fixed beforehand. What they did:
 - The front was 11 % too fast; now it is 5 to 6 % too fast, inside the limit.
 - The late blow at the top sensor was a matter of chance at the first attempt: a spike of about 5 milliseconds, 31 mbar with cut cells and 45 snapped, on meshes that hardly differ. The pass with cut cells there meant nothing. Now it is 38 and 42 mbar, and 42 with cells half as big. So it is no longer chance; it is simply too high.
 
-**Finer cells do not bring it closer.** With cells half as big the front stays as it is (+4.9 %), but the first hit grows: 71 mbar instead of 62 at 15 mm (+23 %), and 52 at 30 mm (+19 %). There only the front passes. The peak of such a hit lasts a few milliseconds and gets sharper with finer cells.
+**Finer cells do not bring it closer.** With cells half as big the front stays as it is (+5 %), but the first hit grows. At 15 mm it is 71 mbar snapped and 67 with cut cells (+23 and +16 %), at 30 mm 52 and 50 mbar (+19 and +15.2 %), and 15 % is allowed. There only the front passes, on both meshes. The peak of such a hit lasts a few milliseconds and gets sharper with finer cells.
 Take the pressures here as the right size, not as proven to the percent.
 
 **The pass at 30 mm leans on the late blow.** The table shows the highest pressure of the whole run, as was laid down before the first run, and at 30 mm that comes from the falling water (47 mbar). The first hit alone gives 37 mbar, about 15 % below the median of the experiment.

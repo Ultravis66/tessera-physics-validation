@@ -79,14 +79,15 @@ times, with pressure sensors in the wall: no two hits are the same, so there is 
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| front_speed | 1.56 | (g H)^0.5 | 1.637 | +4.91 % | - | - | 10 % |
-| peak_s2 | 57.49 | mbar | 70.86 | +23.26 % **miss** | - | - | 15 % |
-| peak_s3 | 43.76 | mbar | 51.92 | +18.65 % **miss** | - | - | 15 % |
-| peak_s4 | 30.15 | mbar | 42.02 | +39.35 % **miss** | - | - | 20 % |
+| front_speed | 1.56 | (g H)^0.5 | 1.637 | +4.91 % | 1.642 | +5.25 % | 10 % |
+| peak_s2 | 57.49 | mbar | 70.86 | +23.26 % **miss** | 66.7 | +16.02 % **miss** | 15 % |
+| peak_s3 | 43.76 | mbar | 51.92 | +18.65 % **miss** | 50.4 | +15.17 % **miss** | 15 % |
+| peak_s4 | 30.15 | mbar | 42.02 | +39.35 % **miss** | 41.13 | +36.41 % **miss** | 20 % |
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | **miss** | 195579 | 0.743 | 6893 | 5.2e-05 s | 4 cores, 4132 s | steady (-0.029 MB per 100 steps) | -0.0062 (liquid) |
+| cut | **miss** | 198173 | 1.54 | 6169 | 3.7e-05 s | 4 cores, 3469 s | steady (+0.025 MB per 100 steps) | -0.0065 (liquid) |
 
 - snapped, highest pressure at the lowest sensor, 3 mm (mbar; median of the experiment 91, band 75 to 131): 169.46
 
@@ -97,6 +98,16 @@ times, with pressure sensors in the wall: no two hits are the same, so there is 
 - snapped, time of the highest pressure at s3 (s): 1.095
 
 - snapped, time of the highest pressure at s4 (s): 1.0949
+
+- cut, highest pressure at the lowest sensor, 3 mm (mbar; median of the experiment 91, band 75 to 131): 173.99
+
+- cut, time of the highest pressure at s1 (s): 0.43502
+
+- cut, time of the highest pressure at s2 (s): 0.43922
+
+- cut, time of the highest pressure at s3 (s): 1.0976
+
+- cut, time of the highest pressure at s4 (s): 1.0976
 
 **finer first attempt**: as the first attempt, cells half as big, until the front has reached the wall (0.45 s); only its speed counts
 
@@ -135,7 +146,7 @@ Pressure at the three upper sensors (15, 30 and 80 mm over the floor). Dotted: m
 
 ## What to know
 
-**Three of the four numbers pass on both meshes: the speed of the front and the pressures at 15 and 30 mm. The top sensor (80 mm) reads 27 to 38 % too high**; the limit is 20 %.
+**With the cells laid down for this case, three of the four numbers pass on both meshes: the speed of the front and the pressures at 15 and 30 mm. The top sensor (80 mm) reads 27 to 38 % too high**; the limit is 20 %.
 
 **Two things were changed after the first attempt missed.** The water and the air can now be compressed, so the air cushions the blow when the falling water closes over it, and a turbulence model (k-omega SST) is on. The meshes are the same. Both changes were made with the answer known, so this is a
 weaker proof than a run with everything fixed beforehand. What they did:
@@ -143,7 +154,7 @@ weaker proof than a run with everything fixed beforehand. What they did:
 - The front was 11 % too fast; now it is 5 to 6 % too fast, inside the limit.
 - The late blow at the top sensor was a matter of chance at the first attempt: a spike of about 5 milliseconds, 31 mbar with cut cells and 45 snapped, on meshes that hardly differ. The pass with cut cells there meant nothing. Now it is 38 and 42 mbar, and 42 with cells half as big. So it is no longer chance; it is simply too high.
 
-**Finer cells do not bring it closer.** With cells half as big the front stays as it is (+4.9 %), but the first hit grows: 71 mbar instead of 62 at 15 mm (+23 %), and 52 at 30 mm (+19 %). There only the front passes. The peak of such a hit lasts a few milliseconds and gets sharper with finer cells.
+**Finer cells do not bring it closer.** With cells half as big the front stays as it is (+5 %), but the first hit grows. At 15 mm it is 71 mbar snapped and 67 with cut cells (+23 and +16 %), at 30 mm 52 and 50 mbar (+19 and +15.2 %), and 15 % is allowed. There only the front passes, on both meshes. The peak of such a hit lasts a few milliseconds and gets sharper with finer cells.
 Take the pressures here as the right size, not as proven to the percent.
 
 **The pass at 30 mm leans on the late blow.** The table shows the highest pressure of the whole run, as was laid down before the first run, and at 30 mm that comes from the falling water (47 mbar). The first hit alone gives 37 mbar, about 15 % below the median of the experiment.
