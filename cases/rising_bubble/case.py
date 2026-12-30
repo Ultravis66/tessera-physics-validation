@@ -19,11 +19,11 @@ BOUNDARIES = 'bottom and top: walls; left and right: slip walls'
 NUMERICS = 'transient, Courant 1, steps also limited by surface tension; MULES with interface compression 0.25; adaptive refinement every 5 steps'
 MOVIE_FIRST = True
 MOVIE = 'the entire tank, 1 m wide and 2 m high, from 0 to 3 s. Left: the bubble (red) in the liquid (blue) with the lines of the mesh; the dark rim is the band of fine cells that travels with the surface. Right: the speed.'
-NOTES = '''**Speed and shape pass; the height at 3 s does not.** It is 1.5 % too low on the snapped mesh, the limit is 1 %. After its fastest moment the bubble is a little too slow, and that adds up over the rest of the way.
+NOTES = '''**Speed and shape pass; the height at 3 s does not.** It is 1.5 % (snapped) and 1.4 % (cut cells) too low, the limit is 1 %. After its fastest moment the bubble is a little too slow, and that adds up over the rest of the way.
 
 **The first attempt missed speed and height, and two things were changed after that:**
 
-- The mesh is refined where gas and liquid meet, and the fine cells travel with the bubble (adaptive refinement). 30,000 to 35,000 cells do what about 205,000 equal ones would.
+- The mesh is refined where gas and liquid meet, and the fine cells travel with the bubble (adaptive refinement). 30,000 to 37,000 cells do what about 205,000 equal ones would.
 - The setting that keeps the surface sharp (interface compression) was lowered from 1, the usual value and what the GUI fills in, to 0.25.
 
 It is the setting that mends the speed, not the mesh: refined with the usual setting the speed is still 3.4 % low ("usual surface setting" above), against 3.5 % at the first attempt. The value 0.25 was picked with the answer known,
@@ -35,9 +35,7 @@ Half the time step gives -1.9 %, three outer corrections -1.8 %, PLIC -2.2 %, an
 Earlier steps: with the time step left to the Courant number (steps of 5 ms) the bubble was 9 to 10 % too slow; that is longer than surface tension allows. The GUI now limits the step by itself, also for the finest cells of a mesh that is refined during the run.
 The evaluation of the shape was changed after the first results: the 0.5 line was drawn through triangles, which makes it zigzag. On a perfect circle that gave 0.977 instead of 1; drawn through squares it gives 0.998. At the first attempt this moved the shape from -2.2 to -0.4 % (cut) and from -2.1 to -0.5 % (snapped), from a miss to a pass.
 
-On a mesh that changes, each saved time is evaluated with the cells it has at that time. The liquid is kept to a hundred-thousandth of its amount over the whole run.
-
-The same run with cut cells is still going; its numbers follow.'''
+On a mesh that changes, each saved time is evaluated with the cells it has at that time. The liquid is kept to a hundred-thousandth of its amount over the whole run.'''
 FIGURE = 'Rise speed of the bubble over time; circle: the largest speed of the reference and its time. Dotted: the first attempt.'
 
 

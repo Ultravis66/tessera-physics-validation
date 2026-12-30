@@ -4,7 +4,7 @@ Small flow and heat problems with a known answer, each meshed twice with [Tesser
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**189 runs of 69 cases: 148 passed, 9 passed in part, 26 missed the tolerance, 1 did not run through, 5 for information.**
+**190 runs of 69 cases: 148 passed, 10 passed in part, 26 missed the tolerance, 1 did not run through, 5 for information.**
 
 **64 extra runs on top of that: 18 passed, 26 missed the tolerance, 1 on a mesh that fails its check, 19 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.
 
@@ -93,7 +93,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | radiation (discrete ordinates; view factors) | [Radiation between two round walls](cases/radiation_cylinders/README.md), cylinders | 1820 / 1877 | -0.25 % (q_rad_cylinders) | -0.37 % (q_rad_cylinders) | too short / too short | pass / pass |
 | radiation (discrete ordinates; view factors) | [Radiation between two round walls](cases/radiation_cylinders/README.md), spheres | 7704 / 10076 | -0.65 % (q_rad_spheres) | -0.88 % (q_rad_spheres) | too short / too short | pass / pass |
 | chemistry | [Self-ignition in a closed ball](cases/reactor_0d/README.md) | 32 / 59 | +0.33 % (ignition_delay) | +0.33 % (ignition_delay) | too short / steady | pass / pass |
-| two fluids: surface tension and buoyancy | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | 12324 / - | -1.54 % (y_c(3 s)) | - | steady / - | partial pass (2 of 3) / - |
+| two fluids: surface tension and buoyancy | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | 12324 / 13038 | -1.54 % (y_c(3 s)) | -1.44 % (y_c(3 s)) | steady / steady | partial pass (2 of 3) / partial pass (2 of 3) |
 | Lagrangian particles | [Small glass ball sinking in water](cases/settling_particle/README.md) | 1248 / 2292 | -1.16 % (u_terminal_SN) | -1.16 % (u_terminal_SN) | steady / steady | pass / pass |
 | two gases with shocks | [Shock wave hits a helium bubble](cases/shocked_helium_bubble/README.md) | 86856 / 87348 | +12.97 % (upstream_edge) | +11.21 % (upstream_edge) | steady / steady | partial pass (5 of 6) / partial pass (5 of 6) |
 | two fluids with a free surface: gravity waves | [Sloshing in a round tank](cases/sloshing_cylinder/README.md) | 44384 / 53178 | -0.08 % (period) | +1.9e-06  (volume_change) | steady / steady | pass / pass |
