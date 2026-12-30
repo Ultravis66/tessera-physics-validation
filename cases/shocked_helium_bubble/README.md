@@ -63,8 +63,6 @@ The flow, cut cells
 | Numerics | transient, pressure-based, van Leer |
 | End | 0.29 ms |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 Haas and Sturtevant, Journal of Fluid Mechanics 181, 41-76 (1987), as Table 3 in J. J. Quirk and S. Karni, On the dynamics of a shock-bubble interaction, NASA ICASE report 94-75 (1994), https://ntrs.nasa.gov/citations/19950015908 (read: sizes in Figure 6, gases in Table 1, speeds in Table 3, uncertainty in section 4).

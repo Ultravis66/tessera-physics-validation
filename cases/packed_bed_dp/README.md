@@ -70,8 +70,6 @@ The flow, cut cells
 | Numerics | transient, flow "Several phases" (two fluids) from the page's start "Fluidised bed", beads 0.5 mm, share 0.58, drag "Gidaspow (Ergun, Wen-Yu)" |
 | End | 3 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (S. Ergun 1952)

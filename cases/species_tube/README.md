@@ -52,8 +52,6 @@ The flow, cut cells
 | Numerics | transient, step 0.05 s, flow "Gas mixture" with two gases of own values, diffusion coefficient 2e-5 m2/s for each |
 | End | 60 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py

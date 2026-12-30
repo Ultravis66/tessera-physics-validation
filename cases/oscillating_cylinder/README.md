@@ -58,8 +58,6 @@ The flow, cut cells
 | Numerics | transient, backward in time, Courant number at most 0.5, 400 steps a period; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 4 periods, judged on the last |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (linearised Navier-Stokes in the annulus; limits checked against Stokes 1851 and the inviscid added mass); problem of S. S. Chen, M. W. Wambsganss, J. A. Jendrzejczyk, J. Appl. Mech. 43 (1976) 325

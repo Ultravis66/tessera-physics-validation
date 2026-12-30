@@ -97,8 +97,6 @@ The flow, cut cells
 | Numerics | transient |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (W. Nusselt 1916)

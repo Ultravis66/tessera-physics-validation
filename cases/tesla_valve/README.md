@@ -126,8 +126,6 @@ The flow, cut cells
 | Numerics | Re 100: steady; Re 500: transient, 2nd order in time; the two directions are two runs on the same mesh |
 | End | Re 500: 10 s per direction, about two flow-through times, mean over the second half; finer mesh: 4 s per direction, mean over the last 2 s (the pressure is steady from 2 s on) |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 Q. M. Nguyen, J. Abouezzi, L. Ristroph, Early turbulence and pulsatile flows enhance diodicity of Tesla's macrofluidic valve, Nature Communications 12, 2884 (2021), https://pmc.ncbi.nlm.nih.gov/articles/PMC8128925. Read at the source: diodicity 2.0 at Re 500, about 2 for Re 300 to 1500, close to 1 up to Re of about 100.

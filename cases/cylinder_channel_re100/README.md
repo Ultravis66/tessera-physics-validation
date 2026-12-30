@@ -64,8 +64,6 @@ The flow, cut cells
 | Numerics | transient, backward in time, Courant number at most 0.5; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 8 s (about 24 periods); judged on the last 3 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 as above, page "DFG 2D-2", mesh level 6; the 1996 paper gives intervals (Cd 3.22 to 3.24, Cl 0.99 to 1.01, St 0.295 to 0.305: from memory, not opened)

@@ -172,8 +172,6 @@ The flow, snapped
 | Numerics | transient, step 0.01 ms, flow "Free surface, compressible", no surface tension, no gravity |
 | End | 15 ms |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (M. Minnaert 1933 with the outer sphere of the domain included)

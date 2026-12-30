@@ -82,8 +82,6 @@ The flow, cut cells
 | Numerics | transient, backward in time, Courant number at most 0.5, 400 steps a period; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 3 periods, judged on the last |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (J. R. Womersley, J. Physiol. 127 (1955) 553)

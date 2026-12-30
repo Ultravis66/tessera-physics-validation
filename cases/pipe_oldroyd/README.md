@@ -61,8 +61,6 @@ The flow, cut cells
 | Numerics | transient, step 0.2 ms, second order in time (backward), laminar stress model "Maxwell" with the solvent as the ordinary viscosity |
 | End | 1.5 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (series, checked by a second numerical method; problem of N. D. Waters, M. J. King, Rheol. Acta 9 (1970) 345 for the channel)

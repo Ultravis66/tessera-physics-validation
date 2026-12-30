@@ -75,8 +75,6 @@ The flow, cut cells
 | Numerics | transient, 2nd order in space |
 | End | 4 s, the first 1.5 s not used |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 Cetegen, Dong, Soteriou, Physics of Fluids 10, 1658 (1998): Strouhal number f W / V = 0.55 Ri^0.45 for long slots. The article itself was not read; the law is quoted in Wimer et al. 2019, https://arxiv.org/abs/1904.01580 (read).

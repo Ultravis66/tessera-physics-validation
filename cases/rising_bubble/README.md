@@ -72,8 +72,6 @@ The flow, cut cells
 | Numerics | transient, Courant 0.3; steps also limited by surface tension |
 | End | 3 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 S. Hysing et al., Quantitative benchmark computations of two-dimensional bubble dynamics, Int. J. Numer. Meth. Fluids 60 (2009) 1259-1288, Tables V, VIII, XI (read 2026-12-29); three codes agree to 0.2 %

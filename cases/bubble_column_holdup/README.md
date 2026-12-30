@@ -65,8 +65,6 @@ The flow, cut cells
 | Numerics | transient, flow "Several phases" (two fluids), bubbles of 3 mm, drag "Schiller-Naumann", laminar; water up to 0.4 m at the start |
 | End | steady hold-up |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (drag = buoyancy, zero net liquid flow)

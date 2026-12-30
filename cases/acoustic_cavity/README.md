@@ -59,8 +59,6 @@ The flow, cut cells
 | Numerics | transient, backward in time, fixed step of 1.5e-6 s (sound crosses 0.2 of a cell); velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | 10 ms (20 periods) |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (Bessel function J1 zero 3.8317)

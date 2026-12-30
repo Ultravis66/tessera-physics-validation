@@ -68,8 +68,6 @@ The flow, cut cells
 | Numerics | transient, 4 s, flow "Several phases" with the preset "Boiling pipe" (the models of the OpenFOAM example wallBoilingIATE) |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 experiment DEBORA (J. Garnier, E. Manon, G. Cubizolles, Multiphase Sci. Technol. 13 (2001) 1); data shipped with OpenFOAM 14 (validation/exptData)

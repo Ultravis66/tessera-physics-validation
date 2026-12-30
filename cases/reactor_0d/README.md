@@ -56,8 +56,6 @@ The flow, cut cells
 | Numerics | transient, step 0.05 ms, one-step reaction A to B with the rate 1e6 exp(-12000 K/T) per second, 1.2 MJ/kg, heat capacity at constant volume 1000 J/(kg K) |
 | End | 0.1 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (ordinary differential equation, checked by quadrature)

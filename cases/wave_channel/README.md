@@ -68,8 +68,6 @@ The flow, cut cells
 | Numerics | transient, water and air (GUI "Free surface"), laminar |
 | End | 12 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (linear dispersion)

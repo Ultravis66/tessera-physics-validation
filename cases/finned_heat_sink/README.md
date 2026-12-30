@@ -123,8 +123,6 @@ The flow, cut cells
 | Numerics | steady (pseudo-time) |
 | End | until the heat stands still |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 A. Bar-Cohen and W. M. Rohsenow, Journal of Heat Transfer 106, 116-123 (1984): Nu = (576/El^2 + 2.87/El^0.5)^-0.5, El = g beta dT S^4 / (nu alpha L). The 1984 article was not read; the formula with its constants (576 and 2.873) was read as eq. 12 of an open article that credits it to them, https://www.mdpi.com/2673-7264/5/4/57. Its limit for narrow gaps, Nu = El/24, is exact.

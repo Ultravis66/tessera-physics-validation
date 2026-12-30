@@ -86,8 +86,6 @@ The flow, cut cells
 | Numerics | transient, flow "Free surface" with "Cavitation" (Schnerr-Sauer, vapour pressure 3540 Pa), k-omega SST with wall functions, water 1000 and vapour 0.02558 kg/m3 |
 | End | flow rate steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 W. H. Nurick, J. Fluids Eng. 98 (1976) 681: Cd = 0.62 sqrt((P1-Pv)/(P1-P2)); sizes and the value 0.78 at 2.5 bar as in the Ansys verification case VMFL022 (read 2026-12-29); the paper itself was not read

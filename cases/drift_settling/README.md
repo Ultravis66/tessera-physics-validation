@@ -62,8 +62,6 @@ The flow, cut cells
 | Numerics | transient, flow "Settling mixture" (drift flux), law "simple" with 1 mm/s for a grain by itself and exponent 2, laminar |
 | End | 100 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (G. J. Kynch 1952: the clear front falls with the settling speed of the mixture; formula of simple.C)

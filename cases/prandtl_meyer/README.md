@@ -62,8 +62,6 @@ The flow, cut cells
 | Numerics | as wedge_mach5 |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (Prandtl-Meyer function, NACA Report 1135)

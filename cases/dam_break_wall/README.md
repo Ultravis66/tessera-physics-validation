@@ -120,8 +120,6 @@ The flow, cut cells
 | Numerics | transient, MULES with compression |
 | End | 1.3 s, after the water has fallen back |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 L. Lobovsky, E. Botia-Vera, F. Castellana, J. Mas-Soler, A. Souto-Iglesias, Experimental investigation of dynamic pressure loads during dam break, arXiv 1308.0115 (read): median and 95 % band of the peak pressure in 100 repeats, water height 300 mm; front speed.

@@ -60,8 +60,6 @@ The flow, cut cells
 | Numerics | transient, step 1 ms, one gas (air) that takes up the vapour, drops "that evaporate" (water of OpenFOAM's library), no gravity |
 | End | 2.5 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (W. E. Ranz, W. R. Marshall 1952, constant properties)

@@ -61,8 +61,6 @@ The flow, cut cells
 | Numerics | steady SIMPLE, linearUpwind (GUI "balanced"); dye and age as function objects beside the flow |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py

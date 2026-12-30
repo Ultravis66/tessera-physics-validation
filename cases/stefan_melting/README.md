@@ -60,8 +60,6 @@ The flow, cut cells
 | Numerics | transient, step 0.1 s, flow "Compressible gas (with energy)" with the density set to constant, melting by OpenFOAM's source solidificationMelting (enthalpy method) |
 | End | 1000 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (Stefan/Neumann solution)

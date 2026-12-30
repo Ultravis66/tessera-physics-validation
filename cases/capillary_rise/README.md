@@ -89,8 +89,6 @@ The flow, cut cells
 | Numerics | transient |
 | End | 0.3 s or until the height rests |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (Jurin, force balance on the tube)

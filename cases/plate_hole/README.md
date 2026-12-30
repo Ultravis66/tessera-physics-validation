@@ -61,8 +61,6 @@ The flow, cut cells
 | Numerics | steady |
 | End | residual 1e-6 |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 G. Kirsch 1898; S. Timoshenko, J. N. Goodier, Theory of Elasticity: factor 3 for an endless plate; W. D. Pilkey, Peterson's Stress Concentration Factors for the finite width

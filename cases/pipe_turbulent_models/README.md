@@ -135,8 +135,6 @@ The flow, cut cells
 | Numerics | steady SIMPLE, linearUpwind (GUI "balanced"), stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6 |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 Prandtl-Karman friction law for smooth pipes, 1/sqrt(f) = 2 log10(Re sqrt f) - 0.8; S. E. Haaland, J. Fluids Eng. 105 (1983) 89 gives the same within 1 %

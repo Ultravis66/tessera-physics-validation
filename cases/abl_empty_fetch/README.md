@@ -86,8 +86,6 @@ The flow, cut cells
 | Numerics | steady SIMPLE, k-epsilon, linearUpwind (GUI "balanced") |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (P. J. Richards, R. P. Hoxey, J. Wind Eng. Ind. Aerodyn. 46-47 (1993) 145: the profile must come out as it went in)

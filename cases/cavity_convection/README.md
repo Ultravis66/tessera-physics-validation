@@ -103,8 +103,6 @@ The flow, cut cells
 | Numerics | flow "Buoyant", density linear in the temperature (Boussinesq), laminar; steady by pseudo-time marching, linearUpwind (GUI "balanced"), stop when the heat through the walls is steady (0.005 % over 300 iterations) |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 G. de Vahl Davis, Int. J. Numer. Meth. Fluids 3 (1983) 249-264; numbers read in arXiv physics/0305049, Table 1, whose own spectral values are 2.245 and 4.522

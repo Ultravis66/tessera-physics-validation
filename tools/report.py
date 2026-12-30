@@ -157,7 +157,8 @@ def case_page(name):
             ['Start', plan['start']], ['Numerics', getattr(mod, 'NUMERICS', plan['schemes'])], ['End', plan['end']]]
     L += table(['', ''], [r for r in rows if r[1]])
     by_hand = sorted({h for r in res.values() for h in r['setup'].get('byHand', [])})
-    L += ['Not possible in the GUI, done by hand: ' + ('; '.join(by_hand) if by_hand else 'nothing.'), '']
+    if by_hand:
+        L += ['Not possible in the GUI, done by hand: ' + '; '.join(by_hand), '']
     L += ['## Reference', '', plan['source'], '']
     if plan.get('toleranceReason'):
         L += ['Why this tolerance: ' + plan['toleranceReason'], '']

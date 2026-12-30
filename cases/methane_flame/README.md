@@ -123,8 +123,6 @@ The flow, cut cells
 | Numerics | transient, laminar |
 | End | 0.6 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 P. B. Sunderland, B. J. Mendelson, Z.-G. Yuan, D. L. Urban, Combustion and Flame 116, 376-386 (1999), Table 2 (read): length / (tube width x Reynolds number) 0.192 +- 0.018 without gravity, 0.129 +- 0.006 with gravity.

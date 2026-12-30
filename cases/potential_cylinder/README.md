@@ -102,8 +102,6 @@ The flow, cut cells
 | Numerics | potentialFoam with 10 corrections for slanted faces |
 | End | - |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py

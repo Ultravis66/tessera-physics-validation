@@ -61,8 +61,6 @@ The flow, cut cells
 | Numerics | steady |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py

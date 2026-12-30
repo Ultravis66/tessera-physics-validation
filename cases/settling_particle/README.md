@@ -60,8 +60,6 @@ The flow, cut cells
 | Numerics | transient, 1 ms |
 | End | 3 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py with the drag law found in SphereDragForce.C (24 (1 + Re^(2/3)/6)); L. Schiller, A. Naumann 1935

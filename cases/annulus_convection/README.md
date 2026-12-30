@@ -86,8 +86,6 @@ The flow, cut cells
 | Numerics | flow "Buoyant", density linear in the temperature (Boussinesq), laminar; steady by pseudo-time marching, linearUpwind (GUI "balanced"), stop when the heat through the walls is steady (0.005 % over 300 iterations) |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 T. H. Kuehn, R. J. Goldstein, J. Fluid Mech. 74 (1976) 695-719 (numerical solution); numbers read from two later works that quote the table (thesis of X. Yuan, UC Riverside 2014, Table 3; an open article, PMC7512296, Table 1); the original was not read

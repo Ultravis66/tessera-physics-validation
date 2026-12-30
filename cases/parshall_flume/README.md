@@ -97,8 +97,6 @@ The flow, cut cells
 | Numerics | transient |
 | End | 60 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 Shape and formula of flume 13 of ISO 9826:1992 as given in OpenFOAM's tutorial incompressibleVoF/parshallFlume (read; the standard itself was not read). Accuracy: USBR Water Measurement Manual, chapter 8 section 10, https://www.usbr.gov/tsc/techreferences/mands/wmm/chap08_10.html (read). Its formula for the nearest US size, 8 ft (2.44 m), Q = 32 h^1.61 in feet, gives 1.01 to 1.02 times the flow of the ISO formula at these levels.

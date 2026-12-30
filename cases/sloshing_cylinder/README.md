@@ -56,8 +56,6 @@ The flow, cut cells
 | Numerics | transient, Euler, interface Courant number 0.3 |
 | End | 2.5 s (5 periods) |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (linear potential theory: omega^2 = g k tanh(k h), k = 1.8412/R)

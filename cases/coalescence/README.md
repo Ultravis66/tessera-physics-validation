@@ -59,8 +59,6 @@ The flow, cut cells
 | Numerics | transient, step 0.05 s, flow "Several phases" (two fluids), 25 bubble sizes from 0.1 to 0.4 mm, merging rate 1e-10 m3/s, no breaking |
 | End | 20 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (M. von Smoluchowski 1916)

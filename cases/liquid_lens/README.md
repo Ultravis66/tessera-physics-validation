@@ -129,8 +129,6 @@ The flow, cut cells
 | Numerics | transient, three liquids of 1 kg/m3 and 0.08 Pa s, 1 N/m between each two (numbers chosen so that the lens comes to rest within seconds), no gravity |
 | End | rest |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (Neumann triangle, 120 degrees)

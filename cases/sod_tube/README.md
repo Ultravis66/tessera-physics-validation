@@ -66,8 +66,6 @@ The flow, cut cells
 | Numerics | transient, vanLeer, Courant 0.2 |
 | End | 0.6 ms |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (exact Riemann solution; G. A. Sod, J. Comput. Phys. 27 (1978) 1)

@@ -205,8 +205,6 @@ The flow, cut cells
 | Numerics | transient, backward in time, step 0.01 s, 2 outer loops in each step; velocity: LUST, three quarters linear and one quarter upwind of second order (what the GUI writes for LES with "accurate"); extra runs: plain linear, chosen in its list of schemes |
 | End | 12 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own pseudo-spectral calculation with the symmetries of the flow (refs/tgv_spectral.py, equal to 192^3 and 256^3 periodic boxes); literature puts the peak at about t = 9: M. E. Brachet et al., J. Fluid Mech. 130 (1983) 411; W. M. van Rees et al., J. Comput. Phys. 230 (2011) 2794

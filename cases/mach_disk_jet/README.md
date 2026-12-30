@@ -95,8 +95,6 @@ The flow, cut cells
 | Numerics | transient, central-upwind (Kurganov), van Leer |
 | End | mean over the second half of the run |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 x/D = sqrt(p0 / (2.4 p)), Crist, Sherman, Glass (AIAA Journal 1966) as eq. 5.2 in arXiv 2404.07329 (read there; the 1966 paper was not read). That paper compares it with its own runs and six sets of measurements and calls it less good below a pressure ratio of 5.

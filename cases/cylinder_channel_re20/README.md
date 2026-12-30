@@ -61,8 +61,6 @@ The flow, cut cells
 | Numerics | steady SIMPLE, stop when the monitors are steady (0.05 % over 300 iterations) or residual 1e-6; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate") |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 M. Schaefer, S. Turek, Benchmark computations of laminar flow around a cylinder, 1996; high-order values on the FEATFLOW page "DFG 2D-1" of TU Dortmund (read 2026-12-29): wwwold.mathematik.tu-dortmund.de/~featflow/en/benchmarks/cfdbenchmarking/flow/dfg_benchmark1_re20.html

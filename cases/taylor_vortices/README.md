@@ -61,8 +61,6 @@ The flow, cut cells
 | Numerics | transient, 2nd order in time and space |
 | End | Re 80 first for 8 s (vortices grow); a second run starts from its result and goes on at Re 60 for 10 s (they die away) |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 Own calculation: exact linear theory with a spectral method (references/taylor_couette.py), wave length 2 gaps. Checked against the table of Recktenwald, Luecke, Mueller as quoted in a master thesis of HAW Hamburg (Table 1, https://reposit.haw-hamburg.de/bitstream/20.500.12738/5324/1/Masterthesis_Office_2003.pdf, read): critical Re 68.2 at wave number 3.16 for a radius ratio of 0.5. Growth rates: own calculation only.

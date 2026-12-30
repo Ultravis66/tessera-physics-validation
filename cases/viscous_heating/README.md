@@ -167,8 +167,6 @@ The flow, cut cells
 | Numerics | flow "Compressible gas (with energy)" with the density set to constant, laminar, heat of friction switched on; steady SIMPLE, linearUpwind (GUI "balanced"), relaxation of the energy 0.99 |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py

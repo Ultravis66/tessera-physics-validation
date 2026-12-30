@@ -120,8 +120,6 @@ The flow, cut cells
 | Numerics | steady |
 | End | residual 1e-7 |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (Lame; Timoshenko and Goodier)

@@ -96,8 +96,6 @@ The flow, cut cells
 | Numerics | transient |
 | End | 20 s, mean over the last 15 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 M. J. V. Goldschmidt et al., Powder Technology 142, 39-47 (2004), as Tables 1 and 2 in arXiv 1909.02067, https://arxiv.org/abs/1909.02067 (read; the article of 2004 was not read).

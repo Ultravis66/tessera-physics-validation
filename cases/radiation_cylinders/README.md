@@ -86,8 +86,6 @@ The flow, cut cells
 | Numerics | flow "Buoyant" with the flow switched off (gas at rest), radiation "Discrete ordinates" or "View factors", absorption 0 |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (grey concentric walls; the same number, 6218 W, is in the README of tutorials/fluid/concentricCylinders)

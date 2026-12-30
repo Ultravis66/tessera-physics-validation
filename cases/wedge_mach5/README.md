@@ -74,8 +74,6 @@ The flow, cut cells
 | Numerics | local time stepping; second order (vanLeer), Courant 0.2 |
 | End | steady mass flow |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (oblique-shock relations; checked with NACA Report 1135 at Mach 2)

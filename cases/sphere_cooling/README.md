@@ -52,8 +52,6 @@ The flow, cut cells
 | Numerics | transient, backward, 2 s steps |
 | End | 1200 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (series solution; Heisler chart)

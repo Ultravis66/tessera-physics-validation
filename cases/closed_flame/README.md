@@ -71,8 +71,6 @@ The flow, cut cells
 | Numerics | transient, flow "Premixed flame", gases of own values (ratio of heat capacities 1.4, expansion 7), flame speed 0.4 m/s, smooth flame, lit as a burnt ball of 10 mm radius |
 | End | 0.06 s |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (B. Lewis, G. von Elbe; equal gamma)

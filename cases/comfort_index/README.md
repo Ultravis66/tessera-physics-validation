@@ -64,8 +64,6 @@ The flow, cut cells
 | Numerics | - |
 | End | - |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 ISO 7730 equations, own program refs/references.py; the table of the standard was not read

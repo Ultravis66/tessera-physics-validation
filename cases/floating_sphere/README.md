@@ -70,8 +70,6 @@ The flow, cut cells
 | Numerics | transient, free surface kept sharp by interface compression |
 | End | 1.5 s (2 periods) |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 M. B. Kramer et al., Highly Accurate Experimental Heave Decay Tests with a Floating Sphere, Energies 14(2) 269 (2021), https://www.mdpi.com/1996-1073/14/2/269. Read at the source: diameter, mass, centre of gravity, density, g; the period 0.76 s and the decay rate 0.695 1/s are those of the linear theory the authors compare the smallest drop (30 mm) with (their Table A2).

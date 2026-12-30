@@ -78,8 +78,6 @@ The flow, cut cells
 | Numerics | transient, k-omega SST with wall functions |
 | End | 10 s, mean over the last 4 s (one swing of the tank) |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 J. H. Duncan, Journal of Fluid Mechanics 126, 507-520 (1983): the article itself is behind a pay wall and was not read. Its wave length for this depth (2.0 chords) is taken from Table 4.16 of a master thesis (J. Sprong, TU Delft 2019, https://resolver.tudelft.nl/uuid:58d1eaa7-f37f-40d2-980f-cd98b6905795). Second, independent check: exact theory of low waves on deep water, 2 pi U2 / g = 2.02 chords.

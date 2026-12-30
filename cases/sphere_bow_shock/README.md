@@ -95,8 +95,6 @@ The flow, cut cells
 | Numerics | transient to a steady state, central-upwind (Kurganov), Minmod |
 | End | 0.2 ms, that is 12 to 18 times the flight past one ball diameter; mean of the last four saved moments |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 Stand-off: fit of F. S. Billig (1967) to wind tunnel data, 0.143 exp(3.24 / M^2), as quoted in L. J. Prust and L. Bildsten, arXiv 2310.20315 (read there; the 1967 paper was not read). Their own computation without viscosity gives 0.354 at Mach 2 and 0.218 at Mach 3, 10 % and 6 % above the fit. Pressure at the nose: exact formula of Rayleigh.

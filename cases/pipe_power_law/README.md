@@ -59,8 +59,6 @@ The flow, cut cells
 | Numerics | transient until steady (3 s, step 2 ms), started at the mean speed, linearUpwind (GUI "balanced") |
 | End | steady |
 
-Not possible in the GUI, done by hand: nothing.
-
 ## Reference
 
 own calculation, refs/references.py (power-law pipe flow, Metzner and Reed 1955)
