@@ -199,6 +199,7 @@ def worst(r):
 
 def summary():
     rows, count = [], {}
+    told = set()
     more, moreCount = [], {}                                # the EXTRA runs: not in the first count, but said and listed
     memory, missing = [], []
     for name, plan in PH.PLAN.items():
@@ -213,6 +214,13 @@ def summary():
                 if r:
                     key = 'INFO' if study(mod, v, r) else r['status']
                     moreCount[key] = moreCount.get(key, 0) + 1
+                    if study(mod, v, r) and getattr(mod, 'STUDY_LINE', ''):     # the whole study on one line, with the result it led to
+                        if name not in told:
+                            told.add(name)
+                            best = [res.get((mod.VARIANTS[0], k)) for k in ('snapped', 'cut')]
+                            more.append(['[%s](cases/%s/README.md), mesh study' % (mod.TITLE, name), mod.STUDY_LINE, 'snapped / cut cells', ' / '.join(str(b.get('cells') or '-') for b in best),
+                                         ' / '.join(worst(b) for b in best), 'pass' if all(b['status'] == 'PASS' for b in best) else ' / '.join(status(b) for b in best)])
+                        continue
                     more.append(['[%s](cases/%s/README.md), %s' % (mod.TITLE, name, label(mod, v) or v), getattr(mod, 'VARIANT_TEXT', {}).get(v, '') or '-', {'cut': 'cut cells'}.get(r['kind'], r['kind']), r.get('cells') or '-', worst(r), 'too coarse' if study(mod, v, r) else status(r)])
         for v in mod.VARIANTS:
             s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
@@ -238,7 +246,7 @@ def summary():
          'its tolerance or more.', '',
          'The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.', '',
          '**%d runs of %d cases: %s.**' % (total, len({r[1].split(']')[0] for r in rows}), ', '.join('%d %s' % (count[k], w) for k, w in words.items() if count.get(k))), '',
-         *(['**%d extra runs on top of that: %s.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names each one, and the numbers are on the page of the case.' % (
+         *(['**%d extra runs on top of that: %s.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.' % (
              sum(moreCount.values()), ', '.join('%d %s' % (moreCount[k], w) for k, w in words.items() if moreCount.get(k))), ''] if more else []),
          '## Results', '',
          'The error shown is the one closest to (or furthest over) its tolerance; every compared number is on the page of the case. Two values: snapped / cut cells.', '']

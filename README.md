@@ -6,7 +6,7 @@ The page of each case names the commit of Tessera it was run with: a development
 
 **192 runs of 69 cases: 148 passed, 38 missed the tolerance, 1 did not run through, 5 for information.**
 
-**56 extra runs on top of that: 18 passed, 18 missed the tolerance, 1 on a mesh that fails its check, 19 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names each one, and the numbers are on the page of the case.
+**56 extra runs on top of that: 18 passed, 18 missed the tolerance, 1 on a mesh that fails its check, 19 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.
 
 ## Results
 
@@ -119,10 +119,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | --- | --- | --- | --- | --- | --- |
 | [Wind profile over open ground](cases/abl_empty_fetch/README.md), capped | as the GUI sets it up: nutMaxCoeff at OpenFOAM's own value, 1e5 | snapped | 10196 | -29.33 % (k(10 m) at the outlet) | **miss** |
 | [Wind profile over open ground](cases/abl_empty_fetch/README.md), capped | as the GUI sets it up: nutMaxCoeff at OpenFOAM's own value, 1e5 | cut cells | 10148 | -32.97 % (k(10 m) at the outlet) | **miss** |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), coarse mesh | whole ball, 1 mm cells round the bubble | snapped | 69744 | -5.51 % (f) | too coarse |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), coarse mesh | whole ball, 1 mm cells round the bubble | cut cells | 77598 | -5.53 % (f) | too coarse |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 1 mm | round slice, 1 mm cells round the bubble | snapped | 1288 | -5.57 % (f) | too coarse |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 1 mm | round slice, 1 mm cells round the bubble | cut cells | 1310 | -5.22 % (f) | too coarse |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), mesh study | refined until it passes: 0.3 mm cells round the bubble (snapped), 0.5 mm (cut cells) | snapped / cut cells | 3955736 / 815014 | -2.75 % (f) / -3.57 % (f) | pass |
 | [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 0.5 mm | round slice, 0.5 mm | snapped | 2554 | -3.96 % (f) | pass, narrowly |
 | [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 0.5 mm | round slice, 0.5 mm | cut cells | 2487 | -3.69 % (f) | pass, narrowly |
 | [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 0.25 mm | round slice, 0.25 mm | snapped | 6984 | -2.65 % (f) | pass |

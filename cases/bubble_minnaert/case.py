@@ -10,6 +10,7 @@ VARIANTS = ['refined']
 EXTRA = ['main', 'slice1', 'slice05', 'slice025']
 NAMES = {'refined': '', 'main': 'coarse mesh', 'slice1': 'slice, 1 mm', 'slice05': 'slice, 0.5 mm', 'slice025': 'slice, 0.25 mm'}
 STUDY = ['main', 'slice1']                                       # the coarse end of the mesh study
+STUDY_LINE = 'refined until it passes: 0.3 mm cells round the bubble (snapped), 0.5 mm (cut cells)'
 PICTURE_OF = 'refined'
 VARIANT_TEXT = {'main': 'whole ball, 1 mm cells round the bubble', 'refined': 'Whole ball, refined round the bubble: 0.3 mm cells (snapped), 0.5 mm cells (cut cells).', 'slice1': 'round slice, 1 mm cells round the bubble', 'slice05': 'round slice, 0.5 mm', 'slice025': 'round slice, 0.25 mm'}
 MESH_TEXT = 'ball of water of 100 mm diameter; snapped: cells 0.6 mm, 0.3 mm inside a radius of 20 mm, four thin layers at the outside; cut cells: 1 mm, 0.5 mm inside a radius of 15 mm, six layers; coarse mesh of the study: 2 mm, 1 mm inside a radius of 14 mm'
