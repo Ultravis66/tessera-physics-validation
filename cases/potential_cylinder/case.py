@@ -6,16 +6,27 @@ import more_shapes as M
 TITLE = 'Ideal flow round a cylinder'
 ABOUT = '''Flow without viscosity and without eddies round a cylinder of 1 m: the pressure on it is 1 - 4 sin^2, with -3 at the sides. OpenFOAM's potentialFoam solves one equation for it;
 errors of the mesh at the wall show directly in the pressure.'''
-VARIANTS = ['main']
-EXTRA = ['fine']
-VARIANT_TEXT = {'fine': 'cells of 0.0125 m at the cylinder: how the error shrinks'}
-MESH_TEXT = 'one cell thick (a slab first, then flattened); 20 x 20 m, cells 0.4 m, 0.025 m at the cylinder (126 round it)'
+VARIANTS = ['fine']
+EXTRA = ['main']
+STUDY = ['main']                                                   # the coarse end of the mesh study
+PICTURE_OF = 'fine'
+NAMES = {'fine': '', 'main': 'coarse mesh'}
+VARIANT_TEXT = {'fine': 'Cells of 0.0125 m at the cylinder.', 'main': 'cells of 0.025 m at the cylinder'}
+MESH_TEXT = 'one cell thick (a slab first, then flattened); 20 x 20 m, cells 0.4 m, 0.0125 m at the cylinder (about 250 round it); coarse mesh of the study: 0.025 m (126 round it)'
 BOUNDARIES = 'inlet: 1 m/s; outlet: pressure 0; bottom, top: symmetry; cylinder: wall that slips'
 NUMERICS = 'potentialFoam with 10 corrections for slanted faces'
 FIGURE = 'Pressure coefficient round the cylinder, from the front (0 degrees) to the rear (180 degrees).'
-NOTES = '''**Why both miss.** The lowest pressure is right; the mean difference round the cylinder is 0.06 to 0.07 where 0.05 was allowed. It comes from the two flanks, ahead and behind (45 to 75 and 105 to 135 degrees),
-where the speed next to the wall comes out up to 2.5 % too low: the pressure coefficient is 0.11 to 0.15 too high at 60 and 120 degrees. With cells half as large at the cylinder ("fine") the difference halves, 0.033 and 0.037: an error of first order in the cells at the wall, on both kinds of mesh. The evaluation itself is not
-the cause: the exact speed put into the same cells gives 0.005.
+NOTES = '''**This case needs 0.0125 m cells at the cylinder (about 250 round it).** With 0.025 m both meshes were outside the tolerance for the mean difference of the pressure coefficient (0.05); with cells half as large both are inside. The tolerance was fixed before any run and was not changed; the coarse runs stay below as a mesh study.
+
+| mesh | cells | lowest pressure | mean difference round the cylinder | |
+|---|---|---|---|---|
+| coarse, snapped | 8,520 | -2.2 % | 0.063 | too coarse |
+| coarse, cut cells | 7,959 | -0.1 % | 0.067 | too coarse |
+| refined, snapped | 26,830 | -1.2 % | 0.037 | **pass** |
+| refined, cut cells | 28,216 | -2.6 % | 0.033 | **pass** |
+
+**Where the error comes from.** From the two flanks, ahead and behind (45 to 75 and 105 to 135 degrees): on the coarse meshes the speed next to the wall comes out up to 2.5 % too low there, and the pressure coefficient is 0.11 to 0.15 too high at 60 and 120 degrees.
+The mean difference about halves with the cell size: an error of first order in the cells at the wall, on both kinds of mesh. The evaluation itself is not the cause: the exact speed put into the same coarse cells gives 0.005.
 
 The Simulation tab uses potentialFoam only as a start for another run. Here it is a run of its own: the boundaries are set in the form ("Start from a potential flow" on, for its settings), the files written,
 and potentialFoam started with "Run a program..." (Mesh tab) with its option -writep.
@@ -69,7 +80,7 @@ def figure(ax, res):
     import report as RP
     t = np.linspace(0, 180, 200)
     RP.reference(ax, t, 1 - 4 * np.sin(np.radians(t)) ** 2, label='exact')
-    for (v, k), q in ((i, q) for i, q in res.items() if i[0] == 'main'):
+    for (v, k), q in ((i, q) for i, q in res.items() if i[0] == 'fine'):
         RP.curve(ax, q, 'cp', k, ls='none', every=(0 if k == 'cut' else 1, 2))
     ax.set_xlabel('angle from the front (degrees)'), ax.set_ylabel('pressure coefficient (-)')
     ax.legend(frameon=False)

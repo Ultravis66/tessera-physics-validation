@@ -6,14 +6,26 @@ import more_shapes as M
 TITLE = 'Thick pipe under pressure; the same with a hot inside'
 ABOUT = '''A steel pipe (radius 0.1 m inside, 0.2 m outside) that cannot get longer. Once with 100 bar inside, once without pressure but 100 K hotter inside than outside.
 Hoop stress and widening follow the formulas of Lame, the thermal stress those of Timoshenko and Goodier.'''
-VARIANTS = ['pressure', 'thermal']
-EXTRA = ['pressureFine', 'thermalFine']
-VARIANT_TEXT = {'pressure': '100 bar inside', 'thermal': 'inside 400 K, outside 300 K, no pressure',
-                'pressureFine': '100 bar inside, cells 2.5 mm: how the error shrinks with the cells', 'thermalFine': 'the hot inside, cells 2.5 mm'}
-MESH_TEXT = 'a quarter of the ring, one cell thick (a slab first, then flattened), cells 5 mm (20 through the wall)'
+VARIANTS = ['pressureFine', 'thermalFine']
+EXTRA = ['pressure', 'thermal']
+STUDY = ['pressure', 'thermal']                                    # the coarse end of the mesh study
+PICTURE_OF = 'pressureFine'
+NAMES = {'pressureFine': 'pressure', 'thermalFine': 'thermal', 'pressure': 'pressure, coarse mesh', 'thermal': 'thermal, coarse mesh'}
+VARIANT_TEXT = {'pressureFine': '100 bar inside, cells 2.5 mm', 'thermalFine': 'inside 400 K, outside 300 K, no pressure, cells 2.5 mm',
+                'pressure': '100 bar inside, cells 5 mm', 'thermal': 'the hot inside, cells 5 mm'}
+MESH_TEXT = 'a quarter of the ring, one cell thick (a slab first, then flattened), cells 2.5 mm (40 through the wall); coarse mesh of the study: 5 mm (20 through the wall)'
 BOUNDARIES = 'inner: pressure 100 bar (or 400 K); outer: free (300 K); the two cuts: symmetry; plane strain'
-NOTES = '''**Why the cut cells miss.** The error sits in the row of cells at the bore: their hoop stress is up to 1.3 MPa too low (thermal: up to 14 MPa too weak), the cells further in and the widening of the bore are right.
-With cells half as large the error halves (3.3 to 1.6 %, thermal 4.0 to 2.0 %): cut cells at a curved wall give a stress there of first order only, snapped cells do better. For peak stresses at a wall take snapped cells, or smaller cut ones.
+NOTES = '''**Cut cells need 2.5 mm cells here (40 through the wall).** With 5 mm the hoop stress at the bore came out 3.3 % too low, outside the tolerance of 3 %; with cells half as large it is 1.6 %. Snapped cells pass with both. The tolerance was fixed before any run and was not changed; the coarse runs stay below as a mesh study.
+
+| mesh | cells | hoop stress, 100 bar | hoop stress, hot inside |
+|---|---|---|---|
+| cut cells, 5 mm | 947 | -3.3 %, too coarse | +4.0 % |
+| cut cells, 2.5 mm | 3,790 | -1.6 % | +2.0 % |
+| snapped, 5 mm | 878 | +0.02 % | +0.7 % |
+| snapped, 2.5 mm | 3,635 | -0.3 % | +0.5 % |
+
+**Where the error sits.** In the row of cells at the bore: on the coarse cut mesh their hoop stress is up to 1.3 MPa too low (thermal: up to 14 MPa too weak); the cells further in and the widening of the bore are right.
+Cut cells at a curved wall give a stress there of first order only, snapped cells do better. For peak stresses at a wall take snapped cells, or smaller cut ones.
 
 A quarter is meshed because nothing would hold a whole ring in its place. The hoop stress at the bore is carried on to the wall by a curve of second order through the first four cells.'''
 FIGURE = 'Hoop stress through the wall: under pressure (left) and with the hot inside (right).'
