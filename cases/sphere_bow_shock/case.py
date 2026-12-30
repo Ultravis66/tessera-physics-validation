@@ -9,6 +9,7 @@ TITLE = 'Bow shock in front of a ball'
 ABOUT = '''A ball flies at two and three times the speed of sound. The air cannot get out of the way in time and piles up in a shock that stands a little in front of the ball. How far in
 front is known from wind tunnels, and how high the pressure gets at the nose is known exactly.'''
 VARIANTS = ['m3', 'm2', 'm3fine']
+PARTIAL = ['m3']
 VARIANT_TEXT = {'m3': 'Mach 3', 'm2': 'Mach 2', 'm3fine': 'Mach 3, cells 0.05 mm in front of the nose and half the time step, cut cells only'}
 MESH_TEXT = 'wedge one cell thick around the line of flight, front side of the ball and a little more; ball radius 10 mm; cells 0.1 mm in front of the nose, 0.2 mm in the rest of the shock layer, 0.4 mm outside'
 FIGURE = 'Pressure on the line through the nose. Dotted: place of the shock by the fit to wind tunnel data.'

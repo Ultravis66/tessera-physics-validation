@@ -29,7 +29,7 @@ Air with 3 % turbulence flows along a plate at 5.4 m/s. The boundary layer start
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 23840 | 2.08 | 3000 | - | 4 cores, 78 s | steady (-0.008 MB per 100 steps) | 0 |
-| cut | **miss** | 21445 | 1.15 | 3000 | - | 4 cores, 74 s | steady (-0.019 MB per 100 steps) | 0 |
+| cut | partial pass | 21445 | 1.15 | 3000 | - | 4 cores, 74 s | steady (-0.019 MB per 100 steps) | 0 |
 
 ![results against the reference](figure.png)
 

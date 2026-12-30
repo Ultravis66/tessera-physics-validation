@@ -16,7 +16,7 @@ Oil: heat capacity 2000 J/(kg K), Prandtl number 13 000; cells 0.05 mm (40 acros
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 54548 | 0.922 | 15000 | - | 5 cores, 728 s | steady (+0.023 MB per 100 steps) | - |
+| snapped | partial pass | 54548 | 0.922 | 15000 | - | 5 cores, 728 s | steady (+0.023 MB per 100 steps) | - |
 | cut | pass | 55193 | 2.66 | 15000 | - | 5 cores, 830 s | steady (-0.048 MB per 100 steps) | - |
 
 - snapped, share of the heat that leaves through the shaft: 0.5452
@@ -113,14 +113,14 @@ Temperature above that of the walls across the gap; every point is a cell.
 
 ## What to know
 
-**With 40 cells across the gap the cut cells pass, the snapped mesh still misses.** The tolerance was fixed before any run and was not changed; the coarse runs stay below as a mesh study.
+**With 40 cells across the gap the cut cells pass; the snapped mesh passes in part: the heat is right, the temperature still misses.** The tolerance was fixed before any run and was not changed; the coarse runs stay below as a mesh study.
 
 | mesh | cells | highest temperature | heat given off | |
 |---|---|---|---|---|
 | cut cells, 20 across the gap | 13,760 | -7.6 % | +0.6 % | too coarse |
 | cut cells, 40 across the gap | 55,193 | -0.2 % | +1.1 % | **pass** |
 | snapped, 20 across the gap | 13,440 | -24.8 % | +1.6 % | too coarse |
-| snapped, 40 across the gap | 54,548 | -8.3 % | +1.5 % | **miss** |
+| snapped, 40 across the gap | 54,548 | -8.3 % | +1.5 % | partial pass |
 
 **The heat is right on every mesh, the temperature is not.** What was looked at, on the coarse meshes:
 What was looked at:

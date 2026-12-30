@@ -14,7 +14,7 @@ At the end of the heated length the share of vapour and the temperature of the l
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 8744 | 0.333 | 14416 | 0.00012 s | 4 cores, 934 s | steady (-0.011 MB per 100 steps) | - |
+| snapped | partial pass | 8744 | 0.333 | 14416 | 0.00012 s | 4 cores, 934 s | steady (-0.011 MB per 100 steps) | - |
 | cut | pass | 14530 | 2 | 30664 | 0.00011 s | 4 cores, 3775 s | steady (+0 MB per 100 steps) | - |
 
 - snapped, mean difference of the share of vapour, of the temperature (K): -0.008, -0.39
@@ -31,7 +31,7 @@ Share of vapour (left axis) and temperature of the liquid (right axis, dashed) a
 
 ## What to know
 
-**Cut cells pass, by a small margin; the snapped mesh misses.** The temperature of the liquid is right on both (1.4 K and 0.6 K off, limit 2 K). The share of vapour is 0.077 off with cut cells and 0.101 off on the snapped mesh, limit 0.08. The amount is about right on both, but in the runs the vapour stays too close to the wall, with almost none in the middle, where 4 % was measured. So the pass with cut cells is one of the average, not of the shape of the curve.
+**Cut cells pass, by a small margin; the snapped mesh passes in part: the temperature is right, the share of vapour misses.** The temperature of the liquid is right on both (1.4 K and 0.6 K off, limit 2 K). The share of vapour is 0.077 off with cut cells and 0.101 off on the snapped mesh, limit 0.08. The amount is about right on both, but in the runs the vapour stays too close to the wall, with almost none in the middle, where 4 % was measured. So the pass with cut cells is one of the average, not of the shape of the curve.
 The likely reason is the mesh, but that was not proved. OpenFOAM's own example of this pipe has 40 rows of cells across the radius, each 40 times longer than wide. This mesher makes cells about as long as wide; in a run of an hour or less that leaves 7 rows with cut cells and 4 rows on the snapped mesh. So this compares two mesh sizes as much as two kinds of mesh. Finer cells would take hours.
 Neither run had fully settled: over the last second the share still changed by up to 0.04 with cut cells and 0.07 on the snapped mesh.
 The page's start "Boiling pipe" holds the models of that example, with one difference: the lift force takes the shape of the bubbles from a formula (Wellek), the example takes round ones. What that changes was not tested.

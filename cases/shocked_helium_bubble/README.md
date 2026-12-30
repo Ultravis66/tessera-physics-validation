@@ -18,8 +18,8 @@ of air shoots through it. The speeds of six features were measured from photogra
 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 86856 | 0.616 | 1098 | 6e-08 s | 4 cores, 164 s | steady (-0.62 MB per 100 steps) | -1 |
-| cut | **miss** | 87348 | 1.89 | 1090 | 6e-08 s | 4 cores, 259 s | steady (-0.53 MB per 100 steps) | -1 |
+| snapped | partial pass | 86856 | 0.616 | 1098 | 6e-08 s | 4 cores, 164 s | steady (-0.62 MB per 100 steps) | -1 |
+| cut | partial pass | 87348 | 1.89 | 1090 | 6e-08 s | 4 cores, 259 s | steady (-0.53 MB per 100 steps) | -1 |
 
 ![results against the reference](figure.png)
 

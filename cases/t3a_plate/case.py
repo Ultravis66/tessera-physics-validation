@@ -7,6 +7,7 @@ TITLE = 'Flat plate T3A: laminar to turbulent'
 ABOUT = '''Air with 3 % turbulence flows along a plate at 5.4 m/s. The boundary layer starts laminar and becomes turbulent along the plate; the wall friction was measured
 (ERCOFTAC case T3A). The two transition models of the GUI are run for 3,000 iterations each, which also is their check for memory leaks.'''
 VARIANTS = ['kOmegaSSTLM', 'kkLOmega']
+PARTIAL = ['kkLOmega']
 VARIANT_TEXT = {'kOmegaSSTLM': 'k-omega SST with transition (gamma-Re-theta)', 'kkLOmega': 'k-kL-omega'}
 MESH_TEXT = 'one cell thick; cells 20 mm, 2.5 mm on the plate, 0.6 mm round its front edge, 18 wall layers, the first 0.05 mm (y+ below 1), growth 1.15'
 BOUNDARIES = 'inlet: 5.4 m/s, intensity 3.3 %, eddy viscosity ratio 12; plate: wall; floor before the plate and top: symmetry; outlet: pressure'

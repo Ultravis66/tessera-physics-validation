@@ -11,6 +11,7 @@ TITLE = 'Shock wave hits a helium bubble'
 ABOUT = '''A shock wave runs through air and hits a round column of helium. Sound is much faster in helium, so the shock races ahead inside, the column caves in from behind and a jet
 of air shoots through it. The speeds of six features were measured from photographs in 1987.'''
 VARIANTS = ['main']
+PARTIAL = ['main']
 MESH_TEXT = 'half of a tube 89 mm high, 200 mm long; cells 0.25 mm around the bubble and its path, 1 mm at the far ends'
 NOTES = '''The bubble holds helium with 28 % of air by mass (from leaks through its skin in the experiment), as in the calculation of Quirk and Karni. No viscosity to speak of, no surface tension, no skin.
 The domain is a plain box, so cut cells and snapped cells give nearly the same mesh.

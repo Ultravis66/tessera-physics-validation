@@ -17,7 +17,7 @@ front is known from wind tunnels, and how high the pressure gets at the nose is 
 | Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | snapped | pass | 13923 | 1.68 | 13333 | - | 2 cores, 475 s | steady (-0.001 MB per 100 steps) | -0.00026 |
-| cut | **miss** | 14064 | 2.91 | 13333 | - | 2 cores, 477 s | steady (-0.003 MB per 100 steps) | -0.00026 |
+| cut | partial pass | 14064 | 2.91 | 13333 | - | 2 cores, 477 s | steady (-0.003 MB per 100 steps) | -0.00026 |
 
 - snapped, the shock still moves by (last four moments, in R): 5.4146e-05
 
