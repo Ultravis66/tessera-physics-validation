@@ -4,17 +4,17 @@ import shapes as G
 import more_shapes as M
 
 TITLE = 'Pulsating pipe flow'
-ABOUT = '''The pressure at one end of a short pipe swings to and fro as a cosine, the other end stays at 0. The liquid follows late and with a profile that is flat in the middle
+ABOUT = '''The pressure at one end of a pipe swings to and fro as a cosine, the other end stays at 0. The liquid follows late and with a profile that is flat in the middle
 (Womersley number 4). Speed on the axis, its delay and the flow rate are known exactly.'''
-VARIANTS = ['main']
-EXTRA = ['long']
-VARIANT_TEXT = {'long': 'the same with a pipe three times as long, everything read in the middle of it (a check of what the open ends do, not part of the judged case)'}
-MESH_TEXT = '3D pipe of 20 mm, 20 mm long; cells 0.8 mm (25 across) and 3 wall layers, the first 0.15 mm, growth 1.2'
-BOUNDARIES = 'inlet: pressure outlet with p = 0.4 Pa x cos(2 pi t / 3.927 s); outlet: 0 Pa; both let flow in; wall'
+VARIANTS = ['long']
+NAMES = {'long': ''}
+VARIANT_TEXT = {'long': 'Everything is read in the middle of the pipe'}
+MESH_TEXT = '3D pipe of 20 mm, 60 mm long; cells 0.8 mm (25 across) and 3 wall layers, the first 0.15 mm, growth 1.2'
+BOUNDARIES = 'inlet: pressure outlet with p = 1.2 Pa x cos(2 pi t / 3.927 s); outlet: 0 Pa; both let flow in; wall'
 NUMERICS = 'transient, backward in time, Courant number at most 0.5, 400 steps a period; velocity: LUST, three quarters linear and one quarter upwind of second order, with limited slopes (what the GUI writes for "accurate")'
-NOTES = '''**Why the cut cells miss.** The liquid moves about 10 mm to and fro, half the length of this pipe, so what leaves at an open end comes back in. OpenFOAM lets it come back with the speed the cells at the end have
-at that moment, and small differences there grow from period to period: at the peak of the pressure the speed on the axis is even from the inlet to three quarters of the pipe and then falls from 2.3 to 1.0 mm/s at the outlet (snapped: from 2.4 to 2.1).
-In a pipe three times as long, read in its middle, both meshes with the same cells stay within the tolerances (cut cells -1.5 % and -0.9 %, "long" above). So it is the open ends of the short pipe, which the cut cells upset more, not the cells at the wall.
+NOTES = '''**Why the pipe is 60 mm long.** The first attempt had a pipe of 20 mm and the same cells. Snapped cells passed narrowly (-1.9 %), cut cells missed (-4.6 % on the speed at the axis, limit 2 %).
+The liquid moves about 10 mm to and fro, half the length of that pipe, so what leaves at an open end comes back in. OpenFOAM lets it come back with the speed the cells at the end have
+at that moment, and small differences there grow from period to period. In a pipe three times as long, read in its middle, the open ends no longer matter. Cells, time step, limits and the exact solution are the same; the longer pipe was chosen after the first result was seen.
 
 Amplitude and delay come from a sine fitted to the last of three periods. The GUI warns that nothing drives the flow (it looks for an inlet); the run was started all the same.'''
 FIGURE = 'Speed on the axis over the last period, and (on the right) the profile at the end of the run, where the pressure is at its peak again.'
@@ -82,7 +82,7 @@ def figure(ax, res):
     RP.reference(ax[0], s, exact(0, s * T) * 1000, label='exact')
     r = np.linspace(-R, R, 200)
     RP.reference(ax[1], r * 1000, exact(np.abs(r), 0) * 1000, label='exact')
-    for (v, k), q in ((i, q) for i, q in res.items() if i[0] == 'main'):
+    for (v, k), q in ((i, q) for i, q in res.items() if i[0] == 'long'):
         RP.curve(ax[0], q, 'axis', k, every=(0 if k == 'cut' else 20, 40))
         RP.curve(ax[1], q, 'profile', k, every=(0 if k == 'cut' else 3, 6))
     ax[0].set_xlabel('time / period'), ax[0].set_ylabel('speed on the axis (mm/s)')

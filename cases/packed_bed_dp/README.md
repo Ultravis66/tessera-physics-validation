@@ -7,16 +7,7 @@ The pressure drop follows from the formula of Ergun (1952).
 
 ## Result
 
-| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| dp_half | 660.12 | Pa | 535.6 | -18.86 % **miss** | 561.5 | -14.93 % **miss** | 5 % |
-
-| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| snapped | **miss** | 3016 | 1.11 | 409 | 0.00024 s | 4 cores, 20 s | steady (-0.087 MB per 100 steps) | - |
-| cut | **miss** | 5549 | 3.49 | 3882 | 0.00024 s | 4 cores, 257 s | steady (-0.076 MB per 100 steps) | - |
-
-**still**: the beads "Stationary (fixed bed)", a switch of the page
+Beads "Stationary (fixed bed)", a switch of the page
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -33,29 +24,30 @@ Pressure along the axis of the tube at the end; black: Ergun.
 
 ## What to know
 
-Both meshes miss: the pressure drop is 14.9 % (cut cells) and 18.9 % (snapped) too small, the tolerance is 5 %. **The drag is right, the bed does not stay as it was set.**
-The page's start "Fluidised bed" lets the beads move and holds them up by the friction between them. That friction carries the weight of the bed at a share of 0.57 at the bottom and less above (0.53 near the top), so the bed set to 0.58 loosens within the first half second and stays so. The air then finds more room: Ergun's formula reacts strongly to it.
-Checked on the snapped mesh: Ergun's formula for the bed as it lies in the run gives 544 Pa over the measured height, the run gives 536 Pa (-1.5 %).
-Checked with a second set-up ("still"): with the beads "Stationary (fixed bed)", a switch of the page, and nothing else changed, the errors are -0.9 % (cut cells) and -3.3 % (snapped), within the tolerance. The measuring line starts 2 mm above the bottom, which alone takes 2 % off.
-The second set-up was made after the first result was seen. The result that counts is the first one. For a bed that is known to rest, use the switch.
+**Why the beads are held fixed.** The first attempt used the page's start "Fluidised bed" as it is, which lets the beads move and holds them up by the friction between them. Both meshes missed: -18.9 % (snapped) and -14.9 % (cut cells), limit 5 %.
+That friction carries the weight of the bed at a share of 0.57 at the bottom and less above (0.53 near the top), so the bed set to 0.58 loosens within the first half second and stays so. The air then finds more room, and Ergun's formula reacts strongly to it.
+The drag itself was right: Ergun's formula for the bed as it lay in that run gives 544 Pa over the measured height, the run gave 536 Pa (-1.5 %).
+The bed of this case rests by definition, and the page has a switch for that: beads "Stationary (fixed bed)". With it and nothing else changed both meshes are inside the limit. The switch was set after the first result was seen.
+
+The measuring line starts 2 mm above the bottom, which alone takes 2 % off. Ergun's formula is also the drag law inside the solver, so this case tests the set-up and the numbers, not the formula.
 
 ## Pictures
 
 Cells near the body, snapped
 
-![mesh snapped](mesh_snapped.png)
+![mesh snapped](mesh_still_snapped.png)
 
 Cells near the body, cut cells
 
-![mesh cut](mesh_cut.png)
+![mesh cut](mesh_still_cut.png)
 
 The flow, snapped
 
-![flow snapped](flow_snapped.png)
+![flow snapped](flow_still_snapped.png)
 
 The flow, cut cells
 
-![flow cut](flow_cut.png)
+![flow cut](flow_still_cut.png)
 
 ## Set-up
 

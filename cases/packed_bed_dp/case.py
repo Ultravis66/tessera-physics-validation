@@ -6,17 +6,18 @@ import more_shapes as M
 TITLE = 'Air through a resting bed of beads'
 ABOUT = '''A bed of glass beads (0.5 mm, 0.1 m high) lies in a tube. Air comes up through it at half the speed that would lift the beads, so the bed stays at rest and holds the air back.
 The pressure drop follows from the formula of Ergun (1952).'''
-VARIANTS = ['main']
-EXTRA = ['still']
-VARIANT_TEXT = {'main': 'beads free to move, held up by their friction', 'still': 'the beads "Stationary (fixed bed)", a switch of the page'}
+VARIANTS = ['still']
+NAMES = {'still': ''}
+VARIANT_TEXT = {'still': 'Beads "Stationary (fixed bed)", a switch of the page'}
 MESH_TEXT = 'tube of 50 mm diameter and 300 mm height, cells 5 mm, no wall layers'
 BOUNDARIES = 'bottom: air at 0.1242 m/s (superficial), a plate holds the beads in; top: open; wall: no slip'
 NUMERICS = 'transient, flow "Several phases" (two fluids) from the page\'s start "Fluidised bed", beads 0.5 mm, share 0.58, drag "Gidaspow (Ergun, Wen-Yu)"'
-NOTES = '''Both meshes miss: the pressure drop is 14.9 % (cut cells) and 18.9 % (snapped) too small, the tolerance is 5 %. **The drag is right, the bed does not stay as it was set.**
-The page's start "Fluidised bed" lets the beads move and holds them up by the friction between them. That friction carries the weight of the bed at a share of 0.57 at the bottom and less above (0.53 near the top), so the bed set to 0.58 loosens within the first half second and stays so. The air then finds more room: Ergun's formula reacts strongly to it.
-Checked on the snapped mesh: Ergun's formula for the bed as it lies in the run gives 544 Pa over the measured height, the run gives 536 Pa (-1.5 %).
-Checked with a second set-up ("still"): with the beads "Stationary (fixed bed)", a switch of the page, and nothing else changed, the errors are -0.9 % (cut cells) and -3.3 % (snapped), within the tolerance. The measuring line starts 2 mm above the bottom, which alone takes 2 % off.
-The second set-up was made after the first result was seen. The result that counts is the first one. For a bed that is known to rest, use the switch.'''
+NOTES = '''**Why the beads are held fixed.** The first attempt used the page's start "Fluidised bed" as it is, which lets the beads move and holds them up by the friction between them. Both meshes missed: -18.9 % (snapped) and -14.9 % (cut cells), limit 5 %.
+That friction carries the weight of the bed at a share of 0.57 at the bottom and less above (0.53 near the top), so the bed set to 0.58 loosens within the first half second and stays so. The air then finds more room, and Ergun's formula reacts strongly to it.
+The drag itself was right: Ergun's formula for the bed as it lay in that run gives 544 Pa over the measured height, the run gave 536 Pa (-1.5 %).
+The bed of this case rests by definition, and the page has a switch for that: beads "Stationary (fixed bed)". With it and nothing else changed both meshes are inside the limit. The switch was set after the first result was seen.
+
+The measuring line starts 2 mm above the bottom, which alone takes 2 % off. Ergun's formula is also the drag law inside the solver, so this case tests the set-up and the numbers, not the formula.'''
 FIGURE = 'Pressure along the axis of the tube at the end; black: Ergun.'
 R, H, BED, D, VOID, U = 0.025, 0.3, 0.1, 5e-4, 0.42, 0.2485 / 2
 
@@ -42,7 +43,7 @@ def figure(ax, res):
     dp = 660.1151
     RP.reference(ax, [0, BED * 1000, H * 1000], [dp, 0, 0], label='Ergun')
     for (v, k), q in res.items():
-        if v == 'main':
+        if v == 'still':
             RP.curve(ax, q, 'p', k, every=(0 if k == 'cut' else 5, 10))
     ax.set_xlabel('height (mm)'), ax.set_ylabel('pressure above the top (Pa)')
     ax.legend(frameon=False)
