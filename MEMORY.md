@@ -6,14 +6,14 @@ During every run the resident memory of all solver processes is recorded togethe
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| compressibleVoF | 10 | 5999 | +0.02 | bubble_minnaert slice025 cut | steady |
+| compressibleVoF | 13 | 6893 | +0.02 | bubble_minnaert slice025 cut | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
 | fluid | 38 | 14987 | +0.595 | pipe_heat_wall_T main cut | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
 | incompressibleFluid | 80 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 6 | 19949 | +0.009 | liquid_lens coarse cut | steady |
-| incompressibleVoF | 28 | 81005 | +4.22 | floating_sphere main snapped | steady |
+| incompressibleVoF | 30 | 81005 | +4.22 | floating_sphere main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
 | multicomponentFluid | 14 | 29551 | +0.041 | species_tube main cut | steady |
 | multiphaseEuler | 14 | 75756 | +0.067 | packed_bed_dp still cut | steady |
@@ -38,6 +38,9 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | compressibleVoF | bubble_minnaert slice05 | cut | 2925 | 150.9 | 151.2 | -0.004 | steady |
 | compressibleVoF | bubble_minnaert slice1 | snapped | 1459 | 147.7 | 147.8 | -0.009 | steady |
 | compressibleVoF | bubble_minnaert slice1 | cut | 1476 | 147.6 | 147.7 | -0.023 | steady |
+| compressibleVoF | dam_break_wall air | snapped | 3369 | 406.6 | 409.6 | -0.032 | steady |
+| compressibleVoF | dam_break_wall air | cut | 3007 | 725.9 | 715.8 | -0.034 | steady |
+| compressibleVoF | dam_break_wall airfine | snapped | 6893 | 994.1 | 989.5 | -0.029 | steady |
 | compressibleVoF | shocked_helium_bubble | snapped | 1088 | 784 | 780.4 | -0.62 | steady |
 | compressibleVoF | shocked_helium_bubble | cut | 1088 | 777.9 | 770.6 | -0.53 | steady |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
@@ -204,8 +207,10 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleVoF | parshall_flume q1 | cut | 4757 | 443.5 | 427 | -0.14 | steady |
 | incompressibleVoF | parshall_flume q2 | snapped | 18367 | 738.7 | 734.5 | -0.012 | steady |
 | incompressibleVoF | parshall_flume q2 | cut | 4958 | 770.5 | 759.2 | 0.14 | steady |
+| incompressibleVoF | rising_bubble adaptive | snapped | 17760 | 717.8 | 732.9 | 0.035 | steady |
 | incompressibleVoF | rising_bubble | snapped | 6476 | 689.9 | 684.8 | -0.073 | steady |
 | incompressibleVoF | rising_bubble | cut | 6477 | 691.7 | 684 | -0.017 | steady |
+| incompressibleVoF | rising_bubble soft | snapped | 17759 | 720.2 | 735.6 | 0.16 | steady |
 | incompressibleVoF | sloshing_cylinder | snapped | 586 | 700.4 | 703.2 | -0.17 | steady |
 | incompressibleVoF | sloshing_cylinder | cut | 1162 | 715.5 | 710.2 | -0.36 | steady |
 | incompressibleVoF | wave_channel | snapped | 1649 | 574.1 | 570 | -0.35 | steady |

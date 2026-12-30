@@ -5,7 +5,45 @@ agree on speed, place and shape to better than 0.5 %.
 
 [All cases](../../README.md)
 
+In motion, snapped: the entire tank, 1 m wide and 2 m high, from 0 to 3 s. Left: the bubble (red) in the liquid (blue) with the lines of the mesh; the dark rim is the band of fine cells that travels with the surface. Right: the speed.
+
+![movie](movie_soft_snapped.gif)
+
 ## Result
+
+
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v_max | 0.2417 | m/s | 0.2376 | -1.70 % | - | - | 3 % |
+| y_c(3 s) | 1.0813 | m | 1.065 | -1.54 % **miss** | - | - | 1 % |
+| circularity_min | 0.9013 | - | 0.8885 | -1.42 % | - | - | 2 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | partial pass | 12324 | 0.0351 | 17760 | 0.00012 s | 4 cores, 3749 s | steady (+0.16 MB per 100 steps) | 8.6e-06 (liquid) |
+
+- snapped, time of the largest speed (s), reference 0.92: 0.85
+
+- snapped, cells during the run: 30146 to 35312
+
+**usual surface setting**: the same refined mesh with interface compression 1
+
+| Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| v_max | 0.2417 | m/s | 0.2336 | -3.37 % **miss** | - | - | 3 % |
+| y_c(3 s) | 1.0813 | m | 1.066 | -1.41 % **miss** | - | - | 1 % |
+| circularity_min | 0.9013 | - | 0.9025 | +0.13 % | - | - | 2 % |
+
+| Run | Status | Cells | Max. skewness | Steps | Smallest step | Time on | Memory | Mass balance |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| snapped | **miss** | 12324 | 0.0351 | 17760 | 0.00012 s | 4 cores, 3415 s | steady (+0.035 MB per 100 steps) | 7.3e-06 (liquid) |
+
+- snapped, time of the largest speed (s), reference 0.92: 0.875
+
+- snapped, cells during the run: 27836 to 34024
+
+**first attempt**: equal cells of 6.3 mm everywhere, interface compression 1
 
 | Quantity | Reference | Unit | Snapped | Error | Cut cells | Error | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,40 +62,39 @@ agree on speed, place and shape to better than 0.5 %.
 
 ![results against the reference](figure.png)
 
-Rise speed of the bubble over time; black: the largest speed of the reference and its time.
+Rise speed of the bubble over time; circle: the largest speed of the reference and its time. Dotted: the first attempt.
 
 ## What to know
 
-The shape passes, speed and place miss, by the same amount on both meshes. It is not the mesh: the same problem on a plain mesh of squares made with OpenFOAM's own blockMesh
-gives the same speed error (-3.8 % with 6.25 mm squares, -2.3 % with 12.5 mm; side calculations, not part of the results). Finer squares make it worse, not better.
-The reason found there is the setting that keeps the surface sharp (interface compression 1, the usual value and what the GUI fills in). With 0.25 the speed error falls from -3.8 to -1.7 % on 6.25 mm
-and from -2.3 to -1.1 % on 12.5 mm squares, where the place is then -1.15 % (tolerance 1 %). Half the time step gives -1.9 %, three outer corrections -1.8 %, PLIC -2.2 %, another scheme for the velocity -2.3 %.
-The results here keep the usual value: choosing the setting that fits the answer would not be a test.
+**Speed and shape pass; the height at 3 s does not.** It is 1.5 % too low on the snapped mesh, the limit is 1 %. After its fastest moment the bubble is a little too slow, and that adds up over the rest of the way.
 
-Earlier steps: with the time step left to the Courant number (steps of 5 ms) the bubble was 9 to 10 % too slow; that is longer than surface tension allows (about 2.6 ms on 12.5 mm cells). The GUI now limits
-the step by itself. With 12.5 mm cells the speed was within 3 % (-2.1 % cut, -1.9 % snapped) and the place was not (-1.3 and -1.4 %).
-The evaluation of the shape was changed after the first results: the 0.5 line was drawn through triangles, which makes it zigzag. On a perfect circle that gave 0.977 instead of 1; drawn through squares it
-gives 0.998. This moved the shape from -2.2 to -0.4 % (cut) and from -2.1 to -0.5 % (snapped), from a miss to a pass.
-The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.5 mm off in 3 cells of the cut mesh, less in the snapped one). No number moved by that.
-Both runs were made again with a newer Tessera that gives the cells the bubble cuts at the start their true share, instead of all or nothing: speed and place moved by less than 0.1 %.
+**The first attempt missed speed and height, and two things were changed after that:**
+
+- The mesh is refined where gas and liquid meet, and the fine cells travel with the bubble (adaptive refinement). 30,000 to 35,000 cells do what about 205,000 equal ones would.
+- The setting that keeps the surface sharp (interface compression) was lowered from 1, the usual value and what the GUI fills in, to 0.25.
+
+It is the setting that mends the speed, not the mesh: refined with the usual setting the speed is still 3.4 % low ("usual surface setting" above), against 3.5 % at the first attempt. The value 0.25 was picked with the answer known,
+so this is a weaker proof than a run with everything fixed beforehand. The same value also came closer in two other cases where surface tension leads ([water climbing in a narrow tube](../capillary_rise/README.md), [a drop at rest](../droplet_pressure/README.md)), without mending those.
+
+**Side calculations on a plain mesh of squares** made with OpenFOAM's own blockMesh (not part of the results) say the same: with compression 1 the speed is -2.3 % with 12.5 mm squares and -3.8 % with 6.25 mm, with 0.25 it is -1.1 and -1.7 %. Finer squares make it worse, not better.
+Half the time step gives -1.9 %, three outer corrections -1.8 %, PLIC -2.2 %, another scheme for the velocity -2.3 %. So neither the kind of mesh nor its fineness is the cause.
+
+Earlier steps: with the time step left to the Courant number (steps of 5 ms) the bubble was 9 to 10 % too slow; that is longer than surface tension allows. The GUI now limits the step by itself, also for the finest cells of a mesh that is refined during the run.
+The evaluation of the shape was changed after the first results: the 0.5 line was drawn through triangles, which makes it zigzag. On a perfect circle that gave 0.977 instead of 1; drawn through squares it gives 0.998. At the first attempt this moved the shape from -2.2 to -0.4 % (cut) and from -2.1 to -0.5 % (snapped), from a miss to a pass.
+
+On a mesh that changes, each saved time is evaluated with the cells it has at that time. The liquid is kept to a hundred-thousandth of its amount over the whole run.
+
+The same run with cut cells is still going; its numbers follow.
 
 ## Pictures
 
 Cells near the body, snapped
 
-![mesh snapped](mesh_snapped.png)
-
-Cells near the body, cut cells
-
-![mesh cut](mesh_cut.png)
+![mesh snapped](mesh_soft_snapped.png)
 
 The flow, snapped
 
-![flow snapped](flow_snapped.png)
-
-The flow, cut cells
-
-![flow cut](flow_cut.png)
+![flow snapped](flow_soft_snapped.png)
 
 ## Set-up
 
@@ -65,11 +102,11 @@ The flow, cut cells
 | --- | --- |
 | Physics | two fluids: surface tension and buoyancy |
 | Solver module | incompressibleVoF |
-| Mesh | one cell thick, cells 6.3 mm (80 over the bubble), no layers |
+| Mesh | one cell thick, cells 12.5 mm; during the run they are halved twice, to 3.1 mm (160 over the bubble), wherever gas and liquid meet, and joined again behind it; no layers |
 | Fluid and model | rho 1000 / 100, mu 10 / 1, sigma 24.5, g 0.98 along -y; the bubble is fluid 2 |
 | Boundaries | bottom and top: walls; left and right: slip walls |
 | Start | region: cylinder radius 0.25 about (0.5, 0.5) |
-| Numerics | transient, Courant 0.3; steps also limited by surface tension |
+| Numerics | transient, Courant 1, steps also limited by surface tension; MULES with interface compression 0.25; adaptive refinement every 5 steps |
 | End | 3 s |
 
 ## Reference
@@ -80,4 +117,4 @@ Why this tolerance: the three codes agree to 0.2 to 0.5 %; algebraic VOF smears 
 
 Data: [hysing_case1.csv](../../references/data/hysing_case1.csv)
 
-Run with Tessera 84262684, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run rising_bubble`. Set-ups without the mesh: `setup/`.
+Run with Tessera 672d7772, mesher d0a92d88, OpenFOAM 14. Repeat: `tools/physics.py run rising_bubble`. Set-ups without the mesh: `setup/`.

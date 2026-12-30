@@ -1,7 +1,7 @@
 """Pictures of one run: the cells near the body (mesh) and the flow on a plane (flow), from the GUI's own field reader.
 
 spec['view'] = {field, label, normal, u, origin, whole: [u0, u1, v0, v1], detail: [u0, u1, v0, v1], range: [lo, hi],
-                time, log: False, ticks: how many numbers under the picture at most, dots: function(ctx) -> points to
+                time, meshTime: the saved time whose mesh is shown, log: False, ticks: how many numbers under the picture at most, dots: function(ctx) -> points to
                 mark on the flow (particles)}; whatever is missing is taken from the mesh."""
 from pathlib import Path
 
@@ -28,11 +28,17 @@ def frame(spec, data):
     return n, u, np.cross(n, u), np.asarray(spec.get('origin') or c, float), b
 
 
-def segments(case, o, n, u, v, box):
-    """(inner, wall) edges of the cells the plane cuts, inside the box."""
+def segments(case, o, n, u, v, box, time=None):
+    """(inner, wall) edges of the cells the plane cuts, inside the box; time: of the mesh saved with that time (one that changes during the run)."""
+    import tempfile
     from layer_report import Mesh
     from mesh_slice import cut_polys
-    m = Mesh(str(case))
+    with tempfile.TemporaryDirectory() as d:
+        if time and (Path(case) / time / 'polyMesh/faces').exists():
+            (Path(d) / 'constant').mkdir()
+            (Path(d) / 'constant/polyMesh').symlink_to((Path(case) / time / 'polyMesh').resolve())
+            case = d
+        m = Mesh(str(case))
     s = max(box[1] - box[0], box[3] - box[2])
     c = m.fCentre
     cu, cv = c @ u, c @ v
@@ -82,7 +88,7 @@ def make(ctx, folder, spec):
     colour = '#D55E00' if ctx.kind == 'cut' else '#0072B2'
 
     m = frame(dict(view, normal=view['meshNormal'], u=view.get('meshU', [0, 1, 0])), data) if view.get('meshNormal') else (n, u, v, o, b)      # the cells may be shown in another plane than the flow
-    inner, wall = segments(ctx.case, m[3], m[0], m[1], m[2], detail)
+    inner, wall = segments(ctx.case, m[3], m[0], m[1], m[2], detail, view.get('meshTime'))
     names = [axis_name(w) for w in m[1:3]]
     fig, a = plt.subplots(figsize=shape(detail), constrained_layout=True)
     a.add_collection(LineCollection(inner, colors='0.25', linewidths=0.6))

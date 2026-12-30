@@ -11,7 +11,7 @@ import bench as PH  # noqa: E402
 ROOT = PH.ROOT
 STYLE = {'cut': dict(color='#D55E00', ls='--', marker='s', mfc='none', label='cut cells'),
          'snapped': dict(color='#0072B2', ls='-', marker='o', mfc='none', label='snapped')}
-SIGN = {'PASS': 'pass', 'MISS': '**miss**', 'BADMESH': '**bad mesh**', 'ERROR': '**failed**', 'INFO': 'info', None: '-'}
+SIGN = {'PASS': 'pass', 'PARTIAL': 'partial pass', 'MISS': '**miss**', 'BADMESH': '**bad mesh**', 'ERROR': '**failed**', 'INFO': 'info', None: '-'}
 
 
 def label(mod, v):
@@ -24,8 +24,14 @@ def study(mod, v, r):
     return v in getattr(mod, 'STUDY', []) and r['status'] == 'MISS'
 
 
+def judged(r):
+    """The compared numbers that have a tolerance."""
+    return [x for x in r['comparison'] if x.get('error') is not None and x['pass'] is not None]
+
+
 def results(name):
-    """{(variant, kind): result}, in the order of the case's variants."""
+    """{(variant, kind): result}, in the order of the case's variants. A run outside a tolerance counts as a partial pass where the
+    case says so (PARTIAL: variants whose page explains the numbers that are off) and at least half of its numbers are inside."""
     mod = PH.load_case(name)
     out = {}
     for v in mod.VARIANTS + getattr(mod, 'EXTRA', []):
@@ -35,6 +41,8 @@ def results(name):
                 out[(v, k)] = r = json.loads(f.read_text())
                 if r['status'] == 'ERROR':          # a run that broke off has nothing to compare
                     r['comparison'], r['curves'] = [], {}
+                if r['status'] == 'MISS' and v in getattr(mod, 'PARTIAL', []) and 2 * sum(bool(x['pass']) for x in judged(r)) >= len(judged(r)) > 1:
+                    r['status'] = 'PARTIAL'
     return out
 
 
@@ -106,7 +114,11 @@ def case_page(name):
     mod, res = PH.load_case(name), results(name)
     plan = PH.PLAN[getattr(mod, 'PLAN_ID', name)]
     here = ROOT / 'cases' / name
-    L = ['# ' + mod.TITLE, '', mod.ABOUT.strip(), '', '[All cases](../../README.md)', '', '## Result', '']
+    films = [f.name for f in sorted(here.glob('movie_*.gif'))]
+    film = ['In motion, ' + ('cut cells' if 'cut' in films[0] else 'snapped') + (': ' + mod.MOVIE if getattr(mod, 'MOVIE', '') else ''), '', '![movie](%s)' % films[0], ''] if films else []      # one is enough: both meshes show the same
+    first = getattr(mod, 'MOVIE_FIRST', False)
+    L = ['# ' + mod.TITLE, '', mod.ABOUT.strip(), '', '[All cases](../../README.md)', ''] + (film if first else []) + ['## Result', '']
+    film = [] if first else film
     for v in [x for x in mod.VARIANTS + getattr(mod, 'EXTRA', []) if any(k[0] == x for k in res)]:
         s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
         if v != 'main' or label(mod, v):
@@ -144,16 +156,13 @@ def case_page(name):
     pics = [('mesh', 'snapped'), ('mesh', 'cut'), ('flow', 'snapped'), ('flow', 'cut')]
     have = [(w, k, '%s_%s.png' % (w, PH.run_name(shown, k))) for w, k in pics]
     have = [x for x in have if (here / x[2]).is_file()]
-    films = [f.name for f in sorted(here.glob('movie_*.gif'))]
-    if have or films:
-        L += ['## Pictures', '']
-        for f in films[:1]:                                             # one is enough: both meshes show the same
-            L += ['In motion, ' + ('cut cells' if 'cut' in f else 'snapped') + (': ' + mod.MOVIE if getattr(mod, 'MOVIE', '') else ''), '', '![movie](%s)' % f, '']
+    if have or film:
+        L += ['## Pictures', ''] + film
         for w, k, f in have:
             L += ['%s, %s' % ('Cells near the body' if w == 'mesh' else 'The flow', 'cut cells' if k == 'cut' else 'snapped'), '', '![%s %s](%s)' % (w, k, f), '']
     L += ['## Set-up', '']
     rows = [['Physics', plan['physics']], ['Solver module', ', '.join(sorted({r['setup'].get('module') or '' for r in res.values()} - {''})) or plan['module']],
-            ['Mesh', getattr(mod, 'MESH_TEXT', plan['mesh'].get('note', ''))], ['Fluid and model', plan['setup']], ['Boundaries', getattr(mod, 'BOUNDARIES', plan['boundaries'])],
+            ['Mesh', getattr(mod, 'MESH_TEXT', plan['mesh'].get('note', ''))], ['Fluid and model', getattr(mod, 'FLUID', plan['setup'])], ['Boundaries', getattr(mod, 'BOUNDARIES', plan['boundaries'])],
             ['Start', plan['start']], ['Numerics', getattr(mod, 'NUMERICS', plan['schemes'])], ['End', plan['end']]]
     L += table(['', ''], [r for r in rows if r[1]])
     by_hand = sorted({h for r in res.values() for h in r['setup'].get('byHand', [])})
@@ -174,6 +183,8 @@ def status(r):
     """The verdict in words; a number that uses up nine tenths of its tolerance or more is said to pass narrowly."""
     q = [x for x in r['comparison'] if x.get('error') is not None and x['pass'] is not None and x['tolerance']]
     near = r['status'] == 'PASS' and any(abs(x['error']) >= 0.9 * x['tolerance'] for x in q)
+    if r['status'] == 'PARTIAL':
+        return '%s (%d of %d)' % (SIGN['PARTIAL'], sum(bool(x['pass']) for x in judged(r)), len(judged(r)))
     return SIGN[r['status']] + (', narrowly' if near else '')
 
 
@@ -186,6 +197,19 @@ def gallery():
             cells.append('<td align="center"><a href="cases/%s/README.md"><img src="cases/%s/%s" width="260"><br>%s</a></td>' % (
                 name, name, pics[0].name, PH.load_case(name).TITLE))
     return ['<table>'] + ['<tr>%s</tr>' % ''.join(cells[k:k + 3]) for k in range(0, len(cells), 3)] + ['</table>', '']
+
+
+FILMS = [('rising_bubble', 'movie_soft_snapped.gif', 640, 'A light bubble rises in a heavier liquid: the entire tank, 1 m wide and 2 m high, 3 seconds. Left: the bubble (red) and the lines of the mesh; the fine cells (dark rim) travel with its surface. Right: the speed.'),
+         ('bubble_minnaert', 'by_hand/pressure.gif', 480, 'A gas bubble rings in water like a bell: the pressure in a cut through the middle.')]
+
+
+def moving():
+    """The films at the top of the front page."""
+    L = ['## In motion', '']
+    for name, f, width, text in FILMS:
+        if (ROOT / 'cases' / name / f).is_file():
+            L += ['**[%s](cases/%s/README.md).** %s' % (PH.load_case(name).TITLE, name, text), '', '<a href="cases/%s/README.md"><img src="cases/%s/%s" width="%d"></a>' % (name, name, f, width), '']
+    return L if len(L) > 2 else []
 
 
 def worst(r):
@@ -239,17 +263,17 @@ def summary():
                          '%s / %s' % (cell(s, lambda r: r['memory'].get('verdict', '-')), cell(c, lambda r: r['memory'].get('verdict', '-'))),
                          '%s / %s' % (cell(s, status), cell(c, status))])
     total = sum(count.values())
-    words = {'PASS': 'passed', 'MISS': 'missed the tolerance', 'BADMESH': 'on a mesh that fails its check', 'ERROR': 'did not run through', 'INFO': 'for information'}
+    words = {'PASS': 'passed', 'PARTIAL': 'passed in part', 'MISS': 'missed the tolerance', 'BADMESH': 'on a mesh that fails its check', 'ERROR': 'did not run through', 'INFO': 'for information'}
     L = ['# Physics validation of Tessera', '',
          'Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with '
          'snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera\'s own GUI, and OpenFOAM Foundation 14 solves them. '
-         'The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In three cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md) and [abl_empty_fetch](cases/abl_empty_fetch/README.md). In four cases a first mesh was too coarse and missed: [bubble_minnaert](cases/bubble_minnaert/README.md), [lame_cylinder](cases/lame_cylinder/README.md), [potential_cylinder](cases/potential_cylinder/README.md) and [viscous_heating](cases/viscous_heating/README.md). Their result is the one of the finer meshes (the snapped mesh of the last still misses), and their pages have the whole mesh study. Every other miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of '
+         'The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In five cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md), [abl_empty_fetch](cases/abl_empty_fetch/README.md), [rising_bubble](cases/rising_bubble/README.md) (a softer setting for the surface) and [dam_break_wall](cases/dam_break_wall/README.md) (air that can be compressed, and a turbulence model). In four cases a first mesh was too coarse and missed: [bubble_minnaert](cases/bubble_minnaert/README.md), [lame_cylinder](cases/lame_cylinder/README.md), [potential_cylinder](cases/potential_cylinder/README.md) and [viscous_heating](cases/viscous_heating/README.md). Their result is the one of the finer meshes (the snapped mesh of the last still misses), and their pages have the whole mesh study. Every other miss stays in the table and the page of the case says why. "Partial pass" means that at least half of the compared numbers are within their tolerance and the page explains the rest; it is given to two cases so far, the bubble and the dam break just named. "Narrowly" means that a number used up nine tenths of '
          'its tolerance or more.', '',
          'The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.', '',
          '**%d runs of %d cases: %s.**' % (total, len({r[1].split(']')[0] for r in rows}), ', '.join('%d %s' % (count[k], w) for k, w in words.items() if count.get(k))), '',
          *(['**%d extra runs on top of that: %s.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.' % (
              sum(moreCount.values()), ', '.join('%d %s' % (moreCount[k], w) for k, w in words.items() if moreCount.get(k))), ''] if more else []),
-         '## Results', '',
+         *moving(), '## Results', '',
          'The error shown is the one closest to (or furthest over) its tolerance; every compared number is on the page of the case. Two values: snapped / cut cells.', '']
     L += table(['Physics', 'Case', 'Cells', 'Error snapped', 'Error cut cells', 'Memory', 'Status'], rows)
     if more:

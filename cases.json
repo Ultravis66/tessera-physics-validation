@@ -6806,7 +6806,8 @@
       "measuredBy": "height where the mixture fraction on the axis falls to 0.055 (just enough air to burn all), over tube width and Reynolds number",
       "errorAs": "relative"
      }
-    ], "gravityfine": [
+    ],
+    "gravityfine": [
      {
       "name": "length_over_dRe",
       "reference": 0.129,
@@ -7132,6 +7133,74 @@
       "unit": "(g H)^0.5",
       "tolerance": 0.1,
       "measuredBy": "slope of the furthest water over time, from (H/g)^0.5 on until the wall",
+      "errorAs": "relative"
+     }
+    ],
+    "air": [
+     {
+      "name": "front_speed",
+      "reference": 1.56,
+      "unit": "(g H)^0.5",
+      "tolerance": 0.1,
+      "measuredBy": "slope of the furthest water over time, from (H/g)^0.5 on until the wall",
+      "errorAs": "relative"
+     },
+     {
+      "name": "peak_s2",
+      "reference": 57.49,
+      "unit": "mbar",
+      "tolerance": 0.15,
+      "measuredBy": "highest pressure 1 mm in front of the wall, 15 mm over the floor",
+      "errorAs": "relative"
+     },
+     {
+      "name": "peak_s3",
+      "reference": 43.76,
+      "unit": "mbar",
+      "tolerance": 0.15,
+      "measuredBy": "the same, 30 mm",
+      "errorAs": "relative"
+     },
+     {
+      "name": "peak_s4",
+      "reference": 30.15,
+      "unit": "mbar",
+      "tolerance": 0.2,
+      "measuredBy": "the same, 80 mm",
+      "errorAs": "relative"
+     }
+    ],
+    "airfine": [
+     {
+      "name": "front_speed",
+      "reference": 1.56,
+      "unit": "(g H)^0.5",
+      "tolerance": 0.1,
+      "measuredBy": "slope of the furthest water over time, from (H/g)^0.5 on until the wall",
+      "errorAs": "relative"
+     },
+     {
+      "name": "peak_s2",
+      "reference": 57.49,
+      "unit": "mbar",
+      "tolerance": 0.15,
+      "measuredBy": "highest pressure 1 mm in front of the wall, 15 mm over the floor",
+      "errorAs": "relative"
+     },
+     {
+      "name": "peak_s3",
+      "reference": 43.76,
+      "unit": "mbar",
+      "tolerance": 0.15,
+      "measuredBy": "the same, 30 mm",
+      "errorAs": "relative"
+     },
+     {
+      "name": "peak_s4",
+      "reference": 30.15,
+      "unit": "mbar",
+      "tolerance": 0.2,
+      "measuredBy": "the same, 80 mm",
       "errorAs": "relative"
      }
     ]

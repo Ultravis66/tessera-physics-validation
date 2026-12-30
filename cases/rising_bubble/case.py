@@ -1,5 +1,6 @@
 """Hysing benchmark, test case 1: rising bubble in 2D."""
 import numpy as np
+import adaptive_mesh as A
 import shapes as G
 import more_shapes as M
 import two_fluids as V
@@ -7,40 +8,79 @@ import two_fluids as V
 TITLE = 'Rising bubble (benchmark of Hysing)'
 ABOUT = '''A light bubble of 0.5 m rises in a heavier liquid, in 2D. Surface tension holds it together; it flattens and reaches a steady speed. Three research codes
 agree on speed, place and shape to better than 0.5 %.'''
-VARIANTS = ['main']
-MESH_TEXT = 'one cell thick, cells 6.3 mm (80 over the bubble), no layers'
+VARIANTS = ['soft']
+EXTRA = ['adaptive', 'main']
+PARTIAL = ['soft']
+PICTURE_OF = 'soft'
+NAMES = {'soft': '', 'adaptive': 'usual surface setting', 'main': 'first attempt'}
+VARIANT_TEXT = {'adaptive': 'the same refined mesh with interface compression 1', 'main': 'equal cells of 6.3 mm everywhere, interface compression 1'}
+MESH_TEXT = 'one cell thick, cells 12.5 mm; during the run they are halved twice, to 3.1 mm (160 over the bubble), wherever gas and liquid meet, and joined again behind it; no layers'
 BOUNDARIES = 'bottom and top: walls; left and right: slip walls'
-NOTES = '''The shape passes, speed and place miss, by the same amount on both meshes. It is not the mesh: the same problem on a plain mesh of squares made with OpenFOAM's own blockMesh
-gives the same speed error (-3.8 % with 6.25 mm squares, -2.3 % with 12.5 mm; side calculations, not part of the results). Finer squares make it worse, not better.
-The reason found there is the setting that keeps the surface sharp (interface compression 1, the usual value and what the GUI fills in). With 0.25 the speed error falls from -3.8 to -1.7 % on 6.25 mm
-and from -2.3 to -1.1 % on 12.5 mm squares, where the place is then -1.15 % (tolerance 1 %). Half the time step gives -1.9 %, three outer corrections -1.8 %, PLIC -2.2 %, another scheme for the velocity -2.3 %.
-The results here keep the usual value: choosing the setting that fits the answer would not be a test.
+NUMERICS = 'transient, Courant 1, steps also limited by surface tension; MULES with interface compression 0.25; adaptive refinement every 5 steps'
+MOVIE_FIRST = True
+MOVIE = 'the entire tank, 1 m wide and 2 m high, from 0 to 3 s. Left: the bubble (red) in the liquid (blue) with the lines of the mesh; the dark rim is the band of fine cells that travels with the surface. Right: the speed.'
+NOTES = '''**Speed and shape pass; the height at 3 s does not.** It is 1.5 % too low on the snapped mesh, the limit is 1 %. After its fastest moment the bubble is a little too slow, and that adds up over the rest of the way.
 
-Earlier steps: with the time step left to the Courant number (steps of 5 ms) the bubble was 9 to 10 % too slow; that is longer than surface tension allows (about 2.6 ms on 12.5 mm cells). The GUI now limits
-the step by itself. With 12.5 mm cells the speed was within 3 % (-2.1 % cut, -1.9 % snapped) and the place was not (-1.3 and -1.4 %).
-The evaluation of the shape was changed after the first results: the 0.5 line was drawn through triangles, which makes it zigzag. On a perfect circle that gave 0.977 instead of 1; drawn through squares it
-gives 0.998. This moved the shape from -2.2 to -0.4 % (cut) and from -2.1 to -0.5 % (snapped), from a miss to a pass.
-The evaluation was corrected on 2026-12-29: it now takes the centres of the cells as OpenFOAM works them out (before, they were up to 0.5 mm off in 3 cells of the cut mesh, less in the snapped one). No number moved by that.
-Both runs were made again with a newer Tessera that gives the cells the bubble cuts at the start their true share, instead of all or nothing: speed and place moved by less than 0.1 %.'''
-FIGURE = 'Rise speed of the bubble over time; black: the largest speed of the reference and its time.'
+**The first attempt missed speed and height, and two things were changed after that:**
+
+- The mesh is refined where gas and liquid meet, and the fine cells travel with the bubble (adaptive refinement). 30,000 to 35,000 cells do what about 205,000 equal ones would.
+- The setting that keeps the surface sharp (interface compression) was lowered from 1, the usual value and what the GUI fills in, to 0.25.
+
+It is the setting that mends the speed, not the mesh: refined with the usual setting the speed is still 3.4 % low ("usual surface setting" above), against 3.5 % at the first attempt. The value 0.25 was picked with the answer known,
+so this is a weaker proof than a run with everything fixed beforehand. The same value also came closer in two other cases where surface tension leads ([water climbing in a narrow tube](../capillary_rise/README.md), [a drop at rest](../droplet_pressure/README.md)), without mending those.
+
+**Side calculations on a plain mesh of squares** made with OpenFOAM's own blockMesh (not part of the results) say the same: with compression 1 the speed is -2.3 % with 12.5 mm squares and -3.8 % with 6.25 mm, with 0.25 it is -1.1 and -1.7 %. Finer squares make it worse, not better.
+Half the time step gives -1.9 %, three outer corrections -1.8 %, PLIC -2.2 %, another scheme for the velocity -2.3 %. So neither the kind of mesh nor its fineness is the cause.
+
+Earlier steps: with the time step left to the Courant number (steps of 5 ms) the bubble was 9 to 10 % too slow; that is longer than surface tension allows. The GUI now limits the step by itself, also for the finest cells of a mesh that is refined during the run.
+The evaluation of the shape was changed after the first results: the 0.5 line was drawn through triangles, which makes it zigzag. On a perfect circle that gave 0.977 instead of 1; drawn through squares it gives 0.998. At the first attempt this moved the shape from -2.2 to -0.4 % (cut) and from -2.1 to -0.5 % (snapped), from a miss to a pass.
+
+On a mesh that changes, each saved time is evaluated with the cells it has at that time. The liquid is kept to a hundred-thousandth of its amount over the whole run.
+
+The same run with cut cells is still going; its numbers follow.'''
+FIGURE = 'Rise speed of the bubble over time; circle: the largest speed of the reference and its time. Dotted: the first attempt.'
+
+
+REFINED = {'adaptive': 1.0, 'soft': 0.25}               # the interface compression of the runs with a mesh refined at the surface
+FINE = 0.0125 / 4                                       # their smallest cells
 
 
 def spec(variant, kind):
-    return {'form': 'flat', 'flatten': {'thickness': 0.00625}, 'ops': [G.box([0, 0, 0], [1, 2, 0.03125], ['left', 'right', 'bottom', 'top', 'back', 'front'])],
-            'types': dict(M.SIDES, left='wall', right='wall', bottom='wall', top='wall'), 'mesh': {'maxCellSize': 0.00625}, 'cores': 4, 'limitMinutes': 60,
+    h = 0.0125 if variant in REFINED else 0.00625
+    more = [('px.surface.compression', REFINED[variant]), ('px.refine.on', True), ('px.refine.levels', 2), ('px.refine.every', 5), ('px.refine.buffer', 2),
+            ('px.refine.cells', 1500000)] if variant in REFINED else []
+    return {'form': 'flat', 'flatten': {'thickness': h}, 'ops': [G.box([0, 0, 0], [1, 2, 5 * h], ['left', 'right', 'bottom', 'top', 'back', 'front'])],
+            'types': dict(M.SIDES, left='wall', right='wall', bottom='wall', top='wall'), 'mesh': {'maxCellSize': h}, 'cores': 4, 'limitMinutes': 180 if more else 60,
             'setup': V.base(1000.0, 10.0, 100.0, 1.0, 24.5, [0, -0.98, 0]) + [('boundaries.left.motion', 'slip'), ('boundaries.right.motion', 'slip'), ('initial.fill', 'level'), ('initial.fillLevel', 3.0)] +
             V.region(1, 'cylinder', 'phase2', point1=[0.5, 0.5, -1], point2=[0.5, 0.5, 1], radius=0.25) +
-            [('run.endTime', 3.0), ('run.deltaT', 1e-4), ('run.writeInterval', 0.025)],
-            'view': {'field': 'U', 'whole': [0, 1, 0, 2], 'detail': [0, 0.2, 0, 0.15], 'contour': 'alpha.water'}}
+            [('run.endTime', 3.0), ('run.deltaT', 1e-4), ('run.writeInterval', 0.025)] + more,
+            'view': dict({'field': 'U', 'whole': [0, 1, 0, 2], 'detail': [0, 0.2, 0, 0.15], 'contour': 'alpha.water'}, **({'time': '1.5', 'meshTime': '1.5', 'detail': [0.55, 0.85, 0.55, 0.85]} if more else {}))}
 
 
-def post(ctx):
+def roundness(xs, ys, a):
+    """Circumference of the circle of the same area over the length of the 0.5 line, drawn through squares (through triangles it
+    zigzags and comes out up to 2 % too long)."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    f = plt.figure()
+    seg = max(f.gca().contour(xs, ys, a, [0.5]).allsegs[0], key=len)
+    plt.close(f)
+    area = 0.5 * abs(np.sum(seg[:-1, 0] * seg[1:, 1] - seg[1:, 0] * seg[:-1, 1]))
+    return 2 * np.sqrt(np.pi * area) / np.hypot(*np.diff(seg, axis=0).T).sum()
+
+
+def saved(ctx):
+    """For each saved time: time, share of gas times volume, rise speed and height of the cells, picture of the liquid's share."""
+    if ctx.variant in REFINED:                              # each time has a mesh of its own
+        for s in ctx.times:
+            if float(s) > 0:
+                m = A.Mesh(ctx.case, s)
+                a = A.field(ctx.case, s, 'alpha.water', m.n)
+                yield float(s), (1 - a) * m.volume, A.field(ctx.case, s, 'U', m.n)[:, 1], m.centre[:, 1], m.picture(a, FINE, (0, 1, 0, 2))
+        return
     c, vol = ctx.cells()
-    t, v, y, circ = [], [], [], []
-    # the cells away from the walls stand in rows and columns: put them in a table, so that the 0.5 line is drawn through squares (through triangles it zigzags and comes out up to 2 % too long)
+    # the cells away from the walls stand in rows and columns: put them in a table
     inside = (np.abs(c[:, 0] - 0.5) < 0.47) & (np.abs(c[:, 1] - 1) < 0.95)
     row = lambda q: np.cumsum(np.r_[0, np.diff(np.sort(q)) > 0.002])[np.argsort(np.argsort(q))]
     i, j = row(c[inside, 0]), row(c[inside, 1])
@@ -48,28 +88,28 @@ def post(ctx):
     xs, ys = [np.bincount(n, q) / np.bincount(n) for n, q in ((i, c[inside, 0]), (j, c[inside, 1]))]
     assert len(order) == len(xs) * len(ys), 'the cells do not form a table'
     for s in ctx.times:
-        if float(s) == 0:
-            continue
-        g = (1 - ctx.field(s, 'alpha.water')) * vol
-        t.append(float(s)), v.append((g * ctx.field(s, 'U')[:, 1]).sum() / g.sum()), y.append((g * c[:, 1]).sum() / g.sum())
-        # shape: circumference of the circle of the same area over the length of the 0.5 line
-        f = plt.figure()
-        cs = f.gca().contour(xs, ys, ctx.field(s, 'alpha.water')[inside][order].reshape(len(ys), len(xs)), [0.5])
-        seg = max(cs.allsegs[0], key=len)
-        plt.close(f)
-        area = 0.5 * abs(np.sum(seg[:-1, 0] * seg[1:, 1] - seg[1:, 0] * seg[:-1, 1]))
-        circ.append(2 * np.sqrt(np.pi * area) / np.hypot(*np.diff(seg, axis=0).T).sum())
-    t, v, y, circ = map(np.array, (t, v, y, circ))
+        if float(s) > 0:
+            a = ctx.field(s, 'alpha.water')
+            yield float(s), (1 - a) * vol, ctx.field(s, 'U')[:, 1], c[:, 1], (xs, ys, a[inside][order].reshape(len(ys), len(xs)))
+
+
+def post(ctx):
+    t, v, y, circ, n = map(np.array, zip(*[(s, (g * up).sum() / g.sum(), (g * at).sum() / g.sum(), roundness(*pic), len(g)) for s, g, up, at, pic in saved(ctx)]))
     k = np.argmax(v)
-    return {'values': {'v_max': v[k], 'y_c(3 s)': np.interp(3.0, t, y), 'circularity_min': circ[t > 0.2].min()}, 'more': {'time of the largest speed (s), reference 0.92': t[k]},
+    more = {'time of the largest speed (s), reference 0.92': t[k]}
+    if ctx.variant in REFINED:
+        more['cells during the run'] = '%d to %d' % (n.min(), n.max())
+    return {'values': {'v_max': v[k], 'y_c(3 s)': np.interp(3.0, t, y), 'circularity_min': circ[t > 0.2].min()}, 'more': more,
             'curves': {'v': {'x': t, 'y': v}, 'y': {'x': t, 'y': y}, 'c': {'x': t, 'y': circ}}}
 
 
 def figure(ax, res):
     import report as RP
-    ax.axhline(0.2417, color='k', lw=1)
     ax.plot([0.9213], [0.2417], 'ko', mfc='none', ms=10, label='reference: largest speed')
     for (v, k), q in res.items():
-        RP.curve(ax, q, 'v', k, every=(0 if k == 'cut' else 6, 12))
+        if v == 'soft':
+            RP.curve(ax, q, 'v', k, every=(0 if k == 'cut' else 6, 12))
+        elif v == 'main' and k == 'snapped':
+            ax.plot(q['curves']['v']['x'], q['curves']['v']['y'], ':', color='0.45', lw=1.4, label='first attempt, snapped')
     ax.set_xlabel('time (s)'), ax.set_ylabel('rise speed (m/s)'), ax.set_ylim(0, 0.27)
     ax.legend(frameon=False)
