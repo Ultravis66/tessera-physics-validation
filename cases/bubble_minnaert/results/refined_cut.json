@@ -1,0 +1,44 @@
+{
+ "case": "bubble_minnaert",
+ "variant": "refined",
+ "kind": "cut",
+ "date": "2026-12-29 16:00",
+ "tessera": "24b8e5e7",
+ "mesherBuild": "24b8e5e7",
+ "openfoam": "14",
+ "status": "PASS",
+ "note": "meshed and run by hand in the GUI, stopped at 6.95 of 15 ms; written down from the times at which the pressure crossed 1 atm (rising 2.120, 4.945 ms; falling 0.693, 3.515, 6.343 ms), the curve was not kept",
+ "mesh": {
+  "cells": 815014
+ },
+ "setup": {
+  "byHand": [],
+  "warnings": [],
+  "module": "compressibleVoF"
+ },
+ "solve": {},
+ "memory": {},
+ "conservation": {},
+ "comparison": [
+  {
+   "name": "f",
+   "value": 353.98230088495575,
+   "reference": 367.0778,
+   "unit": "Hz",
+   "tolerance": 0.04,
+   "errorAs": "relative",
+   "error": -0.03567499618621528,
+   "pass": true
+  }
+ ],
+ "form": "3D",
+ "description": "",
+ "cells": 815014,
+ "values": {
+  "f": 353.98230088495575
+ },
+ "more": {
+  "whole swings counted": 1.0
+ },
+ "curves": {}
+}

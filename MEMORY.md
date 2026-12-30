@@ -31,6 +31,7 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | compressibleVoF | bubble_minnaert | snapped | 1497 | 635.6 | 634.4 | -0.13 | steady |
 | compressibleVoF | bubble_minnaert | cut | 1500 | 652.2 | 643.5 | -0.15 | steady |
 | compressibleVoF | bubble_minnaert refined | snapped | - | - | - | - | - |
+| compressibleVoF | bubble_minnaert refined | cut | - | - | - | - | - |
 | compressibleVoF | bubble_minnaert slice025 | snapped | 5987 | 165.4 | 165.7 | -0.018 | steady |
 | compressibleVoF | bubble_minnaert slice025 | cut | 5999 | 165.4 | 164.1 | 0.02 | steady |
 | compressibleVoF | bubble_minnaert slice05 | snapped | 2945 | 151.4 | 150.9 | -0.022 | steady |

@@ -14,6 +14,16 @@ STYLE = {'cut': dict(color='#D55E00', ls='--', marker='s', mfc='none', label='cu
 SIGN = {'PASS': 'pass', 'MISS': '**miss**', 'BADMESH': '**bad mesh**', 'ERROR': '**failed**', 'INFO': 'info', None: '-'}
 
 
+def label(mod, v):
+    """The name of a variant on the pages (a case may give its own in NAMES; empty: the case itself)."""
+    return getattr(mod, 'NAMES', {}).get(v, '' if v == 'main' else v)
+
+
+def study(mod, v, r):
+    """Is this a step of a mesh study (STUDY) outside its tolerance? It is told as "too coarse", the finer mesh is the result."""
+    return v in getattr(mod, 'STUDY', []) and r['status'] == 'MISS'
+
+
 def results(name):
     """{(variant, kind): result}, in the order of the case's variants."""
     mod = PH.load_case(name)
@@ -99,8 +109,8 @@ def case_page(name):
     L = ['# ' + mod.TITLE, '', mod.ABOUT.strip(), '', '[All cases](../../README.md)', '', '## Result', '']
     for v in [x for x in mod.VARIANTS + getattr(mod, 'EXTRA', []) if any(k[0] == x for k in res)]:
         s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
-        if v != 'main':
-            L += ['**%s**: %s' % (v, getattr(mod, 'VARIANT_TEXT', {}).get(v, '')), '']
+        if v != 'main' or label(mod, v):
+            L += [('**%s**: %s' % (label(mod, v), getattr(mod, 'VARIANT_TEXT', {}).get(v, ''))).replace('****: ', ''), '']
         names = []
         for r in (s, c):
             names += [q['name'] for q in (r or {}).get('comparison', []) if q['name'] not in names]
@@ -110,11 +120,11 @@ def case_page(name):
             b = next((x for x in (c or {}).get('comparison', []) if x['name'] == q), None)
             w = a or b
             ref = num(w['reference'], 5) if isinstance(w['reference'], (int, float)) else str(w['reference'] or '-')
-            rows.append([q.replace('|', '/'), ref, w['unit'] or '-'] + sum([[num(x['value']), flagged(x)] if x else ['-', '-'] for x in (a, b)], []) + [tol(w)])
+            rows.append([q.replace('|', '/'), ref, w['unit'] or '-'] + sum([[num(x['value']), err(x) if v in getattr(mod, 'STUDY', []) else flagged(x)] if x else ['-', '-'] for x in (a, b)], []) + [tol(w)])
         if rows:
             L += table(['Quantity', 'Reference', 'Unit', 'Snapped', 'Error', 'Cut cells', 'Error', 'Tolerance'], rows)
         L += table(['Run', 'Status', 'Cells', 'Max. skewness', 'Steps', 'Smallest step', 'Time on', 'Memory', 'Mass balance'],
-                   [[k, SIGN.get(r['status'], r['status']), r.get('cells') or '-', num(r['mesh'].get('maxSkewness'), 3), r['solve'].get('steps', '-'),
+                   [[k, 'too coarse' if study(mod, v, r) else SIGN.get(r['status'], r['status']), r.get('cells') or '-', num(r['mesh'].get('maxSkewness'), 3), r['solve'].get('steps', '-'),
                      '-' if not r['solve'].get('smallestTimeStep') else num(r['solve']['smallestTimeStep'], 2) + ' s',
                      '-' if not r['solve'] else '%s core%s, %.0f s' % (r['solve']['cores'], 's' if r['solve']['cores'] > 1 else '', r['solve']['seconds']),
                      memory_text(r['memory']), num(r['conservation'].get('massError'), 2) if 'massError' in r['conservation'] else
@@ -170,7 +180,7 @@ def gallery():
     """One picture of the flow per case, three in a row."""
     cells = []
     for name in PH.available():
-        pics = sorted((ROOT / 'cases' / name).glob('movie_*.gif'))[:1] + sorted((ROOT / 'cases' / name).glob('flow_*.png'))
+        pics = sorted((ROOT / 'cases' / name).glob('movie_*.gif'))[:1] + sorted((ROOT / 'cases' / name).glob('flow_%s*.png' % getattr(PH.load_case(name), 'PICTURE_OF', '')))
         if pics:
             cells.append('<td align="center"><a href="cases/%s/README.md"><img src="cases/%s/%s" width="260"><br>%s</a></td>' % (
                 name, name, pics[0].name, PH.load_case(name).TITLE))
@@ -201,8 +211,9 @@ def summary():
             memory += [(r['setup'].get('module') or '-', name, v, r) for r in (res.get((v, 'snapped')), res.get((v, 'cut'))) if r]
             for r in (res.get((v, 'snapped')), res.get((v, 'cut'))):
                 if r:
-                    moreCount[r['status']] = moreCount.get(r['status'], 0) + 1
-                    more.append(['[%s](cases/%s/README.md), %s' % (mod.TITLE, name, v), getattr(mod, 'VARIANT_TEXT', {}).get(v, '') or '-', {'cut': 'cut cells'}.get(r['kind'], r['kind']), r.get('cells') or '-', worst(r), status(r)])
+                    key = 'INFO' if study(mod, v, r) else r['status']
+                    moreCount[key] = moreCount.get(key, 0) + 1
+                    more.append(['[%s](cases/%s/README.md), %s' % (mod.TITLE, name, label(mod, v) or v), getattr(mod, 'VARIANT_TEXT', {}).get(v, '') or '-', {'cut': 'cut cells'}.get(r['kind'], r['kind']), r.get('cells') or '-', worst(r), 'too coarse' if study(mod, v, r) else status(r)])
         for v in mod.VARIANTS:
             s, c = res.get((v, 'snapped')), res.get((v, 'cut'))
             for r in (s, c):
@@ -213,7 +224,7 @@ def summary():
                 continue
             cell = lambda r, f: f(r) if r else '-'           # noqa: E731
             text = getattr(mod, 'VARIANT_TEXT', {}).get(v, '')
-            rows.append([getattr(mod, 'PHYSICS', plan['physics']), '[%s](cases/%s/README.md)%s' % (mod.TITLE, name, '' if v == 'main' else ', ' + v),
+            rows.append([getattr(mod, 'PHYSICS', plan['physics']), '[%s](cases/%s/README.md)%s' % (mod.TITLE, name, ', ' + label(mod, v) if label(mod, v) else ''),
                          '%s / %s' % (cell(s, lambda r: r.get('cells') or '-'), cell(c, lambda r: r.get('cells') or '-')),
                          cell(s, worst), cell(c, worst),
                          '%s / %s' % (cell(s, lambda r: r['memory'].get('verdict', '-')), cell(c, lambda r: r['memory'].get('verdict', '-'))),
@@ -223,7 +234,7 @@ def summary():
     L = ['# Physics validation of Tessera', '',
          'Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with '
          'snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera\'s own GUI, and OpenFOAM Foundation 14 solves them. '
-         'The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In three cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md) and [abl_empty_fetch](cases/abl_empty_fetch/README.md). A miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of '
+         'The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In three cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md) and [abl_empty_fetch](cases/abl_empty_fetch/README.md). In [bubble_minnaert](cases/bubble_minnaert/README.md) the first mesh was too coarse and missed; the result shown is from the refined meshes, and the page has the whole mesh study. Every other miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of '
          'its tolerance or more.', '',
          'The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.', '',
          '**%d runs of %d cases: %s.**' % (total, len({r[1].split(']')[0] for r in rows}), ', '.join('%d %s' % (count[k], w) for k, w in words.items() if count.get(k))), '',

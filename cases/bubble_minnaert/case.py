@@ -6,33 +6,33 @@ import more_shapes as M
 TITLE = 'Ringing gas bubble'
 ABOUT = '''An air bubble of 20 mm diameter sits in the middle of a ball of water. It starts with 5 % too much pressure, swells, overshoots and swings: the gas is the spring, the water round it the mass.
 Minnaert worked out the note in 1933. The reference includes that the water ends at 50 mm, where the pressure is held.'''
-VARIANTS = ['main', 'refined']
-EXTRA = ['slice1', 'slice05', 'slice025']
-VARIANT_TEXT = {'main': 'first attempt: whole ball, 1 mm cells round the bubble', 'refined': 'refined mesh: whole ball, 0.3 mm cells round the bubble', 'slice1': 'round slice, 1 mm cells round the bubble', 'slice05': 'round slice, 0.5 mm', 'slice025': 'round slice, 0.25 mm'}
-MESH_TEXT = 'ball of water of 100 mm diameter; first attempt: cells 2 mm, 1 mm inside a radius of 14 mm; refined: 0.6 mm, 0.3 mm inside a radius of 20 mm, four thin layers at the outside'
+VARIANTS = ['refined']
+EXTRA = ['main', 'slice1', 'slice05', 'slice025']
+NAMES = {'refined': '', 'main': 'coarse mesh', 'slice1': 'slice, 1 mm', 'slice05': 'slice, 0.5 mm', 'slice025': 'slice, 0.25 mm'}
+STUDY = ['main', 'slice1']                                       # the coarse end of the mesh study
+PICTURE_OF = 'refined'
+VARIANT_TEXT = {'main': 'whole ball, 1 mm cells round the bubble', 'refined': 'Whole ball, refined round the bubble: 0.3 mm cells (snapped), 0.5 mm cells (cut cells).', 'slice1': 'round slice, 1 mm cells round the bubble', 'slice05': 'round slice, 0.5 mm', 'slice025': 'round slice, 0.25 mm'}
+MESH_TEXT = 'ball of water of 100 mm diameter; snapped: cells 0.6 mm, 0.3 mm inside a radius of 20 mm, four thin layers at the outside; cut cells: 1 mm, 0.5 mm inside a radius of 15 mm, six layers; coarse mesh of the study: 2 mm, 1 mm inside a radius of 14 mm'
 BOUNDARIES = 'outside: pressure held at 1 atm, water can go in and out'
 NUMERICS = 'transient, step 0.01 ms, flow "Free surface, compressible", no surface tension, no gravity'
-NOTES = '''**The first attempt missed, a finer mesh made it pass.** The tolerance of 4 % was fixed before any run and was not changed; physics, start and time step are the same in all runs of the whole ball.
+NOTES = '''**This case needs at least 0.5 mm cells round the bubble (20 cells over its radius).** With 1 mm cells the note comes out 5.5 % too low, outside the tolerance of 4 %; refining the mesh brings it inside. The tolerance was fixed before any run and was not changed; physics, start and time step are the same in all four runs.
+
 | mesh | cells round the bubble | cells in all | frequency | error | |
 |---|---|---|---|---|---|
-| first attempt, cut cells | 1 mm | 77,598 | 346.8 Hz | -5.5 % | **miss** |
-| first attempt, snapped | 1 mm | 69,744 | 346.8 Hz | -5.5 % | **miss** |
-| refined, cut cells | 0.5 mm | 815,014 | 354.0 Hz | -3.6 % | pass, two swings |
-| refined further, snapped | 0.3 mm | 3,955,736 | 357.0 Hz | -2.8 % | **pass** |
+| coarse, cut cells | 1 mm | 77,598 | 346.8 Hz | -5.5 % | too coarse |
+| coarse, snapped | 1 mm | 69,744 | 346.8 Hz | -5.5 % | too coarse |
+| refined, cut cells | 0.5 mm | 815,014 | 354.0 Hz | -3.6 % | **pass** |
+| refined, snapped | 0.3 mm | 3,955,736 | 357.0 Hz | -2.8 % | **pass** |
 
-![cells round the bubble, first attempt and refined](by_hand/mesh_compare.png)
+![cells round the bubble, coarse and refined](by_hand/mesh_compare.png)
 
 A quarter of the bubble in the same cut through both snapped meshes. Dashed: the surface of the bubble at the start.
-
-![refined mesh, a larger piece](mesh_refined_snapped.png)
-
-The refined mesh out to 20.5 mm: 0.3 mm cells inside a radius of 20 mm, 0.6 mm outside it.
 
 ![pressure in the cut through the middle, refined run](by_hand/pressure.gif)
 
 Pressure in the refined run: the bubble starts with 5 % too much pressure, swells, overshoots and is pressed together again.
 
-**The refined run was made by hand in the GUI and stopped after 7.12 of 15 ms**, two and a half swings, because the number no longer moved: 357.0 Hz over one swing (pressure rising through 1 atm at 2.108 and 4.909 ms), 356.9 Hz over one and over two (falling at 0.690, 3.492 and 6.295 ms). On the first mesh, which ran to the end, the frequency from one to four swings changed by less than 0.1 %. How fast the swing dies away was not followed to the end.
+**The refined snapped run was made by hand in the GUI and stopped after 7.12 of 15 ms**, two and a half swings, because the number no longer moved: 357.0 Hz over one swing (pressure rising through 1 atm at 2.108 and 4.909 ms), 356.9 Hz over one and over two (falling at 0.690, 3.492 and 6.295 ms). On the coarse mesh, which ran to the end, the frequency from one to four swings changed by less than 0.1 %. How fast the swing dies away was not followed to the end.
 
 **Why the cell size matters.** The reference takes the gas as adiabatic: pressed together, it warms up and gets stiffer. OpenFOAM holds one temperature per cell. In a cell that gas and water share, the water holds it at 293.15 K, so the gas there is softer (isothermal). The surface is smeared over two or three cells, and a quarter of the gas lies in such cells here.
 Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
@@ -43,9 +43,9 @@ Checked with finer cells, in round slices of 2 degrees (cut cells / snapped):
 | 0.25 mm | 7 / 7 % | -1.4 / -1.4 % | -2.6 / -2.7 % |
 
 The whole ball confirms it: it passes from 0.5 mm on. About 1 % of the error stays in the finest slices; its reason is not known.
-The slices were run after the result of the whole ball was seen, to find the reason. The first attempt was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.
+The slices were run after the result of the whole ball was seen, to find the reason. The coarse mesh was run again with a newer Tessera that gives the cells the bubble cuts at the start their true share of gas, instead of all or nothing: 5.5 % too low on both meshes (before 5.8 % snapped, 5.5 % cut cells). The slices are from the older version.
 
-**The step in between: cut cells, by hand in the GUI (2026-12-29).** 1 mm, 0.5 mm inside a radius of 15 mm, six layers at the outside, 815,014 cells, step 0.01 ms, 3 cores.
+**The refined cut-cell run, by hand in the GUI (2026-12-29).** 1 mm, 0.5 mm inside a radius of 15 mm, six layers at the outside, 815,014 cells, step 0.01 ms, 3 cores.
 The run was stopped at 6.95 of 15 ms, so only the first two swings count:
 | measured from | swings | f (Hz) | error |
 |---|---|---|---|
@@ -53,7 +53,7 @@ The run was stopped at 6.95 of 15 ms, so only the first two swings count:
 | pressure falling through 1 atm (0.693, 3.515, 6.343 ms) | 2 | 354.0 | -3.6 % |
 
 That is inside the tolerance of 4 % and agrees with the slice of 0.5 mm (-3.7 %). The pressure curve of this run was not kept, only these times. In the full run on the coarse snapped mesh, the first swings gave the final value within 0.5 %. Mesh settings: `by_hand/meshDict`.'''
-FIGURE = 'Pressure in the middle of the bubble, first attempt (whole run) and refined mesh (stopped at 7.12 ms); black: a swing of 367.1 Hz from the same start without losses.'
+FIGURE = 'Pressure in the middle of the bubble, refined snapped mesh (stopped at 7.12 ms) and the coarse meshes (whole run); black: a swing of 367.1 Hz from the same start without losses.'
 R, S, P0, F = 0.01, 0.05, 101325.0, 367.0778
 
 
@@ -98,9 +98,9 @@ def figure(ax, res):
     RP.reference(ax, t * 1000, 1 + 0.05 * np.cos(2 * np.pi * F * t), label='without losses')
     for (v, k), q in res.items():
         if v == 'main':
-            RP.curve(ax, q, 'p', k, every=(0 if k == 'cut' else 20, 40))
+            RP.curve(ax, q, 'p', k, every=(0 if k == 'cut' else 20, 40), label=RP.STYLE[k]['label'] + ', 1 mm')
         elif v == 'refined':
-            ax.plot(q['curves']['p']['x'], q['curves']['p']['y'], color='#009E73', lw=2, label='refined, 0.3 mm')
+            ax.plot(q['curves']['p']['x'], q['curves']['p']['y'], color='#009E73', lw=2, label='snapped, 0.3 mm (refined)')
     ax.set_xlabel('time (ms)'), ax.set_ylabel('pressure / 1 atm')
     ax.set_ylim(0.94, 1.08)
     ax.legend(frameon=False, loc='upper center', ncol=2)

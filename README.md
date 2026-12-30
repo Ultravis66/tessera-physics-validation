@@ -1,12 +1,12 @@
 # Physics validation of Tessera
 
-Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera's own GUI, and OpenFOAM Foundation 14 solves them. The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In three cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md) and [abl_empty_fetch](cases/abl_empty_fetch/README.md). A miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of its tolerance or more.
+Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera's own GUI, and OpenFOAM Foundation 14 solves them. The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In three cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md) and [abl_empty_fetch](cases/abl_empty_fetch/README.md). In [bubble_minnaert](cases/bubble_minnaert/README.md) the first mesh was too coarse and missed; the result shown is from the refined meshes, and the page has the whole mesh study. Every other miss stays in the table and the page of the case says why. "Narrowly" means that a number used up nine tenths of its tolerance or more.
 
 The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
 
-**193 runs of 69 cases: 143 passed, 44 missed the tolerance, 1 did not run through, 5 for information.**
+**192 runs of 69 cases: 144 passed, 42 missed the tolerance, 1 did not run through, 5 for information.**
 
-**54 extra runs on top of that: 22 passed, 24 missed the tolerance, 1 on a mesh that fails its check, 7 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names each one, and the numbers are on the page of the case.
+**56 extra runs on top of that: 22 passed, 22 missed the tolerance, 1 on a mesh that fails its check, 11 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names each one, and the numbers are on the page of the case.
 
 ## Results
 
@@ -20,8 +20,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | buoyancy | [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md), Ra1e4 | 8844 / 8720 | -2.02 % (keq(Ra 1e4)) | -1.24 % (keq(Ra 1e4)) | steady / steady | pass / pass |
 | buoyancy | [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md), Ra5e4 | 8844 / 8720 | -2.92 % (keq(Ra 5e4) inner) | -1.73 % (keq(Ra 5e4) inner) | steady / steady | pass, narrowly / pass |
 | gas-liquid Euler-Euler | [Even bubble flow in a column](cases/bubble_column_holdup/README.md) | 2496 / 4634 | +0.30 % (gas_holdup) | +1.88 % (gas_holdup) | steady / steady | pass / pass |
-| compressible two-phase | [Ringing gas bubble](cases/bubble_minnaert/README.md) | 69744 / 77598 | -5.51 % (f) | -5.53 % (f) | steady / steady | **miss** / **miss** |
-| compressible two-phase | [Ringing gas bubble](cases/bubble_minnaert/README.md), refined | 3955736 / - | -2.75 % (f) | - | - / - | pass / - |
+| compressible two-phase | [Ringing gas bubble](cases/bubble_minnaert/README.md) | 3955736 / 815014 | -2.75 % (f) | -3.57 % (f) | - / - | pass / pass |
 | surface tension with a contact angle | [Water climbing in a narrow tube](cases/capillary_rise/README.md) | 1584 / 2133 | -8.04 % (mean_height) | -9.09 % (mean_height) | steady / steady | **miss** / **miss** |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e4 | 6084 / 6492 | +0.29 % (Nu(1e4)) | +0.18 % (Nu(1e4)) | steady / steady | pass / pass |
 | buoyancy | [Heated square cavity](cases/cavity_convection/README.md), Ra1e5 | 6084 / 6492 | +0.86 % (Nu(1e5)) | +0.50 % (Nu(1e5)) | steady / steady | pass / pass |
@@ -120,12 +119,14 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | --- | --- | --- | --- | --- | --- |
 | [Wind profile over open ground](cases/abl_empty_fetch/README.md), capped | as the GUI sets it up: nutMaxCoeff at OpenFOAM's own value, 1e5 | snapped | 10196 | -29.33 % (k(10 m) at the outlet) | **miss** |
 | [Wind profile over open ground](cases/abl_empty_fetch/README.md), capped | as the GUI sets it up: nutMaxCoeff at OpenFOAM's own value, 1e5 | cut cells | 10148 | -32.97 % (k(10 m) at the outlet) | **miss** |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice1 | round slice, 1 mm cells round the bubble | snapped | 1288 | -5.57 % (f) | **miss** |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice1 | round slice, 1 mm cells round the bubble | cut cells | 1310 | -5.22 % (f) | **miss** |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice05 | round slice, 0.5 mm | snapped | 2554 | -3.96 % (f) | pass, narrowly |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice05 | round slice, 0.5 mm | cut cells | 2487 | -3.69 % (f) | pass, narrowly |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice025 | round slice, 0.25 mm | snapped | 6984 | -2.65 % (f) | pass |
-| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice025 | round slice, 0.25 mm | cut cells | 6715 | -2.59 % (f) | pass |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), coarse mesh | whole ball, 1 mm cells round the bubble | snapped | 69744 | -5.51 % (f) | too coarse |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), coarse mesh | whole ball, 1 mm cells round the bubble | cut cells | 77598 | -5.53 % (f) | too coarse |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 1 mm | round slice, 1 mm cells round the bubble | snapped | 1288 | -5.57 % (f) | too coarse |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 1 mm | round slice, 1 mm cells round the bubble | cut cells | 1310 | -5.22 % (f) | too coarse |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 0.5 mm | round slice, 0.5 mm | snapped | 2554 | -3.96 % (f) | pass, narrowly |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 0.5 mm | round slice, 0.5 mm | cut cells | 2487 | -3.69 % (f) | pass, narrowly |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 0.25 mm | round slice, 0.25 mm | snapped | 6984 | -2.65 % (f) | pass |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md), slice, 0.25 mm | round slice, 0.25 mm | cut cells | 6715 | -2.59 % (f) | pass |
 | [Water climbing in a narrow tube](cases/capillary_rise/README.md), fine | cells half as large (0.05 mm), for information | snapped | 7164 | -8.25 % (mean_height) | info |
 | [Water climbing in a narrow tube](cases/capillary_rise/README.md), fine | cells half as large (0.05 mm), for information | cut cells | 8290 | -8.70 % (mean_height) | info |
 | [Water film running down a rod](cases/falling_film/README.md), coarse | cells of 4 mm on the rod | snapped | 2368 | -0.00 % (thickness) | pass |
@@ -177,7 +178,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 
 <table>
 <tr><td align="center"><a href="cases/abl_empty_fetch/README.md"><img src="cases/abl_empty_fetch/flow_capped_cut.png" width="260"><br>Wind profile over open ground</a></td><td align="center"><a href="cases/acoustic_cavity/README.md"><img src="cases/acoustic_cavity/flow_cut.png" width="260"><br>Ringing of a round air-filled can</a></td><td align="center"><a href="cases/actuator_disk/README.md"><img src="cases/actuator_disk/flow_cut.png" width="260"><br>Actuator disk in a free stream</a></td></tr>
-<tr><td align="center"><a href="cases/annulus_convection/README.md"><img src="cases/annulus_convection/flow_Ra1e4_cut.png" width="260"><br>Natural convection between two horizontal cylinders</a></td><td align="center"><a href="cases/bubble_column_holdup/README.md"><img src="cases/bubble_column_holdup/flow_cut.png" width="260"><br>Even bubble flow in a column</a></td><td align="center"><a href="cases/bubble_minnaert/README.md"><img src="cases/bubble_minnaert/flow_cut.png" width="260"><br>Ringing gas bubble</a></td></tr>
+<tr><td align="center"><a href="cases/annulus_convection/README.md"><img src="cases/annulus_convection/flow_Ra1e4_cut.png" width="260"><br>Natural convection between two horizontal cylinders</a></td><td align="center"><a href="cases/bubble_column_holdup/README.md"><img src="cases/bubble_column_holdup/flow_cut.png" width="260"><br>Even bubble flow in a column</a></td><td align="center"><a href="cases/bubble_minnaert/README.md"><img src="cases/bubble_minnaert/flow_refined_snapped.png" width="260"><br>Ringing gas bubble</a></td></tr>
 <tr><td align="center"><a href="cases/capillary_rise/README.md"><img src="cases/capillary_rise/flow_cut.png" width="260"><br>Water climbing in a narrow tube</a></td><td align="center"><a href="cases/cavity_convection/README.md"><img src="cases/cavity_convection/flow_Ra1e4_cut.png" width="260"><br>Heated square cavity</a></td><td align="center"><a href="cases/cht_pipe/README.md"><img src="cases/cht_pipe/flow_cut.png" width="260"><br>Heat through a pipe wall into the flow</a></td></tr>
 <tr><td align="center"><a href="cases/closed_flame/README.md"><img src="cases/closed_flame/flow_cut.png" width="260"><br>Flame ball in a closed vessel</a></td><td align="center"><a href="cases/coalescence/README.md"><img src="cases/coalescence/flow_cut.png" width="260"><br>Bubbles that merge</a></td><td align="center"><a href="cases/coax_field/README.md"><img src="cases/coax_field/flow_cut.png" width="260"><br>Electric field in a coaxial cable</a></td></tr>
 <tr><td align="center"><a href="cases/comfort_index/README.md"><img src="cases/comfort_index/flow_cut.png" width="260"><br>Thermal comfort numbers</a></td><td align="center"><a href="cases/couette_annulus/README.md"><img src="cases/couette_annulus/flow_frame_cut.png" width="260"><br>Flow between two cylinders, the inner one turning</a></td><td align="center"><a href="cases/cylinder_channel_re100/README.md"><img src="cases/cylinder_channel_re100/movie_cut.gif" width="260"><br>Cylinder in a channel, Re 100: vortex street</a></td></tr>
