@@ -293,3 +293,7 @@ Everything else in these cases was done with requests of the GUI. These steps ha
 - the case files of electrostaticFoam, written in the file editor (stand-alone solvers have no form) (coax_field)
 - the case files of dsmcFoam, written in the file editor (stand-alone solvers have no form) (dsmc_sphere)
 - the case files of mhdFoam, written in the file editor (stand-alone solvers have no form) (hartmann)
+
+## Licence
+
+GPL-3.0, as Tessera: see [LICENSE](LICENSE). Measured and published numbers used as references belong to their sources, which the page of each case names.

@@ -342,6 +342,8 @@ def summary():
         L += ['- %s (%s)' % (h, ', '.join(sorted(set(n))) if len(set(n)) < 6 else '%d cases' % len(set(n))) for h, n in hands.items()] + ['']
     if missing:
         L += ['## Planned, not run', ''] + ['- %s (%s)%s' % (p['title'], p['physics'].split(':')[0].split(';')[0], ': ' + p['notRun'] if p.get('notRun') else '') for p in missing] + ['']
+    L += ['## Licence', '', 'GPL-3.0, as Tessera: see [LICENSE](LICENSE). Measured and published numbers used as references belong to their sources, '
+          'which the page of each case names.', '']
     (ROOT / 'README.md').write_text('\n'.join(L).rstrip() + '\n')
     memory_page(memory)
 
