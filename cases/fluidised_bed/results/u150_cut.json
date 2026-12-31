@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/fluidised_bed/u150_cut/slab",
+   "from": "fluidised_bed/u150_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -813,8 +813,8 @@
   "change of the amount of beads (%)": -0.00016486
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/fluidised_bed/u150_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/fluidised_bed/u150_cut/pictures/flow.png"
+  "mesh": "fluidised_bed/u150_cut/pictures/mesh.png",
+  "flow": "fluidised_bed/u150_cut/pictures/flow.png"
  },
  "minutes": 91.06
 }

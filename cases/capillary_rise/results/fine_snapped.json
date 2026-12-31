@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/capillary_rise/fine_snapped/slab",
+   "from": "capillary_rise/fine_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -742,7 +742,7 @@
   ]
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/capillary_rise/fine_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/capillary_rise/fine_snapped/pictures/flow.png"
+  "mesh": "capillary_rise/fine_snapped/pictures/mesh.png",
+  "flow": "capillary_rise/fine_snapped/pictures/flow.png"
  }
 }

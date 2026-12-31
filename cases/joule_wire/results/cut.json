@@ -192,8 +192,8 @@
   "current out of the other end (A)": 25.098
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/joule_wire/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/joule_wire/cut/pictures/flow.png"
+  "mesh": "joule_wire/cut/pictures/mesh.png",
+  "flow": "joule_wire/cut/pictures/flow.png"
  },
  "minutes": 0.2
 }

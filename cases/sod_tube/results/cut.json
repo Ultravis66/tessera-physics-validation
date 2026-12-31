@@ -915,8 +915,8 @@
   "largest pressure difference across the pipe on the plateau (Pa)": 42.849
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/sod_tube/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/sod_tube/cut/pictures/flow.png"
+  "mesh": "sod_tube/cut/pictures/mesh.png",
+  "flow": "sod_tube/cut/pictures/flow.png"
  },
  "minutes": 1.85
 }

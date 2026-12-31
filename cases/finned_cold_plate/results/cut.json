@@ -192,8 +192,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/solids/runs/finned_cold_plate/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/solids/runs/finned_cold_plate/cut/pictures/flow.png"
+  "mesh": "finned_cold_plate/cut/pictures/mesh.png",
+  "flow": "finned_cold_plate/cut/pictures/flow.png"
  },
  "minutes": 2.0
 }

@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/wedge_mach5/central_snapped/slab",
+   "from": "wedge_mach5/central_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -554,8 +554,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/wedge_mach5/central_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/wedge_mach5/central_snapped/pictures/flow.png"
+  "mesh": "wedge_mach5/central_snapped/pictures/mesh.png",
+  "flow": "wedge_mach5/central_snapped/pictures/flow.png"
  },
  "minutes": 1.55
 }

@@ -1340,7 +1340,7 @@
  "pictureError": "PostError: time 10 is not saved in this case",
  "minutes": 75.29,
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/tesla_valve/re500_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/tesla_valve/re500_cut/pictures/flow.png"
+  "mesh": "tesla_valve/re500_cut/pictures/mesh.png",
+  "flow": "tesla_valve/re500_cut/pictures/flow.png"
  }
 }

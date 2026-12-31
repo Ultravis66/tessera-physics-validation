@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/finned_heat_sink/gap5_cut/slab",
+   "from": "finned_heat_sink/gap5_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -137,8 +137,8 @@
   "heat of the gap walls still changes by (last fifth of the run, %)": 0.00083917
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/finned_heat_sink/gap5_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/finned_heat_sink/gap5_cut/pictures/flow.png"
+  "mesh": "finned_heat_sink/gap5_cut/pictures/mesh.png",
+  "flow": "finned_heat_sink/gap5_cut/pictures/flow.png"
  },
  "minutes": 4.75
 }

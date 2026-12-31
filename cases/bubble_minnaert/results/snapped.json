@@ -3092,8 +3092,8 @@
   "height of the swing, first and last period (% of 1 atm)": "4.18, 2.75"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs3/bubble_minnaert/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs3/bubble_minnaert/snapped/pictures/flow.png"
+  "mesh": "bubble_minnaert/snapped/pictures/mesh.png",
+  "flow": "bubble_minnaert/snapped/pictures/flow.png"
  },
  "minutes": 9.01
 }

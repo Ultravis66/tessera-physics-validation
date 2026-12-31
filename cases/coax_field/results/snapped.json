@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/coax_field/snapped/slab",
+   "from": "coax_field/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -959,8 +959,8 @@
   "largest error of a cell (V)": 1.7478
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/coax_field/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/coax_field/snapped/pictures/flow.png"
+  "mesh": "coax_field/snapped/pictures/mesh.png",
+  "flow": "coax_field/snapped/pictures/flow.png"
  },
  "minutes": 0.19
 }

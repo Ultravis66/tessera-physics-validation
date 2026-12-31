@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/mach_disk_jet/npr6_snapped/slab",
+   "from": "mach_disk_jet/npr6_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -830,8 +830,8 @@
   "mean of the first and of the second half of them (in D)": "1.518 and 1.533"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/mach_disk_jet/npr6_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/mach_disk_jet/npr6_snapped/pictures/flow.png"
+  "mesh": "mach_disk_jet/npr6_snapped/pictures/mesh.png",
+  "flow": "mach_disk_jet/npr6_snapped/pictures/flow.png"
  },
  "minutes": 18.98
 }

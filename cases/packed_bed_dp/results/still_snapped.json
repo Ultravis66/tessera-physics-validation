@@ -283,8 +283,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/packed_bed_dp/still_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/packed_bed_dp/still_snapped/pictures/flow.png"
+  "mesh": "packed_bed_dp/still_snapped/pictures/mesh.png",
+  "flow": "packed_bed_dp/still_snapped/pictures/flow.png"
  },
  "minutes": 0.29
 }

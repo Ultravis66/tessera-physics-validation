@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/helium_plume/half_snapped/slab",
+   "from": "helium_plume/half_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -4051,9 +4051,9 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/helium_plume/half_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/helium_plume/half_snapped/pictures/flow.png",
-  "movie": "/root/test_box/validation_20261229/runs/helium_plume/half_snapped/pictures/movie.gif"
+  "mesh": "helium_plume/half_snapped/pictures/mesh.png",
+  "flow": "helium_plume/half_snapped/pictures/flow.png",
+  "movie": "helium_plume/half_snapped/pictures/movie.gif"
  },
  "minutes": 48.25
 }

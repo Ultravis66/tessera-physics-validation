@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/amrb/c2soft/c2soft/slab",
+   "from": "amrb/c2soft/c2soft/slab",
    "steps": [
     {
      "id": "flatten",
@@ -890,7 +890,7 @@
   "cells during the run": "30902 to 36670"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/rising_bubble/soft_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/rising_bubble/soft_cut/pictures/flow.png"
+  "mesh": "rising_bubble/soft_cut/pictures/mesh.png",
+  "flow": "rising_bubble/soft_cut/pictures/flow.png"
  }
 }

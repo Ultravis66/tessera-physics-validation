@@ -707,8 +707,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/species_tube/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/species_tube/snapped/pictures/flow.png"
+  "mesh": "species_tube/snapped/pictures/mesh.png",
+  "flow": "species_tube/snapped/pictures/flow.png"
  },
  "minutes": 6.78
 }

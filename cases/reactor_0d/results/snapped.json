@@ -836,8 +836,8 @@
   "pressure at the end, exact 236425 Pa (Pa)": "236425"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/reactor_0d/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/reactor_0d/snapped/pictures/flow.png"
+  "mesh": "reactor_0d/snapped/pictures/mesh.png",
+  "flow": "reactor_0d/snapped/pictures/flow.png"
  },
  "minutes": 0.19
 }

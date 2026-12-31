@@ -294,8 +294,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/pipe_brinkman/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/pipe_brinkman/snapped/pictures/flow.png"
+  "mesh": "pipe_brinkman/snapped/pictures/mesh.png",
+  "flow": "pipe_brinkman/snapped/pictures/flow.png"
  },
  "minutes": 1.2
 }

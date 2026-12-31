@@ -130,8 +130,8 @@
   "volume of the bubbles at the end over the start": "1.000000"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/coalescence/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/coalescence/cut/pictures/flow.png"
+  "mesh": "coalescence/cut/pictures/mesh.png",
+  "flow": "coalescence/cut/pictures/flow.png"
  },
  "minutes": 1.07
 }

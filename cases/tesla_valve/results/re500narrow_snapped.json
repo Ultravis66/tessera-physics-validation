@@ -1338,8 +1338,8 @@
   "pressure drop backward (Pa)": 71.549
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/tesla_valve/re500narrow_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/tesla_valve/re500narrow_snapped/pictures/flow.png"
+  "mesh": "tesla_valve/re500narrow_snapped/pictures/mesh.png",
+  "flow": "tesla_valve/re500narrow_snapped/pictures/flow.png"
  },
  "minutes": 9.62
 }

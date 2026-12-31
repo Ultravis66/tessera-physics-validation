@@ -198,8 +198,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/solids/runs/heated_sleeves/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/solids/runs/heated_sleeves/cut/pictures/flow.png"
+  "mesh": "heated_sleeves/cut/pictures/mesh.png",
+  "flow": "heated_sleeves/cut/pictures/flow.png"
  },
  "minutes": 3.35
 }

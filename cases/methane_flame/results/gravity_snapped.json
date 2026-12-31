@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/methane_flame/gravity_snapped/slab",
+   "from": "methane_flame/gravity_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -2330,8 +2330,8 @@
   "hottest point on the axis (K)": 2302.6
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/methane_flame/gravity_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/methane_flame/gravity_snapped/pictures/flow.png"
+  "mesh": "methane_flame/gravity_snapped/pictures/mesh.png",
+  "flow": "methane_flame/gravity_snapped/pictures/flow.png"
  },
  "minutes": 41.68
 }

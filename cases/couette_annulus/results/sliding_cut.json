@@ -285,8 +285,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/couette_annulus/sliding_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/couette_annulus/sliding_cut/pictures/flow.png"
+  "mesh": "couette_annulus/sliding_cut/pictures/mesh.png",
+  "flow": "couette_annulus/sliding_cut/pictures/flow.png"
  },
  "minutes": 5.94
 }

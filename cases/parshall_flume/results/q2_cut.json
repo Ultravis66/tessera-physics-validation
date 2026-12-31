@@ -722,8 +722,8 @@
   "change of the level over the last 10 s (mm)": 0.0041159
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/parshall_flume/q2_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/parshall_flume/q2_cut/pictures/flow.png"
+  "mesh": "parshall_flume/q2_cut/pictures/mesh.png",
+  "flow": "parshall_flume/q2_cut/pictures/flow.png"
  },
  "minutes": 14.02
 }

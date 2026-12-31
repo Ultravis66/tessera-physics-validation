@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/potential_cylinder/cut/slab",
+   "from": "potential_cylinder/cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -211,8 +211,8 @@
   "pressure coefficient at the side from the pressure file of the program (-writep)": 0.781
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/potential_cylinder/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/potential_cylinder/cut/pictures/flow.png"
+  "mesh": "potential_cylinder/cut/pictures/mesh.png",
+  "flow": "potential_cylinder/cut/pictures/flow.png"
  },
  "minutes": 0.42
 }

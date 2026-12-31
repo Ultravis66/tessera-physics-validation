@@ -192,8 +192,8 @@
   ]
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs3/droplet_pressure/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs3/droplet_pressure/snapped/pictures/flow.png"
+  "mesh": "droplet_pressure/snapped/pictures/mesh.png",
+  "flow": "droplet_pressure/snapped/pictures/flow.png"
  },
  "minutes": 1.46
 }

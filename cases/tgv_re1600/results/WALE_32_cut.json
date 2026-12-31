@@ -467,8 +467,8 @@
   "energy left at the end (all eddies resolved: 0.0537)": 0.054258
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/tgv_re1600/WALE_32_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/tgv_re1600/WALE_32_cut/pictures/flow.png"
+  "mesh": "tgv_re1600/WALE_32_cut/pictures/mesh.png",
+  "flow": "tgv_re1600/WALE_32_cut/pictures/flow.png"
  },
  "minutes": 4.62
 }

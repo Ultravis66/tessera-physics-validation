@@ -87,8 +87,8 @@
   "spread of PMV over the box": 1.4848e-07
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/comfort_index/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/comfort_index/snapped/pictures/flow.png"
+  "mesh": "comfort_index/snapped/pictures/mesh.png",
+  "flow": "comfort_index/snapped/pictures/flow.png"
  },
  "minutes": 0.14
 }

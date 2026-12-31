@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/t3a_plate/kOmegaSSTLM_cut/slab",
+   "from": "t3a_plate/kOmegaSSTLM_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -485,8 +485,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/t3a_plate/kOmegaSSTLM_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/t3a_plate/kOmegaSSTLM_cut/pictures/flow.png"
+  "mesh": "t3a_plate/kOmegaSSTLM_cut/pictures/mesh.png",
+  "flow": "t3a_plate/kOmegaSSTLM_cut/pictures/flow.png"
  },
  "minutes": 2.75
 }

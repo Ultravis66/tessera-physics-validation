@@ -7,10 +7,11 @@
     tools/physics.py report                           the pages again from the saved results
     tools/physics.py serve                            the GUI server alone (for a look at a kept case)
 
-TESSERA        a Tessera checkout (default /root/tessera_val)
-MESHER_BUILD   the mesher build (default: <TESSERA>/build-of14, else /root/tessera/build-of14)
+TESSERA        a Tessera checkout (default: the folder "tessera" beside this repository)
+MESHER_BUILD   the mesher build (default: <TESSERA>/build-of14)
 MESHER_COMMIT  the commit of that build, for the record (default: asked from git; needed where the build is a copy without its history)
-PHYSICS_RUNS   where the runs go (default /root/test_box/validation_20261229/runs)
+PHYSICS_RUNS   where the runs go (default: runs/ in this repository)
+PHYSICS_LOCK   a file that heavy runs (more than 4 cores) lock, so that two copies of this program do not run them at the same time (default: none)
 
 A case is cases/<case>/case.py:
     TITLE, ABOUT, NOTES (text)
@@ -58,17 +59,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-TESSERA = Path(os.environ.get('TESSERA', '/root/tessera_val')).resolve()
-BUILD = Path(os.environ.get('MESHER_BUILD') or (TESSERA / 'build-of14' if (TESSERA / 'build-of14/bin/cartesianMesh').exists()
-                                                else '/root/tessera/build-of14')).resolve()
+TESSERA = Path(os.environ.get('TESSERA', str(ROOT.parent / 'tessera'))).resolve()
+BUILD = Path(os.environ.get('MESHER_BUILD') or TESSERA / 'build-of14').resolve()
 os.environ['MESHER_BUILD'] = str(BUILD)
 os.environ.setdefault('MESHER_OF_MODELS', str(BUILD.parent / 'work' / 'of_models'))
 # several small parallel runs at once: Open MPI would tie the ranks of every run to the same first cores
 os.environ['OMPI_MCA_hwloc_base_binding_policy'] = 'none'
 os.environ.setdefault('OMP_PROC_BIND', 'false')
-RUNS = Path(os.environ.get('PHYSICS_RUNS', '/root/test_box/validation_20261229/runs'))
+RUNS = Path(os.environ.get('PHYSICS_RUNS', str(ROOT / 'runs')))
 PORT = int(os.environ.get('PHYSICS_PORT', '8821'))
-HEAVY_LOCK = Path('/root/test_box/.heavy.lock')
+HEAVY_LOCK = Path(os.environ['PHYSICS_LOCK']) if os.environ.get('PHYSICS_LOCK') else None
 SKEW_LIMIT = 3.8
 CORES = int(os.environ.get("PHYSICS_CORES", 14))         # all runs of this program together
 MOST = int(os.environ.get('PHYSICS_MOST', CORES))       # one run never takes more than this
@@ -459,7 +459,7 @@ def solve(gui, case, spec, res, memory='memory.csv'):
         raise StepError('ERROR', 'a change of a boundary needs a fresh start: use "second", not "then"')
     cores, limit = spec.get('cores', 1), 60.0 * spec.get('limitMinutes', 10)
     lock = None
-    if cores > 4 and HEAVY_LOCK.parent.is_dir():
+    if cores > 4 and HEAVY_LOCK:
         lock = open(HEAVY_LOCK, 'a')
         fcntl.flock(lock, fcntl.LOCK_EX)
     logs = case.parent / 'logs'
@@ -841,7 +841,7 @@ def keep_results(name, variant, kind, folder, res):
     out = ROOT / 'cases' / name
     tag = run_name(variant, kind)
     (out / 'results').mkdir(parents=True, exist_ok=True)
-    (out / 'results' / (tag + '.json')).write_text(json.dumps(res, indent=1) + '\n')
+    (out / 'results' / (tag + '.json')).write_text((json.dumps(res, indent=1) + '\n').replace(str(RUNS) + '/', '').replace(str(RUNS.resolve()) + '/', '').replace(str(TESSERA) + '/', ''))
     for what, f in (res.get('pictures') or {}).items():
         shutil.copy2(f, out / ('%s_%s%s' % (what, tag, Path(f).suffix)))
     case = folder / 'case'

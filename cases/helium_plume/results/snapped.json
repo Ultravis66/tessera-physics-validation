@@ -4169,8 +4169,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/helium_plume/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/helium_plume/snapped/pictures/flow.png"
+  "mesh": "helium_plume/snapped/pictures/mesh.png",
+  "flow": "helium_plume/snapped/pictures/flow.png"
  },
  "minutes": 564.29
 }

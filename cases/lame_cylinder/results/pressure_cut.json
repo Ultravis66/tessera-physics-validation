@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/lame_cylinder/pressure_cut/slab",
+   "from": "lame_cylinder/pressure_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -182,7 +182,7 @@
   "largest difference of a cell from the formula (MPa)": 1.2492
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/lame_cylinder/pressure_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/lame_cylinder/pressure_cut/pictures/flow.png"
+  "mesh": "lame_cylinder/pressure_cut/pictures/mesh.png",
+  "flow": "lame_cylinder/pressure_cut/pictures/flow.png"
  }
 }

@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/plate_hole/snapped/slab",
+   "from": "plate_hole/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -205,7 +205,7 @@
   "largest value in a cell / load": 3.0275
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/plate_hole/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/plate_hole/snapped/pictures/flow.png"
+  "mesh": "plate_hole/snapped/pictures/mesh.png",
+  "flow": "plate_hole/snapped/pictures/flow.png"
  }
 }

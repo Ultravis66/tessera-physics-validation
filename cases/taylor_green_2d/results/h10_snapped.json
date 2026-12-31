@@ -2,9 +2,9 @@
  "case": "taylor_green_2d",
  "variant": "h10",
  "kind": "snapped",
- "date": "2026-12-29 04:49",
- "tessera": "32c9ba90",
- "mesherBuild": "d0a92d88",
+ "date": "2026-12-31 02:17",
+ "tessera": "112dc35f",
+ "mesherBuild": "112dc35f",
  "openfoam": "14",
  "status": "PASS",
  "note": "",
@@ -21,7 +21,7 @@
   "cells": 9888,
   "maxSkewness": 0.7624679106202238,
   "maxNonOrthogonality": 35.68912601764034,
-  "status": "PASS cells=9888 maxSkew=0.7624679106202238 skewFaces=0 maxNonOrtho=35.68912601764034 severe70=0 time=1.2",
+  "status": "PASS cells=9888 maxSkew=0.7624679106202238 skewFaces=0 maxNonOrtho=35.68912601764034 severe70=0 time=0.8",
   "slab": {
    "verdict": "PASS",
    "cells": 39024,
@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/taylor_green_2d/h10_snapped/slab",
+   "from": "taylor_green_2d/h10_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -66,12 +66,12 @@
     }
    ]
   },
-  "seconds": 14.6
+  "seconds": 8.4
  },
  "setup": {
   "byHand": [],
   "warnings": [
-   "no boundary fixes the pressure level; the solver will pin it in one cell"
+   "no boundary specifies the pressure level; the solver will fix it in one reference cell"
   ],
   "module": "incompressibleFluid",
   "meshWarning": null
@@ -79,34 +79,34 @@
  "solve": {
   "cores": 2,
   "steps": 2500,
-  "seconds": 94.4,
+  "seconds": 124.4,
   "smallestTimeStep": null,
   "converged": false,
   "end": "FINISHED",
   "lastResiduals": {
-   "U": 9.7208472e-05,
-   "p": 0.0001359268
+   "U": 9.768334e-05,
+   "p": 0.0058346143
   }
  },
  "memory": {
-  "startMB": 299.9,
-  "endMB": 299.1,
-  "peakMB": 300.9,
-  "slopeMBper100Steps": -0.055,
+  "startMB": 296.0,
+  "endMB": 296.2,
+  "peakMB": 297.1,
+  "slopeMBper100Steps": -0.001,
   "verdict": "steady",
-  "steps": 2459,
-  "growthPercent": -0.17
+  "steps": 2483,
+  "growthPercent": 0.0
  },
  "conservation": {},
  "comparison": [
   {
    "name": "E_end_over_E_start",
-   "value": 0.37827536707130904,
+   "value": 0.3727211603289158,
    "reference": 0.3727078,
    "unit": "-",
    "tolerance": 0.02,
    "errorAs": "relative",
-   "error": 0.014938155496904184,
+   "error": 3.5846657665338104e-05,
    "pass": true
   }
  ],
@@ -127,33 +127,33 @@
    ],
    "y": [
     1.0,
-    0.907266,
-    0.823202,
-    0.746938,
-    0.677746,
-    0.614968,
-    0.558008,
-    0.506326,
-    0.459433,
-    0.416883,
-    0.378275
+    0.906173,
+    0.820991,
+    0.743817,
+    0.6739,
+    0.610555,
+    0.553166,
+    0.501172,
+    0.454066,
+    0.411387,
+    0.372721
    ]
   }
  },
  "form": "flat",
  "description": "",
  "cells": 9888,
- "peakDiskGB": 0.025,
+ "peakDiskGB": 0.031,
  "values": {
-  "E_end_over_E_start": 0.37827536707130904
+  "E_end_over_E_start": 0.3727211603289158
  },
  "more": {
   "energy at the start (exact 0.25)": 0.25,
-  "rate of decay, error (%)": -1.5023
+  "rate of decay, error (%)": -0.0036214
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/taylor_green_2d/h10_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/taylor_green_2d/h10_snapped/pictures/flow.png"
+  "mesh": "taylor_green_2d/h10_snapped/pictures/mesh.png",
+  "flow": "taylor_green_2d/h10_snapped/pictures/flow.png"
  },
- "minutes": 1.89
+ "minutes": 2.29
 }

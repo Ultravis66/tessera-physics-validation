@@ -129,8 +129,8 @@
   "change of the mean over the second half of the run (%)": 0.070633
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/dsmc_sphere/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/dsmc_sphere/snapped/pictures/flow.png"
+  "mesh": "dsmc_sphere/snapped/pictures/mesh.png",
+  "flow": "dsmc_sphere/snapped/pictures/flow.png"
  },
  "minutes": 5.46
 }

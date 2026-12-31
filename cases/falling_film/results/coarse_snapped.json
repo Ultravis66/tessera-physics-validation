@@ -29,7 +29,7 @@
    "maxSkewness": 1.1137467796094191,
    "maxNonOrthogonality": 14.592295701294416
   },
-  "filmText": "The film's case is made: /root/test_box/validation_20261229/runs2/falling_film/coarse_snapped/case_film (2,368 cells, skewness 0.25). Open it at the top of the page and say where the liquid comes in and runs off."
+  "filmText": "The film's case is made: falling_film/coarse_snapped/case_film (2,368 cells, skewness 0.25). Open it at the top of the page and say where the liquid comes in and runs off."
  },
  "setup": {
   "byHand": [],
@@ -1796,8 +1796,8 @@
   "change of the mean thickness over the last second (%)": -0.0043265
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/falling_film/coarse_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/falling_film/coarse_snapped/pictures/flow.png"
+  "mesh": "falling_film/coarse_snapped/pictures/mesh.png",
+  "flow": "falling_film/coarse_snapped/pictures/flow.png"
  },
  "minutes": 0.26
 }

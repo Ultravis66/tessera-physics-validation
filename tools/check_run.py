@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-os.environ.setdefault('TESSERA', '/root/tessera')       # (some cases ask what the version can do)
+os.environ.setdefault('TESSERA', str(Path(__file__).resolve().parents[2] / 'tessera'))       # (some cases ask what the version can do)
 import bench as B  # noqa: E402
 
 

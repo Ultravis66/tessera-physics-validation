@@ -1,6 +1,6 @@
 {
  "case": "viscous_heating",
- "variant": "fine",
+ "variant": "refined",
  "kind": "cut",
  "date": "2026-12-29 09:21",
  "tessera": "ef4f8646",
@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/viscous_heating/fine_cut/slab",
+   "from": "viscous_heating/refined_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -1145,8 +1145,8 @@
   "change of the heat over the last 200 steps (%)": "-0.010"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/viscous_heating/fine_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/viscous_heating/fine_cut/pictures/flow.png"
+  "mesh": "viscous_heating/refined_cut/pictures/mesh.png",
+  "flow": "viscous_heating/refined_cut/pictures/flow.png"
  },
  "minutes": 25.98
 }

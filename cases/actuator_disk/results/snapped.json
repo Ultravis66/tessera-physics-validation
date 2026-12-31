@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/actuator_disk/snapped/slab",
+   "from": "actuator_disk/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -330,8 +330,8 @@
   "volume of the zone over that of the wedge piece": 0.99783
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/actuator_disk/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/actuator_disk/snapped/pictures/flow.png"
+  "mesh": "actuator_disk/snapped/pictures/mesh.png",
+  "flow": "actuator_disk/snapped/pictures/flow.png"
  },
  "minutes": 0.55
 }

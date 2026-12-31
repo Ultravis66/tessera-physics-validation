@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/abl_empty_fetch/snapped/slab",
+   "from": "abl_empty_fetch/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -360,8 +360,8 @@
   "height of the lowest cell centre (m)": "1.23"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/abl_empty_fetch/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/abl_empty_fetch/snapped/pictures/flow.png"
+  "mesh": "abl_empty_fetch/snapped/pictures/mesh.png",
+  "flow": "abl_empty_fetch/snapped/pictures/flow.png"
  },
  "minutes": 0.47
 }

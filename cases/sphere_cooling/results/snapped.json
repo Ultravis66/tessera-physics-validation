@@ -580,8 +580,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/sphere_cooling/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/sphere_cooling/snapped/pictures/flow.png"
+  "mesh": "sphere_cooling/snapped/pictures/mesh.png",
+  "flow": "sphere_cooling/snapped/pictures/flow.png"
  },
  "minutes": 0.22
 }

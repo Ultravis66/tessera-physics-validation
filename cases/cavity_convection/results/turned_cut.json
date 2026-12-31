@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/cavity_convection/turned_cut/slab",
+   "from": "cavity_convection/turned_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -284,8 +284,8 @@
   "highest speed (m/s)": "0.0465"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/cavity_convection/turned_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/cavity_convection/turned_cut/pictures/flow.png"
+  "mesh": "cavity_convection/turned_cut/pictures/mesh.png",
+  "flow": "cavity_convection/turned_cut/pictures/flow.png"
  },
  "minutes": 1.21
 }

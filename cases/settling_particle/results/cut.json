@@ -157,8 +157,8 @@
   "the way over the time from 1 s to 3 s (m/s)": 0.0072057
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/settling_particle/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/settling_particle/cut/pictures/flow.png"
+  "mesh": "settling_particle/cut/pictures/mesh.png",
+  "flow": "settling_particle/cut/pictures/flow.png"
  },
  "minutes": 1.31
 }

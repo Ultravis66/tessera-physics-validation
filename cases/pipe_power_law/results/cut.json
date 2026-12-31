@@ -295,8 +295,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/pipe_power_law/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/pipe_power_law/cut/pictures/flow.png"
+  "mesh": "pipe_power_law/cut/pictures/mesh.png",
+  "flow": "pipe_power_law/cut/pictures/flow.png"
  },
  "minutes": 3.35
 }

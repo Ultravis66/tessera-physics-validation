@@ -11,12 +11,26 @@ TITLE = 'Shock wave hits a helium bubble'
 ABOUT = '''A shock wave runs through air and hits a round column of helium. Sound is much faster in helium, so the shock races ahead inside, the column caves in from behind and a jet
 of air shoots through it. The speeds of six features were measured from photographs in 1987.'''
 VARIANTS = ['main']
-PARTIAL = ['main']
+PARTIAL = ['main', 'fine']
+EXTRA = ['fine']
+NAMES = {'fine': 'finer mesh'}
+VARIANT_TEXT = {'fine': 'cells of half the size: 0.125 mm around the bubble and its path, 0.5 mm at the far ends'}
 MESH_TEXT = 'half of a tube 89 mm high, 200 mm long; cells 0.25 mm around the bubble and its path, 1 mm at the far ends'
 NOTES = '''The bubble holds helium with 28 % of air by mass (from leaks through its skin in the experiment), as in the calculation of Quirk and Karni. No viscosity to speak of, no surface tension, no skin.
 The domain is a plain box, so cut cells and snapped cells give nearly the same mesh.
 A first run was thrown away: the gas ahead of the shock had started at the speed of the inlet (114.5 m/s) instead of at rest, because the start speed was left at its default. It gave no result.
-The edges of the bubble do not move at a constant speed. The back edge runs at about 177 m/s in the first 40 microseconds and at about 200 m/s later on. The time over which each speed is taken was fixed before the first run (10 to 100 microseconds for the back edge) and has stayed so. Over that time the back edge is 11.2 % (cut cells) and 13.0 % (snapped) too fast, just outside the 11 % that the measurement allows; the other five speeds are inside.'''
+**Five of the six speeds are inside the limit; the back edge of the bubble is 11 to 13 % too fast on every mesh,** just outside the 11 % that the measurement allows.
+
+| mesh | cells | back edge, rearmost point | back edge on the axis (first evaluation) |
+|---|---|---|---|
+| cut cells, 0.25 mm | 87,348 | 189.1 m/s, +11.2 % | 189.1 m/s, +11.2 % |
+| snapped, 0.25 mm | 86,856 | 190.4 m/s, +12.0 % | 192.1 m/s, +13.0 % |
+| cut cells, 0.125 mm | 346,027 | 191.6 m/s, +12.7 % | 191.3 m/s, +12.5 % |
+| snapped, 0.125 mm | 344,708 | 192.6 m/s, +13.3 % | 192.9 m/s, +13.4 % |
+
+**The point that is followed was changed after the first result.** At first the back edge was taken on the axis. Quirk and Karni follow the rearmost point of the bubble, which later lies off the axis, so the result now does the same. It hardly matters: the two points run nearly equally fast in that time.
+**The cells are not the reason.** With cells of half the size the back edge is a little faster still, about 192 m/s.
+The back edge speeds up while it is watched: about 172 m/s in the first 40 microseconds, 194 to 197 m/s from 40 to 100. So the number depends on the stretch over which it is taken. That stretch (10 to 100 microseconds) was fixed before the first run and has stayed so. Over which one the speed was taken in the experiment was not found. Quirk and Karni calculated 178 m/s, with cells of 0.056 mm.'''
 FIGURE = 'Way of the shock and of the bubble along the axis over time. Squares: cut cells, circles: snapped. Black: measured speeds.'
 G, R, T1, P1, MS = 1.4, 287.05, 293.15, 1.0e5, 1.22
 P2 = P1 * (1 + 2 * G / (G + 1) * (MS ** 2 - 1))
@@ -33,8 +47,9 @@ def spec(variant, kind):
     line = lambda x, y, patch: dict(kind='line', x=x, y=y, patch=patch)                    # noqa: E731
     rows = [dict(kind='start', x=-0.09, y=0, patch='axis'), line(0.11, 0, 'axis'), line(0.11, 0.0445, 'outlet'), line(-0.09, 0.0445, 'top'), line(-0.09, 0, 'inlet')]
     gas = lambda i, W, cp: [('px.compressible_vof.f%d.%s' % (i, k), v) for k, v in (('law', 'gas'), ('W', W), ('Cp', cp), ('mu', 1.8e-5), ('Pr', 0.7))]            # noqa: E731
-    return {'form': 'flat', 'flatten': {'thickness': 0.001}, 'ops': [['add_outline', dict(rows=rows, thickness=0.004)]], 'types': dict(M.SIDES, axis='symmetryPlane', top='symmetryPlane', inlet='patch', outlet='patch'),
-            'mesh': {'maxCellSize': 0.001, 'objectRefinements': {'bubble': {'type': 'box', 'cellSize': 0.00025, 'centre': [0.008, 0.022, 0.002], 'lengthX': 0.115, 'lengthY': 0.05, 'lengthZ': 0.02}}},
+    f = 0.5 if variant == 'fine' else 1.0
+    return {'form': 'flat', 'flatten': {'thickness': 0.001}, 'ops': [['add_outline', dict(rows=rows, thickness=0.004 * f)]], 'types': dict(M.SIDES, axis='symmetryPlane', top='symmetryPlane', inlet='patch', outlet='patch'),
+            'mesh': {'maxCellSize': 0.001 * f, 'objectRefinements': {'bubble': {'type': 'box', 'cellSize': 0.00025 * f, 'centre': [0.008, 0.022, 0.002 * f], 'lengthX': 0.115, 'lengthY': 0.05, 'lengthZ': 0.02}}},
             'cores': 14, 'threads': 14, 'limitMinutes': 60,
             'setup': [('physics.flow', 'compressible_vof'), ('physics.phase1', 'helium'), ('physics.phase2', 'air')] + gas(1, 8314.46 / 1578, 1578 * 1.648 / 0.648) + gas(2, 8314.46 / R, R * 3.5) + [
                 ('physics.turbulence', 'laminar'), ('physics.sigma', 0.0), ('physics.gravity', [0, 0, 0]), ('initial.fill', 'none'), ('initial.p', P1), ('initial.T', T1)] +
@@ -51,7 +66,9 @@ def post(ctx):
     z = 0.5 * (b[4] + b[5])
     axis, high = np.stack([x, 0 * x + 1.3e-4, 0 * x + z], 1), np.stack([x, 0 * x + 0.0430, 0 * x + z], 1)
     half = (P1 + P2) / 2
-    way = {k: [] for k in ('shock', 'inside', 'behind', 'back', 'front')}
+    way = {k: [] for k in ('shock', 'inside', 'behind', 'back', 'rear', 'front')}
+    rows = np.arange(1.3e-4, 0.030, 0.00025)                                              # heights, one per row of fine cells
+    net = np.stack([np.tile(x, len(rows)), np.repeat(rows, len(x)), 0 * np.tile(x, len(rows)) + z], 1)
 
     def place(q, level, i):                                                              # where the line crosses the level between points i and i + 1
         return x[i] + (level - q[i]) / (q[i + 1] - q[i]) * (x[i + 1] - x[i])
@@ -68,6 +85,8 @@ def post(ctx):
         if len(he):
             way['back'].append((t, place(a, 0.5, he[0] - 1)))
             way['front'].append((t, place(a, 0.5, he[-1])))
+            all_rows = np.asarray(c.probe('alpha.helium', net), float).reshape(len(rows), len(x))      # the rearmost point of the bubble, at any height
+            way['rear'].append((t, min(place(q, 0.5, np.where(q > 0.5)[0][0] - 1) for q in all_rows if (q > 0.5).any())))
         i = np.where((p[:-1] - P1 >= 0.05 * (P2 - P1)) & (p[1:] - P1 < 0.05 * (P2 - P1)))[0]           # the foremost pressure rise on the axis
         if len(i):
             y = place(p, P1 + 0.05 * (P2 - P1), i[-1])
@@ -80,13 +99,14 @@ def post(ctx):
         m = (q[:, 0] - hit >= lo) & (q[:, 0] - hit <= hi) & (q[:, 1] >= xlo) & (q[:, 1] <= xhi)
         return float(np.polyfit(q[m, 0], q[m, 1], 1)[0])
     v = {'incident_shock': speed('shock', -1, 9e-5), 'refracted_shock': speed('inside', xlo=-0.021, xhi=0.021), 'transmitted_shock': speed('behind', xlo=0.030, xhi=0.055),
-         'upstream_edge': speed('back', 1e-5, 1e-4), 'downstream_edge': speed('front', 1e-4, 2.4e-4), 'air_jet': speed('back', 1.2e-4, 2.0e-4)}
-    return {'values': v, 'curves': {k: {'x': (q[:, 0] - hit) * 1e6, 'y': (q[:, 1] + 0.025) * 1000} for k, q in w.items()}}
+         'upstream_edge': speed('rear', 1e-5, 1e-4), 'downstream_edge': speed('front', 1e-4, 2.4e-4), 'air_jet': speed('back', 1.2e-4, 2.0e-4)}
+    return {'values': v, 'more': {'back edge on the axis, 10 to 100 microseconds after the hit (m/s), the measure of the first evaluation': speed('back', 1e-5, 1e-4)}, 'curves': {k: {'x': (q[:, 0] - hit) * 1e6, 'y': (q[:, 1] + 0.025) * 1000} for k, q in w.items()}}
 
 
 def figure(ax, res):
     import report as RP
     text = {'shock': 'shock in air', 'inside': 'shock in helium', 'behind': 'shock behind the bubble', 'back': 'back of the bubble, then air jet', 'front': 'front of the bubble'}
+    res = {(v, k): q for (v, k), q in res.items() if v == 'main'}
     for i, (name, a, b, va) in enumerate((('shock', 0, 120, 410), ('inside', 0, 55, 900), ('behind', 60, 120, 393), ('back', 0, 100, 170), ('front', 100, 240, 145), ('back', 120, 200, 230))):
         for (v, k), q in res.items():
             if i < 5:

@@ -180,8 +180,8 @@
   "rise of the bulk temperature (K/m)": 75.253
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/cht_pipe/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/cht_pipe/cut/pictures/flow.png"
+  "mesh": "cht_pipe/cut/pictures/mesh.png",
+  "flow": "cht_pipe/cut/pictures/flow.png"
  },
  "minutes": 9.92
 }

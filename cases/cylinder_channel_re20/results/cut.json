@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/cylinder_channel_re20/cut/slab",
+   "from": "cylinder_channel_re20/cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -1177,8 +1177,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/cylinder_channel_re20/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/cylinder_channel_re20/cut/pictures/flow.png"
+  "mesh": "cylinder_channel_re20/cut/pictures/mesh.png",
+  "flow": "cylinder_channel_re20/cut/pictures/flow.png"
  },
  "minutes": 2.3
 }

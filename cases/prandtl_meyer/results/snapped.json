@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/prandtl_meyer/snapped/slab",
+   "from": "prandtl_meyer/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -647,8 +647,8 @@
   "Mach number 10 mm above the wall": 2.5676
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/prandtl_meyer/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/prandtl_meyer/snapped/pictures/flow.png"
+  "mesh": "prandtl_meyer/snapped/pictures/mesh.png",
+  "flow": "prandtl_meyer/snapped/pictures/flow.png"
  },
  "minutes": 2.1
 }

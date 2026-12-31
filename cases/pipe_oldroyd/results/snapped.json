@@ -913,8 +913,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/pipe_oldroyd/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/pipe_oldroyd/snapped/pictures/flow.png"
+  "mesh": "pipe_oldroyd/snapped/pictures/mesh.png",
+  "flow": "pipe_oldroyd/snapped/pictures/flow.png"
  },
  "minutes": 6.47
 }

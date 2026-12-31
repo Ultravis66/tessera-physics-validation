@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/annulus_convection/Ra1e4_snapped/slab",
+   "from": "annulus_convection/Ra1e4_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -132,8 +132,8 @@
   "highest speed (m/s)": "0.0347"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/annulus_convection/Ra1e4_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/annulus_convection/Ra1e4_snapped/pictures/flow.png"
+  "mesh": "annulus_convection/Ra1e4_snapped/pictures/mesh.png",
+  "flow": "annulus_convection/Ra1e4_snapped/pictures/flow.png"
  },
  "minutes": 1.73
 }

@@ -29,6 +29,48 @@ def judged(r):
     return [x for x in r['comparison'] if x.get('error') is not None and x['pass'] is not None]
 
 
+CHANGED = [        # what was changed after a first result was seen: case, change, first result
+    ('abl_empty_fetch', "OpenFOAM's cap on the turbulent viscosity raised", 'missed'),
+    ('annulus_convection', 'smaller pseudo time step', 'cut cells: stopped with an error'),
+    ('bubble_column_holdup', 'the seconds that count: 1.5 to 4 s, not 4 to 8 s', 'snapped missed'),
+    ('bubble_minnaert', 'finer cells', 'missed'),
+    ('capillary_rise', 'start at rest; rest height from the turning points, not from the mean of the last quarter', 'set up wrongly; then missed, as now'),
+    ('couette_annulus', 'smaller time step and a scheme of second order in time; error over all cells, not along eight lines', 'sliding mesh: torque 7 to 8 % too high'),
+    ('cylinder_channel_re100', 'run of 7 s, not 3.6 s', 'lift 10 % too low'),
+    ('cylinder_channel_re20', 'cut mesh made again after a tool of Tessera was mended', 'inside, lift narrowly'),
+    ('dam_break_wall', 'air that can be compressed, a turbulence model, a longer run', 'missed'),
+    ('droplet_pressure', 'start with cut cells filled by their share (newer Tessera)', 'missed, as now'),
+    ('finned_cold_plate', 'thicker paste, so that its step of temperature can be read', 'step of the paste missed'),
+    ('finned_heat_sink', 'pressure at the open sides; heat of the whole fin, not of its flat sides only', 'missed'),
+    ('floating_sphere', 'a plane of the grid at the water line; 1.5 s, not 2 s', 'thrown away: wrong water level'),
+    ('helium_plume', 'the whole slot, 70 mm wide, with its own reference, not a thin slice of a 20 mm slot; a mesh that follows the plume', 'missed, as now'),
+    ('hydrofoil_waves', 'mean over one whole swing of the tank; 10 s, not 12 s', 'inside'),
+    ('lame_cylinder', 'finer cells', 'cut cells missed'),
+    ('liquid_lens', 'start with cut cells filled by their share (newer Tessera)', 'missed, as now'),
+    ('mach_disk_jet', 'a wall beside the nozzle, still air let in at its total pressure', 'broke off'),
+    ('methane_flame', 'open sides that let hot gas leave; longer runs, larger cells', 'thrown away: set up wrongly'),
+    ('oscillating_cylinder', 'cut mesh made again after a tool of Tessera was mended', 'cut cells: broke off'),
+    ('packed_bed_dp', 'beads held fixed', 'missed'),
+    ('parshall_flume', 'finer cells at the water line of the inlet', 'missed at 1.0 m3/s, as now'),
+    ('pipe_oldroyd', 'stress at the open ends', 'missed'),
+    ('pipe_power_law', 'lower cap on the viscosity; marched in time, not steady', 'broke off'),
+    ('pipe_scalar_age', 'diffusion of the age switched on', 'cut cells missed'),
+    ('potential_cylinder', 'finer cells', 'missed'),
+    ('prandtl_meyer', 'Mach number read across the even flow, not 20 mm above the wall', 'missed'),
+    ('rising_bubble', 'softer setting for the surface, finer mesh there; the way the shape is measured', 'missed'),
+    ('shocked_helium_bubble', 'gas ahead of the shock at rest; the rearmost point of the bubble followed, not the one on the axis', 'thrown away: set up wrongly; then one speed of six missed, as now'),
+    ('sphere_bow_shock', 'Mach 3: finer cells, smaller time step', 'cut cells missed'),
+    ('spring_cylinder', "relaxation of the body's motion as the GUI sets it now", 'inside'),
+    ('t3a_plate', 'finer cells at the front edge of the plate; one tolerance made stricter', 'k-kL-omega on cut cells missed, as now'),
+    ('taylor_green_2d', '3 passes per time step, not 1', 'cut cells missed'),
+    ('viscous_heating', 'finer cells; less relaxation of the energy', 'missed'),
+    ('wall_boiling', 'temperatures and pressure kept inside the table of the refrigerant', 'cut cells: broke off'),
+    ('wave_channel', 'start level right with cut cells (fault of Tessera mended)', 'inside'),
+    ('wedge_mach5', 'stop only when the shock stands still', 'three of four runs missed'),
+    ('womersley_pipe', 'longer pipe', 'cut cells missed'),
+]
+
+
 def results(name):
     """{(variant, kind): result}, in the order of the case's variants. A run outside a tolerance counts as a partial pass where the
     case says so (PARTIAL: variants whose page explains the numbers that are off) and at least half of its numbers are inside."""
@@ -266,10 +308,11 @@ def summary():
     words = {'PASS': 'passed', 'PARTIAL': 'passed in part', 'MISS': 'missed the tolerance', 'BADMESH': 'on a mesh that fails its check', 'ERROR': 'did not run through', 'INFO': 'for information'}
     L = ['# Physics validation of Tessera', '',
          'Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with '
-         'snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera\'s own GUI, and OpenFOAM Foundation 14 solves them. '
-         'The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In six cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md), [abl_empty_fetch](cases/abl_empty_fetch/README.md), [rising_bubble](cases/rising_bubble/README.md) (a softer setting for the surface), [dam_break_wall](cases/dam_break_wall/README.md) (air that can be compressed, and a turbulence model) and [helium_plume](cases/helium_plume/README.md) (the whole slot in place of a thin slice). In four cases a first mesh was too coarse and missed: [bubble_minnaert](cases/bubble_minnaert/README.md), [lame_cylinder](cases/lame_cylinder/README.md), [potential_cylinder](cases/potential_cylinder/README.md) and [viscous_heating](cases/viscous_heating/README.md). Their result is the one of the finer meshes (the snapped mesh of the last passes only in part), and their pages have the whole mesh study. Every other miss stays in the table and the page of the case says why. "Partial pass" means that at least half of the compared numbers are within their tolerance and the page of the case explains the rest; the table says how many. "Narrowly" means that a number used up nine tenths of '
-         'its tolerance or more.', '',
-         'The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.', '',
+         'snapped cells, once with cut cells (the whole helium plume in 3D with snapped cells only). Mesh, set-up and run go through the requests of Tessera\'s own GUI, and OpenFOAM Foundation 14 solves them. '
+         'The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In %d of the cases the set-up, the mesh or the evaluation was changed after a first result; [the list](#changed-after-a-first-result) says what, and the page of each case says why. '
+         'Every miss that is left stays in the table and the page of the case says why. "Partial pass" means that at least half of the compared numbers are within their tolerance and the page of the case explains the rest; the table says how many. "Narrowly" means that a number used up nine tenths of '
+         'its tolerance or more.' % len(CHANGED), '',
+         'The page of each case names the commit of Tessera it was run with: development versions on the way from 2.1.0 to 3.0.0.', '',
          '**%d runs of %d cases: %s.**' % (total, len({r[1].split(']')[0] for r in rows}), ', '.join('%d %s' % (count[k], w) for k, w in words.items() if count.get(k))), '',
          *(['**%d extra runs on top of that: %s.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.' % (
              sum(moreCount.values()), ', '.join('%d %s' % (moreCount[k], w) for k, w in words.items() if moreCount.get(k))), ''] if more else []),
@@ -278,6 +321,8 @@ def summary():
     L += table(['Physics', 'Case', 'Cells', 'Error snapped', 'Error cut cells', 'Memory', 'Status'], rows)
     if more:
         L += ['## Extra runs', ''] + table(['Case and run', 'What is different', 'Mesh', 'Cells', 'Error', 'Status'], more)
+    L += ['## Changed after a first result', '', 'What the first result was, and what was changed after it was seen. The tolerances stayed as they were, but for the one made stricter.', '']
+    L += table(['Case', 'What was changed', 'First result'], [['[%s](cases/%s/README.md)' % (PH.load_case(n).TITLE, n), what, first] for n, what, first in CHANGED])
     L += ['## Pictures', ''] + gallery()
     L += ['## How to repeat', '', '```', 'export TESSERA=/path/to/tessera        # a checkout with its build (build-of14)',
           'export PHYSICS_RUNS=/path/for/the/runs  # about 1 GB while running, a few MB afterwards',

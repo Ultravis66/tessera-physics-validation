@@ -6715,7 +6715,7 @@
      "reference": 170,
      "unit": "m/s",
      "tolerance": 0.11,
-     "measuredBy": "back edge of the helium on the axis, 10 to 100 microseconds after the hit",
+     "measuredBy": "rearmost point of the bubble at any height, 10 to 100 microseconds after the hit",
      "errorAs": "relative"
     },
     {
@@ -7529,7 +7529,7 @@
    "kind": "marine propeller",
    "case": "propeller; VP1304 repository",
    "result": "old one MISS; VP1304 validated at J 1.2 in December",
-   "action": "link (private repository)"
+   "action": "link"
   }
  ],
  "notPlanned": [

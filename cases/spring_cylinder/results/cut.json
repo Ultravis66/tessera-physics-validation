@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/spring_cylinder/cut/slab",
+   "from": "spring_cylinder/cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -964,8 +964,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/spring_cylinder/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/spring_cylinder/cut/pictures/flow.png"
+  "mesh": "spring_cylinder/cut/pictures/mesh.png",
+  "flow": "spring_cylinder/cut/pictures/flow.png"
  },
  "minutes": 6.84
 }

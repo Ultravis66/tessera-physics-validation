@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/radiation_cylinders/cylinders_cut/slab",
+   "from": "radiation_cylinders/cylinders_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -961,8 +961,8 @@
   "change over the last 50 steps (%)": "0.0000"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/radiation_cylinders/cylinders_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/radiation_cylinders/cylinders_cut/pictures/flow.png"
+  "mesh": "radiation_cylinders/cylinders_cut/pictures/mesh.png",
+  "flow": "radiation_cylinders/cylinders_cut/pictures/flow.png"
  },
  "minutes": 0.23
 }

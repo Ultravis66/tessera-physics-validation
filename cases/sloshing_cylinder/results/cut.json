@@ -855,8 +855,8 @@
   "damping rate (1/s)": 0.038479
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/sloshing_cylinder/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/sloshing_cylinder/cut/pictures/flow.png"
+  "mesh": "sloshing_cylinder/cut/pictures/mesh.png",
+  "flow": "sloshing_cylinder/cut/pictures/flow.png"
  },
  "minutes": 2.89
 }

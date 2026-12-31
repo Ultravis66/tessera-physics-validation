@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/wall_boiling/snapped/slab",
+   "from": "wall_boiling/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -311,8 +311,8 @@
   "largest change of the share over the last second": "0.0749"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/wall_boiling/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/wall_boiling/snapped/pictures/flow.png"
+  "mesh": "wall_boiling/snapped/pictures/mesh.png",
+  "flow": "wall_boiling/snapped/pictures/flow.png"
  },
  "minutes": 15.89
 }

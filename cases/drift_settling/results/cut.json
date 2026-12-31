@@ -103,8 +103,8 @@
   "solids at the end over the start": "1.00000"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/drift_settling/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/drift_settling/cut/pictures/flow.png"
+  "mesh": "drift_settling/cut/pictures/mesh.png",
+  "flow": "drift_settling/cut/pictures/flow.png"
  },
  "minutes": 1.03
 }

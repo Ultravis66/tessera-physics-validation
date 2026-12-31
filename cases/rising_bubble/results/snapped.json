@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs3/rising_bubble/snapped/slab",
+   "from": "rising_bubble/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -886,8 +886,8 @@
   "time of the largest speed (s), reference 0.92": 0.95
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs3/rising_bubble/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs3/rising_bubble/snapped/pictures/flow.png"
+  "mesh": "rising_bubble/snapped/pictures/mesh.png",
+  "flow": "rising_bubble/snapped/pictures/flow.png"
  },
  "minutes": 13.14
 }

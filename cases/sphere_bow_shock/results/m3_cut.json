@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/sphere_bow_shock/m3_cut/slab",
+   "from": "sphere_bow_shock/m3_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -899,8 +899,8 @@
   "the shock still moves by (last four moments, in R)": 0.00011145
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/sphere_bow_shock/m3_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/sphere_bow_shock/m3_cut/pictures/flow.png"
+  "mesh": "sphere_bow_shock/m3_cut/pictures/mesh.png",
+  "flow": "sphere_bow_shock/m3_cut/pictures/flow.png"
  },
  "minutes": 8.39
 }

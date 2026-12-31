@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/stefan_melting/snapped/slab",
+   "from": "stefan_melting/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -154,8 +154,8 @@
   "largest difference from the exact front at the saved times (mm)": "0.006"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/stefan_melting/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/stefan_melting/snapped/pictures/flow.png"
+  "mesh": "stefan_melting/snapped/pictures/mesh.png",
+  "flow": "stefan_melting/snapped/pictures/flow.png"
  },
  "minutes": 0.55
 }

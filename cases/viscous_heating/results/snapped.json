@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/viscous_heating/snapped/slab",
+   "from": "viscous_heating/snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -1175,8 +1175,8 @@
   "change of the heat over the last 200 steps (%)": "-0.010"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/viscous_heating/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/viscous_heating/snapped/pictures/flow.png"
+  "mesh": "viscous_heating/snapped/pictures/mesh.png",
+  "flow": "viscous_heating/snapped/pictures/flow.png"
  },
  "minutes": 6.42
 }

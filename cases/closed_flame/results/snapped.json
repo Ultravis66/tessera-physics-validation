@@ -1613,8 +1613,8 @@
   "the same difference in units of p0": "0.457"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/closed_flame/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/closed_flame/snapped/pictures/flow.png"
+  "mesh": "closed_flame/snapped/pictures/mesh.png",
+  "flow": "closed_flame/snapped/pictures/flow.png"
  },
  "minutes": 1.09
 }

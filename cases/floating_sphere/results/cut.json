@@ -1604,9 +1604,9 @@
   "turning points used": 4.0
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/floating_sphere/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/floating_sphere/cut/pictures/flow.png",
-  "movie": "/root/test_box/validation_20261229/runs/floating_sphere/cut/pictures/movie.gif"
+  "mesh": "floating_sphere/cut/pictures/mesh.png",
+  "flow": "floating_sphere/cut/pictures/flow.png",
+  "movie": "floating_sphere/cut/pictures/movie.gif"
  },
  "minutes": 72.38
 }

@@ -221,8 +221,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/taylor_vortices/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/taylor_vortices/cut/pictures/flow.png"
+  "mesh": "taylor_vortices/cut/pictures/mesh.png",
+  "flow": "taylor_vortices/cut/pictures/flow.png"
  },
  "minutes": 34.88
 }

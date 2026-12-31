@@ -29,7 +29,7 @@
    "maxSkewness": 2.8974861556124045,
    "maxNonOrthogonality": 69.39833777617909
   },
-  "filmText": "The film's case is made: /root/test_box/validation_20261229/runs2/falling_film/cut/case_film (9,966 cells, skewness 4.41, verdict FAIL(1): a finer mesh of the wall is better). Open it at the top of the page and say where the liquid comes in and runs off."
+  "filmText": "The film's case is made: falling_film/cut/case_film (9,966 cells, skewness 4.41, verdict FAIL(1): a finer mesh of the wall is better). Open it at the top of the page and say where the liquid comes in and runs off."
  },
  "setup": {
   "byHand": [],
@@ -1463,8 +1463,8 @@
   "change of the mean thickness over the last second (%)": 296.72
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/falling_film/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/falling_film/cut/pictures/flow.png"
+  "mesh": "falling_film/cut/pictures/mesh.png",
+  "flow": "falling_film/cut/pictures/flow.png"
  },
  "minutes": 12.69
 }

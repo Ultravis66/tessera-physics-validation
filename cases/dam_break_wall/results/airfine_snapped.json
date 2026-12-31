@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/dam/fcomp_snapped/fcomp_snapped/slab",
+   "from": "dam/fcomp_snapped/fcomp_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -12190,7 +12190,7 @@
   "time of the highest pressure at s4 (s)": 1.0949
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/dam_break_wall/airfine_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/dam_break_wall/airfine_snapped/pictures/flow.png"
+  "mesh": "dam_break_wall/airfine_snapped/pictures/mesh.png",
+  "flow": "dam_break_wall/airfine_snapped/pictures/flow.png"
  }
 }

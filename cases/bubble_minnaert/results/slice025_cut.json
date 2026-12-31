@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/bubble_minnaert/slice025_cut/slab",
+   "from": "bubble_minnaert/slice025_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -12140,8 +12140,8 @@
   "height of the swing, first and last period (% of 1 atm)": "4.71, 3.91"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/bubble_minnaert/slice025_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/bubble_minnaert/slice025_cut/pictures/flow.png"
+  "mesh": "bubble_minnaert/slice025_cut/pictures/mesh.png",
+  "flow": "bubble_minnaert/slice025_cut/pictures/flow.png"
  },
  "minutes": 6.03
 }

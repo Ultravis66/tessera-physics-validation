@@ -1,12 +1,12 @@
 # Physics validation of Tessera
 
-Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with snapped cells, once with cut cells. Mesh, set-up and run go through the requests of Tessera's own GUI, and OpenFOAM Foundation 14 solves them. The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In six cases the set-up or the evaluation was changed after a first result, and their pages say what and why: [bubble_column_holdup](cases/bubble_column_holdup/README.md) (which seconds count; with the first choice the snapped mesh misses), [pipe_oldroyd](cases/pipe_oldroyd/README.md), [abl_empty_fetch](cases/abl_empty_fetch/README.md), [rising_bubble](cases/rising_bubble/README.md) (a softer setting for the surface), [dam_break_wall](cases/dam_break_wall/README.md) (air that can be compressed, and a turbulence model) and [helium_plume](cases/helium_plume/README.md) (the whole slot in place of a thin slice). In four cases a first mesh was too coarse and missed: [bubble_minnaert](cases/bubble_minnaert/README.md), [lame_cylinder](cases/lame_cylinder/README.md), [potential_cylinder](cases/potential_cylinder/README.md) and [viscous_heating](cases/viscous_heating/README.md). Their result is the one of the finer meshes (the snapped mesh of the last passes only in part), and their pages have the whole mesh study. Every other miss stays in the table and the page of the case says why. "Partial pass" means that at least half of the compared numbers are within their tolerance and the page of the case explains the rest; the table says how many. "Narrowly" means that a number used up nine tenths of its tolerance or more.
+Small flow and heat problems with a known answer, each meshed twice with [Tessera](https://github.com/Ultravis66/tessera): once with snapped cells, once with cut cells (the whole helium plume in 3D with snapped cells only). Mesh, set-up and run go through the requests of Tessera's own GUI, and OpenFOAM Foundation 14 solves them. The tolerances in [cases.json](cases.json) were fixed before the first run; one was made stricter afterwards ([t3a_plate](cases/t3a_plate/README.md)). In 38 of the cases the set-up, the mesh or the evaluation was changed after a first result; [the list](#changed-after-a-first-result) says what, and the page of each case says why. Every miss that is left stays in the table and the page of the case says why. "Partial pass" means that at least half of the compared numbers are within their tolerance and the page of the case explains the rest; the table says how many. "Narrowly" means that a number used up nine tenths of its tolerance or more.
 
-The page of each case names the commit of Tessera it was run with: a development version, newer than the published one.
+The page of each case names the commit of Tessera it was run with: development versions on the way from 2.1.0 to 3.0.0.
 
-**190 runs of 71 cases: 156 passed, 9 passed in part, 19 missed the tolerance, 1 did not run through, 5 for information.**
+**190 runs of 71 cases: 158 passed, 8 passed in part, 18 missed the tolerance, 1 did not run through, 5 for information.**
 
-**65 extra runs on top of that: 13 passed, 32 missed the tolerance, 1 on a mesh that fails its check, 19 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.
+**68 extra runs on top of that: 13 passed, 2 passed in part, 32 missed the tolerance, 1 on a mesh that fails its check, 20 for information.** Coarser meshes, other settings, and tries to find out why a run missed. They are not in the count above; [the list](#extra-runs) names them (a mesh study may share one line), and the numbers are on the page of the case.
 
 ## In motion
 
@@ -96,7 +96,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | chemistry | [Self-ignition in a closed ball](cases/reactor_0d/README.md) | 32 / 59 | +0.33 % (ignition_delay) | +0.33 % (ignition_delay) | too short / steady | pass / pass |
 | two fluids: surface tension and buoyancy | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | 12324 / 13038 | -1.54 % (y_c(3 s)) | -1.44 % (y_c(3 s)) | steady / steady | partial pass (2 of 3) / partial pass (2 of 3) |
 | Lagrangian particles | [Small glass ball sinking in water](cases/settling_particle/README.md) | 1248 / 2292 | -1.16 % (u_terminal_SN) | -1.16 % (u_terminal_SN) | steady / steady | pass / pass |
-| two gases with shocks | [Shock wave hits a helium bubble](cases/shocked_helium_bubble/README.md) | 86856 / 87348 | +12.97 % (upstream_edge) | +11.21 % (upstream_edge) | steady / steady | partial pass (5 of 6) / partial pass (5 of 6) |
+| two gases with shocks | [Shock wave hits a helium bubble](cases/shocked_helium_bubble/README.md) | 86856 / 87348 | +12.02 % (upstream_edge) | +11.22 % (upstream_edge) | steady / steady | partial pass (5 of 6) / partial pass (5 of 6) |
 | two fluids with a free surface: gravity waves | [Sloshing in a round tank](cases/sloshing_cylinder/README.md) | 44384 / 53178 | -0.08 % (period) | +1.9e-06  (volume_change) | steady / steady | pass / pass |
 | compressible, unsteady: shock, contact, expansion | [Shock tube in a round pipe](cases/sod_tube/README.md) | 53064 / 67406 | +0.0038 kg/m3 (rho_L1_error) | +0.0041 kg/m3 (rho_L1_error) | steady / steady | pass / pass |
 | species diffusion | [Two gases mixing in a closed tube](cases/species_tube/README.md) | 26264 / 33853 | +0.00018  (Y_rms) | +0.0033  (Y(x=0, 60 s)) | steady / steady | pass / pass |
@@ -108,14 +108,14 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | laminar-turbulent transition (k-omega SST LM, k-kL-omega) | [Flat plate T3A: laminar to turbulent](cases/t3a_plate/README.md), kOmegaSSTLM | 23840 / 21445 | +15.00 % (x_onset) | -4.07 % (Cf(1.095 m)) | steady / steady | pass / pass |
 | laminar-turbulent transition (k-omega SST LM, k-kL-omega) | [Flat plate T3A: laminar to turbulent](cases/t3a_plate/README.md), kkLOmega | 23840 / 21445 | +4.32 % (Cf(1.095 m)) | -30.00 % (x_onset) | steady / steady | pass / partial pass (1 of 2) |
 | laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h20 | 2436 / 2559 | -0.32 % (E_end_over_E_start) | +0.26 % (E_end_over_E_start) | steady / steady | pass / pass |
-| laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h10 | 9888 / 10124 | +1.49 % (E_end_over_E_start) | +2.10 % (E_end_over_E_start) | steady / steady | pass / **miss** |
+| laminar, unsteady; order of accuracy without walls | [Decaying vortex in a turned box](cases/taylor_green_2d/README.md), h10 | 9888 / 10124 | +0.00 % (E_end_over_E_start) | +0.35 % (E_end_over_E_start) | steady / steady | pass / pass |
 | rotating flow, start of an instability | [Taylor vortices: doughnuts between two cylinders](cases/taylor_vortices/README.md) | 133912 / 159515 | +14.35 % (growth_rate_Re60) | -7.32 % (growth_rate_Re80) | steady / steady | pass, narrowly / pass |
 | laminar flow that turns unsteady | [Tesla's valve: a pipe without moving parts that likes one direction](cases/tesla_valve/README.md), re500 | 62156 / 150848 | +80.39 % (diodicity) | +106.09 % (diodicity) | steady / steady | **miss** / **miss** |
 | laminar flow that turns unsteady | [Tesla's valve: a pipe without moving parts that likes one direction](cases/tesla_valve/README.md), re500narrow | 63062 / - | +24.15 % (diodicity) | - | steady / - | **miss** / - |
 | laminar flow that turns unsteady | [Tesla's valve: a pipe without moving parts that likes one direction](cases/tesla_valve/README.md), re500fine | 193090 / - | +106.83 % (diodicity) | - | steady / - | **miss** / - |
 | laminar flow that turns unsteady | [Tesla's valve: a pipe without moving parts that likes one direction](cases/tesla_valve/README.md), re100 | 62156 / 150848 | +0.28  (diodicity) | +0.18  (diodicity) | steady / steady | **miss** / pass |
 | LES (WALE, Smagorinsky, k equation; no model as a control) | [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE | 262144 / 274480 | -5.08 % (t_peak) | -5.08 % (t_peak) | steady / steady | pass / pass |
-| viscous heating | [Oil film warmed by its own shear](cases/viscous_heating/README.md) | 54548 / 55193 | -8.29 % (dT_max) | +1.05 % (heat_out) | steady / steady | partial pass (1 of 2) / pass |
+| viscous heating | [Oil film warmed by its own shear](cases/viscous_heating/README.md) | 219592 / 55193 | -2.76 % (dT_max) | +1.05 % (heat_out) | steady / steady | pass, narrowly / pass |
 | wall boiling | [Boiling refrigerant in a heated pipe](cases/wall_boiling/README.md) | 8744 / 14530 | +0.1  (void_profile_rms) | +0.077  (void_profile_rms) | steady / steady | partial pass (1 of 2) / pass, narrowly |
 | water waves | [Regular wave in a channel](cases/wave_channel/README.md) | 37672 / 33832 | +0.53 % (wavelength) | +0.64 % (wavelength) | steady / steady | pass / pass |
 | supersonic/hypersonic, oblique shock | [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md), central | 20653 / 21224 | -0.19 % (M2) | -0.46 % (M2) | steady / steady | pass / pass |
@@ -165,6 +165,8 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md), usual surface setting | the same refined mesh with interface compression 1 | snapped | 12324 | -1.41 % (y_c(3 s)) | **miss** |
 | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md), first attempt | equal cells of 6.3 mm everywhere, interface compression 1 | snapped | 50244 | -1.66 % (y_c(3 s)) | **miss** |
 | [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md), first attempt | equal cells of 6.3 mm everywhere, interface compression 1 | cut cells | 51678 | -1.74 % (y_c(3 s)) | **miss** |
+| [Shock wave hits a helium bubble](cases/shocked_helium_bubble/README.md), finer mesh | cells of half the size: 0.125 mm around the bubble and its path, 0.5 mm at the far ends | snapped | 344708 | +13.30 % (upstream_edge) | partial pass (5 of 6) |
+| [Shock wave hits a helium bubble](cases/shocked_helium_bubble/README.md), finer mesh | cells of half the size: 0.125 mm around the bubble and its path, 0.5 mm at the far ends | cut cells | 346027 | +12.73 % (upstream_edge) | partial pass (5 of 6) |
 | [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), Mach 3, coarser mesh | cells 0.1 mm in front of the nose and twice the time step, for the mesh study | snapped | 13923 | -0.69 % (nose_pressure) | pass |
 | [Bow shock in front of a ball](cases/sphere_bow_shock/README.md), Mach 3, coarser mesh | cells 0.1 mm in front of the nose and twice the time step, for the mesh study | cut cells | 14064 | -1.18 % (nose_pressure) | **miss** |
 | [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), WALE_linear | WALE, 64 cells each way, plain linear scheme for the velocity (cut cells only) | cut cells | 274480 | -4.18 % (t_peak) | pass |
@@ -182,12 +184,58 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 | [Taylor-Green vortex, Re 1600](cases/tgv_re1600/README.md), laminar_32_linear | no model, 32 cells each way, plain linear scheme | cut cells | 35863 | -20.72 % (peak_dissipation) | **miss** |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), coarse mesh | the same oil, cells 0.1 mm (20 across the gap) | snapped | 13440 | -24.79 % (dT_max) | too coarse |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), coarse mesh | the same oil, cells 0.1 mm (20 across the gap) | cut cells | 13760 | -7.59 % (dT_max) | too coarse |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md), 40 cells across the gap | the same oil, cells 0.05 mm (40 across the gap) | snapped | 54548 | -8.29 % (dT_max) | too coarse |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), coarse mesh, no limiter | the coarse mesh with the gradient limiter switched off | snapped | 13440 | -14.10 % (dT_max) | too coarse |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), coarse mesh, no limiter | the coarse mesh with the gradient limiter switched off | cut cells | 13760 | +6.04 % (dT_max) | too coarse |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), lighter liquid, coarse mesh | heat capacity 300 J/(kg K) (the smallest the GUI takes), Prandtl number 1950; the exact answer is the same | snapped | 13440 | -10.70 % (dT_max) | too coarse |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), lighter liquid, coarse mesh | heat capacity 300 J/(kg K) (the smallest the GUI takes), Prandtl number 1950; the exact answer is the same | cut cells | 13760 | -1.32 % (dT_max) | pass |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), lighter liquid, fine mesh | the lighter liquid with cells of half the size | snapped | 54548 | -2.84 % (dT_max) | pass, narrowly |
 | [Oil film warmed by its own shear](cases/viscous_heating/README.md), lighter liquid, fine mesh | the lighter liquid with cells of half the size | cut cells | 55193 | +0.73 % (heat_out) | pass |
+
+## Changed after a first result
+
+What the first result was, and what was changed after it was seen. The tolerances stayed as they were, but for the one made stricter.
+
+| Case | What was changed | First result |
+| --- | --- | --- |
+| [Wind profile over open ground](cases/abl_empty_fetch/README.md) | OpenFOAM's cap on the turbulent viscosity raised | missed |
+| [Natural convection between two horizontal cylinders](cases/annulus_convection/README.md) | smaller pseudo time step | cut cells: stopped with an error |
+| [Even bubble flow in a column](cases/bubble_column_holdup/README.md) | the seconds that count: 1.5 to 4 s, not 4 to 8 s | snapped missed |
+| [Ringing gas bubble](cases/bubble_minnaert/README.md) | finer cells | missed |
+| [Water climbing in a narrow tube](cases/capillary_rise/README.md) | start at rest; rest height from the turning points, not from the mean of the last quarter | set up wrongly; then missed, as now |
+| [Flow between two cylinders, the inner one turning](cases/couette_annulus/README.md) | smaller time step and a scheme of second order in time; error over all cells, not along eight lines | sliding mesh: torque 7 to 8 % too high |
+| [Cylinder in a channel, Re 100: vortex street](cases/cylinder_channel_re100/README.md) | run of 7 s, not 3.6 s | lift 10 % too low |
+| [Cylinder in a channel, Re 20](cases/cylinder_channel_re20/README.md) | cut mesh made again after a tool of Tessera was mended | inside, lift narrowly |
+| [Dam break against a wall](cases/dam_break_wall/README.md) | air that can be compressed, a turbulence model, a longer run | missed |
+| [Drop at rest: the pressure inside](cases/droplet_pressure/README.md) | start with cut cells filled by their share (newer Tessera) | missed, as now |
+| [Cold plate with fins as a porous block](cases/finned_cold_plate/README.md) | thicker paste, so that its step of temperature can be read | step of the paste missed |
+| [Cooling fins: warm air rising between plates](cases/finned_heat_sink/README.md) | pressure at the open sides; heat of the whole fin, not of its flat sides only | missed |
+| [A ball bobbing on water](cases/floating_sphere/README.md) | a plane of the grid at the water line; 1.5 s, not 2 s | thrown away: wrong water level |
+| [Puffing helium plume](cases/helium_plume/README.md) | the whole slot, 70 mm wide, with its own reference, not a thin slice of a 20 mm slot; a mesh that follows the plume | missed, as now |
+| [Waves behind an underwater wing](cases/hydrofoil_waves/README.md) | mean over one whole swing of the tank; 10 s, not 12 s | inside |
+| [Thick pipe under pressure; the same with a hot inside](cases/lame_cylinder/README.md) | finer cells | cut cells missed |
+| [Drop of one liquid between two others](cases/liquid_lens/README.md) | start with cut cells filled by their share (newer Tessera) | missed, as now |
+| [Shock diamonds: the Mach disk of a jet](cases/mach_disk_jet/README.md) | a wall beside the nozzle, still air let in at its total pressure | broke off |
+| [Height of a small gas flame](cases/methane_flame/README.md) | open sides that let hot gas leave; longer runs, larger cells | thrown away: set up wrongly |
+| [Cylinder swinging in a filled vessel](cases/oscillating_cylinder/README.md) | cut mesh made again after a tool of Tessera was mended | cut cells: broke off |
+| [Air through a resting bed of beads](cases/packed_bed_dp/README.md) | beads held fixed | missed |
+| [Parshall flume: how farms measure water](cases/parshall_flume/README.md) | finer cells at the water line of the inlet | missed at 1.0 m3/s, as now |
+| [Elastic liquid set in motion in a pipe](cases/pipe_oldroyd/README.md) | stress at the open ends | missed |
+| [Shear-thinning liquid in a pipe](cases/pipe_power_law/README.md) | lower cap on the viscosity; marched in time, not steady | broke off |
+| [Dye and age of the water in a laminar pipe](cases/pipe_scalar_age/README.md) | diffusion of the age switched on | cut cells missed |
+| [Ideal flow round a cylinder](cases/potential_cylinder/README.md) | finer cells | missed |
+| [Mach 2 round a corner of 15 degrees](cases/prandtl_meyer/README.md) | Mach number read across the even flow, not 20 mm above the wall | missed |
+| [Rising bubble (benchmark of Hysing)](cases/rising_bubble/README.md) | softer setting for the surface, finer mesh there; the way the shape is measured | missed |
+| [Shock wave hits a helium bubble](cases/shocked_helium_bubble/README.md) | gas ahead of the shock at rest; the rearmost point of the bubble followed, not the one on the axis | thrown away: set up wrongly; then one speed of six missed, as now |
+| [Bow shock in front of a ball](cases/sphere_bow_shock/README.md) | Mach 3: finer cells, smaller time step | cut cells missed |
+| [Cylinder on a spring, moved by the liquid](cases/spring_cylinder/README.md) | relaxation of the body's motion as the GUI sets it now | inside |
+| [Flat plate T3A: laminar to turbulent](cases/t3a_plate/README.md) | finer cells at the front edge of the plate; one tolerance made stricter | k-kL-omega on cut cells missed, as now |
+| [Decaying vortex in a turned box](cases/taylor_green_2d/README.md) | 3 passes per time step, not 1 | cut cells missed |
+| [Oil film warmed by its own shear](cases/viscous_heating/README.md) | finer cells; less relaxation of the energy | missed |
+| [Boiling refrigerant in a heated pipe](cases/wall_boiling/README.md) | temperatures and pressure kept inside the table of the refrigerant | cut cells: broke off |
+| [Regular wave in a channel](cases/wave_channel/README.md) | start level right with cut cells (fault of Tessera mended) | inside |
+| [Mach 5 on a wedge of 15 degrees](cases/wedge_mach5/README.md) | stop only when the shock stands still | three of four runs missed |
+| [Pulsating pipe flow](cases/womersley_pipe/README.md) | longer pipe | cut cells missed |
 
 ## Pictures
 
@@ -214,7 +262,7 @@ The error shown is the one closest to (or furthest over) its tolerance; every co
 <tr><td align="center"><a href="cases/sphere_bow_shock/README.md"><img src="cases/sphere_bow_shock/flow_m2_cut.png" width="260"><br>Bow shock in front of a ball</a></td><td align="center"><a href="cases/sphere_cooling/README.md"><img src="cases/sphere_cooling/flow_cut.png" width="260"><br>Hot ball cooling in air</a></td><td align="center"><a href="cases/spring_cylinder/README.md"><img src="cases/spring_cylinder/flow_cut.png" width="260"><br>Cylinder on a spring, moved by the liquid</a></td></tr>
 <tr><td align="center"><a href="cases/stefan_melting/README.md"><img src="cases/stefan_melting/flow_cut.png" width="260"><br>Melting front in a block</a></td><td align="center"><a href="cases/t3a_plate/README.md"><img src="cases/t3a_plate/flow_kOmegaSSTLM_cut.png" width="260"><br>Flat plate T3A: laminar to turbulent</a></td><td align="center"><a href="cases/taylor_green_2d/README.md"><img src="cases/taylor_green_2d/flow_h10_cut.png" width="260"><br>Decaying vortex in a turned box</a></td></tr>
 <tr><td align="center"><a href="cases/taylor_vortices/README.md"><img src="cases/taylor_vortices/flow_cut.png" width="260"><br>Taylor vortices: doughnuts between two cylinders</a></td><td align="center"><a href="cases/tesla_valve/README.md"><img src="cases/tesla_valve/flow_re100_cut.png" width="260"><br>Tesla's valve: a pipe without moving parts that likes one direction</a></td><td align="center"><a href="cases/tgv_re1600/README.md"><img src="cases/tgv_re1600/flow_Smagorinsky_32_cut.png" width="260"><br>Taylor-Green vortex, Re 1600</a></td></tr>
-<tr><td align="center"><a href="cases/viscous_heating/README.md"><img src="cases/viscous_heating/flow_fine_cut.png" width="260"><br>Oil film warmed by its own shear</a></td><td align="center"><a href="cases/wall_boiling/README.md"><img src="cases/wall_boiling/flow_cut.png" width="260"><br>Boiling refrigerant in a heated pipe</a></td><td align="center"><a href="cases/wave_channel/README.md"><img src="cases/wave_channel/flow_cut.png" width="260"><br>Regular wave in a channel</a></td></tr>
+<tr><td align="center"><a href="cases/viscous_heating/README.md"><img src="cases/viscous_heating/flow_refined_cut.png" width="260"><br>Oil film warmed by its own shear</a></td><td align="center"><a href="cases/wall_boiling/README.md"><img src="cases/wall_boiling/flow_cut.png" width="260"><br>Boiling refrigerant in a heated pipe</a></td><td align="center"><a href="cases/wave_channel/README.md"><img src="cases/wave_channel/flow_cut.png" width="260"><br>Regular wave in a channel</a></td></tr>
 <tr><td align="center"><a href="cases/wedge_mach5/README.md"><img src="cases/wedge_mach5/flow_ausm_cut.png" width="260"><br>Mach 5 on a wedge of 15 degrees</a></td><td align="center"><a href="cases/womersley_pipe/README.md"><img src="cases/womersley_pipe/flow_long_cut.png" width="260"><br>Pulsating pipe flow</a></td></tr>
 </table>
 

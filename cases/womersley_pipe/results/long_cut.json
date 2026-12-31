@@ -1075,8 +1075,8 @@
   "phase of the flow rate (deg), exact -65.57": -65.69
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/womersley_pipe/long_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/womersley_pipe/long_cut/pictures/flow.png"
+  "mesh": "womersley_pipe/long_cut/pictures/mesh.png",
+  "flow": "womersley_pipe/long_cut/pictures/flow.png"
  },
  "minutes": 4.71
 }

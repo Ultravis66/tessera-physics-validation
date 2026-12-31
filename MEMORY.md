@@ -6,10 +6,10 @@ During every run the resident memory of all solver processes is recorded togethe
 
 | Module | Runs with a verdict | Longest run (steps) | Largest slope (MB per 100 steps) | in | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| compressibleVoF | 14 | 6893 | +0.025 | dam_break_wall airfine cut | steady |
+| compressibleVoF | 16 | 6893 | +0.028 | shocked_helium_bubble main cut | steady |
 | densityFluid | 2 | 3394 | -0.042 | wedge_mach5 ausm snapped | steady |
 | dsmcFoam | 2 | 1494 | +0.543 | dsmc_sphere main snapped | steady |
-| fluid | 42 | 14987 | +1.08 | heated_sleeves main snapped | steady |
+| fluid | 43 | 19461 | +1.08 | heated_sleeves main snapped | steady |
 | incompressibleDriftFlux | 2 | 756 | -0.23 | drift_settling main cut | steady |
 | incompressibleFluid | 76 | 13989 | +1.38 | pipe_turbulent_models SpalartAllmarasFine cut | LEAK? |
 | incompressibleMultiphaseVoF | 6 | 19949 | +0.009 | liquid_lens coarse cut | steady |
@@ -42,8 +42,10 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | compressibleVoF | dam_break_wall air | cut | 3007 | 725.9 | 715.8 | -0.034 | steady |
 | compressibleVoF | dam_break_wall airfine | snapped | 6893 | 994.1 | 989.5 | -0.029 | steady |
 | compressibleVoF | dam_break_wall airfine | cut | 6169 | 1011 | 1021 | 0.025 | steady |
-| compressibleVoF | shocked_helium_bubble | snapped | 1088 | 784 | 780.4 | -0.62 | steady |
-| compressibleVoF | shocked_helium_bubble | cut | 1088 | 777.9 | 770.6 | -0.53 | steady |
+| compressibleVoF | shocked_helium_bubble fine | snapped | 2823 | 2788 | 2784 | -0.63 | steady |
+| compressibleVoF | shocked_helium_bubble fine | cut | 2218 | 2781 | 2790 | -0.58 | steady |
+| compressibleVoF | shocked_helium_bubble | snapped | 1096 | 2332 | 2330 | -0.16 | steady |
+| compressibleVoF | shocked_helium_bubble | cut | 1085 | 2337 | 2334 | 0.028 | steady |
 | densityFluid | wedge_mach5 ausm | snapped | 3394 | 332.3 | 329.7 | -0.042 | steady |
 | densityFluid | wedge_mach5 ausm | cut | 3183 | 333.7 | 331.5 | -0.061 | steady |
 | dsmcFoam | dsmc_sphere | snapped | 1494 | 167.3 | 173.4 | 0.54 | steady |
@@ -89,13 +91,14 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | fluid | stefan_melting | snapped | 9858 | 134 | 134.1 | -0.003 | steady |
 | fluid | stefan_melting | cut | 9850 | 134.1 | 134.5 | 0 | steady |
 | fluid | viscous_heating fine | snapped | 14986 | 825.1 | 821.5 | 0.023 | steady |
-| fluid | viscous_heating fine | cut | 14987 | 829.2 | 822.3 | -0.048 | steady |
 | fluid | viscous_heating light | snapped | 1720 | 320.8 | 321 | -0.082 | steady |
 | fluid | viscous_heating light | cut | 1445 | 321.5 | 320.7 | 0.039 | steady |
 | fluid | viscous_heating lightFine | snapped | 3822 | 829.7 | 828 | -0.17 | steady |
 | fluid | viscous_heating lightFine | cut | 3597 | 833.8 | 833 | -0.044 | steady |
 | fluid | viscous_heating | snapped | 14961 | 320.4 | 317.8 | -0.015 | steady |
 | fluid | viscous_heating | cut | 14933 | 320.6 | 315.4 | -0.011 | steady |
+| fluid | viscous_heating refined | snapped | 19461 | 2690 | 2689 | -0.001 | steady |
+| fluid | viscous_heating refined | cut | 14987 | 829.2 | 822.3 | -0.048 | steady |
 | fluid | viscous_heating unlimited | snapped | 5590 | 323.5 | 321.8 | -0 | steady |
 | fluid | viscous_heating unlimited | cut | 6410 | 325.4 | 321.5 | -0.031 | steady |
 | incompressibleDriftFlux | drift_settling | snapped | 538 | 477.8 | 477 | -0.76 | steady |
@@ -151,8 +154,8 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | incompressibleFluid | t3a_plate kOmegaSSTLM | cut | 2944 | 637.4 | 635.5 | -0.078 | steady |
 | incompressibleFluid | t3a_plate kkLOmega | snapped | 2983 | 639.9 | 638.7 | -0.008 | steady |
 | incompressibleFluid | t3a_plate kkLOmega | cut | 2990 | 638.6 | 635.3 | -0.019 | steady |
-| incompressibleFluid | taylor_green_2d h10 | snapped | 2459 | 299.9 | 299.1 | -0.055 | steady |
-| incompressibleFluid | taylor_green_2d h10 | cut | 2495 | 300.3 | 298.7 | -0.12 | steady |
+| incompressibleFluid | taylor_green_2d h10 | snapped | 2483 | 296 | 296.2 | -0.001 | steady |
+| incompressibleFluid | taylor_green_2d h10 | cut | 2461 | 298.1 | 297.9 | -0.007 | steady |
 | incompressibleFluid | taylor_green_2d loops | snapped | 1250 | 133.7 | 133.9 | 0.073 | steady |
 | incompressibleFluid | taylor_green_2d loops | cut | 1237 | 133.7 | 134.5 | 0.039 | steady |
 | incompressibleFluid | taylor_vortices | snapped | 1995 | 770.5 | 762.1 | 0.13 | steady |

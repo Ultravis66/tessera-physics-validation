@@ -467,8 +467,8 @@
   "energy left at the end (all eddies resolved: 0.0537)": 0.060415
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/tgv_re1600/laminar_32_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/tgv_re1600/laminar_32_snapped/pictures/flow.png"
+  "mesh": "tgv_re1600/laminar_32_snapped/pictures/mesh.png",
+  "flow": "tgv_re1600/laminar_32_snapped/pictures/flow.png"
  },
  "minutes": 3.84
 }

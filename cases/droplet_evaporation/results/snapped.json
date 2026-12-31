@@ -276,8 +276,8 @@
   "temperature of the drop over the fit (K)": "296.93 to 296.94"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/droplet_evaporation/snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/droplet_evaporation/snapped/pictures/flow.png"
+  "mesh": "droplet_evaporation/snapped/pictures/mesh.png",
+  "flow": "droplet_evaporation/snapped/pictures/flow.png"
  },
  "minutes": 1.74
 }

@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/lame_cylinder/thermalFine_cut/slab",
+   "from": "lame_cylinder/thermalFine_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -170,8 +170,8 @@
   "largest difference of a cell from the formula (MPa)": 6.676
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/lame_cylinder/thermalFine_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/lame_cylinder/thermalFine_cut/pictures/flow.png"
+  "mesh": "lame_cylinder/thermalFine_cut/pictures/mesh.png",
+  "flow": "lame_cylinder/thermalFine_cut/pictures/flow.png"
  },
  "minutes": 0.38
 }

@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/methane_flame/nogravity_cut/slab",
+   "from": "methane_flame/nogravity_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -2331,8 +2331,8 @@
   "hottest point on the axis (K)": 2292.6
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/methane_flame/nogravity_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/methane_flame/nogravity_cut/pictures/flow.png"
+  "mesh": "methane_flame/nogravity_cut/pictures/mesh.png",
+  "flow": "methane_flame/nogravity_cut/pictures/flow.png"
  },
  "minutes": 51.82
 }

@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/taylor_green_2d/loops_snapped/slab",
+   "from": "taylor_green_2d/loops_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -152,8 +152,8 @@
   "rate of decay, error (%)": 0.32782
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/taylor_green_2d/loops_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/taylor_green_2d/loops_snapped/pictures/flow.png"
+  "mesh": "taylor_green_2d/loops_snapped/pictures/mesh.png",
+  "flow": "taylor_green_2d/loops_snapped/pictures/flow.png"
  },
  "minutes": 0.97
 }

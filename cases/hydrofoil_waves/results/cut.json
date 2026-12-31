@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs/hydrofoil_waves/cut/slab",
+   "from": "hydrofoil_waves/cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -1022,8 +1022,8 @@
   "the height still changes by (largest, mm)": 40.418
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs/hydrofoil_waves/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs/hydrofoil_waves/cut/pictures/flow.png"
+  "mesh": "hydrofoil_waves/cut/pictures/mesh.png",
+  "flow": "hydrofoil_waves/cut/pictures/flow.png"
  },
  "minutes": 61.32
 }

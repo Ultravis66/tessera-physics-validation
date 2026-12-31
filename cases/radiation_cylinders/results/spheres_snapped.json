@@ -284,8 +284,8 @@
   "change over the last 50 steps (%)": "0.0000"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/radiation_cylinders/spheres_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/radiation_cylinders/spheres_snapped/pictures/flow.png"
+  "mesh": "radiation_cylinders/spheres_snapped/pictures/mesh.png",
+  "flow": "radiation_cylinders/spheres_snapped/pictures/flow.png"
  },
  "minutes": 0.16
 }

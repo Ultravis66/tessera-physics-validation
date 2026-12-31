@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/nurick_orifice/p5_cut/slab",
+   "from": "nurick_orifice/p5_cut/slab",
    "steps": [
     {
      "id": "flatten",
@@ -20825,8 +20825,8 @@
   "largest share of vapour in a cell at the end": "1.000"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/nurick_orifice/p5_cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/nurick_orifice/p5_cut/pictures/flow.png"
+  "mesh": "nurick_orifice/p5_cut/pictures/mesh.png",
+  "flow": "nurick_orifice/p5_cut/pictures/flow.png"
  },
  "minutes": 6.3
 }

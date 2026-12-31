@@ -914,8 +914,8 @@
  },
  "more": {},
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/pipe_oldroyd/cut/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/pipe_oldroyd/cut/pictures/flow.png"
+  "mesh": "pipe_oldroyd/cut/pictures/mesh.png",
+  "flow": "pipe_oldroyd/cut/pictures/flow.png"
  },
  "minutes": 9.43
 }

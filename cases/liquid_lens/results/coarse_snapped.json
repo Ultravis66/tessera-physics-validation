@@ -31,7 +31,7 @@
   "flatten": {
    "version": 1,
    "base": "mesher",
-   "from": "/root/test_box/validation_20261229/runs2/liquid_lens/coarse_snapped/slab",
+   "from": "liquid_lens/coarse_snapped/slab",
    "steps": [
     {
      "id": "flatten",
@@ -252,8 +252,8 @@
   "thickness in the middle (m), exact 0.2399": "0.2349"
  },
  "pictures": {
-  "mesh": "/root/test_box/validation_20261229/runs2/liquid_lens/coarse_snapped/pictures/mesh.png",
-  "flow": "/root/test_box/validation_20261229/runs2/liquid_lens/coarse_snapped/pictures/flow.png"
+  "mesh": "liquid_lens/coarse_snapped/pictures/mesh.png",
+  "flow": "liquid_lens/coarse_snapped/pictures/flow.png"
  },
  "minutes": 0.84
 }
