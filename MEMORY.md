@@ -15,7 +15,7 @@ During every run the resident memory of all solver processes is recorded togethe
 | incompressibleMultiphaseVoF | 6 | 19949 | +0.009 | liquid_lens coarse cut | steady |
 | incompressibleVoF | 31 | 81005 | +4.22 | floating_sphere main snapped | steady |
 | isothermalFilm | 3 | 24794 | +0.093 | falling_film coarse cut | steady |
-| multicomponentFluid | 14 | 29551 | +0.041 | species_tube main cut | steady |
+| multicomponentFluid | 15 | 29551 | +0.041 | species_tube main cut | steady |
 | multiphaseEuler | 12 | 75756 | +0.067 | packed_bed_dp still cut | steady |
 | shockFluid | 16 | 31999 | +0.237 | sod_tube main snapped | steady |
 | solidDisplacement | 5 | 13060 | +0 | lame_cylinder pressure snapped | steady |
@@ -227,8 +227,9 @@ pipe_turbulent_models SpalartAllmarasFine cut was marked LEAK? over 1,424 steps.
 | multicomponentFluid | droplet_evaporation | cut | 2473 | 153.5 | 153.5 | -0 | steady |
 | multicomponentFluid | helium_plume half | snapped | 29551 | 379.5 | 374.7 | -0.004 | steady |
 | multicomponentFluid | helium_plume half | cut | 13465 | 375.2 | 373.4 | -0.015 | steady |
-| multicomponentFluid | helium_plume | snapped | 16133 | 745.9 | 748.2 | -0.032 | steady |
-| multicomponentFluid | helium_plume | cut | 13960 | 749.3 | 748.1 | 0.022 | steady |
+| multicomponentFluid | helium_plume | snapped | 10306 | 5151 | 5060 | -0.93 | steady |
+| multicomponentFluid | helium_plume slice | snapped | 16133 | 745.9 | 748.2 | -0.032 | steady |
+| multicomponentFluid | helium_plume slice | cut | 13960 | 749.3 | 748.1 | 0.022 | steady |
 | multicomponentFluid | methane_flame gravity | snapped | 21975 | 685.8 | 684.7 | -0.006 | steady |
 | multicomponentFluid | methane_flame gravity | cut | 21985 | 685.5 | 686.5 | -0.001 | steady |
 | multicomponentFluid | methane_flame gravityfine | cut | 18511 | 2089 | 2091 | -0.018 | steady |

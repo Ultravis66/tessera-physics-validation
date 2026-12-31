@@ -6753,24 +6753,46 @@
    "title": "Puffing helium plume",
    "physics": "two gases that mix, driven by their weight",
    "module": "multicomponentFluid",
-   "kind": "flat",
-   "setup": "helium into still air, 293 K, 1 atm, laminar; diffusion coefficient of helium in air 6.9e-5 m2/s; slot 20 mm wide, 0.20 m/s; Richardson number (1 - rho_he/rho_air) g W / V2 = 4.23",
-   "boundaries": "helium at an even speed 10 mm down in the slot; sides and top open to still air; floor a wall",
+   "kind": "3D",
+   "setup": "helium into still air, 293 K, 1 atm, laminar; diffusion coefficient of helium in air 6.9e-5 m2/s; slot 70 mm wide and 200 mm long, 0.25 m/s; Richardson number (1 - rho_he/rho_air) g W / V2 = 9.47. The slices: endless slot 20 mm wide, 0.20 m/s, Richardson number 4.23",
+   "boundaries": "helium at an even speed 20 mm down in the slot (slices: 10 mm); sides and top open to still air; floor a wall",
    "start": "still air",
    "schemes": "transient, 2nd order in space",
-   "end": "4 s, the first 1.5 s not used",
+   "end": "3.5 s, the first 1.5 s not used (slices: 4 s and 1.5 s)",
    "quantities": [
     {
      "name": "puffs_per_second",
-     "reference": 10.522,
+     "reference": 5.4017,
      "unit": "1/s",
      "tolerance": 0.15,
      "measuredBy": "highest peak in the spectrum of the upward speed one slot width above the slot",
      "errorAs": "relative"
     }
    ],
-   "source": "Cetegen, Dong, Soteriou, Physics of Fluids 10, 1658 (1998): Strouhal number f W / V = 0.55 Ri^0.45 for long slots. The article itself was not read; the law is quoted in Wimer et al. 2019, https://arxiv.org/abs/1904.01580 (read).",
-   "toleranceReason": "a power law fitted to measurements that scatter; the experiment had a slot of limited length, this is a slice"
+   "source": "Cetegen, Dong, Soteriou, Physics of Fluids 10, 1658 (1998): Strouhal number f W / V = 0.55 Ri^0.45 for flat plumes of helium from nozzles 20 to 70 mm wide, Richardson numbers 1 to 100. Read: the abstract; the law is quoted in Wimer et al. 2019, https://arxiv.org/abs/1904.01580 (read). The length of their slot was not found; 200 mm is our choice.",
+   "toleranceReason": "a power law fitted to measurements that scatter. Set before the first run and not changed for the whole slot",
+   "quantitiesOf": {
+    "slice": [
+     {
+      "name": "puffs_per_second",
+      "reference": 10.522,
+      "unit": "1/s",
+      "tolerance": 0.15,
+      "measuredBy": "highest peak in the spectrum of the upward speed one slot width above the slot",
+      "errorAs": "relative"
+     }
+    ],
+    "half": [
+     {
+      "name": "puffs_per_second",
+      "reference": 10.522,
+      "unit": "1/s",
+      "tolerance": 0.15,
+      "measuredBy": "highest peak in the spectrum of the upward speed one slot width above the slot",
+      "errorAs": "relative"
+     }
+    ]
+   }
   },
   {
    "wave": "cool",
